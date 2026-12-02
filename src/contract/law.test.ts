@@ -281,6 +281,11 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         console.info(
           `[law update, ${engine}] settings eu_on=${String(settings["eu_on"])} vat_in_prices=${String(settings["vat_in_prices"])}; stays ${String(after.length)}: net_subtotal ${String(filled("net_subtotal"))}, money_net ${String(filled("money_net"))}, vat_fix ${String(filled("vat_fix"))}, room_in_basis ${String(filled("room_in_basis"))}`,
         );
+        // The update works them out on every row that was there: the EU parts show for a house with no country, and every
+        // stay's folio has its amount before tax and its e-mails their totals.
+        expect(Number(settings["eu_on"])).toBe(1);
+        expect([filled("net_subtotal"), filled("money_net")]).toEqual([after.length, after.length]);
+        for (const stay of after) expect([stay["ref"], cents(stay["net_subtotal"])]).toEqual([stay["ref"], cents(stay["subtotal"])]);
         for (const ref of ["room_types", "rate_rules", "extras", "charge_items"]) for (const row of await H.rows(ref)) expect([ref, row.id, String(row["vat_in"])]).toEqual([ref, row.id, "0"]);
       }, 300_000);
 
