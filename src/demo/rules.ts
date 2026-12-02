@@ -1318,6 +1318,8 @@ export const MANIFEST_RULES = {
         "pay_how_much",
         "pay_hold_minutes",
         "auto_refund",
+        "home_country",
+        "sells_eu",
         "eu_on",
         "vat_in_prices"
       ]
@@ -2573,6 +2575,36 @@ export const MANIFEST_RULES = {
         "stay_credits": {
           "writable": [
             "void_reason"
+          ],
+          "creatable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ]
+        },
+        "charges": {
+          "creatable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
           ]
         },
         "stays": {
@@ -3085,6 +3117,66 @@ export const MANIFEST_RULES = {
             "nights",
             "guests",
             "added_at"
+          ]
+        },
+        "charges": {
+          "writable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ],
+          "creatable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ]
+        },
+        "stay_credits": {
+          "writable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ],
+          "creatable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
           ]
         }
       }

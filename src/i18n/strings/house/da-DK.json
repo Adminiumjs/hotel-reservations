@@ -875,7 +875,6 @@
   "Convert my prices": "Omregn mine priser",
   "Convert your prices to include VAT": "Omregn dine priser til inkl. moms",
   "Converted: your prices now include VAT.": "Omregnet: dine priser er nu inkl. moms.",
-  "Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.": "Omregnet. {n} pris, der siden er ændret i hånden, blev ladt urørt.|Omregnet. {n} priser, der siden er ændret i hånden, blev ladt urørt.",
   "Converting stopped. Open Today again to finish it.": "Omregningen stoppede. Åbn I dag igen for at gøre den færdig.",
   "Converting your prices stopped half way. Finish it: a price already converted is left as it is.": "Omregningen af dine priser stoppede halvvejs. Gør den færdig: en pris, der allerede er omregnet, bliver ikke rørt.",
   "Do the prices you type include the tax ({tax})? For now it is added on top, as the house's country says.": "Er skatten ({tax}) med i de priser, du indtaster? Lige nu lægges den oveni, som husets land siger.",
@@ -910,5 +909,6 @@
   "Yes, they include it": "Ja, den er med",
   "Your guest site and the law": "Din gæsteside og loven",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Dine priser har skat lagt oveni ({tax}). Gæster i EU skal se priser inkl. moms: sig, at dine priser allerede er inkl. moms, eller omregn dem.",
-  "The house is not answering — try booking again.": "Huset svarer ikke — prøv at booke igen."
+  "The house is not answering — try booking again.": "Huset svarer ikke — prøv at booke igen.",
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Omregnet. {n} pris blev ladt urørt: den er ændret i hånden siden, eller lægges til en pris, der er.|Omregnet. {n} priser blev ladt urørt: ændret i hånden siden, eller lagt til en pris, der er."
 }

@@ -875,7 +875,6 @@
   "Convert my prices": "Convertir mes prix",
   "Convert your prices to include VAT": "Convertir vos prix en TVA comprise",
   "Converted: your prices now include VAT.": "Converti : vos prix incluent désormais la TVA.",
-  "Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.": "Converti. {n} prix modifié à la main entre-temps a été laissé tel quel.|Converti. {n} prix modifiés à la main entre-temps ont été laissés tels quels.",
   "Converting stopped. Open Today again to finish it.": "La conversion s'est interrompue. Rouvrez Aujourd'hui pour la terminer.",
   "Converting your prices stopped half way. Finish it: a price already converted is left as it is.": "La conversion de vos prix s'est arrêtée en cours de route. Terminez-la : un prix déjà converti reste tel quel.",
   "Do the prices you type include the tax ({tax})? For now it is added on top, as the house's country says.": "Les prix que vous saisissez incluent-ils la taxe ({tax}) ? Pour l'instant, elle est ajoutée en sus, comme le veut le pays de la maison.",
@@ -910,5 +909,6 @@
   "Yes, they include it": "Oui, elle est comprise",
   "Your guest site and the law": "Votre site client et la loi",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Vos prix sont affichés taxes en sus ({tax}). Les clients de l'UE doivent voir des prix TVA comprise : indiquez que vos prix l'incluent déjà, ou convertissez-les.",
-  "The house is not answering — try booking again.": "La maison ne répond pas — réessayez de réserver."
+  "The house is not answering — try booking again.": "La maison ne répond pas — réessayez de réserver.",
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Converti. {n} prix a été laissé tel quel : modifié à la main entre-temps, ou ajouté à un tarif qui l'a été.|Converti. {n} prix ont été laissés tels quels : modifiés à la main entre-temps, ou ajoutés à un tarif qui l'a été."
 }

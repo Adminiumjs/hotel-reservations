@@ -10,11 +10,12 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { HouseApp } from "../app/house.ts";
-import { lawAsks, priceRows, withVat } from "../app/law.ts";
+import { lawAsks, lawCard, priceRows, withVat } from "../app/law.ts";
 import { renderVals } from "../app/vals/base.ts";
 import { priceNote, vatInside } from "../app/vat.ts";
 import { houseOf } from "../app/world.ts";
 import { DemoAdminium } from "../demo/adminium.ts";
+import { PEOPLE } from "../demo/desk.ts";
 import { LOCALE_TAGS } from "../i18n/locales.ts";
 import { setLocale } from "../i18n/tr.ts";
 import { ContractButton } from "../view/ContractButton.tsx";
@@ -122,6 +123,9 @@ describe("prices with VAT inside", () => {
     expect(priceNote(h({ eu_on: 1, vat_in_prices: 1 }))).toBe("Prices incl. MwSt.");
     expect(priceNote(h({ eu_on: 1, vat_in_prices: 0 }))).toBe("Prices before MwSt.");
     expect(priceNote(h({ eu_on: null, vat_in_prices: 0 }))).toBe("");
+    // Read by the same rule as Adminium's, from the switch and the country: a row not written since the update reads right.
+    expect(priceNote(h({ home_country: null, sells_eu: null, eu_on: null, vat_in_prices: 0 }))).toBe("Prices before MwSt.");
+    expect(priceNote(h({ home_country: "US", sells_eu: null, eu_on: 1, vat_in_prices: 0 }))).toBe("");
     // An Adminium that serves neither (an install still on 0.3.4): nothing, as before.
     expect(priceNote(h({}))).toBe("");
     expect([vatInside({ vat_in_prices: 1 }), vatInside({ vat_in_prices: "1" }), vatInside({ vat_in_prices: 0 }), vatInside({})]).toEqual([true, true, false, false]);
@@ -169,13 +173,26 @@ describe("converting the prices", () => {
   it("is asked of a manager only, and never of a house whose Adminium serves none of it", async () => {
     const demo = new DemoAdminium();
     Object.assign(demo.desk, { saveSettings: async () => ({ id: 1 }), savePrice: async () => ({ id: 1 }) });
+    demo.desk.person = PEOPLE.desk;
+    const desk = new HouseApp({ guest: demo.guest, desk: demo.desk }, "desk");
+    await desk.start();
+    await tick();
+    desk.world();
+    desk.isManager();
+    desk.deskHouse();
+    await tick();
+    // The front desk is never asked: the settings and the prices are a manager's.
+    expect(lawAsks(desk, { ...desk.world()!, H: houseOf({ ...demo.world.settings(), home_country: null, tax_mode: null, set_up_at: null, eu_on: 1 }) })).toEqual({ country: false, vat: "none" });
+    demo.desk.person = PEOPLE.manager;
     const app = new HouseApp({ guest: demo.guest, desk: demo.desk }, "desk");
     await app.start();
     await tick();
+    app.world();
+    app.isManager();
+    await tick();
     const w = app.world()!;
     const as = (settings: Record<string, unknown>) => lawAsks(app, { ...w, H: houseOf({ ...demo.world.settings(), ...settings }) });
-    const manager = app.isManager();
-    if (!manager) return;
+    expect(app.isManager()).toBe(true);
     expect(as({ home_country: "DE", tax_mode: null, set_up_at: null, eu_on: 1 })).toEqual({ country: false, vat: "updated" });
     expect(as({ home_country: "US", tax_mode: null, set_up_at: null, eu_on: null })).toEqual({ country: false, vat: "none" });
     expect(as({ home_country: null, tax_mode: null, set_up_at: "2026-12-02T10:00:00Z", eu_on: 1 })).toEqual({ country: true, vat: "fresh" });
@@ -184,5 +201,70 @@ describe("converting the prices", () => {
     const old = { ...demo.world.settings() };
     for (const key of ["tax_mode", "home_country", "eu_on", "vat_in_prices", "set_up_at", "sells_eu", "vat_convert"]) delete old[key];
     expect(lawAsks(app, { ...w, H: houseOf(old) })).toEqual({ country: false, vat: "none" });
+  });
+});
+
+describe("the conversion's writes", () => {
+  /** A manager's desk on the demo, its writes recorded instead of made. */
+  async function managerDesk() {
+    const demo = new DemoAdminium();
+    const calls: [string, string, number | string, Record<string, unknown>][] = [];
+    Object.assign(demo.desk, {
+      saveSettings: async (id: number, values: Record<string, unknown>) => {
+        calls.push(["settings", "settings", id, values]);
+        return { id };
+      },
+      savePrice: async (table: string, id: number, values: Record<string, unknown>) => {
+        calls.push(["price", table, id, values]);
+        return { id };
+      },
+    });
+    demo.desk.person = PEOPLE.manager;
+    const app = new HouseApp({ guest: demo.guest, desk: demo.desk }, "desk");
+    await app.start();
+    await tick();
+    app.world();
+    app.isManager();
+    app.deskHouse();
+    await tick();
+    const w = app.world()!;
+    const H = (more: Record<string, unknown>) => ({ ...w, H: houseOf({ ...demo.world.settings(), home_country: "DE", tax_mode: null, set_up_at: null, eu_on: 1, vat_convert: null, ...more }) });
+    return { demo, app, calls, H };
+  }
+
+  it("writes the answer and the plan first, the room rates before their rules, each price with its mark, the plan cleared last", async () => {
+    const { app, calls, H } = await managerDesk();
+    (lawCard(app, H({})) as { confirm: () => void }).confirm();
+    await tick(20);
+    expect(calls[0]![0]).toBe("settings");
+    expect(calls[0]![3]).toMatchObject({ tax_mode: "included" });
+    expect((calls[0]![3]["vat_convert"] as { rate: number }).rate).toBe(9);
+    expect(calls.at(-1)).toEqual(["settings", "settings", expect.anything(), { vat_convert: null }]);
+    const prices = calls.filter((c) => c[0] === "price");
+    expect(prices.length).toBeGreaterThan(10);
+    for (const [, , , values] of prices) expect(values["vat_in"]).toBe(1);
+    const firstRule = prices.findIndex((c) => c[1] === "rate_rules");
+    const lastType = prices.map((c) => c[1]).lastIndexOf("room_types");
+    expect(firstRule).toBeGreaterThan(lastType);
+    // A Garden double at 150.00, 9% inside: 163.50.
+    const garden = app.deskHouse()!.types.find((t) => t["name"] === "Garden double")!;
+    expect(prices.find((c) => c[1] === "room_types" && c[2] === garden.id)![3]).toEqual({ base_rate: "163.50", vat_in: 1 });
+  });
+
+  it("finishes a conversion that stopped from its plan: a price changed by hand since, and the rules over its rate, are left", async () => {
+    const { app, calls, H } = await managerDesk();
+    const house = app.deskHouse()!;
+    const rows = priceRows(house, 9).filter((r) => !r.done);
+    const changed = rows.find((r) => r.table === "room_types")!;
+    // The plan as it was written, with one room rate's "from" no longer what the desk now reads.
+    const plan = { rate: 9, rows: rows.map((r) => ({ table: r.table, id: r.id, column: r.column, from: r === changed ? "1.00" : r.from, to: r.to })) };
+    (lawCard(app, H({ tax_mode: "included", vat_convert: plan })) as { finish: () => void }).finish();
+    await tick(20);
+    // No answer written again: it was written with the plan.
+    expect(calls.filter((c) => c[0] === "settings")).toEqual([["settings", "settings", expect.anything(), { vat_convert: null }]]);
+    const prices = calls.filter((c) => c[0] === "price");
+    expect(prices.some((c) => c[1] === "room_types" && c[2] === changed.id)).toBe(false);
+    const ruleOver = (house.rates as Record<string, unknown>[]).filter((r) => r["room_type_id"] === changed.id || r["room_type_id"] === null || r["room_type_id"] === undefined);
+    for (const rule of ruleOver) expect(prices.some((c) => c[1] === "rate_rules" && c[2] === rule["id"])).toBe(false);
   });
 });

@@ -718,10 +718,12 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
             };
           })
       : [];
-  const lines = (q?.children?.stay_extras ?? []).map((c) => {
-    const d = c.data as Record<string, unknown>;
-    return { label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
-  });
+  const lines = (q?.children?.stay_extras ?? [])
+    .map((c) => {
+      const d = c.data as Record<string, unknown>;
+      return { label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
+    })
+    .concat(fixRows(q));
   const total = q === undefined ? null : Number(q.data["total"]).toFixed(2);
   // What the guest saw is what the save expects: the price shown when they pressed Reserve.
   if (total !== null && s.rvShown !== total && !s.rvBusy && s.rvAnswer === null) queueMicrotask(() => app.setState({ rvShown: total }));
@@ -902,6 +904,15 @@ function paidVals(st: StV): V {
     paidNote: paid && !full ? tr("Paid {amount} online. The rest is settled at the desk.", { amount: strip(money(st.pay.online)) }) : "",
     offOn: !paid,
   };
+}
+
+/**
+ * A stay that adds tax on top, priced from prices typed with VAT inside: the VAT taken out of them, as its own line,
+ * so the lines add up to the total Adminium answered. None on any other price.
+ */
+function fixRows(q: QuoteReply | undefined): { label: string; amount: string }[] {
+  const fix = Number(q?.data["vat_fix"] ?? 0);
+  return Math.abs(fix) > 0.004 ? [{ label: tr("Tax already in later prices"), amount: money(fix) }] : [];
 }
 
 /** How a price Adminium answered tells its tax: inside its total ("incl. Tax (7%)"), or added on top. */
@@ -1159,6 +1170,7 @@ export function chgVals(app: HouseApp, w: WorldV): V {
               const d = x.data as Record<string, unknown>;
               return { id: `l${String(i)}`, label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
             })
+            .concat(fixRows(quote).map((x) => ({ id: "vf", ...x })))
         : [],
       tax: quote === undefined ? "" : money(quote.data["tax"]),
       total: quote === undefined ? "" : money(quote.data["total"]),

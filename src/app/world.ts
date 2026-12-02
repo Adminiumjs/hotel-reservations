@@ -13,6 +13,7 @@ import { yes, type Applied, type Id, type Row } from "../data/wire.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { tr } from "../i18n/tr.ts";
 import { fsi } from "./fmt.ts";
+import { euOn } from "../legal/texts.ts";
 
 /** The house's own words, as it wrote them: one run in their own direction wherever the page reads right to left. */
 const own = (v: unknown): string => (v === null || v === undefined || v === "" ? "" : fsi(String(v)));
@@ -290,7 +291,9 @@ export function houseOf(settings: Row): HouseV {
     payAtBooking: settings["pay_at_booking"] === "optional" || settings["pay_at_booking"] === "required" ? settings["pay_at_booking"] : "none",
     payHowMuch: settings["pay_how_much"] === "whole_stay" ? "whole_stay" : "one_night",
     autoRefund: settings["auto_refund"] !== false,
-    euOn: "eu_on" in settings ? Number(settings["eu_on"] ?? 0) === 1 : null,
+    // The same rule Adminium works `eu_on` out by (legal-kit's), read from the owner's switch and the country, so a
+    // settings row Adminium has not written since the update reads right too.
+    euOn: "home_country" in settings ? euOn(settings["sells_eu"] === null || settings["sells_eu"] === undefined ? null : yes(settings["sells_eu"]), str(settings["home_country"])) : "eu_on" in settings ? Number(settings["eu_on"] ?? 0) === 1 : null,
     vatIn: "vat_in_prices" in settings ? Number(settings["vat_in_prices"] ?? 0) === 1 : null,
     law: {
       country: str(settings["home_country"]).toUpperCase(),

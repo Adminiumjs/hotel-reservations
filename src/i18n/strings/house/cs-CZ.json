@@ -875,7 +875,6 @@
   "Convert my prices": "Převést mé ceny",
   "Convert your prices to include VAT": "Převést vaše ceny na ceny včetně DPH",
   "Converted: your prices now include VAT.": "Převedeno: vaše ceny nyní zahrnují DPH.",
-  "Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.": "Převedeno. {n} cena, mezitím změněná ručně, zůstala beze změny.|Převedeno. {n} ceny, mezitím změněné ručně, zůstaly beze změny.|Převedeno. {n} cen, mezitím změněných ručně, zůstalo beze změny.",
   "Converting stopped. Open Today again to finish it.": "Převod se zastavil. Otevřete znovu Dnes a dokončete ho.",
   "Converting your prices stopped half way. Finish it: a price already converted is left as it is.": "Převod vašich cen se zastavil v půlce. Dokončete ho: již převedená cena zůstane beze změny.",
   "Do the prices you type include the tax ({tax})? For now it is added on top, as the house's country says.": "Zahrnují ceny, které zadáváte, daň ({tax})? Zatím se připočítává, jak určuje země ubytování.",
@@ -910,5 +909,6 @@
   "Yes, they include it": "Ano, zahrnují ji",
   "Your guest site and the law": "Váš web pro hosty a zákon",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "K vašim cenám se připočítává daň ({tax}). Hostům v EU je třeba ukazovat ceny včetně DPH: uveďte, že je vaše ceny už zahrnují, nebo je převeďte.",
-  "The house is not answering — try booking again.": "Ubytování neodpovídá — zkuste rezervaci znovu."
+  "The house is not answering — try booking again.": "Ubytování neodpovídá — zkuste rezervaci znovu.",
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Převedeno. {n} cena zůstala beze změny: mezitím byla změněna ručně, nebo se přičítá k takové ceně.|Převedeno. {n} ceny zůstaly beze změny: mezitím změněné ručně, nebo přičítané k takové ceně.|Převedeno. {n} cen zůstalo beze změny: mezitím změněných ručně, nebo přičítaných k takové ceně."
 }

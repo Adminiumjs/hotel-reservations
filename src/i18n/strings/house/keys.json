@@ -241,7 +241,7 @@
   "Convert my prices",
   "Convert your prices to include VAT",
   "Converted: your prices now include VAT.",
-  "Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.",
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.",
   "Converting stopped. Open Today again to finish it.",
   "Converting your prices stopped half way. Finish it: a price already converted is left as it is.",
   "Copy pay link",

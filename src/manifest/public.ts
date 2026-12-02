@@ -132,8 +132,11 @@ export const SETTINGS_SELECT = [
   "pay_how_much",
   "pay_hold_minutes",
   "auto_refund",
-  // Whether the EU parts show (the no-withdrawal line), and whether the house's prices include VAT: worked out by
-  // Adminium; the page says "incl. VAT" or "before tax" by them, never works a figure out.
+  // Whether the EU parts show (the no-withdrawal line: the owner's switch, else the house's country), and whether
+  // the house's prices include VAT: worked out by Adminium; the page says "incl. VAT" or "before tax" by them, never
+  // works a figure out.
+  "home_country",
+  "sells_eu",
   "eu_on",
   "vat_in_prices",
 ];

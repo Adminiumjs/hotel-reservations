@@ -110,6 +110,7 @@ export function deskOverlayVals(app: HouseApp, w: WorldV, v: V): void {
             ? os.credits.filter((c) => !c.voided).map((c) => ({ id: `k${String(c.id)}`, label: tr("Nights not stayed"), amount: iso(`− ${strip(money(c.amount))}`), weight: "600" }))
             : [{ id: "k", label: tr("Nights not stayed"), amount: iso(`− ${strip(money(stayed!.credit))}`), weight: "600" }],
         )
+        .concat(Math.abs(os.m.vatFix) > 0.004 ? [{ id: "vf", label: tr("Tax already in later prices"), amount: money(os.m.vatFix), weight: "600" }] : [])
         .concat(
           // Prices with VAT inside: the total, then the VAT it holds. Otherwise the tax added on top, then the total.
           (os.m.vatIn

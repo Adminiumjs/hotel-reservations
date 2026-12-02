@@ -1545,6 +1545,11 @@ export function GuestView({ v }: { v: any }) {
                               <span style={st("font-size:12.5px;font-weight:800")}>{tr("New total")}</span>
                               <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:14px;font-weight:700")}>{v.rv.acceptTotal}</span>
                             </div>
+                            {v.rv.noWdOn ? (
+                              <p data-legal="no-withdrawal" style={st("margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--fg)")}>
+                                {v.rv.noWithdrawal}
+                              </p>
+                            ) : null}
                             <div style={st("display:flex;gap:7px;flex-wrap:wrap;margin-block-start:8px")}>
                               <ContractButton onClick={v.rv.accept} busy={v.rv.busy} busyLabel={v.rv.busyLabel} style="padding:8px 12px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px" className={fx("filter:brightness(1.08)", null)} />
                               {" "}
@@ -1574,7 +1579,10 @@ export function GuestView({ v }: { v: any }) {
                         </>
                       ) : null}
                       {" "}
-                      {/* What the press books, directly above it: the total in mono and, in the EU, the law's line. */}
+                      {/* What the press books, directly above it: the total in mono and, in the EU, the law's line. While the
+                          price has moved, the new price's own button (in its box above) is the only one. */}
+                      {!v.rv.priceOn ? (
+                      <>
                       <div data-legal="before-book" style={st("margin-block-start:15px;padding-block-start:12px;border-block-start:1px solid var(--border);display:flex;flex-direction:column;gap:6px")}>
                         <div style={st("display:flex;align-items:baseline;gap:8px")}>
                           <span style={st("font-size:13px;font-weight:800")}>{tr("Total")}</span>
@@ -1595,6 +1603,8 @@ export function GuestView({ v }: { v: any }) {
                         className={fx("filter:brightness(1.08)", "transform:scale(.97)")}
                         icon={v.rv.payOn ? <span data-icon="lock" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"lock"} /></span> : null}
                       />
+                      </>
+                      ) : null}
                       {v.rv.whereOn ? (
                         <p style={st("margin:9px 0 0;font-size:12px;line-height:1.5;color:var(--fg-subtle);text-align:center")}>{tr("You’ll pay on the Stripe or PayPal page.")}</p>
                       ) : null}

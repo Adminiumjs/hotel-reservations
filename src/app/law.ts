@@ -250,7 +250,9 @@ async function convert(app: HouseApp, w: WorldV): Promise<void> {
       kept ?? { rate: w.H.taxRate, rows: priceRows(house, w.H.taxRate).filter((r) => !r.done).map((r) => ({ table: r.table, id: r.id, column: r.column, from: r.from, to: r.to })) };
     if (kept === null) await desk.saveSettings!(house.settings.id, { tax_mode: "included", vat_convert: plan });
     const now = new Map(priceRows(house, plan.rate).map((r) => [`${r.table}:${String(r.id)}`, r]));
-    for (const step of plan.rows) {
+    // The room types first: a stay reads its room (a type's rate and the rules over it) by the type's mark.
+    const typesDone = new Set(house.types.filter((t) => Number(t["vat_in"] ?? 0) === 1).map((t) => String(t.id)));
+    for (const step of [...plan.rows].sort((a, b) => Number(b.table === "room_types") - Number(a.table === "room_types"))) {
       const found = now.get(`${step.table}:${String(step.id)}`);
       // Gone, already converted, or changed by hand since the plan was made: left as it is.
       if (found === undefined || found.done) continue;
@@ -258,11 +260,23 @@ async function convert(app: HouseApp, w: WorldV): Promise<void> {
         skipped += 1;
         continue;
       }
+      // A rate rule only once the rate it adds to is converted (every type's, for a rule on every type): a stay
+      // reading its room with tax on top takes the VAT out of the whole room by its type's mark, never the rule's.
+      if (step.table === "rate_rules") {
+        const rule = house.rates.find((r) => String(r.id) === String(step.id));
+        const type = rule?.["room_type_id"];
+        const ready = type === null || type === undefined ? house.types.every((t) => typesDone.has(String(t.id))) : typesDone.has(String(type));
+        if (!ready) {
+          skipped += 1;
+          continue;
+        }
+      }
       await desk.savePrice!(step.table, step.id, { [step.column]: step.to, vat_in: 1 });
+      if (step.table === "room_types") typesDone.add(String(step.id));
     }
     await desk.saveSettings!(house.settings.id, { vat_convert: null });
     app.setState({ lawPreview: false });
-    app.toast(skipped > 0 ? tr("Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.", { n: skipped }) : tr("Converted: your prices now include VAT."));
+    app.toast(skipped > 0 ? tr("Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.", { n: skipped }) : tr("Converted: your prices now include VAT."));
   } catch {
     app.toast(tr("Converting stopped. Open Today again to finish it."), "warn");
   } finally {

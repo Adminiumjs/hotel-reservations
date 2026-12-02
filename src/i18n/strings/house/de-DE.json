@@ -875,7 +875,6 @@
   "Convert my prices": "Meine Preise umstellen",
   "Convert your prices to include VAT": "Ihre Preise auf inkl. MwSt. umstellen",
   "Converted: your prices now include VAT.": "Umgestellt: Ihre Preise enthalten jetzt die MwSt.",
-  "Converted. {n} price changed by hand since was left as it is.|Converted. {n} prices changed by hand since were left as they are.": "Umgestellt. {n} Preis, der inzwischen von Hand geändert wurde, blieb, wie er ist.|Umgestellt. {n} Preise, die inzwischen von Hand geändert wurden, blieben, wie sie sind.",
   "Converting stopped. Open Today again to finish it.": "Die Umstellung wurde unterbrochen. Öffnen Sie „Heute“ erneut, um sie abzuschließen.",
   "Converting your prices stopped half way. Finish it: a price already converted is left as it is.": "Die Umstellung Ihrer Preise wurde mittendrin unterbrochen. Schließen Sie sie ab: Ein bereits umgestellter Preis bleibt, wie er ist.",
   "Do the prices you type include the tax ({tax})? For now it is added on top, as the house's country says.": "Enthalten die Preise, die Sie eingeben, die Steuer ({tax})? Derzeit wird sie aufgeschlagen, wie es das Land des Hauses vorgibt.",
@@ -910,5 +909,6 @@
   "Yes, they include it": "Ja, sie ist enthalten",
   "Your guest site and the law": "Ihre Gästeseite und das Recht",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Auf Ihre Preise wird die Steuer aufgeschlagen ({tax}). Gästen in der EU sind Preise inklusive MwSt. zu zeigen: Geben Sie an, dass Ihre Preise sie schon enthalten, oder stellen Sie sie um.",
-  "The house is not answering — try booking again.": "Das Haus antwortet nicht — versuchen Sie die Buchung noch einmal."
+  "The house is not answering — try booking again.": "Das Haus antwortet nicht — versuchen Sie die Buchung noch einmal.",
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Umgestellt. {n} Preis blieb, wie er ist: Er wurde inzwischen von Hand geändert oder kommt zu einem solchen Preis hinzu.|Umgestellt. {n} Preise blieben, wie sie sind: inzwischen von Hand geändert oder zu einem solchen Preis hinzukommend."
 }
