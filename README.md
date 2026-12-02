@@ -183,6 +183,14 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Moving from 0.3.4.** 0.3.5 updates a 0.3.4 install in place, on the same
+Adminium (0.3.76 or later). It brings the law for a room booked online: the
+button that books says "Book and pay", the line that a stay on set dates
+carries no right of withdrawal (in the EU), and prices that include VAT. No
+figure moves on the update: a manager answers on the desk's Today whether the
+prices already include VAT, or converts them there. See `CHANGELOG.md` for what
+to check after updating.
+
 **Moving from 0.3.3.** 0.3.4 updates a 0.3.3 install in place — update
 Adminium to 0.3.76 first, then the app. The update adds empty columns: the
 box for texts on the stays (unticked on every stay already there), when the

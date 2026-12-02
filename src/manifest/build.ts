@@ -22,13 +22,14 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: texts. A message before the arrival, as an email and as a
- * text; a text when the dates change; and the box "Text me about my stay" on
- * the guest's reservation and on the desk's booking — its own, unticked,
- * never needed to book. Nothing goes by text until Adminium is connected to a
- * text service and the guest has said yes for that number.
+ * This release: the law in force for a stay booked online. The button that
+ * books says "Book and pay" in every language, the total above it; in the EU,
+ * the line that a stay on set dates carries no right of withdrawal, before
+ * the button and in the confirmation; and prices that include VAT — on for a
+ * house set up in the EU from now, unchanged for a house updated, which
+ * answers (or converts its prices) on the desk's Today.
  */
-export const VERSION = "0.3.4";
+export const VERSION = "0.3.5";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
