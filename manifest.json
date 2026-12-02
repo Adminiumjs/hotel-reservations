@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "key": "hotel",
   "name": "Hotel Reservations",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "publisher": {
     "id": "adminium",
     "name": "Adminium",
@@ -304,7 +304,7 @@
           ]
         },
         "subtotal": {
-          "column": "subtotal"
+          "column": "net_subtotal"
         },
         "taxName": {
           "column": "tax_label"
@@ -1114,6 +1114,417 @@
                 "max": 720
               }
             }
+          },
+          {
+            "ref": "home_country",
+            "type": "text",
+            "maxLength": 2,
+            "label": {
+              "en-US": "The house's country",
+              "de-DE": "Land des Hauses",
+              "fr-FR": "Pays de la maison",
+              "da-DK": "Husets land",
+              "cs-CZ": "Země ubytování",
+              "ar-EG": "بلد الفندق",
+              "zh-CN": "酒店所在国家",
+              "zh-TW": "飯店所在國家"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "normalize": "code"
+            }
+          },
+          {
+            "ref": "sells_eu",
+            "type": "bool",
+            "nullable": true,
+            "label": {
+              "en-US": "Sells to consumers in the EU",
+              "de-DE": "Verkauft an Verbraucher in der EU",
+              "fr-FR": "Vend à des consommateurs de l'UE",
+              "da-DK": "Sælger til forbrugere i EU",
+              "cs-CZ": "Prodává spotřebitelům v EU",
+              "ar-EG": "يبيع للمستهلكين في الاتحاد الأوروبي",
+              "zh-CN": "面向欧盟消费者销售",
+              "zh-TW": "面向歐盟消費者銷售"
+            }
+          },
+          {
+            "ref": "eu_on",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "EU consumer parts shown",
+              "de-DE": "EU-Verbraucherangaben angezeigt",
+              "fr-FR": "Mentions pour consommateurs de l'UE affichées",
+              "da-DK": "EU-forbrugeroplysninger vises",
+              "cs-CZ": "Údaje pro spotřebitele v EU zobrazeny",
+              "ar-EG": "عناصر المستهلكين في الاتحاد الأوروبي معروضة",
+              "zh-CN": "显示欧盟消费者内容",
+              "zh-TW": "顯示歐盟消費者內容"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "or": [
+                      {
+                        "eq": [
+                          "sells_eu",
+                          true
+                        ]
+                      },
+                      {
+                        "and": [
+                          {
+                            "isNull": "sells_eu"
+                          },
+                          {
+                            "or": [
+                              {
+                                "isNull": "home_country"
+                              },
+                              {
+                                "or": [
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "AT"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "BE"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "BG"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "HR"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "CY"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "CZ"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "DK"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "EE"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "FI"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "FR"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "DE"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "GR"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "HU"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "IE"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "IT"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "LV"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "LT"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "LU"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "MT"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "NL"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "PL"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "PT"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "RO"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "SK"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "SI"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "ES"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "home_country",
+                                          "SE"
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "tax_mode",
+            "type": "enum",
+            "enum": [
+              "included",
+              "added"
+            ],
+            "label": {
+              "en-US": "Prices and VAT",
+              "de-DE": "Preise und MwSt.",
+              "fr-FR": "Prix et TVA",
+              "da-DK": "Priser og moms",
+              "cs-CZ": "Ceny a DPH",
+              "ar-EG": "الأسعار وضريبة القيمة المضافة",
+              "zh-CN": "价格与增值税",
+              "zh-TW": "價格與增值稅"
+            },
+            "nullable": true,
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "included": {
+                    "en-US": "Prices include VAT",
+                    "de-DE": "Preise inkl. MwSt.",
+                    "fr-FR": "Prix TVA comprise",
+                    "da-DK": "Priser inkl. moms",
+                    "cs-CZ": "Ceny včetně DPH",
+                    "ar-EG": "الأسعار شاملة ضريبة القيمة المضافة",
+                    "zh-CN": "价格含增值税",
+                    "zh-TW": "價格含增值稅"
+                  },
+                  "added": {
+                    "en-US": "Tax added on top",
+                    "de-DE": "Steuer kommt hinzu",
+                    "fr-FR": "Taxes en sus",
+                    "da-DK": "Skat lægges oveni",
+                    "cs-CZ": "Daň se připočítává",
+                    "ar-EG": "تُضاف الضريبة",
+                    "zh-CN": "另加税费",
+                    "zh-TW": "另加稅費"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "ref": "set_up_at",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Set up",
+              "de-DE": "Eingerichtet",
+              "fr-FR": "Configuré le",
+              "da-DK": "Oprettet",
+              "cs-CZ": "Nastaveno",
+              "ar-EG": "تاريخ الإعداد",
+              "zh-CN": "设置时间",
+              "zh-TW": "設定時間"
+            },
+            "nullable": true,
+            "rules": {
+              "stamp": {
+                "set": "now",
+                "on": "create"
+              }
+            }
+          },
+          {
+            "ref": "vat_convert",
+            "type": "json",
+            "nullable": true,
+            "label": {
+              "en-US": "Price conversion in progress",
+              "de-DE": "Preisumstellung läuft",
+              "fr-FR": "Conversion des prix en cours",
+              "da-DK": "Prisomregning i gang",
+              "cs-CZ": "Převod cen probíhá",
+              "ar-EG": "تحويل الأسعار جارٍ",
+              "zh-CN": "价格转换进行中",
+              "zh-TW": "價格轉換進行中"
+            },
+            "rules": {
+              "personal": false
+            }
+          },
+          {
+            "ref": "vat_in_prices",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Prices include VAT",
+              "de-DE": "Preise inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Priser inkl. moms",
+              "cs-CZ": "Ceny včetně DPH",
+              "ar-EG": "الأسعار شاملة ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "tax_mode",
+                      "included"
+                    ]
+                  },
+                  1,
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          "tax_mode",
+                          "added"
+                        ]
+                      },
+                      0,
+                      {
+                        "if": [
+                          {
+                            "isNull": "set_up_at"
+                          },
+                          0,
+                          {
+                            "if": [
+                              {
+                                "isNull": "eu_on"
+                              },
+                              0,
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
           }
         ]
       },
@@ -1407,6 +1818,35 @@
               "validation": {
                 "min": 1,
                 "max": 72
+              }
+            }
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Rate includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Tarif TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "房价含增值税",
+              "zh-TW": "房價含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "validation": {
+                "min": 0,
+                "max": 1
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
               }
             }
           }
@@ -2001,6 +2441,35 @@
               "zh-CN": "启用",
               "zh-TW": "啟用"
             }
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "validation": {
+                "min": 0,
+                "max": 1
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
+              }
+            }
           }
         ]
       },
@@ -2238,6 +2707,35 @@
               "zh-TW": "排序"
             },
             "default": 0
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "validation": {
+                "min": 0,
+                "max": 1
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
+              }
+            }
           }
         ]
       },
@@ -2382,6 +2880,35 @@
               "zh-TW": "排序"
             },
             "default": 0
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "validation": {
+                "min": 0,
+                "max": 1
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
+              }
+            }
           }
         ]
       },
@@ -3906,37 +4433,452 @@
             }
           },
           {
+            "ref": "vat_in_prices",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Prices include VAT",
+              "de-DE": "Preise inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Priser inkl. moms",
+              "cs-CZ": "Ceny včetně DPH",
+              "ar-EG": "الأسعار شاملة ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "validation": {
+                "min": 0,
+                "max": 1
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
+              }
+            }
+          },
+          {
+            "ref": "room_vat_in",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Room rate includes VAT",
+              "de-DE": "Zimmerpreis inkl. MwSt.",
+              "fr-FR": "Tarif de la chambre TVA comprise",
+              "da-DK": "Værelsespris inkl. moms",
+              "cs-CZ": "Cena pokoje včetně DPH",
+              "ar-EG": "سعر الغرفة شامل ضريبة القيمة المضافة",
+              "zh-CN": "房价含增值税",
+              "zh-TW": "房價含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "copy": {
+                "via": "room_type_id",
+                "from": "vat_in",
+                "mode": "always",
+                "follow": true
+              }
+            }
+          },
+          {
+            "ref": "room_basis",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Room priced with VAT inside",
+              "de-DE": "Zimmer mit enthaltener MwSt. berechnet",
+              "fr-FR": "Chambre calculée TVA comprise",
+              "da-DK": "Værelse beregnet med moms",
+              "cs-CZ": "Pokoj spočítán s DPH",
+              "ar-EG": "الغرفة مسعّرة شاملة ضريبة القيمة المضافة",
+              "zh-CN": "房费按含增值税计算",
+              "zh-TW": "房費按含增值稅計算"
+            },
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": {
+                  "copy": "room_vat_in"
+                },
+                "on": {
+                  "columns": [
+                    "arrive",
+                    "depart",
+                    "room_type_id"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "ref": "extras_gross",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Extras typed with VAT inside",
+              "de-DE": "Extras mit enthaltener MwSt.",
+              "fr-FR": "Suppléments saisis TVA comprise",
+              "da-DK": "Ekstra indtastet med moms",
+              "cs-CZ": "Doplňky zadané s DPH",
+              "ar-EG": "إضافات مُدخلة شاملة ضريبة القيمة المضافة",
+              "zh-CN": "含增值税录入的附加项",
+              "zh-TW": "含增值稅輸入的附加項"
+            },
+            "rules": {
+              "rollup": {
+                "from": "stay_extras",
+                "via": "stay_id",
+                "sum": "gross_part",
+                "where": {
+                  "column": "state",
+                  "eq": "on"
+                }
+              }
+            }
+          },
+          {
+            "ref": "charges_gross",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Charges typed with VAT inside",
+              "de-DE": "Belastungen mit enthaltener MwSt.",
+              "fr-FR": "Frais saisis TVA comprise",
+              "da-DK": "Tillæg indtastet med moms",
+              "cs-CZ": "Poplatky zadané s DPH",
+              "ar-EG": "رسوم مُدخلة شاملة ضريبة القيمة المضافة",
+              "zh-CN": "含增值税录入的费用",
+              "zh-TW": "含增值稅輸入的費用"
+            },
+            "rules": {
+              "rollup": {
+                "from": "charges",
+                "via": "stay_id",
+                "sum": "gross_part",
+                "where": {
+                  "column": "voided",
+                  "eq": false
+                }
+              }
+            }
+          },
+          {
+            "ref": "credits_gross",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Nights not stayed typed with VAT inside",
+              "de-DE": "Nicht genutzte Nächte mit enthaltener MwSt.",
+              "fr-FR": "Nuits non passées saisies TVA comprise",
+              "da-DK": "Ubrugte nætter indtastet med moms",
+              "cs-CZ": "Nevyužité noci zadané s DPH",
+              "ar-EG": "ليالٍ لم تُقضَ مُدخلة شاملة ضريبة القيمة المضافة",
+              "zh-CN": "含增值税录入的未入住夜晚",
+              "zh-TW": "含增值稅輸入的未入住夜晚"
+            },
+            "rules": {
+              "rollup": {
+                "from": "stay_credits",
+                "via": "stay_id",
+                "sum": "gross_part",
+                "where": {
+                  "column": "voided",
+                  "eq": false
+                }
+              }
+            }
+          },
+          {
+            "ref": "room_in_basis",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Room, as the stay reads prices",
+              "de-DE": "Zimmer, wie die Reservierung Preise liest",
+              "fr-FR": "Chambre, selon la lecture des prix de la réservation",
+              "da-DK": "Værelse, som reservationen læser priser",
+              "cs-CZ": "Pokoj podle toho, jak rezervace čte ceny",
+              "ar-EG": "الغرفة كما يقرأ الحجز الأسعار",
+              "zh-CN": "按本预订计价方式的房费",
+              "zh-TW": "按本預訂計價方式的房費"
+            },
+            "rules": {
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
+                  {
+                    "sub": [
+                      "room_total",
+                      {
+                        "coalesce": [
+                          "room_discount",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          "room_basis",
+                          1
+                        ]
+                      },
+                      {
+                        "round": {
+                          "div": [
+                            {
+                              "mul": [
+                                {
+                                  "sub": [
+                                    "room_total",
+                                    {
+                                      "coalesce": [
+                                        "room_discount",
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                100
+                              ]
+                            },
+                            {
+                              "add": [
+                                100,
+                                {
+                                  "coalesce": [
+                                    "tax_rate",
+                                    0
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "sub": [
+                          "room_total",
+                          {
+                            "coalesce": [
+                              "room_discount",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "gross_lines",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Lines typed with VAT inside",
+              "de-DE": "Posten mit enthaltener MwSt.",
+              "fr-FR": "Lignes saisies TVA comprise",
+              "da-DK": "Linjer indtastet med moms",
+              "cs-CZ": "Položky zadané s DPH",
+              "ar-EG": "بنود مُدخلة شاملة ضريبة القيمة المضافة",
+              "zh-CN": "含增值税录入的项目",
+              "zh-TW": "含增值稅輸入的項目"
+            },
+            "rules": {
+              "formula": {
+                "add": [
+                  {
+                    "coalesce": [
+                      "extras_gross",
+                      0
+                    ]
+                  },
+                  {
+                    "coalesce": [
+                      "charges_gross",
+                      0
+                    ]
+                  },
+                  {
+                    "sub": [
+                      0,
+                      {
+                        "coalesce": [
+                          "credits_gross",
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "vat_fix",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "VAT already in prices",
+              "de-DE": "Bereits in Preisen enthaltene MwSt.",
+              "fr-FR": "TVA déjà comprise dans les prix",
+              "da-DK": "Moms allerede i priserne",
+              "cs-CZ": "DPH již v cenách",
+              "ar-EG": "ضريبة القيمة المضافة المضمّنة في الأسعار",
+              "zh-CN": "价格中已含的增值税",
+              "zh-TW": "價格中已含的增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
+                  0,
+                  {
+                    "add": [
+                      {
+                        "sub": [
+                          {
+                            "coalesce": [
+                              "room_in_basis",
+                              {
+                                "sub": [
+                                  "room_total",
+                                  {
+                                    "coalesce": [
+                                      "room_discount",
+                                      0
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "sub": [
+                              "room_total",
+                              {
+                                "coalesce": [
+                                  "room_discount",
+                                  0
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "sub": [
+                          {
+                            "round": {
+                              "div": [
+                                {
+                                  "mul": [
+                                    {
+                                      "coalesce": [
+                                        "gross_lines",
+                                        0
+                                      ]
+                                    },
+                                    100
+                                  ]
+                                },
+                                {
+                                  "add": [
+                                    100,
+                                    {
+                                      "coalesce": [
+                                        "tax_rate",
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "coalesce": [
+                              "gross_lines",
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
             "ref": "subtotal",
             "type": "decimal",
             "scale": "currency",
             "nullable": true,
             "label": {
-              "en-US": "Before tax",
-              "de-DE": "Vor Steuern",
-              "fr-FR": "Hors taxes",
-              "da-DK": "Før skat",
-              "cs-CZ": "Před zdaněním",
-              "ar-EG": "قبل الضريبة",
-              "zh-CN": "税前",
-              "zh-TW": "稅前"
+              "en-US": "Subtotal",
+              "de-DE": "Zwischensumme",
+              "fr-FR": "Sous-total",
+              "da-DK": "Subtotal",
+              "cs-CZ": "Mezisoučet",
+              "ar-EG": "المجموع الفرعي",
+              "zh-CN": "小计",
+              "zh-TW": "小計"
             },
             "rules": {
               "formula": {
-                "sub": [
+                "add": [
                   {
                     "sub": [
                       {
-                        "add": [
-                          "room_total",
+                        "sub": [
                           {
-                            "coalesce": [
-                              "extras_total",
-                              0
+                            "add": [
+                              "room_total",
+                              {
+                                "coalesce": [
+                                  "extras_total",
+                                  0
+                                ]
+                              },
+                              {
+                                "coalesce": [
+                                  "charges_total",
+                                  0
+                                ]
+                              }
                             ]
                           },
                           {
                             "coalesce": [
-                              "charges_total",
+                              "credits_total",
                               0
                             ]
                           }
@@ -3944,7 +4886,7 @@
                       },
                       {
                         "coalesce": [
-                          "credits_total",
+                          "discount",
                           0
                         ]
                       }
@@ -3952,7 +4894,7 @@
                   },
                   {
                     "coalesce": [
-                      "discount",
+                      "vat_fix",
                       0
                     ]
                   }
@@ -4026,19 +4968,55 @@
             "rules": {
               "formula": {
                 "round": {
-                  "div": [
+                  "if": [
                     {
-                      "mul": [
-                        "subtotal",
+                      "eq": [
+                        "vat_in_prices",
+                        1
+                      ]
+                    },
+                    {
+                      "div": [
                         {
-                          "coalesce": [
-                            "tax_rate",
-                            0
+                          "mul": [
+                            "subtotal",
+                            {
+                              "coalesce": [
+                                "tax_rate",
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "add": [
+                            100,
+                            {
+                              "coalesce": [
+                                "tax_rate",
+                                0
+                              ]
+                            }
                           ]
                         }
                       ]
                     },
-                    100
+                    {
+                      "div": [
+                        {
+                          "mul": [
+                            "subtotal",
+                            {
+                              "coalesce": [
+                                "tax_rate",
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        100
+                      ]
+                    }
                   ]
                 }
               }
@@ -4061,11 +5039,132 @@
             },
             "rules": {
               "formula": {
-                "add": [
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
                   "subtotal",
                   {
-                    "coalesce": [
-                      "tax",
+                    "add": [
+                      "subtotal",
+                      {
+                        "coalesce": [
+                          "tax",
+                          0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "net_subtotal",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "Before tax",
+              "de-DE": "Vor Steuern",
+              "fr-FR": "Hors taxes",
+              "da-DK": "Før skat",
+              "cs-CZ": "Před zdaněním",
+              "ar-EG": "قبل الضريبة",
+              "zh-CN": "税前",
+              "zh-TW": "稅前"
+            },
+            "rules": {
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
+                  {
+                    "sub": [
+                      "subtotal",
+                      {
+                        "coalesce": [
+                          "tax",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "subtotal"
+                ]
+              }
+            }
+          },
+          {
+            "ref": "money_net",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Shown with tax on top",
+              "de-DE": "Mit Steuer zuzüglich angezeigt",
+              "fr-FR": "Affiché taxes en sus",
+              "da-DK": "Vist med skat oveni",
+              "cs-CZ": "Zobrazeno s daní navíc",
+              "ar-EG": "معروض مع إضافة الضريبة",
+              "zh-CN": "按另加税费显示",
+              "zh-TW": "按另加稅費顯示"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  },
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "ref": "money_vat",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Shown with VAT inside",
+              "de-DE": "Mit enthaltener MwSt. angezeigt",
+              "fr-FR": "Affiché TVA comprise",
+              "da-DK": "Vist inkl. moms",
+              "cs-CZ": "Zobrazeno s DPH",
+              "ar-EG": "معروض شاملًا ضريبة القيمة المضافة",
+              "zh-CN": "按含增值税显示",
+              "zh-TW": "按含增值稅顯示"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in_prices",
+                      1
+                    ]
+                  },
+                  1,
+                  {
+                    "div": [
+                      0,
                       0
                     ]
                   }
@@ -4745,12 +5844,17 @@
                           {
                             "div": [
                               {
-                                "sub": [
-                                  "room_total",
+                                "coalesce": [
+                                  "room_in_basis",
                                   {
-                                    "coalesce": [
-                                      "room_discount",
-                                      0
+                                    "sub": [
+                                      "room_total",
+                                      {
+                                        "coalesce": [
+                                          "room_discount",
+                                          0
+                                        ]
+                                      }
                                     ]
                                   }
                                 ]
@@ -4759,17 +5863,28 @@
                             ]
                           },
                           {
-                            "add": [
+                            "if": [
+                              {
+                                "eq": [
+                                  "vat_in_prices",
+                                  1
+                                ]
+                              },
                               1,
                               {
-                                "div": [
+                                "add": [
+                                  1,
                                   {
-                                    "coalesce": [
-                                      "tax_rate",
-                                      0
+                                    "div": [
+                                      {
+                                        "coalesce": [
+                                          "tax_rate",
+                                          0
+                                        ]
+                                      },
+                                      100
                                     ]
-                                  },
-                                  100
+                                  }
                                 ]
                               }
                             ]
@@ -5747,6 +6862,70 @@
               "zh-CN": "减免",
               "zh-TW": "減免"
             }
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "copy": {
+                "via": "extra_id",
+                "from": "vat_in",
+                "mode": "always"
+              }
+            }
+          },
+          {
+            "ref": "gross_part",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "With VAT inside",
+              "de-DE": "Mit enthaltener MwSt.",
+              "fr-FR": "TVA comprise",
+              "da-DK": "Med moms",
+              "cs-CZ": "S DPH",
+              "ar-EG": "شامل ضريبة القيمة المضافة",
+              "zh-CN": "含增值税",
+              "zh-TW": "含增值稅"
+            },
+            "rules": {
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in",
+                      1
+                    ]
+                  },
+                  {
+                    "sub": [
+                      "amount",
+                      {
+                        "coalesce": [
+                          "discount",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            }
           }
         ]
       },
@@ -6142,6 +7321,66 @@
                     true
                   ]
                 }
+              }
+            }
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "copy": {
+                "via": "charge_item_id",
+                "from": "vat_in",
+                "mode": "always"
+              },
+              "default": {
+                "from": {
+                  "table": "settings",
+                  "column": "vat_in_prices"
+                }
+              }
+            }
+          },
+          {
+            "ref": "gross_part",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "With VAT inside",
+              "de-DE": "Mit enthaltener MwSt.",
+              "fr-FR": "TVA comprise",
+              "da-DK": "Med moms",
+              "cs-CZ": "S DPH",
+              "ar-EG": "شامل ضريبة القيمة المضافة",
+              "zh-CN": "含增值税",
+              "zh-TW": "含增值稅"
+            },
+            "rules": {
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in",
+                      1
+                    ]
+                  },
+                  "amount",
+                  0
+                ]
               }
             }
           }
@@ -6601,6 +7840,60 @@
                     true
                   ]
                 }
+              }
+            }
+          },
+          {
+            "ref": "vat_in",
+            "type": "int",
+            "nullable": true,
+            "default": 0,
+            "label": {
+              "en-US": "Price includes VAT",
+              "de-DE": "Preis inkl. MwSt.",
+              "fr-FR": "Prix TVA comprise",
+              "da-DK": "Pris inkl. moms",
+              "cs-CZ": "Cena včetně DPH",
+              "ar-EG": "السعر شامل ضريبة القيمة المضافة",
+              "zh-CN": "价格含增值税",
+              "zh-TW": "價格含增值稅"
+            },
+            "rules": {
+              "personal": false,
+              "copy": {
+                "via": "room_type_id",
+                "from": "vat_in",
+                "mode": "always"
+              }
+            }
+          },
+          {
+            "ref": "gross_part",
+            "type": "decimal",
+            "scale": "currency",
+            "nullable": true,
+            "label": {
+              "en-US": "With VAT inside",
+              "de-DE": "Mit enthaltener MwSt.",
+              "fr-FR": "TVA comprise",
+              "da-DK": "Med moms",
+              "cs-CZ": "S DPH",
+              "ar-EG": "شامل ضريبة القيمة المضافة",
+              "zh-CN": "含增值税",
+              "zh-TW": "含增值稅"
+            },
+            "rules": {
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "vat_in",
+                      1
+                    ]
+                  },
+                  "room_amount",
+                  0
+                ]
               }
             }
           }
@@ -10432,6 +11725,26 @@
                   "control": "toggle-row"
                 }
               ]
+            },
+            {
+              "id": "s7",
+              "fields": [
+                {
+                  "column": "home_country"
+                },
+                {
+                  "column": "sells_eu",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "tax_mode",
+                  "control": "select"
+                },
+                {
+                  "column": "vat_in_prices",
+                  "control": "number"
+                }
+              ]
             }
           ]
         }
@@ -10529,6 +11842,36 @@
         "stay_credits": {
           "writable": [
             "void_reason"
+          ],
+          "creatable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ]
+        },
+        "charges": {
+          "creatable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
           ]
         },
         "stays": {
@@ -11382,6 +12725,66 @@
             "guests",
             "added_at"
           ]
+        },
+        "charges": {
+          "writable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ],
+          "creatable": [
+            "stay_id",
+            "charge_item_id",
+            "label",
+            "amount",
+            "note",
+            "charged_on",
+            "recorded_by",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ]
+        },
+        "stay_credits": {
+          "writable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ],
+          "creatable": [
+            "stay_id",
+            "reason",
+            "label",
+            "from_date",
+            "to_date",
+            "room_type_id",
+            "extras_nightly",
+            "recorded_by",
+            "created_at",
+            "voided",
+            "void_reason",
+            "voided_at",
+            "voided_by"
+          ]
         }
       },
       "tables": [
@@ -11667,6 +13070,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -11762,6 +13167,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -12047,7 +13454,11 @@
         "pay_at_booking",
         "pay_how_much",
         "pay_hold_minutes",
-        "auto_refund"
+        "auto_refund",
+        "home_country",
+        "sells_eu",
+        "eu_on",
+        "vat_in_prices"
       ]
     },
     {
@@ -12110,6 +13521,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -12329,6 +13742,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -12596,6 +14011,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -12814,6 +14231,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -13033,6 +14452,8 @@
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -13932,6 +15353,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -13990,6 +15433,18 @@
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late.",
                   "Late or early? Write to {{practice.email}} or ring us on {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "No right of withdrawal: a stay on set dates"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14105,6 +15560,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Gesamt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -14163,6 +15640,18 @@
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt.",
                   "Später oder früher? Schreiben Sie an {{practice.email}} oder rufen Sie uns an: {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14278,6 +15767,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -14336,6 +15847,18 @@
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive.",
                   "En retard ou en avance ? Écrivez à {{practice.email}} ou appelez-nous au {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Pas de droit de rétractation : un séjour à des dates fixées"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14451,6 +15974,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "I alt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -14509,6 +16054,18 @@
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen.",
                   "Sent eller tidligt? Skriv til {{practice.email}}, eller ring til os på {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Ingen fortrydelsesret: et ophold på faste datoer"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14624,6 +16181,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Celkem",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -14682,6 +16261,18 @@
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní.",
                   "Přijedete později nebo dříve? Napište na {{practice.email}} nebo nám zavolejte na {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14797,6 +16388,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "الإجمالي",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -14855,6 +16468,18 @@
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر.",
                   "ستتأخر أو تصل مبكرًا؟ راسلنا على {{practice.email}} أو اتصل بنا على {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -14970,6 +16595,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "总计",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15028,6 +16675,18 @@
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。",
                   "会晚到或早到？请发邮件至 {{practice.email}} 或致电 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤销权：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -15143,6 +16802,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "總計",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15201,6 +16882,18 @@
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。",
                   "會晚到或早到？請寄信至 {{practice.email}} 或來電 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤銷權：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -15353,6 +17046,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15411,6 +17126,18 @@
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late.",
                   "Late or early? Write to {{practice.email}} or ring us on {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "No right of withdrawal: a stay on set dates"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -15518,6 +17245,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Gesamt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15576,6 +17325,18 @@
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt.",
                   "Später oder früher? Schreiben Sie an {{practice.email}} oder rufen Sie uns an: {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -15683,6 +17444,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15741,6 +17524,18 @@
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive.",
                   "En retard ou en avance ? Écrivez à {{practice.email}} ou appelez-nous au {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Pas de droit de rétractation : un séjour à des dates fixées"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -15848,6 +17643,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "I alt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -15906,6 +17723,18 @@
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen.",
                   "Sent eller tidligt? Skriv til {{practice.email}}, eller ring til os på {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Ingen fortrydelsesret: et ophold på faste datoer"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -16013,6 +17842,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Celkem",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -16071,6 +17922,18 @@
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní.",
                   "Přijedete později nebo dříve? Napište na {{practice.email}} nebo nám zavolejte na {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -16178,6 +18041,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "الإجمالي",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -16236,6 +18121,18 @@
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر.",
                   "ستتأخر أو تصل مبكرًا؟ راسلنا على {{practice.email}} أو اتصل بنا على {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -16343,6 +18240,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "总计",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -16401,6 +18320,18 @@
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。",
                   "会晚到或早到？请发邮件至 {{practice.email}} 或致电 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤销权：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -16508,6 +18439,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "總計",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -16566,6 +18519,18 @@
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。",
                   "會晚到或早到？請寄信至 {{practice.email}} 或來電 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤銷權：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             }
           ],
@@ -22145,6 +24110,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -22203,6 +24190,18 @@
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late.",
                   "Late or early? Write to {{practice.email}} or ring us on {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "No right of withdrawal: a stay on set dates"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -22318,6 +24317,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Gesamt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -22376,6 +24397,18 @@
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt.",
                   "Später oder früher? Schreiben Sie an {{practice.email}} oder rufen Sie uns an: {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -22491,6 +24524,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Total",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -22549,6 +24604,18 @@
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive.",
                   "En retard ou en avance ? Écrivez à {{practice.email}} ou appelez-nous au {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Pas de droit de rétractation : un séjour à des dates fixées"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -22664,6 +24731,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "I alt",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -22722,6 +24811,18 @@
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen.",
                   "Sent eller tidligt? Skriv til {{practice.email}}, eller ring til os på {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Ingen fortrydelsesret: et ophold på faste datoer"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -22837,6 +24938,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "Celkem",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -22895,6 +25018,18 @@
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní.",
                   "Přijedete později nebo dříve? Napište na {{practice.email}} nebo nám zavolejte na {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -23010,6 +25145,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "الإجمالي",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -23068,6 +25225,18 @@
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر.",
                   "ستتأخر أو تصل مبكرًا؟ راسلنا على {{practice.email}} أو اتصل بنا على {{practice.phone}}."
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -23183,6 +25352,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "总计",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -23241,6 +25432,18 @@
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。",
                   "会晚到或早到？请发邮件至 {{practice.email}} 或致电 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤销权：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {
@@ -23356,6 +25559,28 @@
                     "amount": "{{stay.total.money}}"
                   }
                 ]
+              },
+              "showWhen": {
+                "var": "stay.money_net"
+              }
+            },
+            {
+              "block": "email.tax-breakdown",
+              "id": "totals-vat",
+              "data": {
+                "lines": [
+                  {
+                    "label": "總計",
+                    "amount": "{{stay.total.money}}"
+                  },
+                  {
+                    "label": "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）",
+                    "amount": "{{stay.tax.money}}"
+                  }
+                ]
+              },
+              "showWhen": {
+                "var": "stay.money_vat"
               }
             },
             {
@@ -23414,6 +25639,18 @@
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。",
                   "會晚到或早到？請寄信至 {{practice.email}} 或來電 {{practice.phone}}。"
                 ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-withdrawal",
+              "data": {
+                "paras": [
+                  "不享有撤銷權：指定日期的住宿"
+                ]
+              },
+              "showWhen": {
+                "var": "practice.eu_on"
               }
             },
             {

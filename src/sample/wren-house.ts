@@ -53,6 +53,10 @@ export const SETTINGS = {
   late_arrival_note: "After 22:00 — we will leave your key",
   tax_rate: 9,
   tax_label: "Taxes and city levy",
+  // A house in Maine: its rates are before tax, the taxes and the levy added on top, as American prices are; outside
+  // the EU, so no EU parts show.
+  home_country: "US",
+  tax_mode: "added",
   arrive_from: "15:00",
   leave_by: "11:00",
   late_until: "14:00",

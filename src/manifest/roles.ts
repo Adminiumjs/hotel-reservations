@@ -114,12 +114,22 @@ export const DECIDED: Readonly<Record<string, readonly string[]>> = {
   stay_extras: ["discount"],
   payments: ["card_id", "card_last4", "card_balance_after", "payment_ref", "provider", "payment_last4", "refunded_elsewhere", "refund_ref", "refund_state", "automatic"],
 };
+/**
+ * How a stay reads its prices (with VAT inside or tax on top) and how each price it holds was typed: kept from the
+ * moment it was made or priced, so nobody types them over — a stay's total would move under the guest.
+ */
+export const KEPT_AS_MADE: Readonly<Record<string, readonly string[]>> = {
+  stays: ["vat_in_prices", "room_vat_in", "room_basis"],
+  stay_extras: ["vat_in"],
+  charges: ["vat_in"],
+  stay_credits: ["vat_in"],
+};
 /** What only the guest gives, on their own reservation: the tick for the house's news, and the box for offers by text. No role writes them on their behalf. */
 export const GUESTS_OWN: Readonly<Record<string, readonly string[]>> = { stays: ["opt_in", "offers_ok"] };
 /** The columns of a table a person may type: not its key, not one a rule works out, not one an add-on decides, not the guest's own tick. */
 const typed = (table: string): string[] =>
   TABLES.find((t) => t.ref === table)!
-    .columns.filter((c) => c.ref !== "id" && !(DECIDED[table] ?? []).includes(c.ref) && !(GUESTS_OWN[table] ?? []).includes(c.ref) && c.rules?.["formula"] === undefined && c.rules?.["rollup"] === undefined && c.rules?.["perNight"] === undefined && c.rules?.["codeLast4"] === undefined)
+    .columns.filter((c) => c.ref !== "id" && !(DECIDED[table] ?? []).includes(c.ref) && !(GUESTS_OWN[table] ?? []).includes(c.ref) && !(KEPT_AS_MADE[table] ?? []).includes(c.ref) && c.rules?.["formula"] === undefined && c.rules?.["rollup"] === undefined && c.rules?.["perNight"] === undefined && c.rules?.["codeLast4"] === undefined)
     .map((c) => c.ref);
 const columnsOf = (table: string) => TABLES.find((t) => t.ref === table)!.columns.map((c) => c.ref);
 /** What anybody reads of a payment: never `card_code` — a gift card's whole code is typed once and shown again by no screen. */
@@ -152,7 +162,9 @@ export const ROLES = [
       ...grant("room_closures", "create", "update"),
     ],
     limits: {
-      stay_credits: { writable: ["void_reason"] },
+      stay_credits: { writable: ["void_reason"], creatable: typed("stay_credits") },
+      // Never how a charge's price was typed: its item's, or the house's way then (Adminium's).
+      charges: { creatable: typed("charges") },
       stays: {
         writable: DESK_STAY_COLUMNS,
         // A booking is made of the same columns it is changed by, and how it came in. Never a reduction: what a code
@@ -215,6 +227,9 @@ export const ROLES = [
       // nobody's to type, with the add-on connected or away.
       stays: { writable: typed("stays"), creatable: typed("stays") },
       stay_extras: { writable: typed("stay_extras"), creatable: typed("stay_extras") },
+      // How a charge's or a credit's price was typed is Adminium's, from its item or the house's way then.
+      charges: { writable: typed("charges"), creatable: typed("charges") },
+      stay_credits: { writable: typed("stay_credits"), creatable: typed("stay_credits") },
     },
     tables: [...LINEN, ...OFFERS_AT_THE_DESK],
   },

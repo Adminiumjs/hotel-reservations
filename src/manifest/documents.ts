@@ -7,7 +7,9 @@
  * what made it (a weekend, a season), then each extra on the stay, each
  * charge not voided, the nights not stayed and each reduction a code or a
  * voucher gave, taken off. The tax is the
- * stay's own, as it was on the day the stay was made.
+ * stay's own, as it was on the day the stay was made: added on top, or (from
+ * 0.3.5, where the house's prices include VAT) the VAT inside the total, with
+ * the amount before tax above it.
  */
 import { l } from "./labels.ts";
 
@@ -36,7 +38,8 @@ export const DOCUMENTS = [
           { addOn: "offers", table: "applied", match: { table: "source_table", row: "source_row" }, orderBy: "id", columns: { desc: "name", rate: "amount", amount: "amount" }, takenOff: ["rate", "amount"] },
         ],
       },
-      subtotal: { column: "subtotal" },
+      // Before tax, whether the stay's prices include VAT or not: the tax and the total under it add up.
+      subtotal: { column: "net_subtotal" },
       taxName: { column: "tax_label" },
       taxRate: { column: "tax_rate" },
       tax: { column: "tax" },

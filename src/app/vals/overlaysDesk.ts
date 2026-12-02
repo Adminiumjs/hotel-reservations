@@ -8,6 +8,7 @@
  * carries none of it.
  */
 import { isApiError, type Id } from "../../data/wire.ts";
+import { inclWords } from "../vat.ts";
 import { tr } from "../../i18n/tr.ts";
 import { fD, fDW, fT, guestsW, fsi, iso, money, nights, nightsOf, plus, strip, taxWords } from "../fmt.ts";
 import { mintKey, type HouseApp } from "../house.ts";
@@ -109,11 +110,20 @@ export function deskOverlayVals(app: HouseApp, w: WorldV, v: V): void {
             ? os.credits.filter((c) => !c.voided).map((c) => ({ id: `k${String(c.id)}`, label: tr("Nights not stayed"), amount: iso(`− ${strip(money(c.amount))}`), weight: "600" }))
             : [{ id: "k", label: tr("Nights not stayed"), amount: iso(`− ${strip(money(stayed!.credit))}`), weight: "600" }],
         )
-        .concat([
-          { id: "tx", label: taxWords(os.m.taxLabel || w.H.taxLabel, os.m.taxRate || w.H.taxRate), amount: money(num("tax", os.m.tax)), weight: "600" },
-          { id: "tt", label: tr("Total"), amount: money(total), weight: "800" },
-          { id: "pd", label: tr("Paid so far"), amount: money(paid), weight: "600" },
-        ]),
+        .concat(Math.abs(os.m.vatFix) > 0.004 ? [{ id: "vf", label: tr("Tax already in later prices"), amount: money(os.m.vatFix), weight: "600" }] : [])
+        .concat(
+          // Prices with VAT inside: the total, then the VAT it holds. Otherwise the tax added on top, then the total.
+          (os.m.vatIn
+            ? [
+                { id: "tt", label: tr("Total"), amount: money(total), weight: "800" },
+                { id: "tx", label: inclWords(os.m.taxLabel || w.H.taxLabel, os.m.taxRate || w.H.taxRate), amount: money(num("tax", os.m.tax)), weight: "600" },
+              ]
+            : [
+                { id: "tx", label: taxWords(os.m.taxLabel || w.H.taxLabel, os.m.taxRate || w.H.taxRate), amount: money(num("tax", os.m.tax)), weight: "600" },
+                { id: "tt", label: tr("Total"), amount: money(total), weight: "800" },
+              ]
+          ).concat([{ id: "pd", label: tr("Paid so far"), amount: money(paid), weight: "600" }]),
+        ),
       balance: money(bal),
       balFg: owing ? "var(--danger)" : "var(--pos)",
       balNote: owing ? tr("still to settle") : tr("nothing owing"),

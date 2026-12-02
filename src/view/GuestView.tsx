@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
+import { ContractButton } from "./ContractButton.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -256,6 +257,11 @@ export function GuestView({ v }: { v: any }) {
                   <p style={st("margin:8px 0 0;max-inline-size:64ch;font-size:14.5px;line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
                     {v.roomsIntro}
                   </p>
+                  {v.vatNote ? (
+                    <p data-legal="vat-note" style={st("margin:6px 0 0;font-size:13px;font-weight:600;color:var(--fg-muted)")}>
+                      {v.vatNote}
+                    </p>
+                  ) : null}
                   {" "}
                   <div style={st("display:flex;flex-direction:column;gap:16px;margin-block-start:22px")}>
                     {(v.roomsList ?? []).map((r: any, i_r: number) => (
@@ -515,6 +521,11 @@ export function GuestView({ v }: { v: any }) {
                         </span>
                         {" · "}{v.resNights}{" · "}{v.resGuests}
                       </div>
+                      {v.vatNote ? (
+                        <div data-legal="vat-note" style={st("margin-block-start:4px;font-size:12.5px;font-weight:600;color:var(--fg-subtle)")}>
+                          {v.vatNote}
+                        </div>
+                      ) : null}
                     </div>
                     {" "}
                     <button onClick={v.goHome} style={st("display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface);font-size:13px;font-weight:700;cursor:pointer")} className={fx("background:var(--surface-2)", null)}>
@@ -750,6 +761,7 @@ export function GuestView({ v }: { v: any }) {
                                             </span>
                                           </div>
                                           {" "}
+                                          {!o.vatIn ? (
                                           <div style={st("display:flex;align-items:center;gap:10px;padding:8px 0;border-block-end:1px solid var(--border)")}>
                                             <span style={st("font-size:12.5px;color:var(--fg-muted)")}>
                                               {v.taxLabel}
@@ -759,6 +771,7 @@ export function GuestView({ v }: { v: any }) {
                                               {o.tax}
                                             </span>
                                           </div>
+                                          ) : null}
                                           {" "}
                                           <div style={st("display:flex;align-items:center;gap:10px;padding:10px 0")}>
                                             <span style={st("font-size:13px;font-weight:800")}>
@@ -769,6 +782,17 @@ export function GuestView({ v }: { v: any }) {
                                               {o.total}
                                             </span>
                                           </div>
+                                          {o.vatIn ? (
+                                            <div data-legal="vat-inside" style={st("display:flex;align-items:center;gap:10px;padding:0 0 8px")}>
+                                              <span style={st("font-size:12px;color:var(--fg-subtle)")}>
+                                                {o.inclLabel}
+                                              </span>
+                                              {" "}
+                                              <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--fg-subtle)")}>
+                                                {o.tax}
+                                              </span>
+                                            </div>
+                                          ) : null}
                                         </div>
                                       </>
                                     ) : null}
@@ -859,6 +883,7 @@ export function GuestView({ v }: { v: any }) {
                       {" "}
                       <div style={st("margin-block-start:6px;font-size:13px;color:var(--fg-subtle);font-weight:600")}>
                         {trx("{sleeps} · from {price} a night", { sleeps: v.rt.sleeps, price: <span style={st("font-family:var(--mono)")}>{v.rt.from}</span> })}
+                        {v.vatNote ? <span data-legal="vat-note">{" · "}{v.vatNote}</span> : null}
                       </div>
                       {" "}
                       <p style={st("margin:14px 0 0;font-size:15px;line-height:1.65;color:var(--fg-muted);max-inline-size:58ch;text-wrap:pretty")}>
@@ -997,6 +1022,7 @@ export function GuestView({ v }: { v: any }) {
                               </span>
                             </div>
                             {" "}
+                            {!v.rt.vatIn ? (
                             <div style={st("display:flex;align-items:center;gap:8px")}>
                               <span style={st("font-size:12.5px;color:var(--fg-muted)")}>
                                 {v.taxLabel}
@@ -1006,6 +1032,7 @@ export function GuestView({ v }: { v: any }) {
                                 {v.rt.tax}
                               </span>
                             </div>
+                            ) : null}
                           </div>
                           {" "}
                           <div style={st("margin-block-start:11px;padding-block-start:12px;border-block-start:1px solid var(--border-strong);display:flex;align-items:baseline;gap:8px")}>
@@ -1017,6 +1044,17 @@ export function GuestView({ v }: { v: any }) {
                               {v.rt.total}
                             </span>
                           </div>
+                          {v.rt.vatIn ? (
+                            <div data-legal="vat-inside" style={st("display:flex;align-items:center;gap:8px;margin-block-start:4px")}>
+                              <span style={st("font-size:12px;color:var(--fg-subtle)")}>
+                                {v.rt.inclLabel}
+                              </span>
+                              {" "}
+                              <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--fg-subtle)")}>
+                                {v.rt.tax}
+                              </span>
+                            </div>
+                          ) : null}
                           {v.rt.priceNote ? (
                             <p role="status" style={st("margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--warn)")}>
                               {v.rt.priceNote}
@@ -1348,6 +1386,7 @@ export function GuestView({ v }: { v: any }) {
                         ))}
                         {" "}
                         <CodeRows v={v.rv.code} />
+                        {!v.rv.vatIn ? (
                         <div style={st("display:flex;align-items:center;gap:8px")}>
                           <span style={st("font-size:12.5px;color:var(--fg-muted)")}>
                             {v.taxLabel}
@@ -1357,6 +1396,7 @@ export function GuestView({ v }: { v: any }) {
                             {v.rv.tax}
                           </span>
                         </div>
+                        ) : null}
                       </div>
                       {" "}
                       <div style={st("margin-block-start:12px;padding-block-start:12px;border-block-start:1px solid var(--border-strong);display:flex;align-items:baseline;gap:8px")}>
@@ -1368,6 +1408,17 @@ export function GuestView({ v }: { v: any }) {
                           {v.rv.total}
                         </span>
                       </div>
+                      {v.rv.vatIn ? (
+                        <div data-legal="vat-inside" style={st("display:flex;align-items:center;gap:8px;margin-block-start:4px")}>
+                          <span style={st("font-size:12px;color:var(--fg-subtle)")}>
+                            {v.rv.inclLabel}
+                          </span>
+                          {" "}
+                          <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--fg-subtle)")}>
+                            {v.rv.tax}
+                          </span>
+                        </div>
+                      ) : null}
                       {v.rv.priceNote ? (
                         <p role="status" style={st("margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--warn)")}>
                           {v.rv.priceNote}
@@ -1490,10 +1541,17 @@ export function GuestView({ v }: { v: any }) {
                               ))}
                             </div>
                             {" "}
-                            <div style={st("display:flex;gap:7px;flex-wrap:wrap;margin-block-start:10px")}>
-                              <button onClick={v.rv.accept} style={st("padding:8px 12px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer")} className={fx("filter:brightness(1.08)", null)}>
-                                {v.rv.acceptLabel}
-                              </button>
+                            <div data-legal="contract-total" style={st("display:flex;align-items:baseline;gap:8px;margin-block-start:10px;color:var(--fg)")}>
+                              <span style={st("font-size:12.5px;font-weight:800")}>{tr("New total")}</span>
+                              <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:14px;font-weight:700")}>{v.rv.acceptTotal}</span>
+                            </div>
+                            {v.rv.noWdOn ? (
+                              <p data-legal="no-withdrawal" style={st("margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--fg)")}>
+                                {v.rv.noWithdrawal}
+                              </p>
+                            ) : null}
+                            <div style={st("display:flex;gap:7px;flex-wrap:wrap;margin-block-start:8px")}>
+                              <ContractButton onClick={v.rv.accept} busy={v.rv.busy} busyLabel={v.rv.busyLabel} style="padding:8px 12px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px" className={fx("filter:brightness(1.08)", null)} />
                               {" "}
                               <button onClick={v.rv.changeDates} style={st("padding:8px 12px;border:1px solid var(--warn);border-radius:9px;background:transparent;color:var(--warn);font-size:12.5px;font-weight:700;cursor:pointer")} className={fx("background:var(--surface)", null)}>
                                 {tr("Change the dates")}
@@ -1521,16 +1579,32 @@ export function GuestView({ v }: { v: any }) {
                         </>
                       ) : null}
                       {" "}
-                      <button onClick={v.rv.confirm} aria-busy={v.rv.btnBusy} disabled={v.rv.busy} style={st(`inline-size:100%;margin-block-start:15px;padding:13px;border:0;border-radius:11px;background:${v.rv.btnBg};color:${v.rv.btnFg};font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:filter .14s`)} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
-                        {v.rv.busy ? (
-                          <>
-                            <span aria-hidden="true" style={st("inline-size:14px;block-size:14px;border-radius:999px;border:2px solid currentColor;border-inline-end-color:transparent;animation:wh-spin .7s linear infinite")}></span>
-                          </>
-                        ) : v.rv.payOn ? (
-                          <span data-icon="lock" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"lock"} /></span>
+                      {/* What the press books, directly above it: the total in mono and, in the EU, the law's line. While the
+                          price has moved, the new price's own button (in its box above) is the only one. */}
+                      {!v.rv.priceOn ? (
+                      <>
+                      <div data-legal="before-book" style={st("margin-block-start:15px;padding-block-start:12px;border-block-start:1px solid var(--border);display:flex;flex-direction:column;gap:6px")}>
+                        <div style={st("display:flex;align-items:baseline;gap:8px")}>
+                          <span style={st("font-size:13px;font-weight:800")}>{tr("Total")}</span>
+                          <span data-legal="contract-total" style={st("margin-inline-start:auto;font-family:var(--mono);font-size:16px;font-weight:700")}>{v.rv.total}</span>
+                        </div>
+                        {v.rv.noWdOn ? (
+                          <p data-legal="no-withdrawal" style={st("margin:0;display:flex;align-items:flex-start;gap:7px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--fg-muted)")}>
+                            <span data-icon="info" style={st("display:inline-flex;inline-size:14px;block-size:14px;flex:0 0 auto;margin-block-start:2px")}><Icon name={"info"} /></span>
+                            {v.rv.noWithdrawal}
+                          </p>
                         ) : null}
-                        {v.rv.btnLabel}
-                      </button>
+                      </div>
+                      <ContractButton
+                        onClick={v.rv.confirm}
+                        busy={v.rv.busy}
+                        busyLabel={v.rv.busyLabel}
+                        style={`inline-size:100%;margin-block-start:10px;padding:13px;border:0;border-radius:11px;background:${v.rv.btnBg};color:${v.rv.btnFg};font-size:14.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:filter .14s`}
+                        className={fx("filter:brightness(1.08)", "transform:scale(.97)")}
+                        icon={v.rv.payOn ? <span data-icon="lock" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"lock"} /></span> : null}
+                      />
+                      </>
+                      ) : null}
                       {v.rv.whereOn ? (
                         <p style={st("margin:9px 0 0;font-size:12px;line-height:1.5;color:var(--fg-subtle);text-align:center")}>{tr("You’ll pay on the Stripe or PayPal page.")}</p>
                       ) : null}
@@ -1705,6 +1779,7 @@ export function GuestView({ v }: { v: any }) {
                         </Fragment>
                       ))}
                       {" "}
+                      {!v.cf.vatIn ? (
                       <div style={st("display:flex;align-items:center;gap:10px;padding:9px 0;border-block-end:1px solid var(--border)")}>
                         <span style={st("font-size:12.5px;color:var(--fg-muted)")}>
                           {v.taxLabel}
@@ -1714,6 +1789,7 @@ export function GuestView({ v }: { v: any }) {
                           {v.cf.tax}
                         </span>
                       </div>
+                      ) : null}
                       {" "}
                       <div style={st("display:flex;align-items:center;gap:10px;padding:13px 0 4px")}>
                         <span style={st("font-size:14px;font-weight:800")}>
@@ -1724,6 +1800,17 @@ export function GuestView({ v }: { v: any }) {
                           {v.cf.total}
                         </span>
                       </div>
+                      {v.cf.vatIn ? (
+                        <div data-legal="vat-inside" style={st("display:flex;align-items:center;gap:8px;padding:0 0 6px")}>
+                          <span style={st("font-size:12px;color:var(--fg-subtle)")}>
+                            {v.cf.inclLabel}
+                          </span>
+                          {" "}
+                          <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--fg-subtle)")}>
+                            {v.cf.tax}
+                          </span>
+                        </div>
+                      ) : null}
                       {" "}
                       {v.cf.paidOn ? (
                         <div style={st("display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 16px")}>

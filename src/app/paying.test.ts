@@ -21,6 +21,7 @@ import { HouseApp } from "./house.ts";
 import { renderVals } from "./vals/base.ts";
 import { overlayVals } from "./vals/overlays.ts";
 import { depositOf } from "./vals/guest.ts";
+import { strip } from "./fmt.ts";
 import { PEOPLE } from "../demo/desk.ts";
 import { refundNext, doRefund } from "./desk.ts";
 
@@ -67,13 +68,14 @@ describe("the reserve card, payments off or asking nothing", () => {
     const { rv } = await reserving({ pay_at_booking: "required" }, { online: false, test: false });
     expect([rv()["todayOn"], rv()["chooseOn"], rv()["askOn"], rv()["payOn"], rv()["payBand"]]).toEqual([true, false, false, false, false]);
     expect(rv()["payNote"]).toBe("Nothing is taken online. You settle at the desk.");
-    expect(rv()["btnLabel"]).toBe("Reserve the room");
+    // A reservation paid at the desk is still a duty to pay: the button says so (`ContractButton`), the total above it.
+    expect([rv()["btnLabel"], rv()["busyLabel"], strip(String(rv()["total"]))]).toEqual([undefined, "Reserving…", "$370.60"]);
   });
 
   it("reads as it always has when the house takes payments but asks nothing as guests book (the default)", async () => {
     const { rv } = await reserving({ pay_at_booking: "none" });
     expect([rv()["todayOn"], rv()["chooseOn"], rv()["askOn"]]).toEqual([true, false, false]);
-    expect(rv()["btnLabel"]).toBe("Reserve the room");
+    expect(rv()["btnLabel"]).toBeUndefined();
   });
 });
 
@@ -85,20 +87,21 @@ describe("paying as the guest reserves", { timeout: 20_000 }, () => {
       ["Pay $370.60 now", "You’ll pay on the Stripe or PayPal page.", "true"],
       ["Pay at the desk", "Nothing is taken online. You settle at the desk.", "false"],
     ]);
-    expect([rv()["btnLabel"], rv()["payOn"], rv()["todayOn"]]).toEqual(["Pay $370.60 now", true, false]);
+    // The amount paid now stands in the choice, never on the button.
+    expect([rv()["payOn"], rv()["todayOn"], rv()["busyLabel"]]).toEqual([true, false, "Taking you to the secure payment page…"]);
     (rv()["payOpts"] as V[])[1]!.go();
-    expect([rv()["btnLabel"], rv()["payOn"]]).toEqual(["Reserve the room", false]);
+    expect([rv()["payOn"], rv()["busyLabel"]]).toEqual([false, "Reserving…"]);
     expect(app.state.payPick).toBe("desk");
   });
 
   it("prices one night with its tax: $185.30 of the $370.60 stay", async () => {
     const { rv } = await reserving({ pay_at_booking: "optional", pay_how_much: "one_night" });
-    expect(rv()["btnLabel"]).toBe("Pay $185.30 now");
+    expect((rv()["payOpts"] as V[])[0]!.title).toBe("Pay $185.30 now");
   });
 
   it("asks first, keeping the room a few minutes, with no choice of the desk", async () => {
     const { rv } = await reserving({ pay_at_booking: "required", pay_how_much: "whole_stay" });
-    expect([rv()["askOn"], rv()["chooseOn"], rv()["whereOn"], rv()["askTitle"], rv()["btnLabel"]]).toEqual([true, false, true, "Pay $370.60 now", "Pay $370.60 now"]);
+    expect([rv()["askOn"], rv()["chooseOn"], rv()["whereOn"], rv()["askTitle"], rv()["payOn"]]).toEqual([true, false, true, "Pay $370.60 now", true]);
   });
 
   it("says once, above the card, that someone who manages payments is rehearsing it", async () => {
@@ -112,7 +115,7 @@ describe("paying as the guest reserves", { timeout: 20_000 }, () => {
     const before = demo.world.all("stays").length;
     void app.reserve(false);
     await vi.advanceTimersByTimeAsync(50);
-    expect(rv()["btnLabel"]).toBe("Taking you to the secure payment page…");
+    expect([rv()["busy"], rv()["busyLabel"]]).toEqual([true, "Taking you to the secure payment page…"]);
     await vi.advanceTimersByTimeAsync(2_000);
     await tick();
     expect(app.state.view).toBe("conf");

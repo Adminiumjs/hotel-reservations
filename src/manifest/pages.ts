@@ -269,6 +269,9 @@ const SPECS: PageSpec[] = [
       // Paying online: what a guest pays as they reserve, how long their room is held while they pay, and whether a
       // cancellation in time gives the money back by itself. None of it does anything until the house takes payments.
       [f("pay_at_booking"), f("pay_how_much", { control: "segmented" }), f("pay_hold_minutes", { control: "stepper" }), toggle("auto_refund")],
+      // The house's country and the EU switch (empty: the country decides; no country, the EU parts show), and whether
+      // the prices typed include VAT (empty: as the house was set up; the desk's Today asks, and converts the prices).
+      [f("home_country"), toggle("sells_eu"), f("tax_mode", { control: "select" }), f("vat_in_prices", { control: "number" })],
     ),
   },
   {

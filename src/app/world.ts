@@ -13,6 +13,7 @@ import { yes, type Applied, type Id, type Row } from "../data/wire.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { tr } from "../i18n/tr.ts";
 import { fsi } from "./fmt.ts";
+import { euOn } from "../legal/texts.ts";
 
 /** The house's own words, as it wrote them: one run in their own direction wherever the page reads right to left. */
 const own = (v: unknown): string => (v === null || v === undefined || v === "" ? "" : fsi(String(v)));
@@ -167,7 +168,24 @@ export interface StV {
   charges: ChargeV[];
   credits: CreditV[];
   pays: PayV[];
-  m: { room: number; extras: number; charges: number; credits: number; discount: number; sub: number; tax: number; total: number; paid: number; balance: number; taxRate: number; taxLabel: string };
+  m: {
+    room: number;
+    extras: number;
+    charges: number;
+    credits: number;
+    discount: number;
+    sub: number;
+    tax: number;
+    total: number;
+    paid: number;
+    balance: number;
+    taxRate: number;
+    taxLabel: string;
+    /** The stay's prices include VAT: its tax is the VAT inside its total, never added to it. False on a stay from before 0.3.5. */
+    vatIn: boolean;
+    /** On a stay that adds tax on top: the VAT taken out of prices typed with it inside (negative), else 0. */
+    vatFix: number;
+  };
   /** What codes and vouchers took off, by name, as Adminium answered it; empty when nothing was, or it does not say. */
   applied: Applied[];
   /**
@@ -208,6 +226,15 @@ export interface HouseV {
   payHowMuch: "one_night" | "whole_stay";
   /** A cancellation in time gives the money paid online back by itself. */
   autoRefund: boolean;
+  /**
+   * The law's parts: whether the EU parts show (`eu_on`: the no-withdrawal line, "incl. VAT"), and whether the house's
+   * prices include VAT. Null where the house's Adminium serves neither (an install still on 0.3.4 given this page):
+   * then none of the EU parts show and every figure is told as before.
+   */
+  euOn: boolean | null;
+  vatIn: boolean | null;
+  /** What the desk's Today reads and writes: the country, the EU switch, the answer on VAT, a conversion under way. */
+  law: { country: string; sellsEu: boolean | null; taxMode: "included" | "added" | null; setUp: boolean; convert: unknown; served: boolean };
 }
 
 export interface WorldV {
@@ -264,7 +291,28 @@ export function houseOf(settings: Row): HouseV {
     payAtBooking: settings["pay_at_booking"] === "optional" || settings["pay_at_booking"] === "required" ? settings["pay_at_booking"] : "none",
     payHowMuch: settings["pay_how_much"] === "whole_stay" ? "whole_stay" : "one_night",
     autoRefund: settings["auto_refund"] !== false,
+    // The same rule Adminium works `eu_on` out by (legal-kit's), read from the owner's switch and the country, so a
+    // settings row Adminium has not written since the update reads right too.
+    euOn: "home_country" in settings ? euOn(settings["sells_eu"] === null || settings["sells_eu"] === undefined ? null : yes(settings["sells_eu"]), str(settings["home_country"])) : "eu_on" in settings ? Number(settings["eu_on"] ?? 0) === 1 : null,
+    vatIn: "vat_in_prices" in settings ? Number(settings["vat_in_prices"] ?? 0) === 1 : null,
+    law: {
+      country: str(settings["home_country"]).toUpperCase(),
+      sellsEu: settings["sells_eu"] === null || settings["sells_eu"] === undefined ? null : yes(settings["sells_eu"]),
+      taxMode: settings["tax_mode"] === "included" || settings["tax_mode"] === "added" ? settings["tax_mode"] : null,
+      setUp: settings["set_up_at"] !== null && settings["set_up_at"] !== undefined && settings["set_up_at"] !== "",
+      convert: typeof settings["vat_convert"] === "string" ? safeJson(settings["vat_convert"]) : (settings["vat_convert"] ?? null),
+      served: "tax_mode" in settings,
+    },
   };
+}
+
+/** A JSON column some engines hand back as text. */
+function safeJson(text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
 }
 
 const STATE: Record<string, StateKey> = { booked: "booked", in_house: "in", departed: "out", cancelled: "cancelled", no_show: "noshow" };
@@ -429,6 +477,8 @@ export function worldOf(house: House | DeskHouse, stays: StayWithLines[], zone: 
         balance: n(s["balance"]),
         taxRate: n(s["tax_rate"]),
         taxLabel: str(s["tax_label"]),
+        vatIn: Number(s["vat_in_prices"] ?? 0) === 1,
+        vatFix: n(s["vat_fix"]),
       },
     };
   });

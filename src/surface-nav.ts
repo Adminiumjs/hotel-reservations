@@ -76,6 +76,7 @@ export const SURFACE_STAFF_ONLY = [
   "src/app/desk.ts",
   "src/app/vals/desk.ts",
   "src/app/vals/overlaysDesk.ts",
+  "src/app/law.ts",
   "src/data/adminiumDesk.ts",
   "src/data/sessionSource.ts",
 ] as const;

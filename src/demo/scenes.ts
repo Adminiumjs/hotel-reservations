@@ -152,7 +152,7 @@ export class Scenes {
     "reserve-offline": () => {
       this.demo.guest.fault = "offline";
       this.fillGuest();
-      this.app.toast(tr("The house is not answering — try Reserve the room."), "info");
+      this.app.toast(tr("The house is not answering — try booking again."), "info");
     },
     "price-moves": () => {
       this.demo.guest.fault = "price-moved";

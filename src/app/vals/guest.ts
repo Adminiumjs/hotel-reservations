@@ -11,6 +11,8 @@ import { days, dow, fD, fDW, fT, guestsW, fsi, iso, money, money0, nights, night
 import { codeVals } from "../codes.ts";
 import { okEmail, type HouseApp } from "../house.ts";
 import { offersBoxVals, textBoxVals } from "../textBox.ts";
+import { inclWords, priceNote, vatInside } from "../vat.ts";
+import { NO_WITHDRAWAL } from "../../legal/texts.ts";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
 
 type V = Record<string, unknown>;
@@ -230,6 +232,8 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   };
 
   // ── the rooms
+  // Said once a list of prices: "Prices incl. VAT" (or, in the EU while the prices are still before tax, so).
+  v["vatNote"] = priceNote(w.H);
   v["roomsCols"] = narrow ? "1fr" : "300px 1fr";
   v["roomsList"] = w.types.map((t) => {
     const mine = rooms.filter((r) => r.type === t.id);
@@ -355,7 +359,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   v["offers"] =
     problem !== null || (v["noneFits"] as V)["on"] || v["houseDownOn"] || !answered
       ? []
-      : w.types.map((t) => offer(app, t, byType.get(t.id), quotes.get(t.id), n, guests, narrow));
+      : w.types.map((t) => offer(app, w, t, byType.get(t.id), quotes.get(t.id), n, guests, narrow));
 
   // ── one room type
   const pt = s.pickedType === null ? null : w.typeById[s.pickedType] ?? null;
@@ -400,6 +404,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       subtotal: q === undefined ? wait : money(q.data["subtotal"]),
       tax: q === undefined ? wait : money(q.data["tax"]),
       total: q === undefined ? wait : money(q.data["total"]),
+      ...taxTold(q, w),
       priceNote: qa !== undefined && q === undefined && qa.error ? NO_PRICE() : "",
       open: priced && answered && left > 0,
       soldOut: priced && answered && !small && left === 0 && problem === null,
@@ -466,6 +471,8 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       lines: [...lineRows(bs, H.lateUntil), ...reductionRows(bs)],
       tax: money(bs.m.tax),
       total: money(bs.m.total),
+      vatIn: bs.m.vatIn,
+      inclLabel: inclWords(bs.m.taxLabel || H.taxLabel, bs.m.taxRate || H.taxRate),
       emailLine: H.emailsOn
         ? tr("We are sending the details to {email}; this page's link opens your reservation any time.", { email: b.email })
         : tr("Keep this page's link — it opens your reservation any time."),
@@ -607,7 +614,7 @@ function canSee(app: HouseApp, id: number | null): boolean {
   return app.state.linkStay === id || (app.state.signedIn !== null && st.email.toLowerCase() === app.state.signedIn);
 }
 
-function offer(app: HouseApp, t: TypeV, a: TypeAvailability | undefined, q: QuoteReply | undefined, n: number, guests: number, narrow: boolean) {
+function offer(app: HouseApp, w: WorldV, t: TypeV, a: TypeAvailability | undefined, q: QuoteReply | undefined, n: number, guests: number, narrow: boolean) {
   const s = app.state;
   const sr = s.search;
   const small = guests > t.sleeps;
@@ -639,6 +646,7 @@ function offer(app: HouseApp, t: TypeV, a: TypeAvailability | undefined, q: Quot
     nightsLabel: nights(n),
     subtotal: q === undefined ? iso("…") : money(q.data["subtotal"]),
     tax: q === undefined ? iso("…") : money(q.data["tax"]),
+    ...taxTold(q, w),
     ratesOpen: !!s.openRates[t.id],
     ratesIcon: s.openRates[t.id] ? "chevron-up" : "chevron-down",
     ratesLabel: s.openRates[t.id] ? tr("Hide the nightly rates") : tr("See the nightly rates"),
@@ -710,10 +718,12 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
             };
           })
       : [];
-  const lines = (q?.children?.stay_extras ?? []).map((c) => {
-    const d = c.data as Record<string, unknown>;
-    return { label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
-  });
+  const lines = (q?.children?.stay_extras ?? [])
+    .map((c) => {
+      const d = c.data as Record<string, unknown>;
+      return { label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
+    })
+    .concat(fixRows(q));
   const total = q === undefined ? null : Number(q.data["total"]).toFixed(2);
   // What the guest saw is what the save expects: the price shown when they pressed Reserve.
   if (total !== null && s.rvShown !== total && !s.rvBusy && s.rvAnswer === null) queueMicrotask(() => app.setState({ rvShown: total }));
@@ -787,11 +797,16 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     lines,
     tax: q === undefined ? wait : money(q.data["tax"]),
     total: q === undefined ? wait : money(q.data["total"]),
+    ...taxTold(q, w),
+    // The law's line before the button, while the house's EU parts show: a stay on set dates carries no right of withdrawal.
+    noWdOn: w.H.euOn === true,
+    noWithdrawal: NO_WITHDRAWAL[locale()],
     priceNote: q === undefined && qa.error ? NO_PRICE() : "",
     busy: s.rvBusy || s.paying,
     idle: !s.rvBusy && !s.paying,
-    // Paying as it is made: "Pay $185.30 now", then the way to the pay page; otherwise as ever.
-    btnLabel: pay.payOn ? (s.rvBusy || s.paying ? tr("Taking you to the secure payment page…") : pay.payLabel) : s.rvBusy ? tr("Reserving…") : tr("Reserve the room"),
+    // The button itself says the law's words, whatever the way of paying (`ContractButton`): what is paid now stands in
+    // the choice above it, never on it. While it works, what is happening.
+    busyLabel: pay.payOn ? tr("Taking you to the secure payment page…") : tr("Reserving…"),
     btnBusy: s.rvBusy || s.paying ? "true" : "false",
     btnBg: s.rvBusy || s.paying ? "var(--surface-3)" : "var(--accent)",
     btnFg: s.rvBusy || s.paying ? "var(--fg-muted)" : "var(--accent-fg)",
@@ -804,7 +819,8 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     priceOn: A?.kind === "price",
     priceMsg: A?.kind === "price" ? tr("The price for these dates is now {total} — it was {was} when you looked.", { total: strip(money(A.total)), was: strip(money(A.was)) }) : "",
     priceRows: A?.kind === "price" ? nightList(app.quote(pt.id, sr.arrive, sr.depart, guests, picked, s.codes).value) : [],
-    acceptLabel: A?.kind === "price" ? tr("Reserve at {total}", { total: strip(money(A.total)) }) : "",
+    // The new total stands in mono above the button, which says the law's words as the first press did.
+    acceptTotal: A?.kind === "price" ? money(A.total) : "",
     accept: () => void app.reserve(true),
     ruleOn: A?.kind === "rule",
     ruleMsg: A?.msg ?? "",
@@ -890,6 +906,22 @@ function paidVals(st: StV): V {
   };
 }
 
+/**
+ * A stay that adds tax on top, priced from prices typed with VAT inside: the VAT taken out of them, as its own line,
+ * so the lines add up to the total Adminium answered. None on any other price.
+ */
+function fixRows(q: QuoteReply | undefined): { label: string; amount: string }[] {
+  const fix = Number(q?.data["vat_fix"] ?? 0);
+  return Math.abs(fix) > 0.004 ? [{ label: tr("Tax already in later prices"), amount: money(fix) }] : [];
+}
+
+/** How a price Adminium answered tells its tax: inside its total ("incl. Tax (7%)"), or added on top. */
+function taxTold(q: QuoteReply | undefined, w: WorldV): { vatIn: boolean; inclLabel: string } {
+  const label = q === undefined || q.data["tax_label"] === undefined || q.data["tax_label"] === null ? w.H.taxLabel : String(q.data["tax_label"]);
+  const rate = q === undefined || q.data["tax_rate"] === undefined || q.data["tax_rate"] === null ? w.H.taxRate : Number(q.data["tax_rate"]);
+  return { vatIn: vatInside(q?.data), inclLabel: inclWords(label, rate) };
+}
+
 /** What a guest pays as they reserve: the price's own figure, or — from a door that does not say — worked out the same way. */
 export function depositOf(w: WorldV, q: QuoteReply | undefined): number | null {
   if (q === undefined) return null;
@@ -899,7 +931,7 @@ export function depositOf(w: WorldV, q: QuoteReply | undefined): number | null {
   if (w.H.payHowMuch === "whole_stay") return total;
   const nightsN = Number(q.data["nights"] ?? 0);
   if (!(nightsN > 0)) return total;
-  const night = ((Number(q.data["room_total"] ?? 0) - Number(q.data["room_discount"] ?? 0)) / nightsN) * (1 + Number(q.data["tax_rate"] ?? 0) / 100);
+  const night = ((Number(q.data["room_total"] ?? 0) - Number(q.data["room_discount"] ?? 0)) / nightsN) * (vatInside(q.data) ? 1 : 1 + Number(q.data["tax_rate"] ?? 0) / 100);
   return Math.min(total, Math.round(night * 100) / 100);
 }
 
@@ -959,10 +991,19 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
     .concat(st.charges.filter((x) => !x.voided).map((x, i) => ({ id: `c${String(i)}`, label: x.label + (x.note ? ` — ${x.note}` : ""), amount: money(x.amount) })))
     .concat(credits.map((x, i) => ({ id: `k${String(i)}`, label: creditLabel(x), amount: iso(`− ${strip(money(x.amount))}`) })))
     .concat(reductionRows(st).map((x, i) => ({ id: `d${String(i)}`, ...x })))
-    .concat([
-      { id: "tx", label: taxWords(st.m.taxLabel || H.taxLabel, st.m.taxRate || H.taxRate), amount: money(st.m.tax) },
-      { id: "tt", label: tr("Total"), amount: money(st.m.total) },
-    ]);
+    .concat(st.m.vatFix < -0.004 || st.m.vatFix > 0.004 ? [{ id: "vf", label: tr("Tax already in later prices"), amount: money(st.m.vatFix) }] : [])
+    .concat(
+      // Prices with VAT inside: the total, then the VAT it holds. Otherwise the tax, added on top, then the total.
+      st.m.vatIn
+        ? [
+            { id: "tt", label: tr("Total"), amount: money(st.m.total) },
+            { id: "tx", label: inclWords(st.m.taxLabel || H.taxLabel, st.m.taxRate || H.taxRate), amount: money(st.m.tax) },
+          ]
+        : [
+            { id: "tx", label: taxWords(st.m.taxLabel || H.taxLabel, st.m.taxRate || H.taxRate), amount: money(st.m.tax) },
+            { id: "tt", label: tr("Total"), amount: money(st.m.total) },
+          ],
+    );
   if (paid > 0) rows.push({ id: "pd", label: tr("Paid so far"), amount: iso(`− ${strip(money(paid))}`) });
   const gone = st.state === "cancelled" || st.state === "noshow";
   // Money paid online on a stay that will not happen: on its way back, the hotel's to give back, or kept (a late
@@ -1129,9 +1170,11 @@ export function chgVals(app: HouseApp, w: WorldV): V {
               const d = x.data as Record<string, unknown>;
               return { id: `l${String(i)}`, label: `${String(d["label"])} · ${extraDetail(String(d["per"]), Number(d["guests"]), Number(d["nights"]), w.H.lateUntil)}`, amount: money(d["amount"]) };
             })
+            .concat(fixRows(quote).map((x) => ({ id: "vf", ...x })))
         : [],
       tax: quote === undefined ? "" : money(quote.data["tax"]),
       total: quote === undefined ? "" : money(quote.data["total"]),
+      ...taxTold(quote, w),
       was: tr("was {total}", { total: strip(money(st.m.total)) }),
       lineNew: ok ? cancelNote(app, c.arrive, false) : "",
       lineBg: stage === "outside" ? "var(--pos-soft)" : "var(--warn-soft)",

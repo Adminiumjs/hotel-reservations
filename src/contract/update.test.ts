@@ -87,13 +87,35 @@ const TEXT_COLUMNS: Record<string, string[]> = {
   customers: ["mobile"],
   messages: ["text_reason"],
 };
+/**
+ * The law in force (0.3.5): the house's country, the EU switch and what it works out, the answer on VAT, its setup
+ * stamp and a conversion's plan; each price's mark (typed with VAT inside); a stay's mark, its room's, and the figures
+ * that take the VAT out of prices typed with it on a stay that adds tax on top; the e-mails' marks.
+ */
+const LAW_COLUMNS: Record<string, string[]> = {
+  settings: ["eu_on", "home_country", "sells_eu", "set_up_at", "tax_mode", "vat_convert", "vat_in_prices"],
+  room_types: ["vat_in"],
+  rate_rules: ["vat_in"],
+  extras: ["vat_in"],
+  charge_items: ["vat_in"],
+  stays: ["charges_gross", "credits_gross", "extras_gross", "gross_lines", "money_net", "money_vat", "net_subtotal", "room_basis", "room_in_basis", "room_vat_in", "vat_fix", "vat_in_prices"],
+  stay_extras: ["gross_part", "vat_in"],
+  charges: ["gross_part", "vat_in"],
+  stay_credits: ["gross_part", "vat_in"],
+};
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
-  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!].sort(),
-  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!].sort(),
+  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!].sort(),
+  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
-  room_types: TEXT_COLUMNS["room_types"]!,
+  room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),
   messages: TEXT_COLUMNS["messages"]!,
+  rate_rules: LAW_COLUMNS["rate_rules"]!,
+  extras: LAW_COLUMNS["extras"]!,
+  charge_items: LAW_COLUMNS["charge_items"]!,
+  stay_extras: LAW_COLUMNS["stay_extras"]!,
+  charges: LAW_COLUMNS["charges"]!,
+  stay_credits: LAW_COLUMNS["stay_credits"]!,
 };
 const NEW_ENUM_VALUES: Record<string, Record<string, string[]>> = {
   stays: { status: ["pending_payment"], cancel_code: ["unpaid"] },
@@ -117,11 +139,30 @@ const PAY_DEFAULTS: Record<string, Record<string, unknown[]>> = {
     // moment, a room type's lead and a guest's number for texts are empty on a row that was there.
     guest_texts_on: [true, 1, "1", "true", "t"],
     arrival_hours: [24, "24"],
+    // The law (0.3.5): the owner has said nothing of the EU (empty), and the house reads its prices as it always did.
+    sells_eu: [null],
   },
+  // Every price, stay and line that was there: 0, typed (and read) with tax added on top, as it always was.
+  room_types: { vat_in: [0, "0"] },
+  rate_rules: { vat_in: [0, "0"] },
+  extras: { vat_in: [0, "0"] },
+  charge_items: { vat_in: [0, "0"] },
+  stays: { vat_in_prices: [0, "0"] },
+  stay_extras: { vat_in: [0, "0"] },
+  charges: { vat_in: [0, "0"] },
+  stay_credits: { vat_in: [0, "0"] },
 };
 const WORKED_OUT: Record<string, string[]> = {
-  stays: ["deposit", "online_back", "online_full", "online_kept", "online_part", "paid_online", "pay_due", "pay_pending", "refunded_online", "settle_desk", "taken_online"],
+  stays: [
+    "deposit", "online_back", "online_full", "online_kept", "online_part", "paid_online", "pay_due", "pay_pending", "refunded_online", "settle_desk", "taken_online",
+    // The law (0.3.5): checked over HTTP below — on a row that was there, never a figure that moves its total.
+    "charges_gross", "credits_gross", "extras_gross", "gross_lines", "money_net", "money_vat", "net_subtotal", "room_basis", "room_in_basis", "room_vat_in", "vat_fix",
+  ],
   payments: ["online_back", "online_taken"],
+  settings: ["eu_on", "vat_in_prices"],
+  stay_extras: ["gross_part"],
+  charges: ["gross_part"],
+  stay_credits: ["gross_part"],
 };
 /** A no as each engine spells a yes/no column's value read straight from the database. */
 const NO = ["0", "false", "f"];
@@ -443,6 +484,13 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} house to ${TO}${why 
             expect([stay.id, cents(stay["taken_online"] ?? 0), cents(stay["refunded_online"] ?? 0), cents(stay["pay_due"] ?? 0), stay["online_kept"] ?? null]).toEqual([stay.id, 0, 0, owed, null]);
           }
           expect(guests.filter((guest) => guest["full_name"] !== null).length).toBeGreaterThan(40);
+          // The law (0.3.5): every stay that was there reads its prices with tax added on top, takes no VAT out of any
+          // price (none was typed with it), and the house's own answer is still to give.
+          for (const stay of nowHttp["stays"]!) {
+            expect([stay.id, String(stay["vat_in_prices"]), cents(stay["vat_fix"] ?? 0), stay["money_vat"] ?? null]).toEqual([stay.id, "0", 0, null]);
+          }
+          const settingsNow = nowHttp["settings"]![0]!;
+          expect([settingsNow["tax_mode"] ?? null, settingsNow["set_up_at"] ?? null, String(settingsNow["vat_in_prices"] ?? "0")]).toEqual([null, null, "0"]);
           for (const [ref, list] of Object.entries(beforeHttp)) {
             const extra = NEW_COLUMNS[ref] ?? [];
             const trimmed = nowHttp[ref]!.map((found) => Object.fromEntries(Object.entries(found).filter(([column]) => !extra.includes(column))));
