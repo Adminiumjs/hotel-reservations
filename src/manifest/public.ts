@@ -69,6 +69,10 @@ export const STAY_SELECT = [
   "subtotal",
   "tax_rate",
   "tax_label",
+  // 1 when the stay's prices include VAT (its tax is the VAT inside the total), 0 when tax was added on top; and the
+  // VAT taken out of prices typed with it inside, on a stay that adds tax on top. The page labels them, never works them out.
+  "vat_in_prices",
+  "vat_fix",
   "tax",
   "total",
   "paid",
@@ -128,6 +132,10 @@ export const SETTINGS_SELECT = [
   "pay_how_much",
   "pay_hold_minutes",
   "auto_refund",
+  // Whether the EU parts show (the no-withdrawal line), and whether the house's prices include VAT: worked out by
+  // Adminium; the page says "incl. VAT" or "before tax" by them, never works a figure out.
+  "eu_on",
+  "vat_in_prices",
 ];
 
 const PAY_SETTING = { table: "settings", column: "pay_at_booking" };

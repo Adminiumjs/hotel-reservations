@@ -704,6 +704,8 @@ export class Engine {
         const at = this.moment(row, s["moment"] as Json);
         return at === null ? null : iso(at);
       }
+      // Another column of the row as it stands now (how a room's rate was typed when the room was priced).
+      if (typeof s["copy"] === "string") return row[s["copy"]] ?? null;
     }
     return undefined;
   }

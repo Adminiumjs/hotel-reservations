@@ -30,6 +30,7 @@
  * opens the stay for. A change of dates says the dates before (`was.*`, kept
  * on the message) and now.
  */
+import { NO_WITHDRAWAL } from "../legal/texts.ts";
 import { PAY_WORDS, type PayWords } from "./email-pay-words.ts";
 import { EMAIL_AR, EMAIL_CS, EMAIL_DA, EMAIL_DE, EMAIL_FR, EMAIL_ZH_CN, EMAIL_ZH_TW } from "./email-words.ts";
 import type { Tag } from "./labels.ts";
@@ -196,6 +197,26 @@ export const EMAIL_EN: EmailWords = {
   },
 };
 
+/**
+ * The law's lines in a confirmation (product research, not legal advice): a stay on set dates carries no
+ * right of withdrawal (`NO_WITHDRAWAL`, sent while the house's EU parts show, `practice.eu_on`), and a stay whose
+ * prices include VAT says the VAT inside its total under it ("incl. Taxes (7%)"), where one with tax on top adds it.
+ */
+export interface LegalWords {
+  noWithdrawal: string;
+  taxIncluded: string;
+}
+export const LEGAL_WORDS: Record<Tag, LegalWords> = {
+  "en-US": { noWithdrawal: NO_WITHDRAWAL["en-US"], taxIncluded: "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "de-DE": { noWithdrawal: NO_WITHDRAWAL["de-DE"], taxIncluded: "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "fr-FR": { noWithdrawal: NO_WITHDRAWAL["fr-FR"], taxIncluded: "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "da-DK": { noWithdrawal: NO_WITHDRAWAL["da-DK"], taxIncluded: "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "cs-CZ": { noWithdrawal: NO_WITHDRAWAL["cs-CZ"], taxIncluded: "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "ar-EG": { noWithdrawal: NO_WITHDRAWAL["ar-EG"], taxIncluded: "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
+  "zh-CN": { noWithdrawal: NO_WITHDRAWAL["zh-CN"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）" },
+  "zh-TW": { noWithdrawal: NO_WITHDRAWAL["zh-TW"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）" },
+};
+
 /** A block of an email; `showWhen` sends it only while that value is there, and `otherwise` says other words in its place. */
 type Block = { block: string; id: string; data: Record<string, unknown>; showWhen?: { var: string }; otherwise?: string };
 const para = (id: string, ...paras: string[]): Block => ({ block: "email.text", id, data: { paras } });
@@ -257,7 +278,7 @@ const REDUCTIONS: Block = {
 /** The emails that set out the stay and what it costs. */
 const WITH_STAY: ReadonlySet<Kind> = new Set(["stay-made", "stay-made-desk", "stay-made-pay"]);
 
-function layout(kind: Kind, all: AllWords, pay: PayWords) {
+function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords) {
   const w = all[kind];
   const blocks: Block[] = [];
   if (w.heading !== undefined) blocks.push({ block: "email.heading", id: "heading", data: { text: w.heading } });
@@ -299,6 +320,7 @@ function layout(kind: Kind, all: AllWords, pay: PayWords) {
     });
     blocks.push(EXTRAS);
     blocks.push(REDUCTIONS);
+    // Tax added on top: the tax, then the total. VAT inside the prices: the total, then the VAT it holds.
     blocks.push({
       block: "email.tax-breakdown",
       id: "totals",
@@ -308,9 +330,23 @@ function layout(kind: Kind, all: AllWords, pay: PayWords) {
           { label: all.total, amount: "{{stay.total.money}}" },
         ],
       },
+      showWhen: { var: "stay.money_net" },
+    });
+    blocks.push({
+      block: "email.tax-breakdown",
+      id: "totals-vat",
+      data: {
+        lines: [
+          { label: all.total, amount: "{{stay.total.money}}" },
+          { label: legal.taxIncluded, amount: "{{stay.tax.money}}" },
+        ],
+      },
+      showWhen: { var: "stay.money_vat" },
     });
     blocks.push(...settleBlocks(all, pay));
     blocks.push(para("cancel", all.cancelBy, all.lateOrEarly));
+    // The house's own cancellation rules above stay as they are; the law's line is a different thing.
+    blocks.push({ ...para("no-withdrawal", legal.noWithdrawal), showWhen: { var: "practice.eu_on" } });
   }
   if (kind === "stay-arriving") {
     // How to find the house, in its own words, when it has written them; then who to tell when plans change.
@@ -357,7 +393,7 @@ function withPayKinds(w: EmailWords, pay: PayWords): AllWords {
 
 /** The variables each template reads, for the template editor's list. */
 function varsOf(kind: Kind): string[] {
-  const text = JSON.stringify(layout(kind, withPayKinds(EMAIL_EN, PAY_WORDS["en-US"]), PAY_WORDS["en-US"]));
+  const text = JSON.stringify(layout(kind, withPayKinds(EMAIL_EN, PAY_WORDS["en-US"]), PAY_WORDS["en-US"], LEGAL_WORDS["en-US"]));
   const found = new Set<string>();
   for (const [, name] of text.matchAll(/\{\{([A-Za-z_.]+)\}\}/g)) found.add(name!);
   return [...found].filter((name) => /^[a-z_]+(\.[a-z_]+)*$/.test(name) && !name.startsWith("row.")).sort();
@@ -371,6 +407,6 @@ export function emailTemplates(kinds: readonly Kind[]): unknown[] {
     ...(FOLIO.has(kind) ? { attach: { kind: "invoice", link: "stay", optional: true } } : {}),
     name: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, w[kind].name])),
     vars: varsOf(kind),
-    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, layout(kind, w, PAY_WORDS[tag as Tag])])),
+    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, layout(kind, w, PAY_WORDS[tag as Tag], LEGAL_WORDS[tag as Tag])])),
   }));
 }

@@ -26,6 +26,8 @@
           "late_arrival_note": "After 22:00 — we will leave your key",
           "tax_rate": 9,
           "tax_label": "Taxes and city levy",
+          "home_country": "US",
+          "tax_mode": "added",
           "arrive_from": "15:00",
           "leave_by": "11:00",
           "late_until": "14:00",

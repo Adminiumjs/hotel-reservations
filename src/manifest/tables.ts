@@ -37,13 +37,14 @@
  * The house's own words — the room types, the extras, the notes — are the
  * house's, shown as typed.
  */
+import { euOnFormula } from "../legal/texts.ts";
 import { l, type Labels } from "./labels.ts";
 
 type Tone = "pos" | "warn" | "danger" | "info" | "neutral" | "accent";
 
 export interface Column {
   ref: string;
-  type: "int" | "text" | "decimal" | "money" | "bool" | "enum" | "date" | "timestamptz" | "fk";
+  type: "int" | "text" | "decimal" | "money" | "bool" | "enum" | "date" | "timestamptz" | "fk" | "json";
   role?: "pk" | "created_at";
   semantic?: "name" | "email" | "image" | "money";
   nullable?: true;
@@ -222,6 +223,35 @@ const shownIf = (column: string) => ({ if: [{ gt: [{ coalesce: [column, 0] }, 0]
 const PAYING_NOW = { and: [{ eq: ["pay_now", true] }, { lt: [{ coalesce: ["paid", 0] }, "deposit"] }] };
 /** What the stay still owes, never below nothing. */
 const STILL_OWED = { max: [0, { sub: ["total", { coalesce: ["paid", 0] }] }] };
+
+// ── prices with VAT inside (product research, not legal advice) ──
+//
+// "Prices include VAT" means the price the house types is the one a guest pays.
+// A stay keeps how its prices were read when it was made (`vat_in_prices`): 1, the
+// VAT is inside its total; 0, the tax is added on top, as every stay before 0.3.5
+// was (the update writes 0 into the stays that were there, so not one figure moves).
+// Each price on the house's list (a room type's rate, a rate rule, an extra, a charge
+// item) says whether it was typed with VAT inside (`vat_in`); a stay that adds tax
+// on top takes a price typed with VAT inside out of it first, at the stay's own rate,
+// so a reservation made before the house's prices were converted is never charged
+// tax twice for a night it moves to, an extra or a charge added later, or a credit.
+// The other way round is never needed: a stay with VAT inside takes each price as
+// typed, whatever it says.
+
+/** The stay's prices include VAT. An empty mark reads as tax on top, as every stay before 0.3.5. */
+const VAT_INSIDE = { eq: ["vat_in_prices", 1] };
+/** The stay's own tax rate, or none. */
+const RATE = { coalesce: ["tax_rate", 0] };
+/** An amount with VAT inside, taken out of it at the stay's rate, less the amount: what to add to bring it to before tax. */
+const outOfVat = (amount: unknown) => ({ sub: [{ round: { div: [{ mul: [amount, 100] }, { add: [100, RATE] }] } }, amount] });
+/** The room after the reductions on it. */
+const ROOM_PART = { sub: ["room_total", { coalesce: ["room_discount", 0] }] };
+/** A price on the house's list: whether it was typed with VAT inside. 0 on every row from before 0.3.5. */
+function vatIn(label = "Price includes VAT"): Column {
+  return { ref: "vat_in", type: "int", nullable: true, default: 0, label: l(label), rules: { personal: false, validation: { min: 0, max: 1 }, default: { from: setting("vat_in_prices") } } };
+}
+/** A line's amount, when its price was typed with VAT inside: what a stay that adds tax on top takes the VAT out of. */
+const grossPart = (amount: unknown) => ({ formula: { if: [{ eq: ["vat_in", 1] }, amount, 0] } });
 
 /** The outbox's kinds, as the Messages page names them: the emails, and the texts. */
 export const EMAIL_KINDS: Record<string, string> = {
@@ -431,6 +461,32 @@ export const TABLES: Table[] = [
       bool("auto_refund", "Refund cancellations in time automatically", true),
       // How many hours before the free-cancellation time a refund stops starting by itself: none, so up to that moment.
       int("auto_refund_stop_hours", "Automatic refunds stop (hours before the time to cancel at no charge)", { default: 0, rules: { validation: { min: 0, max: 720 } } }),
+      // ── the law in force (product research, not legal advice) ──
+      // The house's country as a two-letter code, and the owner's yes or no to "Sells to consumers in the EU"; left
+      // unsaid, the country decides, and with no country yet the EU parts show (and Today asks for it). `eu_on` is
+      // what everything reads: 1 while the guest site and the confirmations say there is no right of withdrawal and
+      // mark prices "incl. VAT", empty while they do not. Worked out by Adminium, never typed.
+      text("home_country", 2, "The house's country", { ...opt, rules: { personal: false, normalize: "code" } }),
+      { ref: "sells_eu", type: "bool", nullable: true, label: l("Sells to consumers in the EU") },
+      { ref: "eu_on", type: "int", nullable: true, label: l("EU consumer parts shown"), rules: { personal: false, formula: euOnFormula() } },
+      // Whether the prices the house types include VAT: the owner's answer on Today ("included", or "added" on top as
+      // before). Left unsaid, a house set up before 0.3.5 keeps adding tax on top (its row has no `set_up_at`: the
+      // update leaves its figures as they were), and one set up since includes VAT while its EU parts show.
+      choice("tax_mode", "Prices and VAT", { included: "Prices include VAT", added: "Tax added on top" }, opt),
+      at("set_up_at", "Set up", { ...opt, rules: stamp("now", onCreate) }),
+      // While Today converts the prices to prices with VAT: each price, what it was and what it becomes, so a
+      // conversion stopped half way is finished from here and never converts a price twice. Empty once done.
+      { ref: "vat_convert", type: "json", nullable: true, label: l("Price conversion in progress"), rules: { personal: false } },
+      {
+        ref: "vat_in_prices",
+        type: "int",
+        nullable: true,
+        label: l("Prices include VAT"),
+        rules: {
+          personal: false,
+          formula: { if: [{ eq: ["tax_mode", "included"] }, 1, { if: [{ eq: ["tax_mode", "added"] }, 0, { if: [{ isNull: "set_up_at" }, 0, { if: [{ isNull: "eu_on" }, 0, 1] }] }] }] },
+        },
+      },
     ],
   },
   {
@@ -459,6 +515,8 @@ export const TABLES: Table[] = [
       bool("active", "Offered", true),
       // A room type's own lead for the arrival message; empty, the house's.
       int("arrival_hours", "Arrival message, hours before", { ...opt, rules: { validation: { min: 1, max: 72 } } }),
+      // Its rate, and the rate rules over it, typed with VAT inside.
+      vatIn("Rate includes VAT"),
     ],
   },
   {
@@ -539,6 +597,7 @@ export const TABLES: Table[] = [
       date("to_date", "Last night", { ...opt, rules: { notBefore: { column: "from_date" } } }),
       price("amount", "Added a night"),
       bool("active", "On", true),
+      vatIn(),
     ],
   },
   {
@@ -559,6 +618,7 @@ export const TABLES: Table[] = [
       int("spaces", "Spaces a night", { ...opt, rules: { validation: { min: 0 } } }),
       bool("active", "Offered", true),
       int("position", "Position", { default: 0 }),
+      vatIn(),
     ],
   },
   {
@@ -576,6 +636,7 @@ export const TABLES: Table[] = [
       fk("extra_id", "extras", "Same as the extra", opt),
       bool("active", "Offered", true),
       int("position", "Position", { default: 0 }),
+      vatIn(),
     ],
   },
   {
@@ -723,25 +784,69 @@ export const TABLES: Table[] = [
       // What codes and vouchers took off, decided by Offers & gift cards; empty when it is not in use.
       amount("discount", "Reductions"),
       amount("room_discount", "Reduction on the room"),
-      // Reductions come off before the tax. A stay from before these columns has none, and keeps its cents.
-      money("subtotal", "Before tax", {
+      // ── prices with VAT inside ──
+      // How the stay's prices were read when it was made: 1, VAT inside; 0, tax added on top. Every stay from before
+      // 0.3.5 is 0 (the update writes the literal default into it), so its figures never move.
+      { ref: "vat_in_prices", type: "int", nullable: true, default: 0, label: l("Prices include VAT"), rules: { personal: false, validation: { min: 0, max: 1 }, default: { from: setting("vat_in_prices") } } },
+      // Whether the room type's rate is typed with VAT inside, kept in step with it; and what that was when the room was
+      // last priced (made, or moved to other nights or another type), so a rate converted since never re-reads a stay.
+      { ref: "room_vat_in", type: "int", nullable: true, label: l("Room rate includes VAT"), rules: { personal: false, copy: { via: "room_type_id", from: "vat_in", mode: "always", follow: true } } },
+      { ref: "room_basis", type: "int", nullable: true, label: l("Room priced with VAT inside"), rules: { personal: false, stamp: { set: { copy: "room_vat_in" }, on: { columns: ["arrive", "depart", "room_type_id"] } } } },
+      // The extras, charges and nights not stayed whose prices were typed with VAT inside.
+      money("extras_gross", "Extras typed with VAT inside", { rollup: { from: "stay_extras", via: "stay_id", sum: "gross_part", where: { column: "state", eq: "on" } } }),
+      money("charges_gross", "Charges typed with VAT inside", { rollup: { from: "charges", via: "stay_id", sum: "gross_part", where: { column: "voided", eq: false } } }),
+      money("credits_gross", "Nights not stayed typed with VAT inside", { rollup: { from: "stay_credits", via: "stay_id", sum: "gross_part", where: { column: "voided", eq: false } } }),
+      // The room after its reductions, as the stay reads prices: with tax added on top, a rate typed with VAT inside has
+      // its VAT taken out first.
+      money("room_in_basis", "Room, as the stay reads prices", {
+        formula: { if: [VAT_INSIDE, ROOM_PART, { if: [{ eq: ["room_basis", 1] }, { round: { div: [{ mul: [ROOM_PART, 100] }, { add: [100, RATE] }] } }, ROOM_PART] }] },
+      }),
+      // The extras and charges typed with VAT inside, less the nights not stayed typed with it.
+      money("gross_lines", "Lines typed with VAT inside", {
+        formula: { add: [{ coalesce: ["extras_gross", 0] }, { coalesce: ["charges_gross", 0] }, { sub: [0, { coalesce: ["credits_gross", 0] }] }] },
+      }),
+      // With tax added on top: the VAT inside every price typed with it, taken out, so the tax is never added to it a
+      // second time. A stay whose prices include VAT takes every price as typed.
+      money("vat_fix", "VAT already in prices", {
+        personal: false,
         formula: {
-          sub: [
+          if: [VAT_INSIDE, 0, { add: [{ sub: [{ coalesce: ["room_in_basis", ROOM_PART] }, ROOM_PART] }, outOfVat({ coalesce: ["gross_lines", 0] })] }],
+        },
+      }),
+      // Reductions come off before the tax. A stay from before these columns has none, and keeps its cents.
+      money("subtotal", "Subtotal", {
+        formula: {
+          add: [
             {
               sub: [
-                { add: ["room_total", { coalesce: ["extras_total", 0] }, { coalesce: ["charges_total", 0] }] },
-                { coalesce: ["credits_total", 0] },
+                {
+                  sub: [
+                    { add: ["room_total", { coalesce: ["extras_total", 0] }, { coalesce: ["charges_total", 0] }] },
+                    { coalesce: ["credits_total", 0] },
+                  ],
+                },
+                { coalesce: ["discount", 0] },
               ],
             },
-            { coalesce: ["discount", 0] },
+            { coalesce: ["vat_fix", 0] },
           ],
         },
       }),
       // The rate and its name of the day the stay was made, kept with it.
       { ref: "tax_rate", type: "decimal", scale: 3, nullable: true, label: l("Tax rate (%)"), rules: { default: { from: setting("tax_rate") } } },
       text("tax_label", 60, "Tax name", { ...opt, rules: { default: { from: setting("tax_label") } } }),
-      money("tax", "Tax", { formula: { round: { div: [{ mul: ["subtotal", { coalesce: ["tax_rate", 0] }] }, 100] } } }),
-      money("total", "Total", { formula: { add: ["subtotal", { coalesce: ["tax", 0] }] } }),
+      // With VAT inside, the VAT the total holds (subtotal × rate ÷ (100 + rate)); otherwise the rate added on top, as
+      // every stay before 0.3.5.
+      money("tax", "Tax", {
+        formula: { round: { if: [VAT_INSIDE, { div: [{ mul: ["subtotal", RATE] }, { add: [100, RATE] }] }, { div: [{ mul: ["subtotal", RATE] }, 100] }] } },
+      }),
+      money("total", "Total", { formula: { if: [VAT_INSIDE, "subtotal", { add: ["subtotal", { coalesce: ["tax", 0] }] }] } }),
+      // What a folio prints above its tax: the amount before tax, whether the prices include VAT or not.
+      money("net_subtotal", "Before tax", { formula: { if: [VAT_INSIDE, { sub: ["subtotal", { coalesce: ["tax", 0] }] }, "subtotal"] } }),
+      // The e-mails' marks on how the money is shown, each empty unless it holds: tax on top, or VAT inside. Each reads
+      // `eq` only, so an empty mark reads as tax on top, as the tax does: one table always prints.
+      { ref: "money_net", type: "int", nullable: true, label: l("Shown with tax on top"), rules: { personal: false, formula: { if: [VAT_INSIDE, EMPTY, 1] } } },
+      { ref: "money_vat", type: "int", nullable: true, label: l("Shown with VAT inside"), rules: { personal: false, formula: { if: [VAT_INSIDE, 1, EMPTY] } } },
       money("paid", "Paid", {
         rollup: {
           from: "payments",
@@ -800,7 +905,8 @@ export const TABLES: Table[] = [
       bool("pay_now", "Paying when booking", false),
       // What the house asked for when the stay was made, kept with it: one night, or the whole stay.
       choice("pay_part", "Paid when booking", PAY_HOW_MUCH, { ...opt, rules: { default: { from: setting("pay_how_much") } } }),
-      // One night of the room at the stay's own rate, with its tax; or the whole stay. Never more than the stay costs.
+      // One night of the room at the stay's own rate, with its tax (inside it, or added); or the whole stay. Never more than
+      // the stay costs.
       money("deposit", "Asked when booking", {
         formula: {
           if: [
@@ -811,8 +917,8 @@ export const TABLES: Table[] = [
                 "total",
                 {
                   mul: [
-                    { div: [{ sub: ["room_total", { coalesce: ["room_discount", 0] }] }, "nights"] },
-                    { add: [1, { div: [{ coalesce: ["tax_rate", 0] }, 100] }] },
+                    { div: [{ coalesce: ["room_in_basis", ROOM_PART] }, "nights"] },
+                    { if: [VAT_INSIDE, 1, { add: [1, { div: [RATE, 100] }] }] },
                   ],
                 },
               ],
@@ -885,6 +991,9 @@ export const TABLES: Table[] = [
       at("added_at", "Added", { ...opt, rules: stamp("now", onCreate) }),
       // This extra's share of the stay's reductions, decided by Offers & gift cards.
       amount("discount", "Reduction"),
+      // Whether the extra's price was typed with VAT inside, as it was when it was put on the stay; and that amount.
+      { ref: "vat_in", type: "int", nullable: true, default: 0, label: l("Price includes VAT"), rules: { personal: false, copy: { via: "extra_id", from: "vat_in", mode: "always" } } },
+      money("gross_part", "With VAT inside", grossPart({ sub: ["amount", { coalesce: ["discount", 0] }] })),
     ],
   },
   {
@@ -924,6 +1033,16 @@ export const TABLES: Table[] = [
       text("void_reason", 240, "Why it was voided", opt),
       at("voided_at", "Voided on", { ...opt, rules: stamp("now", voidedNow) }),
       text("voided_by", 80, "Voided by", { ...opt, rules: stamp("user-name", voidedNow) }),
+      // Whether its price was typed with VAT inside: its item's, or for one typed at the desk, the house's way then.
+      {
+        ref: "vat_in",
+        type: "int",
+        nullable: true,
+        default: 0,
+        label: l("Price includes VAT"),
+        rules: { personal: false, copy: { via: "charge_item_id", from: "vat_in", mode: "always" }, default: { from: setting("vat_in_prices") } },
+      },
+      money("gross_part", "With VAT inside", grossPart("amount")),
     ],
   },
   {
@@ -970,6 +1089,9 @@ export const TABLES: Table[] = [
       text("void_reason", 240, "Why it was voided", opt),
       at("voided_at", "Voided on", { ...opt, rules: stamp("now", voidedNow) }),
       text("voided_by", 80, "Voided by", { ...opt, rules: stamp("user-name", voidedNow) }),
+      // Whether the room's rate was typed with VAT inside when the nights were priced; and the room's part, then.
+      { ref: "vat_in", type: "int", nullable: true, default: 0, label: l("Price includes VAT"), rules: { personal: false, copy: { via: "room_type_id", from: "vat_in", mode: "always" } } },
+      money("gross_part", "With VAT inside", grossPart("room_amount")),
     ],
   },
   {

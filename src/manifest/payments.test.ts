@@ -146,10 +146,15 @@ describe("the emails say online money only beside it", () => {
   it("says what a reservation costs the guest now: paid online, being paid, or settled at the desk as ever", () => {
     const blocks = template("stay-made").blocks;
     expect(blocks.filter((b) => b.showWhen !== undefined).map((b) => [b.id, b.showWhen!.var])).toEqual([
+      // The money as the stay reads its prices: tax on top, or VAT inside.
+      ["totals", "stay.money_net"],
+      ["totals-vat", "stay.money_vat"],
       ["paid-part", "stay.online_part"],
       ["paid-full", "stay.online_full"],
       ["paying", "stay.pay_pending"],
       ["settle", "stay.settle_desk"],
+      // The law's line, while the house's EU parts show.
+      ["no-withdrawal", "practice.eu_on"],
     ]);
   });
 

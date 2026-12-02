@@ -5,6 +5,12 @@
 // prettier-ignore
 export const MANIFEST_RULES = {
   "stamps": {
+    "settings": {
+      "set_up_at": {
+        "set": "now",
+        "on": "create"
+      }
+    },
     "room_closures": {
       "set_by": {
         "set": "user-name",
@@ -22,6 +28,18 @@ export const MANIFEST_RULES = {
       }
     },
     "stays": {
+      "room_basis": {
+        "set": {
+          "copy": "room_vat_in"
+        },
+        "on": {
+          "columns": [
+            "arrive",
+            "depart",
+            "room_type_id"
+          ]
+        }
+      },
       "cancel_by": {
         "set": {
           "moment": {
@@ -251,6 +269,10 @@ export const MANIFEST_RULES = {
       "pay_how_much": [
         "one_night",
         "whole_stay"
+      ],
+      "tax_mode": [
+        "included",
+        "added"
       ]
     },
     "house_notes": {},
@@ -911,6 +933,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -1006,6 +1030,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -1291,7 +1317,9 @@ export const MANIFEST_RULES = {
         "pay_at_booking",
         "pay_how_much",
         "pay_hold_minutes",
-        "auto_refund"
+        "auto_refund",
+        "eu_on",
+        "vat_in_prices"
       ]
     },
     {
@@ -1354,6 +1382,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -1573,6 +1603,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -1840,6 +1872,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -2058,6 +2092,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
@@ -2277,6 +2313,8 @@ export const MANIFEST_RULES = {
         "subtotal",
         "tax_rate",
         "tax_label",
+        "vat_in_prices",
+        "vat_fix",
         "tax",
         "total",
         "paid",
