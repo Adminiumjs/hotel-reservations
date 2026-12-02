@@ -60,6 +60,14 @@ Columns only; nothing is dropped, renamed or rewritten, and no figure moves:
   every row there) and the figures that take VAT out of a price typed with it on a reservation that adds tax on top
   (nothing, on every row there).
 
+### Known limits
+
+- A reservation made before you converted and moved to other dates afterwards: its printed folio (Invoices &
+  Receipts) lists the nights at the converted rates and the amount before tax under them; the line "Tax already in
+  later prices" shows at the desk and on the guest's reservation page, not on the printed folio.
+- On such a reservation, the extras' share of a credit for nights not stayed is taken at what the extras cost a
+  night, whatever way their prices were typed.
+
 ### Not in this release
 
 The legal notice, privacy and terms pages on the guest site, and owner-written terms in the e-mails, come with the
