@@ -106,6 +106,7 @@ import {
   Hourglass,
   RefreshCw,
   TimerOff,
+  Scale,
   type LucideIcon,
 } from "lucide-react";
 
@@ -117,6 +118,7 @@ export const ICONS: Record<string, LucideIcon> = {
   "hourglass": Hourglass,
   "refresh-cw": RefreshCw,
   "timer-off": TimerOff,
+  "scale": Scale,
   "app-window": AppWindow,
   "arrow-left": ArrowLeft,
   "arrow-left-right": ArrowLeftRight,

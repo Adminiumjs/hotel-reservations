@@ -18,7 +18,7 @@
  * by Adminium's own change quote, never here; a booking's save carries the
  * price the desk showed and a retry key, and a change the price it showed.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, StayWithLines } from "./ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, PriceTable, StayWithLines } from "./ports.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
@@ -788,6 +788,16 @@ export class AdminiumDesk implements DeskPort {
 
   setRoom(id: Id, values: { status?: "ready" | "cleaning" | "occupied"; note?: string | null }): Promise<Row> {
     return answer(() => this.change("rooms", id, values));
+  }
+
+  // ── the house's own settings and prices (a manager's) ──────────────────────
+
+  saveSettings(id: Id, values: Record<string, unknown>): Promise<Row> {
+    return answer(() => this.change("settings", id, values));
+  }
+
+  savePrice(table: PriceTable, id: Id, values: Record<string, unknown>): Promise<Row> {
+    return answer(() => this.change(table, id, values));
   }
 
   closeRoom(values: { room_id: Id; from_date: string; to_date: string | null; reason: string | null }): Promise<Row> {

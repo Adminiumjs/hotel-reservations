@@ -143,6 +143,9 @@ export interface GuestPort {
 }
 
 /** Who is signed in to the desk, and what they may do. */
+/** The house's lists of prices: a room type's rate, a rate rule, an extra, a charge item. */
+export type PriceTable = "room_types" | "rate_rules" | "extras" | "charge_items";
+
 export interface DeskPerson {
   name: string;
   roles: string[];
@@ -249,6 +252,12 @@ export interface DeskPort {
   quoteVoid(table: "charges" | "payments" | "stay_credits", id: Id): Promise<{ refused: boolean; paid: number; total: number }>;
 
   setRoom(id: Id, values: { status?: "ready" | "cleaning" | "occupied"; note?: string | null }): Promise<Row>;
+  /**
+   * The house's own settings and prices, as the manager's card on Today writes them: the country, the answer on
+   * VAT, a price converted to include it. Absent from a door that cannot (the website's demo): the card stays away.
+   */
+  saveSettings?(id: Id, values: Record<string, unknown>): Promise<Row>;
+  savePrice?(table: PriceTable, id: Id, values: Record<string, unknown>): Promise<Row>;
   closeRoom(values: { room_id: Id; from_date: string; to_date: string | null; reason: string | null }): Promise<Row>;
   endClosure(id: Id): Promise<Row>;
 

@@ -8,7 +8,7 @@
  * asks through the ports (`../data/ports.ts`) and shows the answer, or the
  * refusal's words.
  */
-import type { DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
+import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
 import { isApiError, yes, type CardCheck, type Id, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
 import { tr, setLocale } from "../i18n/tr.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
@@ -192,6 +192,11 @@ export function fresh(day: string) {
     gcAnswer: null as null | { kind: "card"; balance: string; expiresOn: string | null } | { kind: "none" } | { kind: "wait" } | { kind: "short" } | { kind: "down" },
     /** The sheet whose write is on its way: its button waits. */
     sheetBusy: null as string | null,
+    /** Today's card on the law: the country typed and its refusal; the price conversion's preview open; a write on its way. */
+    lawCountry: "",
+    lawCountryErr: "",
+    lawPreview: false,
+    lawBusy: false,
     /** The desk's live stream is down and being opened again. */
     reconnecting: false,
     /** Paying as the guest reserves (where the house lets them choose): now, or at the desk. */
@@ -376,6 +381,14 @@ export class HouseApp {
     this.bump();
   }
   private stale = new Map<string, unknown>();
+  /** The desk's house as Adminium answered it: every row of its lists, offered or not. */
+  deskHouse(): DeskHouse | undefined {
+    return this.persona === "desk" ? this.get("desk:house", () => this.ports.desk!.house()) : undefined;
+  }
+  /** After the house's own settings or prices were written: the house is read again (the screens keep the last until then). */
+  reloadHouse(): void {
+    this.refresh((key) => key === "desk:house");
+  }
   /** An answer, or the last one while the next is on its way. */
   get<T>(key: string, fn: () => Promise<T>): T | undefined {
     const a = this.ask(key, fn);

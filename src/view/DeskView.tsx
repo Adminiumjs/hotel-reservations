@@ -251,6 +251,116 @@ export function DeskView({ v }: { v: any }) {
                       ))}
                     </div>
                     {" "}
+                    {v.law.lawOn ? (
+                      <section data-legal="law-card" aria-labelledby="law-title" style={st("margin-block-start:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--warn);border-radius:12px;display:flex;flex-direction:column;gap:12px")}>
+                        <h2 id="law-title" style={st("margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800")}>
+                          <span data-icon="scale" style={st("display:inline-flex;inline-size:16px;block-size:16px;color:var(--warn)")}><Icon name={"scale"} /></span>
+                          {tr("Your guest site and the law")}
+                        </h2>
+                        {v.law.countryOn ? (
+                          <div style={st("display:flex;flex-direction:column;gap:8px")}>
+                            <p style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.countryText}</p>
+                            <div style={st("display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap")}>
+                              <label htmlFor="law-country" style={st("display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--fg-muted)")}>
+                                {tr("The house's country")}
+                                <input
+                                  id="law-country"
+                                  value={v.law.country}
+                                  onChange={v.law.onCountry}
+                                  maxLength={2}
+                                  autoComplete="country"
+                                  aria-invalid={v.law.countryErr ? "true" : "false"}
+                                  aria-describedby={v.law.countryErr ? "law-country-err" : "law-country-name"}
+                                  style={st("inline-size:72px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--fg);font-family:var(--mono);font-size:14px;text-transform:uppercase")}
+                                />
+                              </label>
+                              <button onClick={v.law.saveCountry} disabled={v.law.busy} style={st("padding:9px 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("Save the country")}
+                              </button>
+                              <span id="law-country-name" style={st("font-size:12.5px;color:var(--fg-muted)")}>{v.law.countryName}</span>
+                            </div>
+                            {v.law.countryErr ? (
+                              <p id="law-country-err" role="alert" style={st("margin:0;font-size:12.5px;font-weight:600;color:var(--danger)")}>{v.law.countryErr}</p>
+                            ) : null}
+                          </div>
+                        ) : null}
+                        {v.law.updatedOn ? (
+                          <div style={st("display:flex;flex-direction:column;gap:8px")}>
+                            <p style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.updatedText}</p>
+                            <div style={st("display:flex;gap:8px;flex-wrap:wrap")}>
+                              <button onClick={v.law.already} disabled={v.law.busy} style={st("padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("My prices already include VAT")}
+                              </button>
+                              <button onClick={v.law.openPreview} disabled={v.law.busy} aria-expanded={v.law.previewOn ? "true" : "false"} aria-controls="law-preview" style={st("padding:9px 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("Convert my prices")}
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                        {v.law.freshOn ? (
+                          <div style={st("display:flex;flex-direction:column;gap:8px")}>
+                            <p style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.freshText}</p>
+                            <div style={st("display:flex;gap:8px;flex-wrap:wrap")}>
+                              <button onClick={v.law.already} disabled={v.law.busy} style={st("padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("Yes, they include it")}
+                              </button>
+                              <button onClick={v.law.notIncluded} disabled={v.law.busy} style={st("padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("No, it is added on top")}
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                        {v.law.finishOn ? (
+                          <div style={st("display:flex;flex-direction:column;gap:8px")}>
+                            <p role="status" style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.finishText}</p>
+                            <div>
+                              <button onClick={v.law.finish} disabled={v.law.busy} aria-busy={v.law.busy ? "true" : "false"} style={st("padding:9px 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("Finish converting")}
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                        {v.law.previewOn && v.law.updatedOn ? (
+                          <div id="law-preview" style={st("display:flex;flex-direction:column;gap:10px;padding-block-start:10px;border-block-start:1px solid var(--border)")}>
+                            <h3 id="law-preview-title" tabIndex={-1} style={st("margin:0;font-size:13.5px;font-weight:800")}>{v.law.previewTitle}</h3>
+                            <p style={st("margin:0;font-size:12.5px;line-height:1.55;color:var(--fg-muted)")}>{v.law.previewText}</p>
+                            <div style={st("overflow-x:auto")}>
+                              <table style={st("inline-size:100%;border-collapse:collapse;font-size:12.5px")}>
+                                <thead>
+                                  <tr>
+                                    <th scope="col" style={st("text-align:start;padding:6px 8px;color:var(--fg-subtle);font-weight:700")}>{tr("Price")}</th>
+                                    <th scope="col" style={st("text-align:end;padding:6px 8px;color:var(--fg-subtle);font-weight:700")}>{tr("Now")}</th>
+                                    <th scope="col" style={st("text-align:end;padding:6px 8px;color:var(--fg-subtle);font-weight:700")}>{tr("Tax rate")}</th>
+                                    <th scope="col" style={st("text-align:end;padding:6px 8px;color:var(--fg-subtle);font-weight:700")}>{tr("With VAT inside")}</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {(v.law.rows ?? []).map((r: any) => (
+                                    <tr key={r.key} style={st("border-block-start:1px solid var(--border)")}>
+                                      <th scope="row" style={st("text-align:start;padding:6px 8px;font-weight:600")}>
+                                        {r.name}
+                                        <span style={st("display:block;font-size:11px;font-weight:600;color:var(--fg-subtle)")}>{r.kind}</span>
+                                      </th>
+                                      <td style={st("text-align:end;padding:6px 8px;font-family:var(--mono)")}>{r.from}</td>
+                                      <td style={st("text-align:end;padding:6px 8px;font-family:var(--mono)")}>{r.rate}</td>
+                                      <td style={st("text-align:end;padding:6px 8px;font-family:var(--mono);font-weight:700")}>{r.to}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                            <div style={st("display:flex;gap:8px;flex-wrap:wrap")}>
+                              <button onClick={v.law.confirm} disabled={v.law.busy || v.law.count === 0} aria-busy={v.law.busy ? "true" : "false"} style={st("padding:9px 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {v.law.convertLabel}
+                              </button>
+                              <button onClick={v.law.closePreview} disabled={v.law.busy} style={st("padding:9px 14px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--fg);font-size:12.5px;font-weight:700;cursor:pointer")}>
+                                {tr("Not now")}
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                      </section>
+                    ) : null}
                     {v.linenOn ? (
                       <div data-linen-strip style={st("display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-block-start:10px;padding:11px 15px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px")}>
                         <span data-icon="bath" style={st("display:inline-flex;inline-size:15px;block-size:15px;color:var(--fg-subtle)")}><Icon name={"bath"} /></span>

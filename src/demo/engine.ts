@@ -428,6 +428,8 @@ export class Engine {
       offers_ok: false,
       tax_rate: this.setting("tax_rate"),
       tax_label: this.setting("tax_label"),
+      // How its prices are read, as the house's settings say when it is made: VAT inside, or tax added on top.
+      vat_in_prices: this.setting("vat_in_prices") ?? 0,
       // What the house asks a guest to pay as they reserve, kept with the stay as it was made.
       pay_part: this.setting("pay_how_much") ?? "one_night",
       ...values,

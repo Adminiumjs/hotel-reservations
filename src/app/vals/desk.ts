@@ -12,6 +12,8 @@ import { dow, fD, fDW, fLong, fT, fWd, guestsW, fsi, iso, money, nights, nightsO
 import { codeVals } from "../codes.ts";
 import { okEmail, type HouseApp, type View } from "../house.ts";
 import { textBoxVals } from "../textBox.ts";
+import { inclWords, vatInside } from "../vat.ts";
+import { lawCard } from "../law.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { creditLabel, extraDetail, pillOf, timeOptions } from "./guest.ts";
 import { backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
@@ -227,6 +229,8 @@ export function deskVals(app: HouseApp, w: WorldV): V {
   const me = app.me();
 
   const v: V = {
+    // The manager's card on the law: the house's country, and whether its prices include VAT.
+    law: view === "today" ? lawCard(app, w) : { lawOn: false },
     showToday: view === "today",
     showRack: view === "rack",
     showCal: view === "calendar",
@@ -913,7 +917,8 @@ function nbVals(app: HouseApp, w: WorldV): V {
     linkNoFg: nb.link === "no" ? "var(--accent-fg)" : "var(--fg)",
     stopOn: !!nbStop,
     stop: nbStop,
-    taxLabel: taxWords(w.H.taxLabel, w.H.taxRate),
+    // Prices with VAT inside: the VAT the total holds ("incl. …"), never added to it.
+    taxLabel: vatInside(draft?.data) ? inclWords(w.H.taxLabel, w.H.taxRate) : taxWords(w.H.taxLabel, w.H.taxRate),
     tax: draft === undefined ? "" : money(draft.data["tax"]),
     total: draft === undefined ? "" : money(draft.data["total"]),
     oldTotal: ed === null ? "" : money(ed.m.total),
@@ -1036,8 +1041,22 @@ export function folioVals(app: HouseApp, w: WorldV, fst: StV): V {
     run = r2(run - fst.m.discount);
     row({ id: "d0", label: tr("Reductions"), detail: "", amount: iso(`− ${strip(money(fst.m.discount))}`), balance: runMoney(run), amountFg: "var(--pos)" });
   }
-  run = r2(run + fst.m.tax);
-  row({ id: "tx", label: taxWords(fst.m.taxLabel || w.H.taxLabel, fst.m.taxRate || w.H.taxRate), detail: "", amount: money(fst.m.tax), balance: money(run), labelFg: "var(--fg-muted)", amountFg: "var(--fg-muted)" });
+  // A stay that adds tax on top, given prices typed with VAT inside since it was made: their VAT comes out first.
+  if (Math.abs(fst.m.vatFix) > 0.004) {
+    run = r2(run + fst.m.vatFix);
+    row({ id: "vf", label: tr("Tax already in later prices"), detail: "", amount: money(fst.m.vatFix), balance: money(run), labelFg: "var(--fg-muted)", amountFg: "var(--fg-muted)" });
+  }
+  // Prices with VAT inside: the VAT the total holds, said, never added. Otherwise the tax, added on top, as ever.
+  if (!fst.m.vatIn) run = r2(run + fst.m.tax);
+  row({
+    id: "tx",
+    label: fst.m.vatIn ? inclWords(fst.m.taxLabel || w.H.taxLabel, fst.m.taxRate || w.H.taxRate) : taxWords(fst.m.taxLabel || w.H.taxLabel, fst.m.taxRate || w.H.taxRate),
+    detail: "",
+    amount: money(fst.m.tax),
+    balance: money(run),
+    labelFg: "var(--fg-muted)",
+    amountFg: "var(--fg-muted)",
+  });
   const dead = fst.state === "cancelled" || fst.state === "noshow";
   const paid = fst.m.paid;
   if (dead) {

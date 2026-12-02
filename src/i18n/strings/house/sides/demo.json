@@ -7,7 +7,7 @@
   "The clock is at {time}. Departures are due.": "Die Uhr steht auf {time}. Abreisen sind fällig.",
   "The code is typed — pick a room type, then press Apply.": "Der Code ist eingegeben — wählen Sie einen Zimmertyp und drücken Sie Anwenden.",
   "The code is typed — press Apply.": "Der Code ist eingegeben — drücken Sie Anwenden.",
-  "The house is not answering — try Reserve the room.": "Das Haus antwortet nicht — versuchen Sie „Zimmer reservieren“."
+  "The house is not answering — try booking again.": "Das Haus antwortet nicht — versuchen Sie die Buchung noch einmal."
  },
  "fr-FR": {
   "Good morning — the clock is at {time}.": "Bonjour — il est {time}.",
@@ -17,7 +17,7 @@
   "The clock is at {time}. Departures are due.": "Il est {time}. Des départs sont attendus.",
   "The code is typed — pick a room type, then press Apply.": "Le code est saisi — choisissez un type de chambre, puis appuyez sur Appliquer.",
   "The code is typed — press Apply.": "Le code est saisi — appuyez sur Appliquer.",
-  "The house is not answering — try Reserve the room.": "La maison ne répond pas — essayez Réserver la chambre."
+  "The house is not answering — try booking again.": "La maison ne répond pas — réessayez de réserver."
  },
  "cs-CZ": {
   "Good morning — the clock is at {time}.": "Dobré ráno — je {time}.",
@@ -27,7 +27,7 @@
   "The clock is at {time}. Departures are due.": "Je {time}. Čekají odjezdy.",
   "The code is typed — pick a room type, then press Apply.": "Kód je zadán — vyberte typ pokoje a stiskněte Použít.",
   "The code is typed — press Apply.": "Kód je zadán — stiskněte Použít.",
-  "The house is not answering — try Reserve the room.": "Hotel neodpovídá — zkuste Rezervovat pokoj."
+  "The house is not answering — try booking again.": "Ubytování neodpovídá — zkuste rezervaci znovu."
  },
  "da-DK": {
   "Good morning — the clock is at {time}.": "Godmorgen — klokken er {time}.",
@@ -37,7 +37,7 @@
   "The clock is at {time}. Departures are due.": "Klokken er {time}. Afrejser venter.",
   "The code is typed — pick a room type, then press Apply.": "Koden er skrevet — vælg en værelsestype, og tryk på Anvend.",
   "The code is typed — press Apply.": "Koden er skrevet — tryk på Anvend.",
-  "The house is not answering — try Reserve the room.": "Hotellet svarer ikke — prøv Reservér værelset."
+  "The house is not answering — try booking again.": "Huset svarer ikke — prøv at booke igen."
  },
  "zh-CN": {
   "Good morning — the clock is at {time}.": "早上好 — 现在是 {time}。",
@@ -47,7 +47,7 @@
   "The clock is at {time}. Departures are due.": "现在是 {time}。有客人该退房了。",
   "The code is typed — pick a room type, then press Apply.": "代码已输入——选择房型后按“使用”。",
   "The code is typed — press Apply.": "代码已输入——请按“使用”。",
-  "The house is not answering — try Reserve the room.": "酒店系统暂未响应 — 请再点一次“预订房间”。"
+  "The house is not answering — try booking again.": "酒店没有响应 — 请再试一次预订。"
  },
  "zh-TW": {
   "Good morning — the clock is at {time}.": "早安 — 現在時間 {time}。",
@@ -57,7 +57,7 @@
   "The clock is at {time}. Departures are due.": "現在時間 {time}。有客人該退房了。",
   "The code is typed — pick a room type, then press Apply.": "代碼已輸入——選擇房型後按「使用」。",
   "The code is typed — press Apply.": "代碼已輸入——請按「使用」。",
-  "The house is not answering — try Reserve the room.": "飯店沒有回應 — 請試試「預訂此房」。"
+  "The house is not answering — try booking again.": "飯店沒有回應 — 請再試一次預訂。"
  },
  "ar-EG": {
   "Good morning — the clock is at {time}.": "صباح الخير — الساعة الآن {time}.",
@@ -67,6 +67,6 @@
   "The clock is at {time}. Departures are due.": "الساعة الآن {time}. حان موعد المغادرات.",
   "The code is typed — pick a room type, then press Apply.": "كُتب الرمز — اختر نوع الغرفة ثم اضغط تطبيق.",
   "The code is typed — press Apply.": "كُتب الرمز — اضغط تطبيق.",
-  "The house is not answering — try Reserve the room.": "الفندق لا يستجيب — جرّب «احجز الغرفة»."
+  "The house is not answering — try booking again.": "الفندق لا يرد — حاول الحجز مجددًا."
  }
 }

@@ -293,6 +293,7 @@ export function OverlaysView({ v }: { v: any }) {
                         </Fragment>
                       ))}
                       {" "}
+                      {!v.cd.vatIn ? (
                       <div style={st("display:flex;align-items:center;gap:8px;padding:8px 0;border-block-end:1px solid var(--border)")}>
                         <span style={st("font-size:12.5px;color:var(--fg-muted)")}>
                           {v.taxLabel}
@@ -302,6 +303,7 @@ export function OverlaysView({ v }: { v: any }) {
                           {v.cd.tax}
                         </span>
                       </div>
+                      ) : null}
                       {" "}
                       <div style={st("display:flex;align-items:baseline;gap:10px;padding:12px 0 14px")}>
                         <span style={st("font-size:14px;font-weight:800")}>
@@ -316,6 +318,12 @@ export function OverlaysView({ v }: { v: any }) {
                           {v.cd.total}
                         </span>
                       </div>
+                      {v.cd.vatIn ? (
+                        <div data-legal="vat-inside" style={st("display:flex;align-items:center;gap:8px;padding:0 0 10px")}>
+                          <span style={st("font-size:12px;color:var(--fg-subtle)")}>{v.cd.inclLabel}</span>
+                          <span style={st("margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--fg-subtle)")}>{v.cd.tax}</span>
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                   {" "}
