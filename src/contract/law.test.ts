@@ -107,6 +107,11 @@ function house(engine: Engine, port: number, database: string) {
     const sinkBefore = ((await (await fetch(`${h.server.sink}/messages`)).json()) as unknown[]).length;
     const made = await page.reserve({ ...body, expect: { total: Number(quote.data["total"]).toFixed(2) } }, key.padEnd(43, "k"));
     const stay = await one("stays", Number(made.data.id));
+    if (mail) {
+      // The confirmation as the outbox left it: a failure says why no e-mail came.
+      const message = await until(async () => (await rows("messages")).find((m) => Number(m["stay_id"]) === Number(made.data.id) && String(m["kind"]).startsWith("stay-made") && m["status"] !== "queued"), `the confirmation's message for ${String(values["email"])}`, 150_000);
+      expect([message["status"], message["skip_reason"] ?? null, message["error"] ?? null]).toEqual(["sent", null, null]);
+    }
     const text = mail
       ? (
           await until(async () => {
@@ -143,7 +148,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
       });
 
       it("works out from its settings that the EU parts show and its prices include VAT, and marks a price typed then", async () => {
-        const settings = await H.create("settings", { name: "Haus am See", address: "Seestraße 4, Plau", phone: "+49 38735 5550", email: "haus@see.test", tax_rate: 7, tax_label: "MwSt.", home_country: "de" });
+        const settings = await H.create("settings", { name: "Haus am See", address: "Seestraße 4, Plau", phone: "+49 38735 5550", email: "haus@seehotel.dev", tax_rate: 7, tax_label: "MwSt.", home_country: "de" });
         made.settings = settings.id;
         const read = await H.one("settings", settings.id);
         expect([read["home_country"], Number(read["eu_on"]), Number(read["vat_in_prices"]), read["tax_mode"] ?? null, read["set_up_at"] === null]).toEqual(["DE", 1, 1, null, false]);
@@ -157,13 +162,13 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
       }, 60_000);
 
       it("charges a guest the prices typed, the VAT inside the total, and says so — and no right of withdrawal — in the confirmation", async () => {
-        const en = await H.reserve({ room_type_id: made.type, arrive: "2026-08-03", depart: "2026-08-05", guests: 2, first_name: "Elin", last_name: "Marsh", email: `elin.${engine}@law.test`, language: "en-US" }, `en${engine}`);
+        const en = await H.reserve({ room_type_id: made.type, arrive: "2026-08-03", depart: "2026-08-05", guests: 2, first_name: "Elin", last_name: "Marsh", email: `elin.${engine}@lawhotel.dev`, language: "en-US" }, `en${engine}`);
         expect([money(en.quote["total"]), money(en.stay["subtotal"]), money(en.stay["tax"]), money(en.stay["total"]), String(en.stay["vat_in_prices"]), cents(en.stay["vat_fix"])]).toEqual(["214.00", "214.00", "14.00", "214.00", "1", 0]);
         // What an invoice prints above its tax: before tax, so the two add up to the total.
         expect(cents(en.stay["net_subtotal"]) + cents(en.stay["tax"])).toBe(cents(en.stay["total"]));
         expect(en.text).toContain(NO_WITHDRAWAL["en-US"]);
         expect(en.text).toContain("incl. MwSt.");
-        const de = await H.reserve({ room_type_id: made.type, arrive: "2026-08-10", depart: "2026-08-11", guests: 1, first_name: "Jonas", last_name: "Weber", email: `jonas.${engine}@law.test`, language: "de-DE" }, `de${engine}`);
+        const de = await H.reserve({ room_type_id: made.type, arrive: "2026-08-10", depart: "2026-08-11", guests: 1, first_name: "Jonas", last_name: "Weber", email: `jonas.${engine}@lawhotel.dev`, language: "de-DE" }, `de${engine}`);
         expect(money(de.stay["total"])).toBe("107.00");
         expect(de.text).toContain(NO_WITHDRAWAL["de-DE"]);
         expect(de.text).toContain("inkl. MwSt.");
@@ -175,7 +180,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         await H.change("room_types", made.type, { vat_in: 0 });
         await H.change("charge_items", made.item, { vat_in: 0 });
         expect(Number((await H.one("settings", made.settings))["vat_in_prices"])).toBe(0);
-        const net = await H.reserve({ room_type_id: made.type, arrive: "2026-09-01", depart: "2026-09-03", guests: 2, first_name: "Vera", last_name: "Lind", email: `vera.${engine}@law.test`, language: "en-US" }, `net${engine}`);
+        const net = await H.reserve({ room_type_id: made.type, arrive: "2026-09-01", depart: "2026-09-03", guests: 2, first_name: "Vera", last_name: "Lind", email: `vera.${engine}@lawhotel.dev`, language: "en-US" }, `net${engine}`);
         expect([money(net.stay["subtotal"]), money(net.stay["tax"]), money(net.stay["total"]), String(net.stay["vat_in_prices"])]).toEqual(["214.00", "14.98", "228.98", "0"]);
         expect(net.text).toContain("MwSt. (");
         expect(net.text).not.toContain("incl. MwSt.");
@@ -206,14 +211,14 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         const charged = await H.one("stays", made.before);
         expect(money(charged["total"])).toBe("234.70");
         // A stay made now: the prices as typed.
-        const now = await H.reserve({ room_type_id: made.type, arrive: "2026-09-10", depart: "2026-09-12", guests: 2, first_name: "Ida", last_name: "Berg", email: `ida.${engine}@law.test`, language: "en-US" }, `now${engine}`, false);
+        const now = await H.reserve({ room_type_id: made.type, arrive: "2026-09-10", depart: "2026-09-12", guests: 2, first_name: "Ida", last_name: "Berg", email: `ida.${engine}@lawhotel.dev`, language: "en-US" }, `now${engine}`, false);
         expect([money(now.stay["total"]), money(now.stay["tax"]), String(now.stay["vat_in_prices"])]).toEqual(["228.98", "14.98", "1"]);
       }, 300_000);
 
       it("carries no withdrawal line outside the EU", async () => {
         await H.change("settings", made.settings, { home_country: "US" });
         expect((await H.one("settings", made.settings))["eu_on"] ?? null).toBeNull();
-        const us = await H.reserve({ room_type_id: made.type, arrive: "2026-10-05", depart: "2026-10-06", guests: 1, first_name: "Mae", last_name: "Hart", email: `mae.${engine}@law.test`, language: "en-US" }, `us${engine}`);
+        const us = await H.reserve({ room_type_id: made.type, arrive: "2026-10-05", depart: "2026-10-06", guests: 1, first_name: "Mae", last_name: "Hart", email: `mae.${engine}@lawhotel.dev`, language: "en-US" }, `us${engine}`);
         expect(us.text).not.toContain("No right of withdrawal");
         // The owner's answer holds: the prices still include VAT.
         expect(money(us.stay["total"])).toBe("114.49");
@@ -249,7 +254,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         // What the page reads of the house: no EU parts, no VAT, figures told as before.
         const settings = (await page.house()).settings;
         expect(["eu_on" in settings, "vat_in_prices" in settings]).toEqual([false, false]);
-        const made = await H.reserve({ room_type_id: garden.id, ...body(`old.${engine}@law.test`) }, `old${engine}`, false);
+        const made = await H.reserve({ room_type_id: garden.id, ...body(`old.${engine}@lawhotel.dev`) }, `old${engine}`, false);
         quoted = money(made.quote["total"]);
         expect(cents(made.stay["total"])).toBe(cents(made.stay["subtotal"]) + cents(made.stay["tax"]));
         before = await H.rows("stays");
@@ -281,7 +286,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
 
       it("prices the same stay again as it did before: tax added on top, as the house set up before 0.3.5 has not said otherwise", async () => {
         const garden = (await H.rows("room_types")).find((t) => t["name"] === "Garden double")!;
-        const again = await H.reserve({ room_type_id: garden.id, ...body(`again.${engine}@law.test`) }, `again${engine}`, false);
+        const again = await H.reserve({ room_type_id: garden.id, ...body(`again.${engine}@lawhotel.dev`) }, `again${engine}`, false);
         expect(money(again.quote["total"])).toBe(quoted);
         expect([String(again.stay["vat_in_prices"]), cents(again.stay["total"])]).toEqual(["0", cents(again.stay["subtotal"]) + cents(again.stay["tax"])]);
         // The house with no country: the EU parts show, and Today asks for the country and the answer on VAT.
