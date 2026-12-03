@@ -20,9 +20,10 @@
  *     reserving, the confirmation, signing in, the guest's reservations, one
  *     reservation, the gift card): only the header and the footer draw there.
  *
- * Not yet a slot: the announcement (the house has none to show today; it comes
- * with the owner's setting for it) and a text page (the house has no legal or
- * text pages yet; they come with the legal wiring).
+ * The announcement (contract 1.2): one line of the owner's words and a link,
+ * above the header on every screen; on a rules screen it is always the
+ * house's own drawing (it is not a rules slot, so a package never draws it
+ * there). Not a slot: a text page (the legal pages are the house's own).
  *
  * Prop kinds, as the kit names them (`@adminiumjs/skin-kit`'s `Picture`,
  * `Figure`, `Link`), and as the contract writes them
@@ -98,7 +99,12 @@ export type RoomItem = {
   openNote: string | null;
 };
 
+/** A link the owner typed (the announcement, the footer's links elsewhere): one of the house's pages, or a checked address. */
+export type Target = { label: string; to: string };
+
 export type SlotProps = {
+  /** The owner's one line (contract 1.2): its words, and a link to one of the house's pages or a checked address. */
+  announcement: { text: string; link: Target | null; t: Words<"label"> };
   header: { brand: Brand; t: NoWords };
   footer: {
     brand: { name: string; tagline: string | null };
@@ -106,8 +112,12 @@ export type SlotProps = {
     line: string;
     /** The footer's links (the gift card's balance, while the house sells gift cards). */
     links: Link[];
-    /** The legal pages' links, read-only: a skin may repeat them, never replace them (none until the legal wiring). */
+    /** The legal pages' links, read-only: a skin may repeat them, never replace them. */
     legal: Link[];
+    /** The owner's own contact lines (contract 1.2), drawn in place of the house's line where set; empty while none. */
+    lines: string[];
+    /** The owner's pages elsewhere (contract 1.2): a network's name and its `https:` address. */
+    social: Target[];
     t: NoWords;
   };
   "home.hero": {
@@ -157,8 +167,9 @@ type PropName<K extends SlotId> = Exclude<keyof SlotProps[K], "t">;
 
 /** Each slot's props by name, as the contract lists them (`contract.test.ts` holds the two together). */
 export const SLOT_PROPS = {
+  announcement: ["text", "link"],
   header: ["brand"],
-  footer: ["brand", "line", "links", "legal"],
+  footer: ["brand", "line", "links", "legal", "lines", "social"],
   "home.hero": ["title", "sub", "mark", "since"],
   "home.story": ["text", "kinds"],
   "home.morning": ["text", "fromPrice"],
@@ -177,6 +188,7 @@ export type HostId = (typeof HOSTS)[number];
 
 /** Where each slot may place a host, and which the house's own drawing places. */
 export const SLOT_HOSTS: { readonly [K in SlotId]: readonly HostId[] } = {
+  announcement: [],
   header: ["nav", "theme", "account", "check"],
   footer: ["language", "theme"],
   "home.hero": ["check"],

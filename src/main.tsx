@@ -97,6 +97,22 @@ async function bootDemo(mount: HTMLElement): Promise<void> {
   // no-withdrawal line above the button that books, and on the price that moved). The house is in the US, so
   // the demo as the website opens it shows none of them; the visual run (`e2e/visual/`) opens them this way.
   if (params.get("eu") === "on") demo.engine.write(() => demo.world.update("settings", demo.world.settings().id, { sells_eu: true }));
+  // `?owner=on`: Wren House's owner has set a theme over its skin (Hotel Reservations › Skin): an accent, the home
+  // page's sections in their own order, a one-line announcement with a link, the footer's own lines and a page
+  // elsewhere. Demo only: the visual run (`e2e/visual/`) shows the theme layer this way.
+  if (params.get("owner") === "on") {
+    demo.engine.write(() =>
+      demo.world.update("settings", demo.world.settings().id, {
+        accent: "#7a2e1f",
+        home_sections: "hero,rooms,story,visit,-morning",
+        announcement_text: "The garden rooms open again on 1 August.",
+        announcement_link: "rooms",
+        announcement_link_label: "See the rooms",
+        footer_contact: "Four Quay Steps, Bellhaven\n+1 555 0142",
+        footer_links: "Instagram https://instagram.com/wrenhouse",
+      }),
+    );
+  }
   const side = params.get("side") === "desk" ? "desk" : "guest";
   const dark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   const app = new HouseApp({ guest: demo.guest, desk: demo.desk }, side, { lang: params.get("lang") ?? "en-US", theme: params.get("theme") === "dark" || (params.get("theme") === null && dark) ? "dark" : "light" });

@@ -19,54 +19,9 @@ import "./guest.css";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function GuestView({ v }: { v: any }) {
-  return (
-    <ValuesContext.Provider value={v}>
-    {v.isGuest ? (
-      <HouseSkin view={v.view} language={v.langCode}>
-        <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
-        {" "}
-        <main id="wh-main" {...(isRulesScreen(v.view) ? { "data-kit-rules-main": "" } : {})} style={st("flex:1")}>
-          <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
-            {v.loading ? (
-              <>
-                <div style={st("display:flex;flex-direction:column;gap:16px")}>
-                  <div style={st("block-size:30px;inline-size:min(280px,60%);border-radius:calc(var(--radius-control) - 1px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
-                  {" "}
-                  <div style={st("block-size:190px;border-radius:var(--radius-card);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
-                  {" "}
-                  <div style={st("display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px")}>
-                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
-                    {" "}
-                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
-                    {" "}
-                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
-                  </div>
-                </div>
-              </>
-            ) : null}
-            {" "}
-            {v.loadError ? (
-              <>
-                <div role="alert" style={st("display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:calc(var(--radius-control) + 2px);background:var(--warn-soft);color:var(--warn);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);line-height:1.5")}>
-                  <span data-icon="wifi-off" style={st("display:inline-flex;inline-size:17px;block-size:17px;flex:0 0 auto")}><Icon name={"wifi-off"} /></span>
-                  {" "}
-                  <span style={st("flex:1;min-inline-size:200px")}>
-                    {tr("We could not reach the house just now.")}
-                  </span>
-                  {" "}
-                  <button onClick={v.retryLoad} style={st("padding:8px 14px;border:1px solid var(--warn);border-radius:calc(var(--radius-control) - 1px);background:transparent;color:var(--warn);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("background:var(--surface)", null)}>
-                    {tr("Try again")}
-                  </button>
-                </div>
-              </>
-            ) : null}
-            {" "}
-            {v.showHome ? (
-              <>
-                <section style={st("animation:wh-fade .22s ease-out")}>
-                  <Slot id="home.hero" props={{ title: v.houseName, sub: v.heroLine, mark: v.heroMark, since: v.heroSince }} />
-                  {" "}
-                  <div style={st("margin-block-start:-38px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow-lift);padding:18px")}>
+  // The house's own search, right under the hero (or first when the owner hides the hero): never a slot.
+  const search = v.showHome ? (
+                  <div style={st(`margin-block-start:${v.searchTop};position:relative;z-index:2;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow-lift);padding:18px`)}>
                     <div style={st("display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:14px")}>
                       <h2 style={st("margin:0;font-size:var(--text-lg);font-weight:var(--weight-heavy);letter-spacing:-.01em")}>
                         {tr("When would you like to come?")}
@@ -150,15 +105,76 @@ export function GuestView({ v }: { v: any }) {
                       </>
                     ) : null}
                   </div>
+  ) : null;
+  return (
+    <ValuesContext.Provider value={v}>
+    {v.isGuest ? (
+      <HouseSkin view={v.view} language={v.langCode}>
+        {v.announcement == null ? null : <Slot id="announcement" props={{ text: v.announcement.text, link: v.announcement.link }} />}
+        <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
+        {" "}
+        <main id="wh-main" {...(isRulesScreen(v.view) ? { "data-kit-rules-main": "" } : {})} style={st("flex:1")}>
+          <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
+            {v.loading ? (
+              <>
+                <div style={st("display:flex;flex-direction:column;gap:16px")}>
+                  <div style={st("block-size:30px;inline-size:min(280px,60%);border-radius:calc(var(--radius-control) - 1px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
                   {" "}
-                  <div style={st(`display:grid;grid-template-columns:${v.triCols};gap:14px;margin-block-start:26px`)}>
-                    <Slot id="home.story" props={{ text: v.houseLine, kinds: v.typeChips ?? [] }} />
+                  <div style={st("block-size:190px;border-radius:var(--radius-card);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
+                  {" "}
+                  <div style={st("display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px")}>
+                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
                     {" "}
-                    <Slot id="home.morning" props={{ text: v.morningLine, fromPrice: v.breakfastPrice }} />
+                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
                     {" "}
-                    <Slot id="home.visit" props={{ text: v.findingLine, more: { label: tr("Find us"), to: "find" } }} />
+                    <div style={st("block-size:120px;border-radius:calc(var(--radius-card) - 2px);background:linear-gradient(90deg,var(--surface-3),var(--surface-2),var(--surface-3));background-size:200% 100%;animation:wh-shimmer 1.15s linear infinite")}></div>
                   </div>
-                  <Slot id="home.rooms" props={{ items: v.roomItems ?? [], all: { label: tr("See the rooms"), to: "rooms" } }} />
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {v.loadError ? (
+              <>
+                <div role="alert" style={st("display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:calc(var(--radius-control) + 2px);background:var(--warn-soft);color:var(--warn);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);line-height:1.5")}>
+                  <span data-icon="wifi-off" style={st("display:inline-flex;inline-size:17px;block-size:17px;flex:0 0 auto")}><Icon name={"wifi-off"} /></span>
+                  {" "}
+                  <span style={st("flex:1;min-inline-size:200px")}>
+                    {tr("We could not reach the house just now.")}
+                  </span>
+                  {" "}
+                  <button onClick={v.retryLoad} style={st("padding:8px 14px;border:1px solid var(--warn);border-radius:calc(var(--radius-control) - 1px);background:transparent;color:var(--warn);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("background:var(--surface)", null)}>
+                    {tr("Try again")}
+                  </button>
+                </div>
+              </>
+            ) : null}
+            {" "}
+            {v.showHome ? (
+              <>
+                <section style={st("animation:wh-fade .22s ease-out")}>
+                  {/* The hero hidden by the owner: the page still says whose it is, first. */}
+                  {v.homeSections.includes("hero") ? null : <h1 className="wh-sr">{v.houseName}</h1>}
+                  {v.homeSections.includes("hero") ? null : search}
+                  {homeBlocks(v.homeSections).map((block) =>
+                    block.kind === "hero" ? (
+                      <Fragment key="hero">
+                        <Slot id="home.hero" props={{ title: v.houseName, sub: v.heroLine, mark: v.heroMark, since: v.heroSince }} />
+                        {" "}
+                        {search}
+                      </Fragment>
+                    ) : block.kind === "rooms" ? (
+                      <Slot key="rooms" id="home.rooms" props={{ items: v.roomItems ?? [], all: { label: tr("See the rooms"), to: "rooms" } }} />
+                    ) : (
+                      <div key={block.cards.join()} style={st(`display:grid;grid-template-columns:${v.cardCols(block.cards.length)};gap:14px;margin-block-start:26px`)}>
+                        {block.cards.map((card, i) => (
+                          <Fragment key={card}>
+                            {i === 0 ? null : " "}
+                            {card === "story" ? <Slot id="home.story" props={{ text: v.houseLine, kinds: v.typeChips ?? [] }} /> : card === "morning" ? <Slot id="home.morning" props={{ text: v.morningLine, fromPrice: v.breakfastPrice }} /> : <Slot id="home.visit" props={{ text: v.findingLine, more: { label: tr("Find us"), to: "find" } }} />}
+                          </Fragment>
+                        ))}
+                      </div>
+                    ),
+                  )}
                 </section>
               </>
             ) : null}
@@ -2339,7 +2355,7 @@ export function GuestView({ v }: { v: any }) {
           </div>
         </main>
         {" "}
-        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: v.footLegal }} />
+        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: v.footLegal, lines: v.footLines ?? [], social: v.footSocial ?? [] }} />
         {/* The house's legal pages, after the footer and outside every slot: only the pages it has written. */}
         {v.bandOn ? <LegalBand links={v.band} /> : null}
       </HouseSkin>
@@ -2369,4 +2385,18 @@ function PayAgain({ v }: { v: any }) {
       {v.retryLabel}
     </button>
   );
+}
+
+type HomeBlock = { kind: "hero" } | { kind: "rooms" } | { kind: "cards"; cards: string[] };
+
+/** The home page's sections as blocks: the hero, the rooms, and each run of the three cards side by side in one row. */
+function homeBlocks(sections: readonly string[]): HomeBlock[] {
+  const out: HomeBlock[] = [];
+  for (const section of sections) {
+    const last = out.at(-1);
+    if (section === "hero" || section === "rooms") out.push({ kind: section });
+    else if (last !== undefined && last.kind === "cards") last.cards.push(section);
+    else out.push({ kind: "cards", cards: [section] });
+  }
+  return out;
 }

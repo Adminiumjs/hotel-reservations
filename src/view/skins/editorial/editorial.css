@@ -503,3 +503,52 @@
 :root[data-skin="editorial"] .ed-footer .wh-lang-select {
   background: transparent;
 }
+
+/* ── the owner's one line (contract 1.2): on the page's own ground under a rule, its link in the accent ── */
+
+:root[data-skin="editorial"] .ed-ann {
+  background: var(--bg);
+  color: var(--fg);
+  border-block-end: 1px solid var(--border-strong);
+}
+:root[data-skin="editorial"] .ed-ann-in {
+  max-inline-size: 1120px;
+  margin: 0 auto;
+  padding: 8px 22px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-align: center;
+}
+:root[data-skin="editorial"] .ed-ann-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+:root[data-skin="editorial"] .ed-own-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--app-font-mono);
+  font-size: calc(var(--text-xs) + 0.5px);
+  font-weight: var(--weight-medium);
+  line-height: 1.7;
+  color: var(--fg-muted);
+}
+:root[data-skin="editorial"] .ed-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+:root[data-skin="editorial"] .ed-social-link {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--fg);
+}

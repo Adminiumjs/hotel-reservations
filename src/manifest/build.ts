@@ -63,7 +63,7 @@ export const MIN_ADMINIUM = "0.3.88";
  * adds the house's legal pages as routes and guards its legal band; a skin
  * written for 1.0 fits it as it is.
  */
-export const SKIN_CONTRACT = "1.1";
+export const SKIN_CONTRACT = "1.2";
 
 /**
  * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed

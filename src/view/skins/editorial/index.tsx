@@ -26,9 +26,13 @@ import { trx } from "../../dom.tsx";
 import { useFollow, useValues } from "../../skin/context.ts";
 import { Host } from "../../skin/hosts.tsx";
 import type { SlotId, SlotProps } from "../../skin/props.ts";
-import { BrandLink, Breakfast, Go } from "../parts.tsx";
+import { AnnouncementLine, BrandLink, Breakfast, Go, OwnLines } from "../parts.tsx";
 
 export { EDITORIAL_LOOK } from "../looks.ts";
+
+function Announcement(props: SlotProps["announcement"]) {
+  return <AnnouncementLine {...props} prefix="ed" />;
+}
 
 function Header({ brand }: SlotProps["header"]) {
   return (
@@ -42,7 +46,7 @@ function Header({ brand }: SlotProps["header"]) {
   );
 }
 
-function Footer({ brand, line, links }: SlotProps["footer"]) {
+function Footer({ brand, line, links, lines, social }: SlotProps["footer"]) {
   return (
     <footer className="ed-footer">
       <div className="ed-footer-in">
@@ -51,7 +55,8 @@ function Footer({ brand, line, links }: SlotProps["footer"]) {
           {brand.tagline === null ? null : <p className="ed-foot-tagline">{brand.tagline}</p>}
         </div>
         <div className="ed-foot-col">
-          <p className="ed-foot-line">{line}</p>
+          {lines.length === 0 ? <p className="ed-foot-line">{line}</p> : null}
+          <OwnLines lines={lines} social={social} prefix="ed" />
           {links.map((l) => (
             <Go key={l.to} link={l} className="ed-foot-link" />
           ))}
@@ -185,6 +190,7 @@ function RoomCard({ item: r, t }: SlotProps["room.card"]) {
 
 /** Editorial's drawing of each slot it redraws: every slot of the house's. */
 export const EDITORIAL: { readonly [K in SlotId]?: ComponentType<SlotProps[K]> } = {
+  announcement: Announcement,
   header: Header,
   footer: Footer,
   "home.hero": Hero,

@@ -51,7 +51,7 @@ describe("the guest site's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.1", "1.1"]);
+    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.2", "1.1"]);
   });
 
   it("names what the site's own code draws (the kit's conformance check)", () => {
@@ -163,7 +163,7 @@ describe("the guest site's skin contract", () => {
     expect(Object.keys(contract.slots)).not.toContain("legal");
     expect(Object.keys(contract.hosts)).not.toContain("legal");
     // Nothing to announce and no page text: the legal pages are the house's own rules screens, never a slot.
-    expect(Object.keys(contract.slots)).not.toContain("announcement");
+    expect(contract.rulesSlots).not.toContain("announcement");
     expect(Object.keys(contract.slots)).not.toContain("page.text");
     expect(contract.rulesSlots).toEqual(["header", "footer"]);
   });
@@ -189,7 +189,7 @@ describe("the guest site's skin contract", () => {
     const manifest = read("skins/fernlight/manifest.json") as { key: string; addOn: { attaches: { app: string }[]; skin: { of: unknown; data: string; assets: string[] } } };
     expect(manifest.key).toMatch(/^local-/);
     expect(manifest.addOn.attaches).toEqual([{ app: "hotel" }]);
-    // Written for 1.0, it fits 1.1 as it is: a minor only adds.
+    // Written for 1.0, it fits 1.2 as it is: a minor only adds.
     expect(manifest.addOn.skin.of).toEqual({ app: "hotel", contract: "1.0" });
     const files = manifest.addOn.skin.assets;
     expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });
@@ -227,6 +227,25 @@ describe("the guest site's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.1" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.2" });
+  });
+
+  it("1.2: adds the owner's announcement and the footer's own lines, each additive, the announcement no rules slot", () => {
+    const one = read("skin-contracts/1.1.json") as SkinContract;
+    expect(Object.keys(contract.slots).filter((s) => !(s in one.slots))).toEqual(["announcement"]);
+    expect(contract.slots["announcement"]!.props).toEqual({ text: { kind: "text" }, link: { kind: "object", props: { label: { kind: "text" }, to: { kind: "target" } }, optional: true } });
+    expect(contract.slots["announcement"]!.words).toEqual(["label"]);
+    expect(contract.slots["footer"]!.props["lines"]).toEqual({ kind: "list", of: { kind: "text" }, optional: true });
+    expect(contract.slots["footer"]!.props["social"]).toEqual({ kind: "list", of: { kind: "object", props: { label: { kind: "text" }, to: { kind: "target" } } }, optional: true });
+    expect(contract.rulesSlots).not.toContain("announcement");
+    // A 1.0 skin (Fernlight) and a 1.1 one still fit; a skin drawing the announcement fits 1.2, not 1.1.
+    const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
+    const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
+    expect(checkSkin(one, fern, files).ok).toBe(true);
+    const withLine = structuredClone(fern);
+    (withLine["slots"] as Record<string, unknown>)["announcement"] = { t: "text", text: "{text}" };
+    withLine["of"] = { app: "hotel", contract: "1.2" };
+    expect(checkSkin(contract, withLine, files).ok).toBe(true);
+    expect(checkSkin(one, withLine, files).ok).toBe(false);
   });
 });

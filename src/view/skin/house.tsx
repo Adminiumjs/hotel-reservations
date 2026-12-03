@@ -14,6 +14,7 @@ import { tintOf } from "../../app/world.ts";
 import { tr } from "../../i18n/tr.ts";
 import { Icon, trx } from "../dom.tsx";
 import { useFollow, useValues } from "./context.ts";
+import { AnnouncementLine, OwnLines } from "../skins/parts.tsx";
 import { Host } from "./hosts.tsx";
 import type { SlotId, SlotProps } from "./props.ts";
 
@@ -54,14 +55,24 @@ function Header({ brand }: SlotProps["header"]) {
   );
 }
 
-function Footer({ line, links }: SlotProps["footer"]) {
+/** The owner's one line, above the header on the house's navy (its words and its link in the accent's own words). */
+function Announcement(props: SlotProps["announcement"]) {
+  return <AnnouncementLine {...props} prefix="wh" on="accent" />;
+}
+
+function Footer({ line, links, lines, social }: SlotProps["footer"]) {
   const follow = useFollow();
   return (
     <footer className="wh-footer">
       <div className="wh-footer-in">
-        <span className="wh-footer-line">
-          {line}
-        </span>
+        {lines.length === 0 ? (
+          <span className="wh-footer-line">
+            {line}
+          </span>
+        ) : (
+          <OwnLines lines={lines} social={[]} prefix="wh" />
+        )}
+        {social.length === 0 ? null : <OwnLines lines={[]} social={social} prefix="wh" />}
         {" "}
         <div className="wh-footer-end">
           {links.map((l) => (
@@ -263,6 +274,7 @@ function RoomCard({ item: r, t }: SlotProps["room.card"]) {
 
 /** The house's drawing of each slot. */
 export const HOUSE: { readonly [K in SlotId]: ComponentType<SlotProps[K]> } = {
+  announcement: Announcement,
   header: Header,
   footer: Footer,
   "home.hero": Hero,

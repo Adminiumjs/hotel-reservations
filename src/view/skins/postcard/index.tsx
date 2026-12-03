@@ -18,7 +18,7 @@
  *   room.card     one postcard: picture and stamp, the back with the words,
  *                 what it has as luggage tags, the figures in the house's mono
  *
- * Also the POSTMARK (`Postmark`, CD43): on the rules screens a stay is shown
+ * Also the POSTMARK (`Postmark`): on the rules screens a stay is shown
  * on (reserving, the confirmation, one reservation), a round mark beside the
  * stay's card with the house's name, the dates and the nights, drawn from the
  * house's own words, hidden from a screen reader (it repeats what is printed
@@ -35,9 +35,13 @@ import { useFollow, useValues } from "../../skin/context.ts";
 import { Host } from "../../skin/hosts.tsx";
 import type { SlotId, SlotProps } from "../../skin/props.ts";
 import { useWorn } from "../worn.ts";
-import { BrandLink, Breakfast, Glyph, Go } from "../parts.tsx";
+import { AnnouncementLine, BrandLink, Breakfast, Glyph, Go, TargetLink } from "../parts.tsx";
 
 export { POSTCARD_LOOK } from "../looks.ts";
+
+function Announcement(props: SlotProps["announcement"]) {
+  return <AnnouncementLine {...props} prefix="pc" />;
+}
 
 function Header({ brand }: SlotProps["header"]) {
   return (
@@ -51,7 +55,7 @@ function Header({ brand }: SlotProps["header"]) {
   );
 }
 
-function Footer({ brand, line, links }: SlotProps["footer"]) {
+function Footer({ brand, line, links, lines, social }: SlotProps["footer"]) {
   return (
     <footer className="pc-footer">
       <div className="pc-footer-in">
@@ -60,7 +64,17 @@ function Footer({ brand, line, links }: SlotProps["footer"]) {
           {brand.tagline === null ? null : <p className="pc-foot-tagline">{brand.tagline}</p>}
         </div>
         <div className="pc-book">
-          <p className="pc-book-line">{line}</p>
+          {lines.length === 0 ? <p className="pc-book-line">{line}</p> : null}
+          {lines.map((l, i) => (
+            <p key={i} className="pc-book-line">
+              {l}
+            </p>
+          ))}
+          {social.map((l) => (
+            <div key={l.to} className="pc-book-line">
+              <TargetLink link={l} className="pc-foot-link" />
+            </div>
+          ))}
           {links.map((l) => (
             <div key={l.to} className="pc-book-line">
               <Go link={l} className="pc-foot-link" />
@@ -243,6 +257,7 @@ export function Postmark({ dates, nights, inside = false }: { dates: string; nig
 
 /** Postcard's drawing of each slot it redraws: every slot of the house's. */
 export const POSTCARD: { readonly [K in SlotId]?: ComponentType<SlotProps[K]> } = {
+  announcement: Announcement,
   header: Header,
   footer: Footer,
   "home.hero": Hero,

@@ -4,7 +4,7 @@
  *
  *   header        the nav as pills at the start, the house's name centred in
  *                 the script face (32 px, never under), the theme switch at the
- *                 end; on a phone the name on its own row above them (CD44)
+ *                 end; on a phone the name on its own row above them
  *   footer        a rounded panel: the name, the house's line, its links and
  *                 the language switch
  *   home.hero     the name in the script face, centred, the house's words, a
@@ -25,9 +25,13 @@ import { trx } from "../../dom.tsx";
 import { useFollow, useValues } from "../../skin/context.ts";
 import { Host } from "../../skin/hosts.tsx";
 import type { SlotId, SlotProps } from "../../skin/props.ts";
-import { BrandLink, Breakfast, Glyph, Go } from "../parts.tsx";
+import { AnnouncementLine, BrandLink, Breakfast, Glyph, Go, OwnLines } from "../parts.tsx";
 
 export { SOFT_LOOK } from "../looks.ts";
+
+function Announcement(props: SlotProps["announcement"]) {
+  return <AnnouncementLine {...props} prefix="sf" on="accent-2" />;
+}
 
 function Header({ brand }: SlotProps["header"]) {
   return (
@@ -45,13 +49,14 @@ function Header({ brand }: SlotProps["header"]) {
   );
 }
 
-function Footer({ brand, line, links }: SlotProps["footer"]) {
+function Footer({ brand, line, links, lines, social }: SlotProps["footer"]) {
   return (
     <footer className="sf-footer">
       <div className="sf-footer-in">
         <p className="sf-foot-name">{brand.name}</p>
         {brand.tagline === null ? null : <p className="sf-foot-tagline">{brand.tagline}</p>}
-        <p className="sf-foot-line">{line}</p>
+        {lines.length === 0 ? <p className="sf-foot-line">{line}</p> : null}
+        <OwnLines lines={lines} social={social} prefix="sf" />
         <div className="sf-foot-row">
           {links.map((l) => (
             <Go key={l.to} link={l} className="sf-foot-link" />
@@ -191,6 +196,7 @@ function RoomCard({ item: r, t }: SlotProps["room.card"]) {
 
 /** Soft's drawing of each slot it redraws: every slot of the house's. */
 export const SOFT: { readonly [K in SlotId]?: ComponentType<SlotProps[K]> } = {
+  announcement: Announcement,
   header: Header,
   footer: Footer,
   "home.hero": Hero,

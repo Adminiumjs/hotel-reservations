@@ -118,3 +118,6 @@
   --shadow-lg: var(--shadow-md);
   --shadow-lift: var(--shadow-md);
 }
+/* A part drawn on an accent (the owner's announcement): its focus ring in that ground's own words. */
+[data-on="accent"] { --focus-ring: var(--accent-fg); }
+[data-on="accent-2"] { --focus-ring: var(--accent-2-fg); }

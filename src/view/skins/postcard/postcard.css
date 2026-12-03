@@ -8,7 +8,7 @@
  * Every rule is scoped to `:root[data-skin="postcard"]`: the slots Postcard
  * draws itself (`index.tsx`) by their `pc-` classes, the page's own controls a
  * slot places inside them, and the postmark beside a stay's card on a rules
- * screen (`pc-postmark`, CD43: decoration, hidden from a screen reader).
+ * screen (`pc-postmark`: decoration, hidden from a screen reader).
  * Logical properties only, no physical shorthand to undo for right to left;
  * every radius, size, weight, face and colour reads a token
  * (`src/app/sheets.test.ts` scans this file). Never a rule on the contract
@@ -565,7 +565,7 @@
   cursor: pointer;
 }
 
-/* ── the postmark beside a stay's card on a rules screen (CD43: decoration only, `aria-hidden`) ── */
+/* ── the postmark beside a stay's card on a rules screen (decoration only, `aria-hidden`) ── */
 
 :root[data-skin="postcard"] .pc-postmark {
   position: relative;
@@ -630,4 +630,46 @@
   :root[data-skin="postcard"] .pc-postmark-ring {
     transform: none;
   }
+}
+
+/* ── the owner's one line (contract 1.2): an airmail band, red and green edges, the words on the card ground ── */
+
+:root[data-skin="postcard"] .pc-ann {
+  position: relative;
+  padding-block: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  border-block-end: 1px solid var(--border);
+}
+:root[data-skin="postcard"] .pc-ann::before,
+:root[data-skin="postcard"] .pc-ann::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 5px;
+  background: repeating-linear-gradient(-45deg, var(--accent-2) 0 12px, transparent 12px 20px, var(--accent) 20px 32px, transparent 32px 40px);
+}
+:root[data-skin="postcard"] .pc-ann::before {
+  inset-block-start: 0;
+}
+:root[data-skin="postcard"] .pc-ann::after {
+  inset-block-end: 0;
+}
+:root[data-skin="postcard"] .pc-ann-in {
+  max-inline-size: 1120px;
+  margin: 0 auto;
+  padding: 6px 22px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+:root[data-skin="postcard"] .pc-ann-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  cursor: pointer;
 }

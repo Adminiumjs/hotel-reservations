@@ -5,6 +5,7 @@
  * them. The values are the design's; what is open comes from Adminium's night
  * availability and every price from its dry run.
  */
+import { announcementOf, contactLinesOf, footerLinksOf, shownSections } from "../theme.ts";
 import type { NightAnswer, QuoteReply, TypeAvailability } from "../../data/wire.ts";
 import { key, locale, tr } from "../../i18n/tr.ts";
 import { days, dow, fD, fDW, fT, guestsW, fsi, iso, money, money0, nights, nightsOf, people, plus, strip, taxWords } from "../fmt.ts";
@@ -174,6 +175,15 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     heroSize: narrow ? "var(--wh-hero-min)" : "var(--wh-hero-max)",
     searchCols: narrow ? "1fr" : "1fr 1fr .8fr auto",
     triCols: narrow ? "1fr" : "repeat(3,1fr)",
+    // The home page's sections in the owner's order, the hidden ones left out (`../theme.ts`; the house's own order
+    // while the owner sets none). The search stays right under the hero, or first when the hero is hidden.
+    homeSections: shownSections(app.world()?.H?.look["home_sections"]),
+    searchTop: shownSections(app.world()?.H?.look["home_sections"]).includes("hero") ? "-38px" : "0",
+    // The owner's one line above the header, and the footer's own lines and pages elsewhere (contract 1.2; `../theme.ts`).
+    announcement: announcementOf(app.world()?.H?.look ?? {}),
+    footLines: contactLinesOf(app.world()?.H?.look["footer_contact"]),
+    footSocial: footerLinksOf(app.world()?.H?.look["footer_links"]).map((l) => ({ label: l.network, to: l.to })),
+    cardCols: (n: number) => (narrow || n === 1 ? "1fr" : n === 3 ? "repeat(3,1fr)" : `repeat(${String(n)},1fr)`),
     minDate: today,
     minDepart: plus(sr.arrive, 1),
     sArrive: sr.arrive,

@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { tr } from "../../i18n/tr.ts";
 import { Icon, trx } from "../dom.tsx";
 import { useFollow } from "../skin/context.ts";
-import type { Brand, Link } from "../skin/props.ts";
+import type { Brand, Link, SlotProps, Target } from "../skin/props.ts";
 
 /** The house's name, a link home: its logo or the bird, the name, and its line when it has one. */
 export function BrandLink({ brand, prefix, tagline = true, mark = true }: { brand: Brand; prefix: string; tagline?: boolean; mark?: boolean }): ReactNode {
@@ -58,5 +58,72 @@ export function Glyph({ name, className }: { name: string; className: string }):
     <span className={className} aria-hidden="true">
       <Icon name={name} />
     </span>
+  );
+}
+
+/**
+ * A link the owner typed (`../../app/theme.ts` checked it): one of the house's pages by its route id, followed with
+ * the house's own navigation, or an `https:` or `mailto:` address as it is.
+ */
+export function TargetLink({ link, className }: { link: Target; className: string }): ReactNode {
+  const follow = useFollow();
+  if (/^(https|mailto):/i.test(link.to)) {
+    return (
+      <a href={link.to} className={className} {...(link.to.startsWith("https:") ? { rel: "noopener noreferrer" } : {})}>
+        {link.label}
+      </a>
+    );
+  }
+  return (
+    <button type="button" onClick={() => follow(link.to)} className={className}>
+      {link.label}
+    </button>
+  );
+}
+
+/**
+ * The owner's one line above the header (contract 1.2), in a skin's classes: a landmark named "Announcement", its
+ * words and its link. `on` names the ground it is drawn on, so the focus ring is drawn in that ground's own
+ * words: `accent` on the accent, `accent-2` on the second accent, nothing on the page's own grounds.
+ */
+export function AnnouncementLine({ text, link, t, prefix, on }: SlotProps["announcement"] & { prefix: string; on?: "accent" | "accent-2" }): ReactNode {
+  return (
+    <div role="region" aria-label={t.label} className={`${prefix}-ann`} {...(on === undefined ? {} : { "data-on": on })}>
+      <p className={`${prefix}-ann-in`}>
+        <span>{text}</span>
+        {link === null ? null : (
+          <>
+            {" "}
+            <TargetLink link={link} className={`${prefix}-ann-link`} />
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/** The owner's own footer lines (contract 1.2): the contact lines, then the pages elsewhere; nothing while none is set. */
+export function OwnLines({ lines, social, prefix }: { lines: readonly string[]; social: readonly Target[]; prefix: string }): ReactNode {
+  return (
+    <>
+      {lines.length === 0 ? null : (
+        <p className={`${prefix}-own-lines`}>
+          {lines.map((line, i) => (
+            <span key={i} className={`${prefix}-own-line`}>
+              {line}
+            </span>
+          ))}
+        </p>
+      )}
+      {social.length === 0 ? null : (
+        <ul className={`${prefix}-social`}>
+          {social.map((l) => (
+            <li key={l.to}>
+              <TargetLink link={l} className={`${prefix}-social-link`} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
