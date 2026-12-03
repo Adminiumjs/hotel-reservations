@@ -47,12 +47,14 @@
  * until that part is in the middle of the viewport first. Overlays are shot
  * where they are.
  *
- * NOT IN THE APP TODAY (0.3.5), SO NOT SHOT: a legal band, legal text pages
- * (terms, privacy, legal notice, withdrawal information) and "Cancel a
- * contract": Hotel's phase 0 shipped the button words, the no-withdrawal line
- * and prices with VAT only; legal wiring (LW) adds the rest. A phone menu: the
- * guest header has none (its nav wraps at 390), so V24's "Arabic phone menu"
- * is the Arabic 390 home page and rooms instead.
+ * The house's legal texts (the demo's Adminium keeps Wren House's samples as
+ * version 1): the band after the footer on every screen, each legal page (the
+ * terms page with how the contract is made), how the contract is made opened
+ * before the button, and the line a press gets when the texts moved while the
+ * guest reserved. A stay on set dates carries no right of withdrawal, so there
+ * is no withdrawal page and no "Cancel a contract". A phone menu: the guest
+ * header has none (its nav wraps at 390), so V24's "Arabic phone menu" is the
+ * Arabic 390 home page and rooms instead.
  *
  * ─── THE AXE ALLOW-LIST ────────────────────────────────────────────────────
  *
@@ -198,6 +200,12 @@ async function reserveFilled(page: Page): Promise<void> {
   await play(page, "fill-guest");
   await expect(page.locator("#rv-first")).not.toHaveValue("");
   await expect(page.locator('[data-legal="before-book"] [data-legal="contract-total"]')).not.toBeEmpty();
+}
+
+/** A legal page of the house (`legal/<page>`), opened as the band's link opens it. */
+async function legal(page: Page, which: "legal-notice" | "terms" | "privacy"): Promise<void> {
+  await page.evaluate((w) => (window as unknown as { __house: { app: { openLegal(p: string): void } } }).__house.app.openLegal(w), which);
+  await expect(page.locator('[data-legal="page"] h1')).toBeVisible();
 }
 
 /** Priya, signed in through the card's "go", on her reservations. */
@@ -489,10 +497,39 @@ const STATES: State[] = [
 
   // What no page is.
   { id: "not-found", drive: (p) => go(p, "404"), proof: "main h1", more: [PHONE_AR] },
+
+  // The house's legal texts: the band after the footer (only the pages written), each page, the terms page with how
+  // the contract is made; before the button, how the contract is made opened; and the line when the texts moved.
+  { id: "legal-band", drive: async () => undefined, proof: "[data-kit-band]", at: "[data-kit-band]", more: [DARK, PHONE_AR] },
+  { id: "legal-terms", drive: (p) => legal(p, "terms"), proof: '[data-legal="page"] [data-legal="contract-steps"]', more: [DARK, PHONE, PHONE_AR] },
+  { id: "legal-terms-steps", drive: (p) => legal(p, "terms"), proof: '[data-legal="page"] [data-legal="contract-steps"]', at: '[data-legal="page"] [data-legal="contract-steps"]', more: [PHONE_DE] },
+  { id: "legal-notice", drive: (p) => legal(p, "legal-notice"), proof: '[data-legal="page"] h1', more: [PHONE] },
+  { id: "legal-privacy", drive: (p) => legal(p, "privacy"), proof: '[data-legal="page"] h1' },
+  {
+    id: "reserve-steps",
+    drive: async (p) => {
+      await reserveFilled(p);
+      await p.locator('[data-legal="contract-steps"] summary').click();
+      await expect(p.locator('[data-legal="contract-steps"]')).toHaveAttribute("open", "");
+    },
+    proof: '[data-legal="contract-steps"][open] ol',
+    at: '[data-legal="contract-steps"]',
+    more: [PHONE, PHONE_AR],
+  },
+  {
+    id: "reserve-terms-moved",
+    drive: async (p) => {
+      await reserveFilled(p);
+      await play(p, "terms-moved");
+    },
+    proof: "#rv-terms-moved",
+    at: "#rv-terms-moved",
+    more: [PHONE],
+  },
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 

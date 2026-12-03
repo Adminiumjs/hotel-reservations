@@ -112,3 +112,45 @@ and dark 1280, 390, Arabic 390, dark 390), `home-saturday`, `find` (1280, 390),
 `results` (light and dark 1280, 390, Arabic 390), `results-eu` (1280, Arabic
 390). `results-four` and `results-offline` were remade and came out byte for
 byte the same. Every other state unchanged: PC compare 105 of 105.
+
+## 9. The house's legal texts (legal wiring): fifty states moved, seventeen added
+
+The demo's Adminium keeps Wren House's sample legal texts as version 1, so
+every guest screen now draws the legal band after the footer ("Legal notice",
+"Terms", "Privacy": only the pages written), outside every slot. Reserving
+gains, above the total and the button, "How your contract is made" folded to
+its title (legal-kit's `contractSteps`, kind `book`) and "Read our Terms and
+Privacy before you book."; the change-the-dates sheet's press is the kit's
+contract button ("Book and pay", never the amount) with the new total beside
+it. Nothing else moved.
+
+Moved (remade in the Playwright image on the PC, and on the Mac):
+
+- The band in view (the page short enough, or shot whole): `home` (light and
+  dark 1280, whole page, 38 px taller), `not-found` (1280, Arabic 390),
+  `signin` (1280, 390, Arabic 390), `signin-refused`, `signin-sent` (light and
+  dark), `signin-unknown`, `signin-link`, `signin-expired`, `list` (light and
+  dark 1280, 390, Arabic 390), `list-menu`, `list-rafe`, `giftcard`,
+  `giftcard-refused`, `giftcard-balance` (1280, 390), `results-four`,
+  `results-offline`, `type-priced` (Arabic 390).
+- The reserve card (the steps fold and the terms line above the total):
+  `reserve` (1280), `reserve-book` (light and dark 1280, 390, Arabic 390),
+  `reserve-book-eu` (light and dark 1280, 390, Arabic 390, German 390),
+  `reserve-pay-desk` (1280, Arabic 390), `reserve-pay-first` (1280, 390),
+  `reserve-refused`, `reserve-room-goes`, `reserve-offline`, `reserve-code`,
+  `reserve-price-moved` (1280, 390), `reserve-price-moved-eu`.
+- The change-the-dates sheet's press: `change-dates` (light and dark 1280,
+  390). (`change-dates-closed` keeps its baseline: its footer is below the
+  fold.)
+
+Added (new states; `legal-band` is shot on the home page, a free screen):
+`legal-band` (light and dark 1280, Arabic 390, scrolled to the band),
+`legal-terms` (light and dark 1280, 390, Arabic 390), `legal-terms-steps`
+(1280, German 390, scrolled to how the contract is made), `legal-notice`
+(1280, 390), `legal-privacy` (1280), `reserve-steps` (the fold opened: 1280,
+390, Arabic 390), `reserve-terms-moved` (the card's "New terms are published":
+the press refused, the texts read again, the line said: 1280, 390).
+
+Axe: no new violation and no new `ALLOWED` entry. Runs: Mac 122/122 after the
+update and again on compare; PC (`offload-runner:pw1.62.1`) 122/122 on update
+and 122/122 on compare. Linux: 112 PNGs.
