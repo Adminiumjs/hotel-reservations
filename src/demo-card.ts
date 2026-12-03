@@ -70,6 +70,8 @@ export const DEMO_SCREENS: DemoCardScreen[] = [
     cut("room-goes", "door-closed"),
     cut("reserve-offline", "wifi-off"),
     cut("price-moves", "tag"),
+    // The house publishes new legal texts while the guest reserves: the press is refused, the texts read again.
+    cut("terms-moved", "scale"),
     cut("code-midweek", "tag"),
     // The demo's house takes payments, and no money moves: the guest may be asked to pay first.
     cut("pay-first", "hourglass"),

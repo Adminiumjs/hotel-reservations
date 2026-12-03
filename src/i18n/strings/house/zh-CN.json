@@ -910,5 +910,19 @@
   "Your guest site and the law": "您的客人网站与法律",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "您的价格另加税费（{tax}）。须向欧盟客人显示含增值税的价格：请说明您的价格已含增值税，或进行转换。",
   "The house is not answering — try booking again.": "酒店没有响应 — 请再试一次预订。",
-  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "已转换。{n} 个价格保持不变：此后被手动修改过，或加在这样的价格之上。"
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "已转换。{n} 个价格保持不变：此后被手动修改过，或加在这样的价格之上。",
+  "{house} has not written this page yet.": "{house} 尚未撰写此页面。",
+  "Back to reserving": "返回预订",
+  "Legal": "法律信息",
+  "Legal notice": "法律声明",
+  "No business is named on your legal texts yet.": "您的法律文本中尚未写明经营者。",
+  "Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.": "在您预订期间，我们的法律文本已更新。尚未预订任何内容：请阅读现行版本，然后再次点击“{button}”。",
+  "Privacy": "隐私",
+  "Read our {page} before you book.": "预订前请阅读我们的{page}。",
+  "Read our {terms} and {privacy} before you book.": "预订前请阅读我们的{terms}和{privacy}。",
+  "Terms": "条款",
+  "Write them in Adminium: Studio › Legal texts.": "请在 Adminium 中填写：Studio › 法律文本。",
+  "Your guest site has no legal notice yet.": "您的客人网站还没有法律声明。",
+  "Your guest site has no privacy notice yet.": "您的客人网站还没有隐私声明。",
+  "Your guest site has no terms yet.": "您的客人网站还没有条款。"
 }

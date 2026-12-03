@@ -910,5 +910,19 @@
   "Your guest site and the law": "Ihre Gästeseite und das Recht",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Auf Ihre Preise wird die Steuer aufgeschlagen ({tax}). Gästen in der EU sind Preise inklusive MwSt. zu zeigen: Geben Sie an, dass Ihre Preise sie schon enthalten, oder stellen Sie sie um.",
   "The house is not answering — try booking again.": "Das Haus antwortet nicht — versuchen Sie die Buchung noch einmal.",
-  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Umgestellt. {n} Preis blieb, wie er ist: Er wurde inzwischen von Hand geändert oder kommt zu einem solchen Preis hinzu.|Umgestellt. {n} Preise blieben, wie sie sind: inzwischen von Hand geändert oder zu einem solchen Preis hinzukommend."
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Umgestellt. {n} Preis blieb, wie er ist: Er wurde inzwischen von Hand geändert oder kommt zu einem solchen Preis hinzu.|Umgestellt. {n} Preise blieben, wie sie sind: inzwischen von Hand geändert oder zu einem solchen Preis hinzukommend.",
+  "{house} has not written this page yet.": "{house} hat diese Seite noch nicht geschrieben.",
+  "Back to reserving": "Zurück zur Reservierung",
+  "Legal": "Rechtliches",
+  "Legal notice": "Impressum",
+  "No business is named on your legal texts yet.": "In Ihren Rechtstexten ist noch kein Unternehmen genannt.",
+  "Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.": "Unsere Rechtstexte haben sich geändert, während Sie reserviert haben. Noch ist nichts reserviert: Lesen Sie sie in der jetzigen Fassung und klicken Sie dann erneut auf „{button}“.",
+  "Privacy": "Datenschutz",
+  "Read our {page} before you book.": "Bitte lesen Sie vor der Buchung: {page}.",
+  "Read our {terms} and {privacy} before you book.": "Bitte lesen Sie vor der Buchung: {terms} und {privacy}.",
+  "Terms": "AGB",
+  "Write them in Adminium: Studio › Legal texts.": "Schreiben Sie sie im Adminium unter Studio › Rechtstexte.",
+  "Your guest site has no legal notice yet.": "Ihre Gästeseite hat noch kein Impressum.",
+  "Your guest site has no privacy notice yet.": "Ihre Gästeseite hat noch keine Datenschutzerklärung.",
+  "Your guest site has no terms yet.": "Ihre Gästeseite hat noch keine AGB."
 }

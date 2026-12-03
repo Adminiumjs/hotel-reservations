@@ -910,5 +910,19 @@
   "Your guest site and the law": "Votre site client et la loi",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Vos prix sont affichés taxes en sus ({tax}). Les clients de l'UE doivent voir des prix TVA comprise : indiquez que vos prix l'incluent déjà, ou convertissez-les.",
   "The house is not answering — try booking again.": "La maison ne répond pas — réessayez de réserver.",
-  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Converti. {n} prix a été laissé tel quel : modifié à la main entre-temps, ou ajouté à un tarif qui l'a été.|Converti. {n} prix ont été laissés tels quels : modifiés à la main entre-temps, ou ajoutés à un tarif qui l'a été."
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Converti. {n} prix a été laissé tel quel : modifié à la main entre-temps, ou ajouté à un tarif qui l'a été.|Converti. {n} prix ont été laissés tels quels : modifiés à la main entre-temps, ou ajoutés à un tarif qui l'a été.",
+  "{house} has not written this page yet.": "{house} n’a pas encore rédigé cette page.",
+  "Back to reserving": "Revenir à la réservation",
+  "Legal": "Informations légales",
+  "Legal notice": "Mentions légales",
+  "No business is named on your legal texts yet.": "Aucune entreprise n’est encore nommée dans vos textes juridiques.",
+  "Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.": "Nos textes juridiques ont changé pendant votre réservation. Rien n’est encore réservé : lisez-les tels qu’ils sont maintenant, puis appuyez de nouveau sur « {button} ».",
+  "Privacy": "Confidentialité",
+  "Read our {page} before you book.": "À lire avant de réserver : {page}.",
+  "Read our {terms} and {privacy} before you book.": "À lire avant de réserver : {terms} et {privacy}.",
+  "Terms": "Conditions",
+  "Write them in Adminium: Studio › Legal texts.": "Rédigez-les dans Adminium : Studio › Textes juridiques.",
+  "Your guest site has no legal notice yet.": "Votre site pour les clients n’a pas encore de mentions légales.",
+  "Your guest site has no privacy notice yet.": "Votre site pour les clients n’a pas encore de politique de confidentialité.",
+  "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions."
 }

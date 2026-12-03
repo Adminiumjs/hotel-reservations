@@ -22,7 +22,7 @@ import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } fro
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
 import { keptSession, tabStorage, type KeptSession } from "./keptSession.ts";
 import { publicRefs, type Refs } from "./publicRefs.ts";
-import { ApiError, appliedOf, type Applied, type ClaimReply, type ExtraAvailability, type Id, type PublicConfig, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer, type Night } from "./wire.ts";
+import { ApiError, appliedOf, LEGAL_KINDS, NO_LEGAL, type Applied, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type PublicConfig, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer, type Night } from "./wire.ts";
 
 export interface GuestConfig {
   /** Where the public API is: `""` for this same origin. */
@@ -53,9 +53,15 @@ const PAGE = 200;
 /** Offers & gift cards' gift cards, as its own public entry names them on the page's key. */
 const OFFERS_CARDS = "offers_gift_cards";
 
-/** The public client's refusal as the screens read one. */
+/**
+ * The public client's refusal as the screens read one. A moved legal texts version carries the newest number as the
+ * client hands it on (`legalVersionMoved.latest`, 0.3.87+).
+ */
 export function asApiError(error: unknown): unknown {
-  if (error instanceof PublicApiError) return new ApiError(error.status, error.code, error.message, { ...error.params });
+  if (error instanceof PublicApiError) {
+    const moved = error.legalVersionMoved;
+    return new ApiError(error.status, error.code, error.message, { ...error.params, ...(moved === null ? {} : { latest: moved.latest }) });
+  }
   return error;
 }
 
@@ -180,6 +186,39 @@ export class AdminiumGuest implements GuestPort {
     return this.customer.texts.ready();
   }
 
+  /**
+   * The house's legal texts (`client.legal()`, never cached): the newest version, its texts by kind, the business. A
+   * read refused or not answered reads as none kept, and the pages say what they can without them.
+   */
+  async legal(): Promise<LegalTexts> {
+    try {
+      const got = await this.customer.legal();
+      const texts: LegalTexts["texts"] = {};
+      for (const kind of LEGAL_KINDS) {
+        const body = got.texts[kind]?.body;
+        if (typeof body === "string" && body.trim() !== "") texts[kind] = body;
+      }
+      const who = got.identity;
+      const business = who === null ? null : { ...(who.name === undefined ? {} : { name: who.name }), ...(who.address === undefined ? {} : { address: who.address }), ...(who.email === undefined ? {} : { email: who.email }), ...(who.phone === undefined ? {} : { phone: who.phone }) };
+      return { version: typeof got.version === "number" ? got.version : null, texts, business };
+    } catch {
+      return NO_LEGAL;
+    }
+  }
+
+  /**
+   * The column a reservation through `ref` sends the version of the texts it showed, as this install's own config
+   * names it; null where it names none (an install still on 0.3.5, served this build), so nothing is sent.
+   */
+  private async legalColumn(ref: string): Promise<string | null> {
+    try {
+      const column = (await this.customer.config()).legal?.legalVersion?.[ref];
+      return typeof column === "string" && column !== "" ? column : null;
+    } catch {
+      return null;
+    }
+  }
+
   house(): Promise<House> {
     return answer(async () => {
       const r = this.refs;
@@ -300,8 +339,9 @@ export class AdminiumGuest implements GuestPort {
   private reserveAt(ref: string, body: StayBody, clientKey: string): Promise<StayReply> {
     return answer(async () => {
       this.lastLink = null;
+      const column = body.legalVersion === undefined ? null : await this.legalColumn(ref);
       const got = await this.customer.createTree<Row>(ref, {
-        values: { ...body.values, client_key: clientKey },
+        values: { ...body.values, client_key: clientKey, ...(column === null ? {} : { [column]: String(body.legalVersion) }) },
         children: body.children,
         ...(body.expect === undefined ? {} : { expect: body.expect }),
       });

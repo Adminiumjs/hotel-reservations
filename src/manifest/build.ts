@@ -59,9 +59,11 @@ export const MIN_ADMINIUM = "0.3.88";
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
  * beside its `index.html`): a house's own skin package written for it is
- * served to this install's guest site. Adminium reads it from 0.3.82.
+ * served to this install's guest site. Adminium reads it from 0.3.82. 1.1
+ * adds the house's legal pages as routes and guards its legal band; a skin
+ * written for 1.0 fits it as it is.
  */
-export const SKIN_CONTRACT = "1.0";
+export const SKIN_CONTRACT = "1.1";
 
 /**
  * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed

@@ -910,5 +910,19 @@
   "Your guest site and the law": "موقع ضيوفك والقانون",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "تُضاف الضريبة فوق أسعارك ({tax}). يجب أن تُعرض على الضيوف في الاتحاد الأوروبي أسعار شاملة ضريبة القيمة المضافة: أشر إلى أن أسعارك تشملها بالفعل، أو حوّلها.",
   "The house is not answering — try booking again.": "الفندق لا يرد — حاول الحجز مجددًا.",
-  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "تم التحويل. لم يُغيَّر {n} سعر: عُدِّل يدويًا منذ ذلك الحين أو يُضاف إلى سعر عُدِّل.|تم التحويل. تُرك سعر واحد كما هو: عُدِّل يدويًا منذ ذلك الحين أو يُضاف إلى سعر عُدِّل.|تم التحويل. تُرك سعران كما هما: عُدِّلا يدويًا منذ ذلك الحين أو يُضافان إلى سعر عُدِّل.|تم التحويل. تُركت {n} أسعار كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل.|تم التحويل. تُرك {n} سعرًا كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل.|تم التحويل. تُرك {n} سعر كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل."
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "تم التحويل. لم يُغيَّر {n} سعر: عُدِّل يدويًا منذ ذلك الحين أو يُضاف إلى سعر عُدِّل.|تم التحويل. تُرك سعر واحد كما هو: عُدِّل يدويًا منذ ذلك الحين أو يُضاف إلى سعر عُدِّل.|تم التحويل. تُرك سعران كما هما: عُدِّلا يدويًا منذ ذلك الحين أو يُضافان إلى سعر عُدِّل.|تم التحويل. تُركت {n} أسعار كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل.|تم التحويل. تُرك {n} سعرًا كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل.|تم التحويل. تُرك {n} سعر كما هي: عُدِّلت يدويًا منذ ذلك الحين أو تُضاف إلى سعر عُدِّل.",
+  "{house} has not written this page yet.": "لم يكتب {house} هذه الصفحة بعد.",
+  "Back to reserving": "العودة إلى الحجز",
+  "Legal": "معلومات قانونية",
+  "Legal notice": "البيانات القانونية",
+  "No business is named on your legal texts yet.": "لم يُذكر اسم أي نشاط تجاري في نصوصك القانونية بعد.",
+  "Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.": "تغيّرت نصوصنا القانونية أثناء الحجز. لم يُحجز شيء بعد: اقرأها كما هي الآن، ثم اضغط «{button}» مرة أخرى.",
+  "Privacy": "الخصوصية",
+  "Read our {page} before you book.": "اقرأ {page} قبل الحجز.",
+  "Read our {terms} and {privacy} before you book.": "اقرأ {terms} و{privacy} قبل الحجز.",
+  "Terms": "الشروط",
+  "Write them in Adminium: Studio › Legal texts.": "اكتبها في Adminium: Studio › النصوص القانونية.",
+  "Your guest site has no legal notice yet.": "ليس لموقع ضيوفك بيانات قانونية بعد.",
+  "Your guest site has no privacy notice yet.": "ليس لموقع ضيوفك إشعار خصوصية بعد.",
+  "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد."
 }

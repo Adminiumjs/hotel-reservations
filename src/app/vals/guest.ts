@@ -12,7 +12,10 @@ import { codeVals } from "../codes.ts";
 import { okEmail, type HouseApp } from "../house.ts";
 import { offersBoxVals, textBoxVals } from "../textBox.ts";
 import { inclWords, priceNote, vatInside } from "../vat.ts";
-import { NO_WITHDRAWAL } from "../../legal/texts.ts";
+import { BOOK_AND_PAY, NO_WITHDRAWAL } from "../../legal/texts.ts";
+import { bandLinks, blocksOf, isLegalPage, KIND_OF, pageName, reservationHref, stepsFor, written, type LegalPage, type StayFacts } from "../legal.ts";
+import { HOSTED } from "../../surface.ts";
+import { surfaceBase } from "../../urlSync.ts";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
 import { iconOf } from "../../view/icons.ts";
 
@@ -159,7 +162,8 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     showOne: view === "one" && signedOk,
     // The balance page is Offers & gift cards': without it in use, this house has no such page.
     showGiftCard: view === "giftcard" && app.cardsOn,
-    show404: view === "404" || (view === "giftcard" && !app.cardsOn),
+    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)),
+    showLegal: view === "legal" && isLegalPage(s.page),
     cardsOn: app.cardsOn,
     goGiftCard: () => app.go("giftcard", { gcCode: "", gcAnswer: null }),
     gc: giftCardVals(app),
@@ -432,6 +436,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   } else v["rt"] = { cols: "1fr", has: [], nights: [], priced: false, askDates: false };
 
   // ── reserve
+  Object.assign(v, legalVals(app, w));
   if (pt !== null) v["rv"] = reserveVals(app, w, pt, n, s.pair === null ? guests : s.pair.guests[s.pair.step], narrow);
   else v["rv"] = { cols: "1fr", extras: [], lines: [], times: [], alts: [], priceRows: [] };
 
@@ -807,6 +812,10 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     tax: q === undefined ? wait : money(q.data["tax"]),
     total: q === undefined ? wait : money(q.data["total"]),
     ...taxTold(q, w),
+    // How the contract is made, before the button (legal-kit's words from the house's facts); the house's terms and
+    // privacy notice, once written, linked above it; and, after new texts were published while the guest reserved, the
+    // line that says so.
+    ...reserveLegalVals(app, w),
     // The law's line before the button, while the house's EU parts show: a stay on set dates carries no right of withdrawal.
     noWdOn: w.H.euOn === true,
     noWithdrawal: NO_WITHDRAWAL[locale()],
@@ -1205,3 +1214,62 @@ export function chgVals(app: HouseApp, w: WorldV): V {
 }
 
 export { fD };
+
+/** The facts "How your contract is made" is worded from: only what the house can stand behind. */
+export function stayFacts(w: WorldV): StayFacts {
+  const href = HOSTED && typeof window !== "undefined" ? reservationHref(surfaceBase(window.location.pathname, import.meta.env.BASE_URL)) : undefined;
+  return { emailsOn: w.H.emailsOn, page: { name: tr("Your reservation"), ...(href === undefined ? {} : { href }) } };
+}
+
+/**
+ * The legal texts on every guest screen: the band's links (only the pages written), the footer's read-only copy of
+ * them for a skin, and a legal page (`legal/<page>`): its text as the house wrote it, and on the terms page how the
+ * contract is made.
+ */
+export function legalVals(app: HouseApp, w: WorldV): V {
+  const s = app.state;
+  const legal = app.legalTexts();
+  const links = bandLinks(legal);
+  const here = s.view === "legal" && isLegalPage(s.page) ? s.page : null;
+  const page: LegalPage | null = here;
+  const lgBack = s.legalBack;
+  return {
+    bandOn: links.length > 0,
+    band: links.map((link) => ({ page: link.page, label: link.label, current: link.page === here, go: () => app.openLegal(link.page) })),
+    // For a skin's footer: the same links, read-only, by their route ids.
+    footLegal: links.map((link) => ({ label: link.label, to: link.page })),
+    lg: {
+      title: page === null ? "" : pageName(page),
+      writtenOn: page !== null && written(legal, page),
+      blocks: page === null ? [] : blocksOf(legal.texts[KIND_OF[page]]),
+      notWritten: tr("{house} has not written this page yet.", { house: w.H.name }),
+      // How the contract is made, on the terms page, whether the terms are written yet or not.
+      stepsOn: page === "terms",
+      steps: page === "terms" ? stepsFor(stayFacts(w)) : null,
+      backOn: lgBack !== null,
+      backLabel: lgBack === "reserve" ? tr("Back to reserving") : tr("Back"),
+      back: () => (lgBack === null ? app.go("home") : app.go(lgBack)),
+    },
+  };
+}
+
+/** Above the contract button: how the contract is made, the house's terms and privacy notice, and a version that moved. */
+function reserveLegalVals(app: HouseApp, w: WorldV): V {
+  const legal = app.legalTexts();
+  const terms = written(legal, "terms");
+  const privacy = written(legal, "privacy");
+  const open = (page: LegalPage) => () => app.openLegal(page, "reserve");
+  return {
+    steps: stepsFor(stayFacts(w)),
+    // "Read our Terms and Privacy before you book.", each a link to its page, while the house has written them.
+    acceptOn: terms || privacy,
+    acceptText: terms && privacy ? tr("Read our {terms} and {privacy} before you book.") : tr("Read our {page} before you book."),
+    acceptLinks: [
+      ...(terms ? [{ name: privacy ? "terms" : "page", page: "terms", label: pageName("terms"), go: open("terms") }] : []),
+      ...(privacy ? [{ name: terms ? "privacy" : "page", page: "privacy", label: pageName("privacy"), go: open("privacy") }] : []),
+    ],
+    termsMovedOn: app.state.rvAnswer?.kind === "terms",
+    termsMoved: tr("Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.", { button: BOOK_AND_PAY[locale()] }),
+    termsMovedLinks: bandLinks(legal).map((link) => ({ page: link.page, label: link.label, go: open(link.page) })),
+  };
+}

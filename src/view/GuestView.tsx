@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { ContractButton } from "./ContractButton.tsx";
+import { LegalBand, LegalBlocks, LegalLink, Linked, StepsFold, StepsSection } from "./legal.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 import { ValuesContext } from "./skin/context.ts";
@@ -1417,6 +1418,29 @@ export function GuestView({ v }: { v: any }) {
                         </>
                       ) : null}
                       {" "}
+                      {v.rv.termsMovedOn ? (
+                        <div id="rv-terms-moved" role="alert" tabIndex={-1} className="wh-terms-moved">
+                          <span data-icon="info" className="wh-terms-moved-icon"><Icon name={"info"} /></span>
+                          <span>
+                            {v.rv.termsMoved}
+                            {v.rv.termsMovedLinks.length > 0 ? " " : null}
+                            {v.rv.termsMovedLinks.map((l: any, i: number) => (
+                              <Fragment key={l.page}>
+                                {i > 0 ? " · " : null}
+                                <LegalLink page={l.page} label={l.label} go={l.go} />
+                              </Fragment>
+                            ))}
+                          </span>
+                        </div>
+                      ) : null}
+                      {/* How the contract is made, before the button, folded to its title; and the house's terms and
+                          privacy notice, once written. */}
+                      <StepsFold steps={v.rv.steps} />
+                      {v.rv.acceptOn ? (
+                        <p className="wh-accept" data-legal="accept">
+                          <Linked text={v.rv.acceptText} links={v.rv.acceptLinks} />
+                        </p>
+                      ) : null}
                       {/* What the press books, directly above it: the total in mono and, in the EU, the law's line. While the
                           price has moved, the new price's own button (in its box above) is the only one. */}
                       {!v.rv.priceOn ? (
@@ -2268,6 +2292,19 @@ export function GuestView({ v }: { v: any }) {
               </>
             ) : null}
             {" "}
+            {v.showLegal ? (
+              <section className="wh-legal-page" data-legal="page">
+                <h1 className="wh-legal-title">{v.lg.title}</h1>
+                {v.lg.writtenOn ? <LegalBlocks blocks={v.lg.blocks} /> : <p className="wh-legal-none">{v.lg.notWritten}</p>}
+                {v.lg.stepsOn ? <StepsSection steps={v.lg.steps} id="lg-steps" /> : null}
+                {v.lg.backOn ? (
+                  <button type="button" onClick={v.lg.back} className="wh-legal-back">
+                    {v.lg.backLabel}
+                  </button>
+                ) : null}
+              </section>
+            ) : null}
+            {" "}
             {v.show404 ? (
               <>
                 <section style={st("animation:wh-fade .22s ease-out;max-inline-size:560px;margin-inline:auto;text-align:center;padding-block:40px 20px")}>
@@ -2298,7 +2335,9 @@ export function GuestView({ v }: { v: any }) {
           </div>
         </main>
         {" "}
-        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: [] }} />
+        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: v.footLegal }} />
+        {/* The house's legal pages, after the footer and outside every slot: only the pages it has written. */}
+        {v.bandOn ? <LegalBand links={v.band} /> : null}
       </HouseSkin>
     ) : null}
     </ValuesContext.Provider>

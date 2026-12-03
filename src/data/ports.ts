@@ -13,7 +13,7 @@
  * carrying Adminium's code, so a screen has one path whoever answers: the
  * real server, or the demo's stand-in, which plays the same rules.
  */
-import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
+import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
 /** The house as the guest site reads it. */
 export interface House {
@@ -63,6 +63,12 @@ export interface GuestPort {
   house(): Promise<House>;
   /** Whether the house's texts are set up in Adminium: the boxes for texts are drawn only while they are. */
   textsReady(): Promise<boolean>;
+  /**
+   * The house's legal texts, as Adminium keeps them for this install (0.3.86+): the newest version, never cached, so
+   * a publish shows on the next read. Absent from a door that cannot read them; `NO_LEGAL` from an Adminium or an
+   * install that keeps none.
+   */
+  legal?(): Promise<LegalTexts>;
 
   /** Each room type that sleeps the party, over the nights asked. */
   availability(question: NightQuestion): Promise<NightAnswer>;
@@ -144,6 +150,9 @@ export interface GuestPort {
   forget(): Promise<void>;
 }
 
+/** One thing the install's legal texts still need: a text, or the business named on them. */
+export type LegalNeed = "legalNotice" | "privacy" | "terms" | "identity";
+
 /** Who is signed in to the desk, and what they may do. */
 /** The house's lists of prices: a room type's rate, a rate rule, an extra, a charge item. */
 export type PriceTable = "room_types" | "rate_rules" | "extras" | "charge_items";
@@ -180,6 +189,12 @@ export interface DeskPort {
   house(): Promise<DeskHouse>;
   /** Whether the house's texts are set up in Adminium: the desk's box for texts is drawn only while they are. */
   textsReady(): Promise<boolean>;
+  /**
+   * What this install's legal texts still need, as Adminium tells whoever may write them (0.3.86+, Studio › Legal
+   * texts): each text, the business named on them. Null where Adminium tells this person nothing, says this install
+   * reads no texts of it (one still on 0.3.5), or does not answer: Today then warns of nothing it cannot see.
+   */
+  legalNeeds?(): Promise<LegalNeed[] | null>;
 
   /** Every stay on the book, with its extras. */
   stays(): Promise<StayWithLines[]>;

@@ -33,6 +33,7 @@ const SCREENS = [
   "src/view/ToastsView.tsx",
   "src/view/CodeBox.tsx",
   "src/view/ContractButton.tsx",
+  "src/view/legal.tsx",
   "src/app/HouseRoot.tsx",
   ...(exists(SKIN_DIR) ? readdirSync(SKIN_DIR).filter((f) => f.endsWith(".tsx")).map((f) => `src/view/skin/${f}`) : []),
 ];

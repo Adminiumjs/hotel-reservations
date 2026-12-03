@@ -10,7 +10,7 @@
  */
 import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
-import { isApiError, yes, type CardCheck, type Id, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
+import { isApiError, NO_LEGAL, yes, type CardCheck, type Id, type LegalTexts, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
 import { tr, setLocale } from "../i18n/tr.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { fDW, money, nightsOf, plus, setCurrency, strip } from "./fmt.ts";
@@ -84,8 +84,13 @@ export const blankAuth = (): Auth => ({ stage: "form", email: "", token: null, b
 export function fresh(day: string) {
   return {
     view: null as View | null,
-    /** The address of the house's page a guest asked for (`/pages/<address>`), while they are on it; null elsewhere. */
+    /**
+     * The screen's own parameter, kept in the address bar: the house's page a guest asked for (`/pages/<address>`), or
+     * the legal page they read (`/legal/<page>`), while they are on it; null elsewhere.
+     */
     page: null as string | null,
+    /** Where a legal page's "Back" goes: the screen it was opened from (reserving), or none. */
+    legalBack: null as View | null,
     navOpen: false,
     search: { arrive: plus(day, 6), depart: plus(day, 8), guests: 2 },
     searched: false,
@@ -94,7 +99,7 @@ export function fresh(day: string) {
     form: blankForm(),
     formErr: false,
     rvBusy: false,
-    rvAnswer: null as null | { kind: "gone" | "price" | "rule" | "down" | "unpaid"; msg?: string; total?: string; was?: string },
+    rvAnswer: null as null | { kind: "gone" | "price" | "rule" | "down" | "unpaid" | "terms"; msg?: string; total?: string; was?: string },
     rvShown: null as string | null,
     booking: null as null | { id: Id; nights: QuoteReply["nights"]; email: string; first: string; refs: string[] },
     /** Two rooms for a party no one room sleeps: reserved one after the other, the details kept. */
@@ -587,13 +592,39 @@ export class HouseApp {
     return this.world()?.stays.find((x) => x.id === id) ?? null;
   }
 
+  /**
+   * The house's legal texts as Adminium keeps them for this install, read once and kept until a reservation is told
+   * they moved; none on the desk, on a door that cannot read them, and until the first answer.
+   */
+  legalTexts(): LegalTexts {
+    const port = this.ports.guest;
+    if (this.persona !== "guest" || port === undefined || port === null || port.legal === undefined) return NO_LEGAL;
+    return this.get("guest:legal", () => port.legal!()) ?? NO_LEGAL;
+  }
+
+  /** The texts read again, now: the screens show them as soon as they come, and the next press sends their version. */
+  async rereadLegal(): Promise<void> {
+    const port = this.ports.guest;
+    if (port?.legal === undefined) return;
+    try {
+      this.prime("guest:legal", await port.legal());
+    } catch {
+      this.forget("guest:legal");
+    }
+  }
+
+  /** A legal page, and where its "Back" returns. */
+  openLegal(page: string, from: View | null = null): void {
+    this.go("legal", { page, legalBack: from });
+  }
+
   // ── moving about ────────────────────────────────────────────────────────
 
   go(view: View, patch: Partial<State> = {}): void {
     // A code belongs to the stay it was typed on: going anywhere — to another screen, or to a fresh form on this one —
     // starts with none, and lets go of a check that is still out.
     this.codeAsk += 1;
-    this.setState({ view, page: null, navOpen: false, deskQuery: "", calDay: null, rowMenu: null, staffMenu: false, listMenu: false, newId: null, ...NO_CODES, ...patch });
+    this.setState({ view, page: null, legalBack: null, navOpen: false, deskQuery: "", calDay: null, rowMenu: null, staffMenu: false, listMenu: false, newId: null, ...NO_CODES, ...patch });
     this.scrollTop();
     this.announce(view);
   }
@@ -940,6 +971,7 @@ export class HouseApp {
     if (!this.clientKey) this.clientKey = mintKey();
     const f = s.form;
     const shown = accepted ? s.rvAnswer?.total ?? s.rvShown : s.rvShown;
+    const legal = this.legalTexts();
     this.setState({ rvBusy: true, rvAnswer: null, formErr: false });
     const body: StayBody = {
       values: {
@@ -964,6 +996,8 @@ export class HouseApp {
       },
       children: { stay_extras: this.pickedExtras(f).map((extra_id) => ({ values: { extra_id: Number(extra_id) } })), ...this.typedCodes(s.codes) },
       ...(shown ? { expect: { total: shown } } : {}),
+      // The version of the legal texts this page showed: the door sends it only where the install takes one.
+      ...(legal.version === null ? {} : { legalVersion: legal.version }),
     };
     try {
       const reply = how === null ? await this.ports.guest!.reserve(body, this.clientKey) : await this.ports.guest!.reserveAndPay!(body, this.clientKey, how);
@@ -1003,7 +1037,14 @@ export class HouseApp {
       this.toast(tr("Reserved — {ref}.", { ref: refs.join(" · ") }));
     } catch (error) {
       const code = isApiError(error) ? error.code : "";
-      if (code === "PUBLIC_PRICE_CHANGED") {
+      if (code === "LEGAL_VERSION_MOVED") {
+        // The house published new legal texts while the guest was reserving: nothing is reserved. The texts are read
+        // again (the button stays busy until they are), the line above the button says so and takes the focus once,
+        // and the next press sends the version now shown.
+        await this.rereadLegal();
+        this.setState({ rvBusy: false, rvAnswer: { kind: "terms" } });
+        this.focusSoon("#rv-terms-moved");
+      } else if (code === "PUBLIC_PRICE_CHANGED") {
         const total = String((error as { params: Record<string, unknown> }).params["total"]);
         this.setState({ rvBusy: false, rvAnswer: { kind: "price", total, was: shown ?? "" } });
         this.forget("quote:");

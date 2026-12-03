@@ -910,5 +910,19 @@
   "Your guest site and the law": "Váš web pro hosty a zákon",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "K vašim cenám se připočítává daň ({tax}). Hostům v EU je třeba ukazovat ceny včetně DPH: uveďte, že je vaše ceny už zahrnují, nebo je převeďte.",
   "The house is not answering — try booking again.": "Ubytování neodpovídá — zkuste rezervaci znovu.",
-  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Převedeno. {n} cena zůstala beze změny: mezitím byla změněna ručně, nebo se přičítá k takové ceně.|Převedeno. {n} ceny zůstaly beze změny: mezitím změněné ručně, nebo přičítané k takové ceně.|Převedeno. {n} cen zůstalo beze změny: mezitím změněných ručně, nebo přičítaných k takové ceně."
+  "Converted. {n} price was left as it is: it was changed by hand since, or adds to a rate that was.|Converted. {n} prices were left as they are: changed by hand since, or adding to a rate that was.": "Převedeno. {n} cena zůstala beze změny: mezitím byla změněna ručně, nebo se přičítá k takové ceně.|Převedeno. {n} ceny zůstaly beze změny: mezitím změněné ručně, nebo přičítané k takové ceně.|Převedeno. {n} cen zůstalo beze změny: mezitím změněných ručně, nebo přičítaných k takové ceně.",
+  "{house} has not written this page yet.": "{house} tuto stránku zatím nenapsal.",
+  "Back to reserving": "Zpět k rezervaci",
+  "Legal": "Právní informace",
+  "Legal notice": "Právní informace",
+  "No business is named on your legal texts yet.": "Ve vašich právních textech zatím není uvedena žádná firma.",
+  "Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.": "Naše právní texty se změnily, zatímco jste rezervovali. Zatím není nic rezervováno: přečtěte si je v nynějším znění a pak znovu stiskněte „{button}“.",
+  "Privacy": "Ochrana soukromí",
+  "Read our {page} before you book.": "Před rezervací si přečtěte: {page}.",
+  "Read our {terms} and {privacy} before you book.": "Před rezervací si přečtěte: {terms} a {privacy}.",
+  "Terms": "Podmínky",
+  "Write them in Adminium: Studio › Legal texts.": "Napište je v Adminiu: Studio › Právní texty.",
+  "Your guest site has no legal notice yet.": "Váš web pro hosty zatím nemá právní informace.",
+  "Your guest site has no privacy notice yet.": "Váš web pro hosty zatím nemá zásady ochrany soukromí.",
+  "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky."
 }
