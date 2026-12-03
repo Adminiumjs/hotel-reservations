@@ -202,7 +202,7 @@ export function GuestView({ v }: { v: any }) {
             {v.showFind ? (
               <>
                 <section style={st("animation:wh-fade .22s ease-out;max-inline-size:860px;margin-inline:auto")}>
-                  <div style={st("position:relative;border-radius:calc(var(--radius-card) + 2px);overflow:hidden;min-block-size:170px;background:var(--wh-map);padding:24px 26px;display:flex;flex-direction:column;justify-content:flex-end")}>
+                  <div style={st("position:relative;border-radius:calc(var(--radius-card) + 2px);overflow:hidden;min-block-size:170px;background:var(--wh-find-scrim),var(--wh-map);padding:24px 26px;display:flex;flex-direction:column;justify-content:flex-end")}>
                     <span data-icon="map-pin" style={st("position:absolute;inset-block-start:-14px;inset-inline-end:8px;inline-size:150px;block-size:150px;color:var(--wh-find-pin);display:inline-flex")}><Icon name={"map-pin"} /></span>
                     {" "}
                     <div style={st("position:relative")}>
@@ -498,10 +498,11 @@ export function GuestView({ v }: { v: any }) {
                       <Fragment key={i_o}>
                         <article style={st(`background:var(--surface);border:1px solid ${o.border};border-radius:var(--radius-card);overflow:hidden;transition:transform .16s,box-shadow .16s`)} className={`wh-offer ${fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}`}>
                           <div style={st(`display:grid;grid-template-columns:${o.cols}`)}>
-                            <div style={st(`position:relative;min-block-size:${o.tileH};background:${o.tint};opacity:${o.tileOpacity}`)}>
+                            <div style={st(`position:relative;min-block-size:${o.tileH};background:${o.tint}`)}>
                               <span data-icon={o.icon} style={st("position:absolute;inset-block-start:50%;inset-inline:0;margin-inline:auto;transform:translateY(-50%);inline-size:88px;block-size:88px;color:var(--wh-type-icon);display:inline-flex")}><Icon name={o.icon} /></span>
                               {" "}
-                              <span style={st("position:absolute;inset-block-end:10px;inset-inline-start:10px;font-family:var(--app-font-mono);font-size:calc(var(--text-2xs) - 1px);font-weight:var(--weight-semibold);letter-spacing:.05em;padding:3px 8px;border-radius:var(--radius-chip);background:var(--wh-tag-glass);color:var(--wh-tag-fg)")}>
+                              {o.faded ? <span style={st("position:absolute;inset:0;background:var(--wh-fade)")}></span> : null}
+                              <span style={st(`position:absolute;inset-block-end:10px;inset-inline-start:10px;font-family:var(--app-font-mono);font-size:calc(var(--text-2xs) - 1px);font-weight:var(--weight-semibold);letter-spacing:.05em;padding:3px 8px;border-radius:var(--radius-chip);background:${o.tagBg};color:var(--wh-tag-fg)`)}>
                                 {o.chip}
                               </span>
                               {" "}

@@ -608,10 +608,14 @@ for (const state of STATES) {
  * covers (the hero's "est." mark, under the search card) are not seen, so not
  * measured.
  *
- * `PICTURE_ALLOWED`: what reads under AA today, each with its measured ratio as
- * a floor (a change that makes it worse fails) and why it is not fixed here.
- * Found by this test in A1; not in the design check's list (the fixes ruled were the control
- * edges and the hero's mark); left for the owner to rule, not redrawn here.
+ * `PICTURE_ALLOWED`: what may read under AA, each with its measured ratio as a
+ * floor (a change that makes it worse fails) and why. Empty: the three this
+ * test found (the hero's line over the bird at 390, Find us's label on the map,
+ * an unavailable room's chip on its faded tile) were fixed in the default look
+ * by darkening the picture under the words (`--wh-hero-scrim`,
+ * `--wh-find-scrim`, the faded tile's own ground and its chip's darker glass):
+ * every word on a picture reads at AA now. Never add one to let a new failure
+ * through.
  */
 interface PictureAllowed {
   shot: string;
@@ -621,12 +625,7 @@ interface PictureAllowed {
   floor: number;
   why: string;
 }
-const PICTURE_ALLOWED: PictureAllowed[] = [
-  { shot: "home", width: 1280, words: /^34 rooms/, floor: 4.35, why: "the hero's line (white 86%) on the hero's lighter end; 90% would read 4.65" },
-  { shot: "home", width: 390, words: /^34 rooms/, floor: 2.4, why: "the hero's line crosses the bird drawn behind it and the gradient's light end at 390: even white reads 2.77 there; needs the picture darkened under the words" },
-  { shot: "find", words: /^Find us$/, floor: 3.05, why: "Find us's small label (white 72%) on the map picture: 86% reads 4.59 at 1280, 390 needs the picture darkened" },
-  { shot: "results", words: /^(SNG|LFT) · sleeps \d$/, floor: 2.2, why: "an unavailable room's tile, faded to 45% on purpose: its chip fades with it; the card's own words say the same" },
-];
+const PICTURE_ALLOWED: PictureAllowed[] = [];
 const PICTURED: { id: string; drive: (page: Page) => Promise<void>; proof: string }[] = [
   { id: "home", drive: async () => undefined, proof: "#s-arrive" },
   { id: "rooms", drive: (p) => go(p, "rooms"), proof: "main article" },

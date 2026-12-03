@@ -72,17 +72,24 @@
   /* The hero's small mark: white 94% (an AA fix; was 70%, 3.6:1 on the hero's lighter end), though the search card covers it today. */
   --wh-hero-mark: rgba(255,255,255,.94);
   --wh-hero-line: rgba(255,255,255,.86);
+  /* Under the hero's words: the picture darkened toward its foot, over the bird too, so the line reads at AA. */
+  --wh-hero-scrim: linear-gradient(to top, rgba(10,10,15,.58), rgba(10,10,15,.36) 55%, rgba(10,10,15,0) 92%);
   --wh-on-picture: #fff;
   --wh-map: radial-gradient(110% 85% at 22% 12%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%), linear-gradient(135deg,#3a6d92,#25415c);
   --wh-map-pin: rgba(255,255,255,.2);
   --wh-find-pin: rgba(255,255,255,.18);
-  --wh-find-label: rgba(255,255,255,.72);
+  /* Find us's small label: white 94% (an AA fix; was 72%) on the map darkened toward its foot. */
+  --wh-find-label: rgba(255,255,255,.94);
+  --wh-find-scrim: linear-gradient(to top, rgba(10,10,15,.56), rgba(10,10,15,.4) 60%, rgba(10,10,15,0) 100%);
   --wh-room-icon: rgba(255,255,255,.26);
   --wh-type-icon: rgba(255,255,255,.28);
   --wh-tint-icon: rgba(255,255,255,.82);
   --wh-sheet-icon: rgba(255,255,255,.84);
   --wh-tag-shade: rgba(0,0,0,.28);
   --wh-tag-glass: rgba(10,10,15,.34);
+  /* A room type with nothing open: its picture faded (the card's own ground over it), its chip on a darker glass. */
+  --wh-fade: color-mix(in srgb, var(--surface) 55%, transparent);
+  --wh-tag-faded: rgba(10,10,15,.62);
   --wh-tag-fg: rgba(255,255,255,.92);
   --wh-left-bg: rgba(10,10,15,.42);
   --wh-left-fg: rgba(255,255,255,.94);

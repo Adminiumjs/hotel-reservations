@@ -82,3 +82,33 @@ header slot and the accent (held to AA by the kit's hold, written as the
 house's own `--wh-accent`). The demo sets none, so nothing shows; the accent's
 tint is now mixed from the accent (`color-mix`) and draws the same pixels. A
 zero-tolerance compare: every state identical but section 1's scrim noise.
+
+## 7. The skin contract and the skin start-up: no move
+
+The guest side speaks the skin contract 1.0 (`public/skin-contract.json`) and
+wears an install's own skin through the kit's start-up when its served config
+hands one (the demo never does). With none worn nothing is drawn differently:
+the main gains an id and, on a rules screen, the kit's mark; the guest's
+sheets over a rules screen sit in a layer that draws no box; the dark theme's
+tokens are set on the page root only (no longer re-set on the house's inner
+root, where they outweighed a skin's), before the first paint; a room type's
+icon from the house's data is held to one the house draws. Mac run against
+section 6's baselines: 105 of 105 at the run's tolerance. No baseline remade.
+
+## 8. Words on the house's pictures read at AA (O1): fourteen states remade
+
+The three failures section 2 left as floors are fixed in the default look by
+darkening the picture under the words; `PICTURE_ALLOWED` is empty, so every
+word on a picture must read at AA from now on.
+
+| Where | Was | Now | Ratio (Mac, worst pixel) |
+|---|---|---|---|
+| The hero's line ("34 rooms · 3 floors …", white 86%) | on the gradient and the bird | a scrim over the picture and the bird, darkest at the foot (`--wh-hero-scrim`, near-black 58% → 36% at mid-height → clear at 92%) | 1280: 4.40 → 7.25; 390: 2.45 → 4.95. The title (large) 3.71+ at 390 |
+| "Find us" on the map picture (11.5 px) | white 72% | white 94% (`--wh-find-label`) on the map darkened toward its foot (`--wh-find-scrim`, 56% → 40% at 60% → clear); the home page's visit card keeps its map as it was | 1280: 3.76 → 7.22; 390: 3.11 → 5.56. The address (large) 8.10 / 5.57+ |
+| An unavailable room type's chip ("SNG · sleeps 1", "LFT · sleeps 4") | the whole tile at 45% opacity, chip included | the picture faded by the card's own ground laid over it at 55% (`--wh-fade`, the same pixels as the 45% tile), the chip above it on a darker glass (`--wh-tag-faded`, near-black 62%) | 2.29 → 7.85–8.24 |
+
+Moved, and remade in the Playwright image (Linux) and on the Mac: `home` (light
+and dark 1280, 390, Arabic 390, dark 390), `home-saturday`, `find` (1280, 390),
+`results` (light and dark 1280, 390, Arabic 390), `results-eu` (1280, Arabic
+390). `results-four` and `results-offline` were remade and came out byte for
+byte the same. Every other state unchanged: PC compare 105 of 105.

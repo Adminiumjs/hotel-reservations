@@ -635,7 +635,9 @@ function offer(app: HouseApp, w: WorldV, t: TypeV, a: TypeAvailability | undefin
     cols: narrow ? "1fr" : "216px 1fr",
     tileH: narrow ? "150px" : "100%",
     tint: t.tint,
-    tileOpacity: open ? "1" : ".45",
+    // Nothing open of it: the picture faded under the card's own ground, its chip kept readable on a darker glass.
+    faded: !open,
+    tagBg: open ? "var(--wh-tag-glass)" : "var(--wh-tag-faded)",
     icon: t.icon,
     chip: `${t.code} · ${tr("sleeps {n}", { n: t.sleeps })}`,
     hasLeft: open && left <= 4,
