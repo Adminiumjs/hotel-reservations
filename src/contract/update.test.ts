@@ -177,7 +177,8 @@ const NO = ["0", "false", "f"];
 /** A whole name as Adminium joins it: the parts that have a value, one space between. */
 const joined = (...parts: unknown[]) => parts.map((p) => (typeof p === "string" ? p.trim() : "")).filter((p) => p !== "").join(" ") || null;
 
-const yesNoColumns = (ref: string): string[] => (TABLES.find((t) => t.ref === ref)?.columns ?? []).filter((c) => c.type === "bool").map((c) => c.ref);
+/** The yes/no columns with a default (a row there before reads no); one with none (whether a stay's legal texts version was assumed) is left empty. */
+const yesNoColumns = (ref: string): string[] => (TABLES.find((t) => t.ref === ref)?.columns ?? []).filter((c) => c.type === "bool" && (c as { default?: unknown }).default !== undefined).map((c) => c.ref);
 const realNow = () => performance.timeOrigin + performance.now();
 
 const released = why === null ? releasedBundle() : null;
