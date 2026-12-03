@@ -61,7 +61,7 @@ const thisBuild = (): { text: string; version: string } => {
 };
 const NEXT = thisBuild().version;
 /** The settings' columns this build adds (the house's own look and the built-in skin it wears): the release behind has none of them. */
-const BRAND_COLUMNS = ["logo", "tagline", "accent", "accent_dark", "skin"];
+const BRAND_COLUMNS = ["logo", "tagline", "accent", "accent_dark", "skin", "accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"];
 
 type Row = Record<string, unknown> & { id: number };
 type Which = "next" | "last";

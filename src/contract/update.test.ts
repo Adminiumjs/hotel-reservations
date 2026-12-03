@@ -103,9 +103,10 @@ const LAW_COLUMNS: Record<string, string[]> = {
   charges: ["gross_part", "vat_in"],
   stay_credits: ["gross_part", "vat_in"],
 };
-/** The house's own look on its guest site (0.3.6): its logo, tagline and accent pair. */
+/** The house's own look on its guest site (0.3.6): its logo, tagline and accent pair, the skin it wears and the owner's theme over it. */
+const THEME_COLUMNS = ["accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"];
 const BRAND_COLUMNS: Record<string, string[]> = {
-  settings: ["accent", "accent_dark", "logo", "skin", "tagline"],
+  settings: ["accent", "accent_dark", "logo", "skin", "tagline", ...THEME_COLUMNS],
 };
 /** The legal texts (0.3.6, Adminium 0.3.86+): the version a stay was made under, when it was accepted, and whether it was assumed. */
 const LEGAL_COLUMNS: Record<string, string[]> = {
