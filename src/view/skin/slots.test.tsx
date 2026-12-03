@@ -85,6 +85,22 @@ describe("the slots", () => {
   });
 });
 
+describe("the house's own header", () => {
+  const Header = HOUSE.header;
+  it("draws the bird and the name while the house gives no logo or line", () => {
+    const html = renderToString(<Header brand={{ name: "Wren House", logo: null, tagline: null }} t={{}} />);
+    expect(html).toContain('data-icon="bird"');
+    expect(html).not.toContain("<img");
+    expect(html).not.toContain("wh-brand-tagline");
+  });
+  it("draws the owner's logo in the bird's place and the line under the name", () => {
+    const html = renderToString(<Header brand={{ name: "Wren House", logo: { url: "https://example.test/logo.png", alt: "Wren House" }, tagline: "Rooms above the harbour" }} t={{}} />);
+    expect(html).toContain('<img class="wh-brand-logo" src="https://example.test/logo.png" alt=""/>');
+    expect(html).not.toContain('data-icon="bird"');
+    expect(html).toContain('<span class="wh-brand-tagline">Rooms above the harbour</span>');
+  });
+});
+
 describe("a slot's links", () => {
   it("go only where the house goes: its routes and a room type's page", () => {
     for (const to of ROUTES) expect(routeOf(to, false), to).not.toBeNull();

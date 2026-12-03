@@ -33,7 +33,7 @@
   --border-control: #84848f;
   --fg: #191920; --fg-muted: #4a4a54; --fg-subtle: #5a5a65;
   --wh-accent: #1e3a8a; --wh-accent-fg: #ffffff;
-  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: rgba(30, 58, 138, 0.1);
+  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: color-mix(in srgb, var(--wh-accent) 10%, transparent);
   /* The second accent: the house draws nothing in it; a look may. */
   --accent-2: #191920; --accent-2-fg: #ffffff;
   --pos: #0b7d59; --pos-soft: #e6f5ee; --warn: #a95800; --warn-soft: #fbf0e2; --warn-fg: #ffffff;
@@ -98,7 +98,7 @@
   --fg: #f4f4f6; --fg-muted: #b7b7c3; --fg-subtle: #a1a1ad;
   --wh-accent: #9db4f5; --wh-accent-fg: #0f0f14;
   /* Read again here: the house's root carries the theme too, and a name read through another resolves where it is declared. */
-  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: rgba(157, 180, 245, 0.2);
+  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: color-mix(in srgb, var(--wh-accent) 20%, transparent);
   --focus-ring: var(--accent);
   --app-contract-bg: var(--wh-accent); --app-contract-fg: var(--wh-accent-fg); --app-contract-ring: var(--wh-accent);
   --accent-2: #f4f4f6; --accent-2-fg: #0f0f14;

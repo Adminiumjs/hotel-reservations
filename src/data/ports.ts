@@ -23,6 +23,8 @@ export interface House {
   rooms: Row[];
   extras: Row[];
   notes: Row[];
+  /** The address of the house's logo (its settings' `logo`, served as a picture); null or absent while it has none. */
+  logoUrl?: string | null;
 }
 
 /** A stay with the rows that hang on it. */

@@ -198,6 +198,15 @@ export interface StV {
 /** The house's settings, as the screens read them. */
 export interface HouseV {
   name: string;
+  /**
+   * The house's own look (`brand.ts`), each null where the site keeps its own: its logo's address, the line under its
+   * name, its accent (#rrggbb, or anything typed: the hold ignores what is no colour) in light and dark. An install
+   * that serves none of them (one from before) reads as the site's own.
+   */
+  logo: string | null;
+  tagline: string | null;
+  accent: string | null;
+  accentDark: string | null;
   address: string;
   town: string;
   phone: string;
@@ -261,10 +270,15 @@ export function tintOf(flat: string): string {
   return `radial-gradient(110% 85% at 18% 8%, rgba(255,255,255,.22), rgba(255,255,255,0) 62%), linear-gradient(135deg,${flat},#${dark})`;
 }
 
-export function houseOf(settings: Row): HouseV {
+export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
   const phone = str(settings["phone"]);
+  const given = (v: unknown): string | null => (v === null || v === undefined || String(v).trim() === "" ? null : String(v).trim());
   return {
     name: str(settings["name"]),
+    logo: given(settings["logo"]) === null ? null : logoUrl,
+    tagline: given(settings["tagline"]),
+    accent: given(settings["accent"]),
+    accentDark: given(settings["accent_dark"]),
     address: str(settings["address"]),
     town: str(settings["town"]),
     phone,
@@ -486,7 +500,7 @@ export function worldOf(house: House | DeskHouse, stays: StayWithLines[], zone: 
   // A stay of a type the house no longer offers (a guest reads only offered types) is still drawn: as a plain room.
   for (const st of staysV) if (byId[st.type] === undefined) byId[st.type] = { id: st.type, code: "", name: tr("Room"), sleeps: st.guests, base: 0, flat: "#6b6b76", tint: tintOf("#6b6b76"), icon: "bed-double", line: "", long: "", has: [] };
   return {
-    H: houseOf(house.settings),
+    H: houseOf(house.settings, house.logoUrl ?? null),
     types,
     typeById: byId,
     rooms,

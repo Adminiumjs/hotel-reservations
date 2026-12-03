@@ -20,7 +20,7 @@ export function GuestView({ v }: { v: any }) {
     <ValuesContext.Provider value={v}>
     {v.isGuest ? (
       <>
-        <Slot id="header" props={{ brand: { name: v.houseName, logo: null, tagline: null } }} />
+        <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
         {" "}
         <main style={st("flex:1")}>
           <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
@@ -2296,7 +2296,7 @@ export function GuestView({ v }: { v: any }) {
           </div>
         </main>
         {" "}
-        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: null }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: [] }} />
+        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: [] }} />
       </>
     ) : null}
     </ValuesContext.Provider>

@@ -25,13 +25,25 @@ function Header({ brand }: SlotProps["header"]) {
     <header className="wh-header">
       <div className="wh-header-in">
         <button onClick={() => follow("home")} className="wh-brand">
-          <span className="wh-brand-mark">
-            <span data-icon="bird" className="wh-icon-17"><Icon name={"bird"} /></span>
-          </span>
+          {brand.logo === null ? (
+            <span className="wh-brand-mark">
+              <span data-icon="bird" className="wh-icon-17"><Icon name={"bird"} /></span>
+            </span>
+          ) : (
+            // The name beside it says whose it is: the picture itself is not read out twice.
+            <img className="wh-brand-logo" src={brand.logo.url} alt="" />
+          )}
           {" "}
-          <span className="wh-brand-name">
-            {brand.name}
-          </span>
+          {brand.tagline === null ? (
+            <span className="wh-brand-name">
+              {brand.name}
+            </span>
+          ) : (
+            <span className="wh-brand-words">
+              <span className="wh-brand-name">{brand.name}</span>
+              <span className="wh-brand-tagline">{brand.tagline}</span>
+            </span>
+          )}
         </button>
         {" "}
         <Host id="nav" />

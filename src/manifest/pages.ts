@@ -255,6 +255,8 @@ const SPECS: PageSpec[] = [
     config: form(
       [title("name"), f("phone", { control: "phone" }), f("email", { control: "email" }), wide("address", "text"), f("town"), f("since", { control: "number" })],
       [wide("about", "text"), wide("finding"), wide("morning"), wide("directions_train"), wide("directions_car"), wide("directions_foot")],
+      // The house's own look on its guest site: empty keeps the site's own.
+      [f("logo", { control: "image" }), f("tagline"), f("accent", { control: "mono" }), f("accent_dark", { control: "mono" })],
       [f("arrive_from"), f("leave_by"), f("late_until"), f("no_show_at"), f("breakfast_hours"), f("late_arrival_note")],
       [
         f("tax_label"),

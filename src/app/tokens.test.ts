@@ -34,6 +34,8 @@ import { join } from "node:path";
 import { aaFailures, appFaceProblem, holdAccent, rgbToHex, type ResolvedTokens } from "@adminiumjs/skin-kit";
 import { describe, expect, it } from "vitest";
 
+import { HOUSE_LOOK } from "./brand.ts";
+
 const SOURCE = readFileSync(join(process.cwd(), "src/app/tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 function declarationsIn(block: string): Map<string, string> {
@@ -199,6 +201,14 @@ describe("the skin kit's own checks", () => {
     const tokens: ResolvedTokens = { light: asKit("light"), dark: asKit("dark") };
     const failures = aaFailures(tokens).filter((p) => !/-soft$/.test(p.on));
     expect(failures.map((p) => `${p.theme} ${p.fg} on ${p.on} ${p.ratio.toFixed(2)}`)).toEqual([]);
+  });
+
+  it("hold an owner's accent over the house's own colours, as this file sets them", () => {
+    for (const theme of ["light", "dark"] as const) {
+      const kit = asKit(theme);
+      for (const [name, value] of Object.entries(HOUSE_LOOK.tokens[theme])) expect(value, `${theme} ${name}`).toBe(kit[name]);
+      expect(HOUSE_LOOK.accent[theme], `${theme} accent`).toBe(kit["--accent"]);
+    }
   });
 
   it("take the house's own faces as literal family lists", () => {

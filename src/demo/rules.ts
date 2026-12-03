@@ -1305,6 +1305,10 @@ export const MANIFEST_RULES = {
         "directions_foot",
         "breakfast_hours",
         "late_arrival_note",
+        "logo",
+        "tagline",
+        "accent",
+        "accent_dark",
         "tax_rate",
         "tax_label",
         "arrive_from",
@@ -1322,6 +1326,9 @@ export const MANIFEST_RULES = {
         "sells_eu",
         "eu_on",
         "vat_in_prices"
+      ],
+      "pictures": [
+        "logo"
       ]
     },
     {

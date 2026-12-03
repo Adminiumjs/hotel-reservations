@@ -103,10 +103,14 @@ const LAW_COLUMNS: Record<string, string[]> = {
   charges: ["gross_part", "vat_in"],
   stay_credits: ["gross_part", "vat_in"],
 };
+/** The house's own look on its guest site (0.3.6): its logo, tagline and accent pair. */
+const BRAND_COLUMNS: Record<string, string[]> = {
+  settings: ["accent", "accent_dark", "logo", "tagline"],
+};
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
   stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!].sort(),
-  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!].sort(),
+  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
   room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),
   messages: TEXT_COLUMNS["messages"]!,

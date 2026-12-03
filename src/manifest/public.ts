@@ -118,6 +118,11 @@ export const SETTINGS_SELECT = [
   "directions_foot",
   "breakfast_hours",
   "late_arrival_note",
+  // The house's own look: its logo (a picture served with the row), tagline and accent pair.
+  "logo",
+  "tagline",
+  "accent",
+  "accent_dark",
   "tax_rate",
   "tax_label",
   "arrive_from",
@@ -306,7 +311,7 @@ export const PUBLIC_ACCESS = [
   // The rooms by number and floor: never their status.
   { table: "rooms", methods: ["GET"], select: ["id", "number", "floor", "room_type_id"] },
   EXTRAS_READ,
-  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT },
+  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT, pictures: ["logo"] },
   { table: "house_notes", methods: ["GET"], select: ["id", "icon", "text", "position"] },
   // Rooms of a type left each night, and parking spaces: a number only when few are.
   { table: "stays", kind: "availability", methods: ["GET"], showLeft: { below: 5 } },

@@ -11,6 +11,7 @@ import { OverlaysView } from "../view/OverlaysView.tsx";
 import { ToastsView } from "../view/ToastsView.tsx";
 import { tr } from "../i18n/tr.ts";
 import type { HouseApp } from "./house.ts";
+import { applyBrand } from "./brand.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
 
@@ -121,6 +122,10 @@ function House({ app }: { app: HouseApp }) {
     };
   }, [app]);
   const v = renderVals(app);
+  // The house's own accent on its guest site, held to AA in both themes (Settings); none keeps the house's navy.
+  const brand = v["brand"] as { accent: string | null; accentDark: string | null };
+  const guest = v["isGuest"] === true;
+  useEffect(() => (guest ? applyBrand(brand) : undefined), [guest, brand.accent, brand.accentDark]);
   useEffect(() => {
     document.documentElement.lang = String(v["langCode"]);
     document.documentElement.dir = String(v["dir"]);

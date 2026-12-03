@@ -74,3 +74,11 @@ the state by the confirmation's card; each state also checks that a rules
 screen carries no slot in its main (the check that found it). Those four
 baselines are remade as the confirmation; `conf-paid` and `conf-no-emails`
 were right and keep theirs.
+
+## 6. The house's own look from its settings: no move
+
+New settings columns (`logo`, `tagline`, `accent`, `accent_dark`) reach the
+header slot and the accent (held to AA by the kit's hold, written as the
+house's own `--wh-accent`). The demo sets none, so nothing shows; the accent's
+tint is now mixed from the accent (`color-mix`) and draws the same pixels. A
+zero-tolerance compare: every state identical but section 1's scrim noise.

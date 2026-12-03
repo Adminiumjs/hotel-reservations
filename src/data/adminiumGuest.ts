@@ -17,7 +17,7 @@
  * for a stay, signing out everywhere, deleting their details — so a screen
  * never shows one the door cannot make.
  */
-import { createPublicClient, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
+import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
 import { keptSession, tabStorage, type KeptSession } from "./keptSession.ts";
@@ -191,8 +191,13 @@ export class AdminiumGuest implements GuestPort {
         all(this.customer, r.extras),
         all(this.customer, r.notes),
       ]);
+      const row = settings[0] ?? ({ id: 0 } as Row);
+      // The logo is a picture served with the row: its address, from the key's own config (an install that serves no
+      // logo has none, and the site draws its bird).
+      const logoUrl = row["logo"] === null || row["logo"] === undefined || row["logo"] === "" ? null : await this.customer.config().then((config) => pictureUrl(this.baseUrl, config, r.settings, String(row["id"]), "logo", row["logo"]), () => null);
       return {
-        settings: settings[0] ?? ({ id: 0 } as Row),
+        logoUrl,
+        settings: row,
         types: types.sort(byPosition),
         features: features.sort(byPosition),
         rooms: rooms.sort((a, b) => String(a["number"]).localeCompare(String(b["number"]))),

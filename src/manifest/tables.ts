@@ -87,6 +87,10 @@ const opt = { nullable: true } as const;
 function text(ref: string, maxLength: number, label: string, more: Partial<Column> = {}): Column {
   return { ref, type: "text", maxLength, label: l(label), ...more };
 }
+/** A picture the guest site shows: a file a visitor may see, served with its row. */
+function picture(ref: string, label: string): Column {
+  return { ref, type: "text", maxLength: 64, nullable: true, semantic: "image", label: l(label), rules: { file: { accept: ["png", "jpeg", "webp"], maxBytes: 5242880 } } };
+}
 function int(ref: string, label: string, more: Partial<Column> = {}): Column {
   return { ref, type: "int", label: l(label), ...more };
 }
@@ -434,6 +438,13 @@ export const TABLES: Table[] = [
       text("directions_foot", 280, "On foot", opt),
       text("breakfast_hours", 40, "Breakfast hours", opt),
       text("late_arrival_note", 80, "Late arrival words", opt),
+      // The house's own look on its guest site (`src/app/brand.ts`): its logo, the line under its name, its accent in
+      // each theme. Each empty keeps the site's own (the bird, no line, the navy); an accent is held to AA whatever is
+      // typed, and a value that is no colour is ignored.
+      picture("logo", "Logo"),
+      text("tagline", 60, "Tagline", opt),
+      text("accent", 7, "Accent colour", opt),
+      text("accent_dark", 7, "Accent colour, dark theme", opt),
       { ref: "tax_rate", type: "decimal", scale: 3, default: 0, label: l("Tax rate (%)"), rules: { validation: { min: 0, max: 100 } } },
       text("tax_label", 60, "Tax name", { default: "Tax" }),
       // The house's words for a credit of nights not stayed, as its folio prints it.
