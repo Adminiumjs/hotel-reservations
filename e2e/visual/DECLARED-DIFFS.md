@@ -178,3 +178,20 @@ every slot, its words locked) and two more: the button's face is the house's Man
 worn skin's accent in that theme (the owner's rule, 2026-12-03). Axe with contrast and target size on: green
 everywhere, no `ALLOWED` entry added. Linux: 214 PNGs, 21 MB (was 112, 10 MB: Editorial, Soft and Postcard
 about 3.7 MB each).
+
+## 11. The owner's theme over the skin: no move, 8 added
+
+The theme layer writes nothing while the owner sets nothing (the demo sets none), the home page's sections in the
+house's own order draw exactly as before, and the announcement and the footer's own lines draw nothing while unset:
+none of the 224 states moved (Mac and PC, compared).
+
+Added, opened with the demo's `?owner=on` (an accent `#7a2e1f`, sections `hero,rooms,story,visit,-morning`, a
+one-line announcement linking the rooms, two footer lines and an Instagram link): `owner-theme` (light and dark 1280,
+Arabic 390: the line above the header on the held accent, the morning hidden, the cards two side by side),
+`owner-theme-footer` (1280, scrolled to the footer: its own lines and link), `owner-theme-rules` (reserving: the line
+above a rules screen is the house's, the contract button on the owner's held accent), and `<skin>-owner-theme` at
+1280 for Editorial (the line on the page under a rule), Soft (on the sage, its ring the sage's words) and Postcard
+(the airmail band). Axe green with contrast and target size on; no `ALLOWED` entry added.
+
+Runs: Mac 232/232 (the 224 old compared); PC (`offload-runner:pw1.62.1`, slot 4) `=missing` matched the 224 old
+Linux baselines and wrote the 8 new, then a compare 232/232 (2.6 min). Linux: 222 PNGs, 22 MB.

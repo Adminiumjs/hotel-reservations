@@ -145,13 +145,15 @@ async function play(page: Page, id: string): Promise<void> {
 }
 
 /** A fresh Wren House in a look, opened as the website opens it, with its EU parts on or off, in a built-in skin. */
-async function open(page: Page, l: Look, eu: boolean, skin?: Skin): Promise<void> {
+async function open(page: Page, l: Look, eu: boolean, skin?: Skin, owner = false): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
   const q = new URLSearchParams({ lang: l.lang, theme: l.theme });
   if (eu) q.set("eu", "on");
   if (skin !== undefined) q.set("skin", skin);
+  // The owner's theme over the skin (the demo's `?owner=on`: an accent, the sections reordered, the announcement, footer lines).
+  if (owner) q.set("owner", "on");
   await page.goto(`./?${q.toString()}`);
   await page.waitForFunction(() => (window as unknown as { __house?: unknown }).__house !== undefined);
   await expect(page.locator("[data-wh-root] main")).toBeVisible();
@@ -249,6 +251,8 @@ interface State {
   proof: string;
   /** Opened with the house's EU parts on (`?eu=on`). */
   eu?: boolean;
+  /** Opened with the owner's theme set over the skin (`?owner=on`). */
+  owner?: boolean;
   /** The looks beyond `BASE`. */
   more?: Look[];
   /** Instead of `[BASE, ...more]`: a state that exists only at some widths. */
@@ -540,10 +544,17 @@ const STATES: State[] = [
     at: "#rv-terms-moved",
     more: [PHONE],
   },
+
+  // The owner's theme over the skin: the accent held, the home page's sections in the owner's order (the rooms after
+  // the hero, the morning hidden), the one-line announcement above the header with its link, the footer's own lines
+  // and a page elsewhere; and the same line above a rules screen, drawn by the house whatever the skin.
+  { id: "owner-theme", owner: true, drive: async () => undefined, proof: '[role="region"] p', more: [DARK, PHONE_AR] },
+  { id: "owner-theme-footer", owner: true, drive: async () => undefined, proof: "footer", at: "footer" },
+  { id: "owner-theme-rules", owner: true, drive: reserveFilled, proof: BOOK, at: '[data-legal="before-book"]' },
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 
@@ -596,7 +607,7 @@ async function shoot(page: Page, info: TestInfo, state: State, l: Look, name: st
     if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
   });
 
-  await open(page, l, state.eu === true, skin);
+  await open(page, l, state.eu === true, skin, state.owner === true);
   await state.drive(page);
   await expect(page.locator(state.proof).first(), `never reached ${state.proof}`).toBeVisible({ timeout: 15_000 });
   await still(page, state.overlay === true ? "here" : (state.at ?? "top"));
@@ -617,7 +628,7 @@ async function shoot(page: Page, info: TestInfo, state: State, l: Look, name: st
     expect(c.inSlot, `${c.words}: inside a slot`).toBe(false);
     expect(contractLabelProblem(c.words), c.words).toBeNull();
     expect(c.face, `${c.words}: the house's own face`).toMatch(/^"?Manrope/);
-    if (skin !== undefined && !c.off) expect(c.bg, `${c.words}: the skin's accent`).toBe(rgb(SKIN_ACCENT[skin][l.theme]));
+    if (skin !== undefined && !c.off && state.owner !== true) expect(c.bg, `${c.words}: the skin's accent`).toBe(rgb(SKIN_ACCENT[skin][l.theme]));
   }
 
   const result = await new AxeBuilder({ page })
@@ -682,6 +693,7 @@ const SKIN_TABLE: Record<string, Look[]> = {
   giftcard: [BASE],
   "legal-terms": [BASE, PHONE_DARK],
   "legal-band": [BASE],
+  "owner-theme": [BASE],
 };
 
 for (const skin of SKINS) {
