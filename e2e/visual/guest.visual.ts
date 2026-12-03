@@ -363,7 +363,19 @@ const STATES: State[] = [
   },
 
   // The confirmation: a reservation made, paid at the desk; paid online through the demo's pay page; no e-mails.
-  { id: "conf", drive: (p) => go(p, "conf"), proof: "main h1", more: [DARK, PHONE, PHONE_AR] },
+  // Reserved through the form, paid at the desk. (The card's own `go("conf")` books through the demo's pay page and
+  // lands on the confirmation a moment after it returns: shot from there, the home page was in the picture.)
+  {
+    id: "conf",
+    drive: async (p) => {
+      await reserveFilled(p);
+      await p.locator("#rv-pay-desk").click();
+      await p.locator(BOOK).click();
+      await expect(p.locator("#rv-first")).toHaveCount(0, { timeout: 15_000 });
+    },
+    proof: "main .wh-ticket",
+    more: [DARK, PHONE, PHONE_AR],
+  },
   {
     id: "conf-paid",
     drive: async (p) => {
@@ -372,10 +384,10 @@ const STATES: State[] = [
       await p.locator(BOOK).click();
       await expect(p.locator("#rv-first")).toHaveCount(0, { timeout: 15_000 });
     },
-    proof: "main h1",
+    proof: "main .wh-ticket",
     more: [PHONE],
   },
-  { id: "conf-no-emails", drive: shortcut("no-emails"), proof: "main h1" },
+  { id: "conf-no-emails", drive: shortcut("no-emails"), proof: "main .wh-ticket" },
 
   // Signing in: the form, a refusal, the code sent, an unknown address, the link opened, the link expired.
   { id: "signin", drive: (p) => go(p, "signin"), proof: "#au-email", more: [PHONE, PHONE_AR] },
@@ -479,6 +491,9 @@ const STATES: State[] = [
   { id: "not-found", drive: (p) => go(p, "404"), proof: "main h1", more: [PHONE_AR] },
 ];
 
+/** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found"]);
+
 // ── axe ─────────────────────────────────────────────────────────────────────
 
 /** The usual tags, with the two rules jsdom cannot run switched ON. */
@@ -540,6 +555,9 @@ for (const state of STATES) {
 
         const whole = state.id === "home" && l.width === 1280;
         await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole });
+
+        // A rules screen carries no slot in its main: only the header and the footer are a look's there.
+        if (!FREE_STATES.has(state.id)) expect(await page.locator("main [data-slot]").count(), "a slot inside a rules screen's main").toBe(0);
 
         // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
         const contracts = await page.locator(BOOK).evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));

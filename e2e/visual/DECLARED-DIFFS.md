@@ -63,3 +63,14 @@ the dialog-scrim and field-edge noise of section 1, and one state,
 rasterises differently on two runs in three (up to 199 pixels, at most 38/255,
 scrolled to the button); it passes the run's tolerance six times in six. No
 baseline remade for it.
+
+## 5. The confirmation is the confirmation: four states remade
+
+A0's `conf` state was reached with the card's own `go("conf")`, which books
+through the demo's pay page and lands on the confirmation a moment after it
+returns, so its four shots (light and dark 1280, 390, Arabic 390) were of the
+home page. The run now reserves through the form, paid at the desk, and proves
+the state by the confirmation's card; each state also checks that a rules
+screen carries no slot in its main (the check that found it). Those four
+baselines are remade as the confirmation; `conf-paid` and `conf-no-emails`
+were right and keep theirs.
