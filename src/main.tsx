@@ -93,6 +93,10 @@ async function bootDemo(mount: HTMLElement): Promise<void> {
   ]);
   const demo = new DemoAdminium();
   const params = new URLSearchParams(window.location.search);
+  // `?eu=on`: Wren House says it sells to consumers in the EU, so the guest site shows its EU parts (the
+  // no-withdrawal line above the button that books, and on the price that moved). The house is in the US, so
+  // the demo as the website opens it shows none of them; the visual run (`e2e/visual/`) opens them this way.
+  if (params.get("eu") === "on") demo.engine.write(() => demo.world.update("settings", demo.world.settings().id, { sells_eu: true }));
   const side = params.get("side") === "desk" ? "desk" : "guest";
   const dark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   const app = new HouseApp({ guest: demo.guest, desk: demo.desk }, side, { lang: params.get("lang") ?? "en-US", theme: params.get("theme") === "dark" || (params.get("theme") === null && dark) ? "dark" : "light" });
