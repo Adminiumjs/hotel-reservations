@@ -1,5 +1,12 @@
 {
   "(optional)": "(facultatif)",
+  "Close preview": "Fermer l’aperçu",
+  "It could not be made live. Try again from the desk.": "La mise en ligne a échoué. Réessayez depuis la réception.",
+  "It is live. Guests see it now.": "C’est en ligne. Les clients le voient maintenant.",
+  "Make it live": "Mettre en ligne",
+  "Making it live…": "Mise en ligne…",
+  "Preview: not live": "Aperçu : pas en ligne",
+  "Your unsaved skin, in this tab only. Guests still see the live one.": "Votre habillage non enregistré, dans cet onglet seulement. Les clients voient toujours celui en ligne.",
   "{amount} given back — recorded.": "Remboursement de {amount} enregistré.",
   "{amount} recorded — {left} still on the account.": "{amount} enregistré — il reste {left} sur le compte.",
   "{amount} recorded. Nothing owing.": "{amount} enregistré. Plus rien à régler.",

@@ -1,5 +1,12 @@
 {
   "(optional)": "(valgfrit)",
+  "Close preview": "Luk forhåndsvisning",
+  "It could not be made live. Try again from the desk.": "Det kunne ikke gøres live. Prøv igen fra receptionen.",
+  "It is live. Guests see it now.": "Det er live. Gæsterne ser det nu.",
+  "Make it live": "Gør det live",
+  "Making it live…": "Gør det live…",
+  "Preview: not live": "Forhåndsvisning: ikke live",
+  "Your unsaved skin, in this tab only. Guests still see the live one.": "Dit ikke-gemte skin, kun i denne fane. Gæsterne ser stadig det aktuelle.",
   "{amount} given back — recorded.": "{amount} betalt tilbage — registreret.",
   "{amount} recorded — {left} still on the account.": "{amount} registreret — {left} står stadig på regningen.",
   "{amount} recorded. Nothing owing.": "{amount} registreret. Intet udestående.",

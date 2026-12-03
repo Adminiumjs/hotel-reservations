@@ -2,6 +2,7 @@
 // Every value comes from the screens' values bag `v` (../app/vals/*.ts).
 import { Fragment } from "react";
 
+import { PreviewBand } from "./PreviewBand.tsx";
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { ContractButton } from "./ContractButton.tsx";
@@ -110,6 +111,8 @@ export function GuestView({ v }: { v: any }) {
     <ValuesContext.Provider value={v}>
     {v.isGuest ? (
       <HouseSkin view={v.view} language={v.langCode}>
+        {/* A tab the desk's Skin pane opened as its preview: the band says so, above everything. */}
+        <PreviewBand />
         {v.announcement == null ? null : <Slot id="announcement" props={{ text: v.announcement.text, link: v.announcement.link }} />}
         <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
         {" "}

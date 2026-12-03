@@ -230,6 +230,7 @@
   "Checking your payment…",
   "Clear",
   "Close",
+  "Close preview",
   "Close the room",
   "Close the room anyway",
   "Closed",
@@ -334,7 +335,9 @@
   "In the house until {day}.",
   "In the morning",
   "incl. {tax}",
+  "It could not be made live. Try again from the desk.",
   "It goes back onto the gift card it came from.",
+  "It is live. Guests see it now.",
   "It is your arrival day. Anything to change, ring us on {phone}.",
   "Just taken",
   "Keep it",
@@ -372,6 +375,8 @@
   "Look at the rooms",
   "Look at this room",
   "Make a new link",
+  "Make it live",
+  "Making it live…",
   "Manager",
   "Mark as a no-show",
   "Mark one ready on the rack the moment housekeeping is done and this check-in goes straight through.",
@@ -521,6 +526,7 @@
   "Please sign in again.",
   "Please write your name in letters only.",
   "Press Continue to open your reservations on this device.",
+  "Preview: not live",
   "Price",
   "Prices before {tax}",
   "Prices incl. {tax}",
@@ -923,5 +929,6 @@
   "Your reservations",
   "Your room is kept for your current dates. To move them, ring us on {phone}.",
   "Your room is still reserved. You can try again, or pay at the desk.",
-  "Your surname"
+  "Your surname",
+  "Your unsaved skin, in this tab only. Guests still see the live one."
 ]

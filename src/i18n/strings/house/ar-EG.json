@@ -1,5 +1,12 @@
 {
   "(optional)": "(اختياري)",
+  "Close preview": "إغلاق المعاينة",
+  "It could not be made live. Try again from the desk.": "تعذّر النشر. حاول مرة أخرى من مكتب الاستقبال.",
+  "It is live. Guests see it now.": "تم النشر. يراه الضيوف الآن.",
+  "Make it live": "انشره الآن",
+  "Making it live…": "جارٍ النشر…",
+  "Preview: not live": "معاينة: غير منشورة",
+  "Your unsaved skin, in this tab only. Guests still see the live one.": "مظهرك غير المحفوظ، في هذه النافذة فقط. يرى الضيوف المظهر المنشور.",
   "{amount} given back — recorded.": "أُعيد {amount} — تم التسجيل.",
   "{amount} recorded — {left} still on the account.": "سُجّل {amount} — يتبقى {left} على الحساب.",
   "{amount} recorded. Nothing owing.": "سُجّل {amount}. لا شيء مستحق.",

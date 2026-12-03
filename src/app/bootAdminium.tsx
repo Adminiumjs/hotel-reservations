@@ -33,6 +33,15 @@ export function entryOf(pathname: string, hash: string): { place: "c" | "r" | "g
   return { place, token: place !== null && /^[A-Za-z0-9_-]{8,128}$/.test(token) ? token : null };
 }
 
+/** The origin of an address (the Adminium the site talks to), or the page's own where it is none. */
+function originOf(url: string): string {
+  try {
+    return new URL(url, window.location.href).origin;
+  } catch {
+    return window.location.origin;
+  }
+}
+
 export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Promise<void> {
   const lang = resolveLocale(typeof navigator === "undefined" ? [] : navigator.languages);
   const theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -69,6 +78,12 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       return;
     }
     app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang, theme });
+    // A tab the desk's Skin pane opened as its preview takes the unsaved skin from it, and only from it: the site's own
+    // origin and the Adminium's it talks to, from the served config (`./preview.ts`). Never inside Adminium's frame.
+    if (window.parent === window) {
+      const { startSkinPreview } = await import("./preview.ts");
+      startSkinPreview([window.location.origin, originOf(served.baseUrl)]);
+    }
     // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
     // An open tab asks the config again when it is shown: a skin taken away drops at once.
     if (served.skin !== undefined) {

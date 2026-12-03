@@ -16,6 +16,7 @@ import type { HouseApp } from "./house.ts";
 import type { OwnerTheme } from "@adminiumjs/skin-kit";
 
 import { applyBrand, packageLook } from "./brand.ts";
+import { usePreview } from "./preview.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
 
@@ -109,6 +110,8 @@ export function HouseRoot({ app }: { app: HouseApp }) {
 
 function House({ app }: { app: HouseApp }) {
   useSyncExternalStore(app.subscribe, app.snapshot);
+  // A preview tab draws again as the desk's unsaved skin changes (`./preview.ts`).
+  usePreview();
   useLayerFocus();
   useEffect(() => {
     const onResize = () => {

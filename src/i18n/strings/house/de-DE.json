@@ -1,5 +1,12 @@
 {
   "(optional)": "(optional)",
+  "Close preview": "Vorschau schließen",
+  "It could not be made live. Try again from the desk.": "Er konnte nicht live geschaltet werden. Versuchen Sie es an der Rezeption erneut.",
+  "It is live. Guests see it now.": "Er ist live. Gäste sehen ihn jetzt.",
+  "Make it live": "Live schalten",
+  "Making it live…": "Wird live geschaltet…",
+  "Preview: not live": "Vorschau: nicht live",
+  "Your unsaved skin, in this tab only. Guests still see the live one.": "Ihr ungespeicherter Skin, nur in diesem Tab. Gäste sehen weiter den aktuellen.",
   "{amount} given back — recorded.": "{amount} zurückgegeben — erfasst.",
   "{amount} recorded — {left} still on the account.": "{amount} erfasst — noch {left} offen.",
   "{amount} recorded. Nothing owing.": "{amount} erfasst. Nichts mehr offen.",

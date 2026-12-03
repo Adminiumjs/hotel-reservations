@@ -3,6 +3,7 @@
  * clock, the house's name and telephone, the toasts — and the whole bag the
  * screens draw from: these, the guest's, the desk's and the sheets'.
  */
+import { lookNow } from "../preview.ts";
 import { ownerThemeOf } from "../theme.ts";
 import { dirFor, isLocaleTag, LOCALE_TAGS, LOCALES } from "../../i18n/locales.ts";
 import { tr } from "../../i18n/tr.ts";
@@ -15,6 +16,9 @@ import { overlayVals } from "./overlays.ts";
 import { DESK, GUEST } from "../sides.ts";
 
 type V = Record<string, unknown>;
+
+/** A look column as typed, or null while it is empty. */
+const given = (v: unknown): string | null => (v === null || v === undefined || String(v).trim() === "" ? null : String(v).trim());
 
 const CLOSED_SCREENS: V = {
   showHome: false, showRooms: false, showFind: false, showResults: false, showType: false, showReserve: false, showConf: false,
@@ -39,6 +43,7 @@ export function renderVals(app: HouseApp): V {
   const theme = s.theme;
   const lang = isLocaleTag(s.lang) ? s.lang : "en-US";
   const H = w?.H;
+  const look = lookNow(H?.look);
   const base: V = {
     stop: (e: { stopPropagation: () => void }) => e.stopPropagation(),
     loading: w === null && !s.loadError,
@@ -86,7 +91,8 @@ export function renderVals(app: HouseApp): V {
     address: H?.address ?? "",
     houseName: H?.name ?? "",
     // The house's own look from its settings (`../brand.ts`, the header slot): null where the site keeps its own.
-    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: H?.accent ?? null, accentDark: H?.accentDark ?? null, skin: H?.skin ?? null, theme: ownerThemeOf(H?.look ?? {}) },
+    // A tab the desk's Skin pane opened as its preview reads the unsaved look over the saved one (`../preview.ts`).
+    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: given(look["accent"]), accentDark: given(look["accent_dark"]), skin: given(look["skin"]), theme: ownerThemeOf(look) },
     footLine: H === undefined ? "" : [`© ${app.day.slice(0, 4)} ${H.name}`.trim(), H.address].filter((part) => part !== "").join(" · "),
     taxLabel: H === undefined ? "" : taxWords(H.taxLabel, H.taxRate),
     clockShort: iso(`${strip(fDW(app.day))} · ${strip(fT(app.time))}`),

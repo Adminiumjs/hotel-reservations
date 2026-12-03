@@ -1,5 +1,12 @@
 {
   "(optional)": "（选填）",
+  "Close preview": "关闭预览",
+  "It could not be made live. Try again from the desk.": "无法上线。请在前台重试。",
+  "It is live. Guests see it now.": "已上线，客人现在就能看到。",
+  "Make it live": "上线",
+  "Making it live…": "正在上线…",
+  "Preview: not live": "预览：未上线",
+  "Your unsaved skin, in this tab only. Guests still see the live one.": "未保存的外观，仅在此标签页中显示。客人看到的仍是线上的外观。",
   "{amount} given back — recorded.": "已记录退还 {amount}。",
   "{amount} recorded — {left} still on the account.": "已记录 {amount} — 仍有 {left} 未结清。",
   "{amount} recorded. Nothing owing.": "已记录 {amount}。已结清。",
