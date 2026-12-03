@@ -19,6 +19,11 @@
 #                  installed on the Adminium it was released for (`FROM_REF`,
 #                  a second build), that Adminium upgraded in place, and then
 #                  this build applied: every row that was there, byte for byte.
+#   the skins      `skins.test.ts`: two houses' own skin packages on one
+#                  server, each served only its own files, the hostile ones
+#                  refused, the guest site drawn in Chromium with a skin on;
+#                  `multi-install.test.ts`: two installs, one on the last
+#                  release, each offered only what its install can take.
 #   the add-ons    codes, vouchers, gift cards and linen
 #                  (`offers.test.ts`, `linen.test.ts`, `absent.test.ts`), with
 #                  Inventory and Offers & gift cards packed from the add-ons
@@ -142,6 +147,13 @@ jobs:
       - name: Types
         run: npx tsc -b
 
+      # The skins and two-install contracts pack the built guest site (it carries the skin contract and the kit) and
+      # draw it in Chromium.
+      - name: Both hosted sides, and a browser for the contract
+        run: |
+          npm run build:surface
+          npx playwright install --with-deps chromium
+
       - name: The suite, with the contract on three engines
         env:
           ADMINIUM_REPO: ${{ runner.temp }}/adminium-product
@@ -156,9 +168,7 @@ jobs:
         run: npx vitest run --no-file-parallelism
 
       - name: The demo in a browser
-        run: |
-          npx playwright install --with-deps chromium
-          npm run e2e
+        run: npm run e2e
 
       # The validator copy follows the product as it is now, not the release this app
       # floors on: the contract above runs on the floor, and a copy held to the floor
