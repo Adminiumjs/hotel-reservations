@@ -24,6 +24,9 @@
 #                  refused, the guest site drawn in Chromium with a skin on;
 #                  `multi-install.test.ts`: two installs, one on the last
 #                  release, each offered only what its install can take.
+#   the pages      `pages.test.ts`: the house's Landing pages drawn inside
+#                  the guest site at /pages/ (the Landing pages add-on
+#                  attached; a draft is the site's own 404).
 #   the add-ons    codes, vouchers, gift cards and linen
 #                  (`offers.test.ts`, `linen.test.ts`, `absent.test.ts`), with
 #                  Inventory and Offers & gift cards packed from the add-ons
@@ -132,6 +135,8 @@ jobs:
       - name: Fetch the released package this version updates
         run: curl -fsSL "https://downloads.adminium.dev/apps/hotel/hotel-${FROM_VERSION}.tgz" -o "$RUNNER_TEMP/hotel-${FROM_VERSION}.tgz"
 
+      # Every add-on the contract installs: Invoices, Inventory and Offers for the house, and Landing pages, whose
+      # live pages the guest site shows at /pages/ (the pages contract attaches it).
       - name: Build the add-ons
         run: |
           cd .add-ons
