@@ -95,7 +95,7 @@ root, where they outweighed a skin's), before the first paint; a room type's
 icon from the house's data is held to one the house draws. Mac run against
 section 6's baselines: 105 of 105 at the run's tolerance. No baseline remade.
 
-## 8. Words on the house's pictures read at AA (O1): fourteen states remade
+## 8. Words on the house's pictures read at AA: fourteen states remade
 
 The three failures section 2 left as floors are fixed in the default look by
 darkening the picture under the words; `PICTURE_ALLOWED` is empty, so every
