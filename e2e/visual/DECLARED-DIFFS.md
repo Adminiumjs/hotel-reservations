@@ -236,3 +236,6 @@ page, no nav, no announcement, the footer linking nothing the gate keeps shut, t
 the rooms asked for, the site's own sign-in drawn with a word of why above it), `gate-not-member`
 (`?surface=invited`, 1280: someone else signed in, "Write to Wren House" and "Sign in with another address"). Each is
 a rules screen (no slot in its main). Axe green with contrast and target size on; no `ALLOWED` entry added.
+
+Runs for §12–§14: Mac 254/254 (the 232 old compared); PC (`offload-runner:pw1.62.1`, slot 4) `=missing` matched the
+232 old Linux baselines and wrote the 22 new, then a compare 254/254 (2.7 min). Linux: 244 PNGs, 24 MB.
