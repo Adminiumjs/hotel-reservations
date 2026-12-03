@@ -1,0 +1,10 @@
+.card{display:flex;flex-direction:column;gap:8px;block-size:100%;padding:18px;border:1px solid var(--border-strong);border-radius:var(--radius-card);background-color:var(--surface);color:var(--fg);text-decoration:none}
+.top{display:flex;align-items:center;gap:10px}
+.ic{display:inline-flex;color:var(--accent)}
+.nm{margin:0;font-family:var(--font-heading);font-size:22px;font-weight:400}
+.card:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.bl{margin:0;font-size:14px;line-height:1.55;color:var(--fg-muted)}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-block-start:auto;padding-block-start:10px;border-block-start:1px solid var(--border);font-size:14px;color:var(--fg-muted)}
+.pr{font-weight:700;color:var(--fg)}
+.on{margin:0;font-size:13px;color:var(--fg-muted)}
+.bk{align-self:flex-start;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}

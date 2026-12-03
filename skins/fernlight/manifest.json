@@ -1,0 +1,50 @@
+{
+  "kind": "add-on",
+  "manifestVersion": 1,
+  "key": "local-fernlight-skin",
+  "name": "Fernlight",
+  "version": "1.0.0",
+  "publisher": {
+    "id": "local",
+    "name": "Fernlight House"
+  },
+  "license": "MIT",
+  "description": {
+    "key": "addon.local-fernlight-skin.description",
+    "fallback": "Fernlight's own look for its guest site: deep green and warm sand, a serif display face."
+  },
+  "categories": [
+    "skin"
+  ],
+  "compatibility": {
+    "minAdminiumVersion": "0.3.83"
+  },
+  "addOn": {
+    "attaches": [
+      {
+        "app": "hotel"
+      }
+    ],
+    "connect": {
+      "kind": "none"
+    },
+    "skin": {
+      "of": {
+        "app": "hotel",
+        "contract": "1.0"
+      },
+      "data": "skin.json",
+      "assets": [
+        "css/header.css",
+        "css/footer.css",
+        "css/hero.css",
+        "css/rooms.css",
+        "css/room-card.css",
+        "fonts/dm-serif-display.woff2",
+        "fonts/archivo.woff2",
+        "fonts/OFL-DMSerifDisplay.txt",
+        "fonts/OFL-Archivo.txt"
+      ]
+    }
+  }
+}
