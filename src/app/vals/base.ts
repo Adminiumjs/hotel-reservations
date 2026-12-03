@@ -3,6 +3,7 @@
  * clock, the house's name and telephone, the toasts — and the whole bag the
  * screens draw from: these, the guest's, the desk's and the sheets'.
  */
+import { drawnView, gateNow } from "../gate.ts";
 import { lookNow } from "../preview.ts";
 import { ownerThemeOf } from "../theme.ts";
 import { dirFor, isLocaleTag, LOCALE_TAGS, LOCALES } from "../../i18n/locales.ts";
@@ -56,7 +57,8 @@ export function renderVals(app: HouseApp): V {
     isGuest: guest,
     isDesk: !guest,
     // The screen drawn, for a skin's provider (`../../view/skin/kit.tsx`): free or a rules screen.
-    view: s.view ?? (guest ? "home" : "today"),
+    // Behind a customer surface's gate (`../gate.ts`), the gate's screen, or the sign-in, wherever the view is not open.
+    view: guest ? drawnView(s.view ?? "home", gateNow()) : (s.view ?? "today"),
     dir: dirFor(lang),
     langCode: lang,
     isNarrow: narrow,
@@ -102,12 +104,15 @@ export function renderVals(app: HouseApp): V {
     languages: LOCALE_TAGS.map((tag) => ({ value: tag, label: LOCALES[tag].native })),
     onLang: (e: { target: { value: string } }) => app.setLang(e.target.value),
     langLabel: tr("Language"),
+    // Behind a gate the site names none of its places: only what is open past it is drawn.
     guestNav: (
-      [
-        { id: "rooms", label: tr("Rooms"), on: ["rooms", "results", "type", "reserve"] },
-        { id: "signin", label: tr("Your reservation"), on: ["signin", "list", "one"] },
-        { id: "find", label: tr("Find us"), on: ["find"] },
-      ] as { id: View; label: string; on: View[] }[]
+      (gateNow() !== null
+        ? []
+        : [
+            { id: "rooms", label: tr("Rooms"), on: ["rooms", "results", "type", "reserve"] },
+            { id: "signin", label: tr("Your reservation"), on: ["signin", "list", "one"] },
+            { id: "find", label: tr("Find us"), on: ["find"] },
+          ]) as { id: View; label: string; on: View[] }[]
     ).map((g) => {
       const on = s.view !== null && g.on.includes(s.view);
       return {

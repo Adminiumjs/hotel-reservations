@@ -17,6 +17,7 @@
  * for a stay, signing out everywhere, deleting their details — so a screen
  * never shows one the door cannot make.
  */
+import { EARS, isSurfaceRefusal, listenForSurface, type SurfaceEars } from "../app/gate.ts";
 import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
 import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
@@ -44,6 +45,8 @@ export interface GuestOptions {
   fetch?: typeof fetch;
   storage?: Storage | null;
   clock?: () => number;
+  /** What hears the customer surface's refusals (tests); the site's own gate by default. */
+  ears?: SurfaceEars;
 }
 
 /**
@@ -134,7 +137,9 @@ export class AdminiumGuest implements GuestPort {
   private readonly pagesRead: ReturnType<typeof readPages> | null;
 
   constructor(config: GuestConfig, options: GuestOptions = {}) {
-    const base = options.fetch ?? globalThis.fetch.bind(globalThis);
+    // Every answer heard for the customer surface's own reasons (`../app/gate.ts`): a refusal moves the gate, a
+    // sign-in link for another surface sends the site there. The answer reaches the client untouched.
+    const base = listenForSurface(options.fetch ?? globalThis.fetch.bind(globalThis), options.ears ?? EARS);
     this.pagesRead = config.pages === undefined ? null : readPages(config.pages, base);
     const storage = options.storage === undefined ? tabStorage() : options.storage;
     this.refs = publicRefs(config.tables);
@@ -181,7 +186,11 @@ export class AdminiumGuest implements GuestPort {
 
   config(): Promise<PublicConfig> {
     return answer(async () => {
-      const c = await this.customer.config();
+      // Behind a surface's gate the config may be refused: the site then draws the gate, in its zone-free defaults.
+      const c = await this.customer.config().catch((error: unknown) => {
+        if (isSurfaceRefusal(asApiError(error))) return { timezone: null, currency: null, refs: {} } as unknown as Awaited<ReturnType<PublicClient["config"]>>;
+        throw error;
+      });
       // Offers & gift cards joins the page's key with its own entry while it is in use for the house: that is how the page knows.
       const offers = Object.keys(c.refs ?? {}).some((ref) => ref.startsWith(OFFERS_CARDS));
       return { timezone: c.timezone, currency: c.currency, ...(c.now === undefined ? {} : { now: c.now }), offers };
@@ -239,13 +248,19 @@ export class AdminiumGuest implements GuestPort {
   house(): Promise<House> {
     return answer(async () => {
       const r = this.refs;
+      // The settings are open on every surface; the rest is the surface's to give. Behind its gate a list it refuses
+      // is none, and the site draws the gate with the house's name and address.
+      const gated = (ref: string) => all(this.customer, ref).catch((error: unknown) => {
+        if (isSurfaceRefusal(asApiError(error))) return [] as Row[];
+        throw error;
+      });
       const [settings, types, features, rooms, extras, notes] = await Promise.all([
         all(this.customer, r.settings),
-        all(this.customer, r.types),
-        all(this.customer, r.features),
-        all(this.customer, r.rooms),
-        all(this.customer, r.extras),
-        all(this.customer, r.notes),
+        gated(r.types),
+        gated(r.features),
+        gated(r.rooms),
+        gated(r.extras),
+        gated(r.notes),
       ]);
       const row = settings[0] ?? ({ id: 0 } as Row);
       // The logo is a picture served with the row: its address, from the key's own config (an install that serves no

@@ -5,6 +5,7 @@
  * them. The values are the design's; what is open comes from Adminium's night
  * availability and every price from its dry run.
  */
+import { drawnView, gateNow } from "../gate.ts";
 import { lookNow } from "../preview.ts";
 import { PAGE_ADDRESS } from "../../surface-nav.ts";
 import { announcementOf, contactLinesOf, footerLinksOf, shownSections } from "../theme.ts";
@@ -136,7 +137,9 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   const s = app.state;
   const H = w.H;
   const narrow = app.narrow();
-  const view = s.view;
+  // Behind a customer surface's gate, the screen drawn is the gate's (or the sign-in), wherever the view is not open.
+  const gate = gateNow();
+  const view = s.view === null ? null : drawnView(s.view, gate);
   const sr = s.search;
   const n = nightsOf(sr.arrive, sr.depart);
   const problem = app.problemOf(sr.arrive, sr.depart);
@@ -174,7 +177,20 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     showPage: view === "page" && isPageAddress(s.page),
     pageAddress: s.page ?? "",
     pageRead: view === "page" && isPageAddress(s.page) ? app.landingPage(s.page) : null,
-    landingList: app.landingList(),
+    landingList: gate === null ? app.landingList() : [],
+    // The customer surface's gate (`../gate.ts`): closed, or for invited guests only; behind the sign-in gate, the
+    // sign-in says why it is asked.
+    gate,
+    showGate: view === "gate",
+    gateClosed: gate === "closed",
+    gateWhy: gate === "sign-in" && view === "signin" ? tr("{house} keeps this site for its guests. Sign in with your e-mail address to see it.", { house: H.name }) : null,
+    gateTitle: gate === "closed" ? tr("This site is closed") : tr("This site is for invited guests"),
+    gateLine:
+      gate === "closed"
+        ? tr("{house} is not taking reservations here just now. The legal pages below are still open.", { house: H.name })
+        : tr("You are signed in as {email}, which is not on {house}'s list.", { email: s.signedIn ?? "", house: H.name }),
+    gateWrite: gate === "not-member" && okEmail(H.email) ? { href: `mailto:${H.email}`, label: tr("Write to {house}", { house: H.name }) } : null,
+    gateOther: () => void app.signOut(false).then(() => app.go("signin")),
     showLegal: view === "legal" && isLegalPage(s.page),
     cardsOn: app.cardsOn,
     goGiftCard: () => app.go("giftcard", { gcCode: "", gcAnswer: null }),
@@ -191,7 +207,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     homeSections: shownSections(lookNow(app.world()?.H?.look)["home_sections"]),
     searchTop: shownSections(lookNow(app.world()?.H?.look)["home_sections"]).includes("hero") ? "-38px" : "0",
     // The owner's one line above the header, and the footer's own lines and pages elsewhere (contract 1.2; `../theme.ts`).
-    announcement: announcementOf(lookNow(app.world()?.H?.look)),
+    announcement: gate === null ? announcementOf(lookNow(app.world()?.H?.look)) : null,
     footLines: contactLinesOf(lookNow(app.world()?.H?.look)["footer_contact"]),
     footSocial: footerLinksOf(lookNow(app.world()?.H?.look)["footer_links"]).map((l) => ({ label: l.network, to: l.to })),
     cardCols: (n: number) => (narrow || n === 1 ? "1fr" : n === 3 ? "repeat(3,1fr)" : `repeat(${String(n)},1fr)`),

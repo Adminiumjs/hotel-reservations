@@ -16,6 +16,7 @@ import type { HouseApp } from "./house.ts";
 import type { OwnerTheme } from "@adminiumjs/skin-kit";
 
 import { applyBrand, packageLook } from "./brand.ts";
+import { useGate } from "./gate.ts";
 import { usePreview } from "./preview.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
@@ -112,6 +113,8 @@ function House({ app }: { app: HouseApp }) {
   useSyncExternalStore(app.subscribe, app.snapshot);
   // A preview tab draws again as the desk's unsaved skin changes (`./preview.ts`).
   usePreview();
+  // Behind a customer surface's gate the site draws the gate's screen, and again as the gate moves (`./gate.ts`).
+  useGate();
   useLayerFocus();
   useEffect(() => {
     const onResize = () => {

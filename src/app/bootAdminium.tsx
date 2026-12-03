@@ -77,7 +77,25 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       );
       return;
     }
+    // Adminium closed this surface with nothing to read by (its key taken back, its host's surface gone): the site says
+    // so, in the visitor's language, and draws nothing else.
+    if (served === "closed") {
+      const { showClosedAlone } = await import("../view/ClosedAlone.tsx");
+      showClosedAlone(mount, lang, theme);
+      return;
+    }
+    // The customer surface the site was served for (`./gate.ts`): one the owner switched off is behind its gate from
+    // the start, and only what every surface keeps open is read.
+    const { leaveForHome, setGate, whenElsewhere } = await import("./gate.ts");
+    if (served.surface?.open === false) setGate("closed");
     app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang, theme });
+    const guestApp = app;
+    // A sign-in link (or its code) for another surface, refused here having spent nothing: that surface's own address,
+    // where the same link opens (or the same code is typed).
+    whenElsewhere((home) => {
+      const token = guestApp.state.auth.token;
+      leaveForHome(home, typeof token === "string" && token !== "" ? `c#${token}` : "my-reservation");
+    });
     // A tab the desk's Skin pane opened as its preview takes the unsaved skin from it, and only from it: the site's own
     // origin and the Adminium's it talks to, from the served config (`./preview.ts`). Never inside Adminium's frame.
     if (window.parent === window) {
@@ -88,7 +106,10 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
     // An open tab asks the config again when it is shown: a skin taken away drops at once.
     if (served.skin !== undefined) {
       const { bootSkin } = await import("../view/skin/kit.tsx");
-      await bootSkin(served.skin, async () => (await resolveSurfaceConfig())?.skin ?? null);
+      await bootSkin(served.skin, async () => {
+        const again = await resolveSurfaceConfig();
+        return again === null || again === "closed" ? null : (again.skin ?? null);
+      });
     }
   }
 
@@ -104,6 +125,16 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
     const { skinOf, wearSkin } = await import("../view/skins/index.ts");
     await wearSkin(skinOf(app.world()?.H?.skin));
     await app.arrive(entry.place, entry.token);
+    // Signed in behind the sign-in gate: the site is read again as the guest may see it (a guest the house did not
+    // invite is then told so: the next refusal puts the site behind that gate).
+    const { gateNow, setGate } = await import("./gate.ts");
+    app.subscribe(() => {
+      if (gateNow() === "sign-in" && app.state.signedIn !== null) {
+        setGate(null);
+        app.forget("");
+        app.go("home");
+      }
+    });
     // The house's Landing pages are read again when the tab is shown again: a page switched on or off meanwhile shows.
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") app.forget("guest:page");

@@ -48,7 +48,7 @@ export function collect(): string[] {
   return [...collectWhere().keys()].sort((a, b) => a.localeCompare(b, "en"));
 }
 
-const GUEST_ONLY = ["src/app/vals/guest.ts", "src/view/GuestView.tsx", "src/view/skin/house.tsx", "src/view/skin/hosts.tsx", "src/view/skin/slot.tsx", "src/view/PreviewBand.tsx", "src/view/OwnerPage.tsx"];
+const GUEST_ONLY = ["src/app/vals/guest.ts", "src/view/GuestView.tsx", "src/view/skin/house.tsx", "src/view/skin/hosts.tsx", "src/view/skin/slot.tsx", "src/view/PreviewBand.tsx", "src/view/OwnerPage.tsx", "src/view/ClosedAlone.tsx"];
 const DEMO_ONLY = ["src/demo/scenes.ts"];
 export type Side = "shared" | "guest" | "desk" | "demo";
 

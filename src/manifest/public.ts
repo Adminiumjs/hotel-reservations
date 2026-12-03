@@ -332,7 +332,9 @@ export const PUBLIC_ACCESS = [
   // The rooms by number and floor: never their status.
   { table: "rooms", methods: ["GET"], select: ["id", "number", "floor", "room_type_id"] },
   EXTRAS_READ,
-  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT, pictures: ["logo"] },
+  // Open on every customer surface, a closed one and one for invited guests too: the house's name and address its
+  // gate, its legal pages and its footer say.
+  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT, pictures: ["logo"], everySurface: true },
   { table: "house_notes", methods: ["GET"], select: ["id", "icon", "text", "position"] },
   // Rooms of a type left each night, and parking spaces: a number only when few are.
   { table: "stays", kind: "availability", methods: ["GET"], showLeft: { below: 5 } },

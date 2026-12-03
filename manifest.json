@@ -14249,7 +14249,8 @@
       ],
       "pictures": [
         "logo"
-      ]
+      ],
+      "everySurface": true
     },
     {
       "table": "house_notes",

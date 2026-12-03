@@ -1801,6 +1801,13 @@ export function GuestView({ v }: { v: any }) {
             {v.showSignin ? (
               <>
                 <section data-screen-label="Sign in" style={st("animation:wh-fade .22s ease-out;max-inline-size:560px;margin-inline:auto")}>
+                  {/* Behind the customer surface's sign-in gate: a word of why the site asks first. */}
+                  {v.gateWhy !== null && v.gateWhy !== undefined ? (
+                    <p className="wh-gate-why" role="note">
+                      <span data-icon="lock" className="wh-icon-16"><Icon name="lock" /></span>
+                      {v.gateWhy}
+                    </p>
+                  ) : null}
                   <h1 style={st(`margin:0 0 6px;font-size:${v.h1Size};font-weight:var(--weight-heavy);letter-spacing:-.02em`)}>
                     {tr("Your reservation")}
                   </h1>
@@ -2356,6 +2363,26 @@ export function GuestView({ v }: { v: any }) {
               </section>
             ) : null}
             {" "}
+            {/* The customer surface's gate: closed, or for invited guests only (`../app/gate.ts`). */}
+            {v.showGate ? (
+              <section className="wh-gate" data-screen-label="Gate">
+                <span data-icon={v.gateClosed ? "door-closed" : "lock"} className="wh-gate-icon"><Icon name={v.gateClosed ? "door-closed" : "lock"} /></span>
+                <h1>{v.gateTitle}</h1>
+                <p>{v.gateLine}</p>
+                {v.gateClosed ? null : (
+                  <div className="wh-gate-acts">
+                    {v.gateWrite === null ? null : (
+                      <a className="wh-gate-btn" data-primary="" href={v.gateWrite.href}>
+                        {v.gateWrite.label}
+                      </a>
+                    )}
+                    <button type="button" className="wh-gate-btn" onClick={v.gateOther}>
+                      {tr("Sign in with another address")}
+                    </button>
+                  </div>
+                )}
+              </section>
+            ) : null}
             {v.show404 ? notFound : null}
             {/* One of the house's pages (`/pages/<address>`): a live Landing page, the skin's own, or the 404. */}
             {v.showPage ? <OwnerPage address={v.pageAddress} read={v.pageRead} houseName={v.houseName} notFound={notFound} /> : null}
@@ -2412,6 +2439,7 @@ function homeBlocks(sections: readonly string[]): HomeBlock[] {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function Footer({ v }: { v: any }) {
   const pages = useOwnerPages(v.landingList ?? []);
-  const links: Link[] = [...pages.map((p) => ({ label: p.title, to: pageRoute(p.address) })), ...(v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" as const }] : [])];
+  // Behind a customer surface's gate the footer links nothing the gate keeps shut (the legal band stays).
+  const links: Link[] = v.gate !== null && v.gate !== undefined ? [] : [...pages.map((p) => ({ label: p.title, to: pageRoute(p.address) })), ...(v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" as const }] : [])];
   return <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links, legal: v.footLegal, lines: v.footLines ?? [], social: v.footSocial ?? [] }} />;
 }

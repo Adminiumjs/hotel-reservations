@@ -85,7 +85,7 @@ export const SURFACE_PARAMS = [
  */
 export const SURFACE_EXTRAS = {
   staff: ["folio", "newbooking", "404"],
-  customer: ["results", "type", "reserve", "conf", "list", "one", "404"],
+  customer: ["results", "type", "reserve", "conf", "list", "one", "gate", "404"],
 } as const satisfies Record<"staff" | "customer", readonly View[]>;
 
 /**

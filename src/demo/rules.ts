@@ -1381,7 +1381,8 @@ export const MANIFEST_RULES = {
       ],
       "pictures": [
         "logo"
-      ]
+      ],
+      "everySurface": true
     },
     {
       "table": "house_notes",

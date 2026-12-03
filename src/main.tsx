@@ -136,6 +136,14 @@ async function bootDemo(mount: HTMLElement): Promise<void> {
   const scenes = new Scenes(app, demo);
   (window as unknown as { __house?: unknown }).__house = { app, demo, scenes };
   await app.start();
+  // `?surface=closed|sign-in|invited`: the site as a customer surface's gate draws it (Adminium 0.3.83+): switched off,
+  // for signed-in guests, or for invited guests with someone else signed in. Demo only: the visual run shows the gate.
+  const surface = params.get("surface");
+  if (side === "guest" && (surface === "closed" || surface === "sign-in" || surface === "invited")) {
+    const { setGate } = await import("./app/gate.ts");
+    if (surface === "invited") app.setState({ signedIn: "sam.reed@example.com" });
+    setGate(surface === "invited" ? "not-member" : surface);
+  }
   // The built-in skin the house wears (its settings; the demo also takes `?skin=`), on before the first paint.
   if (side === "guest") {
     const { skinOf, wearSkin } = await import("./view/skins/index.ts");
