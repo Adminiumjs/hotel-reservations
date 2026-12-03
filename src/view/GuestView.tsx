@@ -22,7 +22,7 @@ export function GuestView({ v }: { v: any }) {
       <>
         <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
         {" "}
-        <main style={st("flex:1")}>
+        <main id="wh-main" style={st("flex:1")}>
           <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
             {v.loading ? (
               <>

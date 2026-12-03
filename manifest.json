@@ -80,6 +80,9 @@
         "signIn": "/sign-in",
         "reservations": "/reservations",
         "giftCard": "/gift-card"
+      },
+      "skin": {
+        "contract": "1.0"
       }
     }
   ],

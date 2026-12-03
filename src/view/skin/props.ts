@@ -25,16 +25,21 @@
  * text pages yet; they come with the legal wiring).
  *
  * Prop kinds, as the kit names them (`@adminiumjs/skin-kit`'s `Picture`,
- * `Figure`, `Link`):
+ * `Figure`, `Link`), and as the contract writes them
+ * (`public/skin-contract.json`):
  *   text    plain words, the page's or the house's
  *   figure  words drawn in the app's mono face: a price, a count, a room number
  *   image   `{ url, alt } | null`, only ever drawn through `src`
  *   route   a route id of the page's (`routes.ts`: `rooms`, `type:<id>`)
- *   icon    one of the house's own icons (`../icons.ts`)
- *   colour  a room type's own colour, `#rrggbb`, from the house's data
+ *   icon    one of the house's own icons (`../icons.ts`), never another name
  * A slot's own words come as `t`, each already in the guest's language. A
- * number below (`sleeps`, `count` on a room) is the figure's value for a look
- * that draws it its own way.
+ * count (`sleeps`, `count` on a room) is a figure, its digits as words: the
+ * kit draws and compares words only, and has no kind for a bare number.
+ *
+ * HOUSE ONLY (`HOUSE_ONLY`): a room type's colour (`#rrggbb`, the house's
+ * data) is given to the house's own drawing, which paints its picture from
+ * it, and is in no contract: the kit has no kind that holds a colour, and a
+ * skin draws its own pictures.
  */
 import type { Figure, Image, Link as KitLink } from "@adminiumjs/skin-kit";
 
@@ -64,20 +69,20 @@ export type RoomItem = {
   to: RouteId;
   /** Its short code ("GDN"), a figure. */
   code: Figure;
-  /** Its own colour (`#rrggbb`), the house's data: the house paints its picture from it. */
+  /** Its own colour (`#rrggbb`), the house's data: the house paints its picture from it (house only). */
   color: string;
   /** Its icon (`../icons.ts`). */
   icon: string;
   /** Who it sleeps, in words ("Sleeps 2"). */
   sleepsLine: string;
-  /** How many it sleeps. */
-  sleeps: number;
+  /** How many it sleeps, a figure ("2"). */
+  sleeps: Figure;
   /** The house's longer words about it. */
   long: string;
   /** How many rooms of it, in words ("8 of them"). */
   countLine: string;
-  /** How many rooms of it. */
-  count: number;
+  /** How many rooms of it, a figure ("8"). */
+  count: Figure;
   /** Which floors, in words ("First and second floor"). */
   floors: string;
   /** The rooms' numbers, a figure ("201   202   203"). */
@@ -118,7 +123,7 @@ export type SlotProps = {
   "home.story": {
     /** The house's counts, in words. */
     text: string;
-    /** Its kinds of room and how many of each. */
+    /** Its kinds of room and how many of each (and each one's colour, house only). */
     kinds: { name: string; count: Figure; color: string }[];
     t: Words<"title">;
   };
@@ -147,6 +152,24 @@ export type SlotProps = {
 
 export type SlotId = keyof SlotProps;
 
+type PropName<K extends SlotId> = Exclude<keyof SlotProps[K], "t">;
+
+/** Each slot's props by name, as the contract lists them (`contract.test.ts` holds the two together). */
+export const SLOT_PROPS = {
+  header: ["brand"],
+  footer: ["brand", "line", "links", "legal"],
+  "home.hero": ["title", "sub", "mark", "since"],
+  "home.story": ["text", "kinds"],
+  "home.morning": ["text", "fromPrice"],
+  "home.visit": ["text", "more"],
+  "home.rooms": ["items", "all"],
+  "room.card": ["item"],
+} as const satisfies { readonly [K in SlotId]: readonly PropName<K>[] };
+
+// Every prop of each slot is in its list: a prop added to a type and not to the list fails to build.
+type Unlisted = { [K in SlotId]: Exclude<PropName<K>, (typeof SLOT_PROPS)[K][number]> }[SlotId];
+export const SLOT_PROPS_COMPLETE: [Unlisted] extends [never] ? true : never = true;
+
 /** The page's own controls a slot may place: each drawn by the page (`hosts.tsx`). */
 export const HOSTS = ["nav", "theme", "account", "check", "language"] as const;
 export type HostId = (typeof HOSTS)[number];
@@ -163,8 +186,30 @@ export const SLOT_HOSTS: { readonly [K in SlotId]: readonly HostId[] } = {
   "room.card": [],
 };
 
+/**
+ * The hosts a slot must place, each group by one of its hosts: the header the
+ * nav (the rooms, the guest's reservation, finding the house) and the theme
+ * switch; the footer the language switch, which is nowhere else.
+ */
+export const REQUIRED_HOSTS: { readonly [K in SlotId]?: readonly (readonly HostId[])[] } = {
+  header: [["nav"], ["theme"]],
+  footer: [["language"]],
+};
+
+/** What only the house's own drawing is given, by slot and by the path of the prop: in no contract. */
+export const HOUSE_ONLY: readonly string[] = ["home.story.kinds[].color", "home.rooms.items[].color", "room.card.item.color"];
+
+/** The reusable slot: a room type's card, which the rooms section may draw for each room. */
+export const REUSABLE: readonly SlotId[] = ["room.card"];
+
 /** The slots a rules screen draws (the header and the footer only). */
 export const RULES_SLOTS: readonly SlotId[] = ["header", "footer"];
 
 /** The free guest screens, where every slot may draw; every other guest screen is a rules screen (the header and footer only). */
 export const FREE_VIEWS = ["home", "rooms", "find", "404"] as const;
+
+/**
+ * A view's name as the contract writes screens: kebab-case, and the not-found
+ * screen (`404`, which is no name the contract takes) as `not-found`.
+ */
+export const screenName = (view: string): string => (view === "404" ? "not-found" : view.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`));

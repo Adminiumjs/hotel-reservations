@@ -56,6 +56,13 @@ export const VERSION = "0.3.5";
  */
 export const MIN_ADMINIUM = "0.3.88";
 
+/**
+ * The skin contract the guest side speaks (`public/skin-contract.json`, served
+ * beside its `index.html`): a house's own skin package written for it is
+ * served to this install's guest site. Adminium reads it from 0.3.82.
+ */
+export const SKIN_CONTRACT = "1.0";
+
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
   VITE_ADMINIUM_PUBLISHABLE_KEY: { required: false, example: "adm_pub_..." },
@@ -105,7 +112,7 @@ export function buildManifest(): Record<string, unknown> {
     capabilities: ["realtime", "email-delivery"],
     frontends: [
       { side: "staff", kind: "spa", entry: "index.html", env: ENV, placement: "external", instances: true, routes: STAFF_ROUTES },
-      { side: "customer", kind: "spa", entry: "index.html", env: ENV, instances: true, routes: CUSTOMER_ROUTES },
+      { side: "customer", kind: "spa", entry: "index.html", env: ENV, instances: true, routes: CUSTOMER_ROUTES, skin: { contract: SKIN_CONTRACT } },
     ],
     addOns: ADD_ONS,
     documents: DOCUMENTS,

@@ -14,6 +14,7 @@ import { offersBoxVals, textBoxVals } from "../textBox.ts";
 import { inclWords, priceNote, vatInside } from "../vat.ts";
 import { NO_WITHDRAWAL } from "../../legal/texts.ts";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
+import { iconOf } from "../../view/icons.ts";
 
 type V = Record<string, unknown>;
 
@@ -248,17 +249,17 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       to: `type:${t.id}`,
       code: t.code,
       color: t.flat,
-      icon: t.icon,
+      icon: iconOf(t.icon, "bed-double"),
       sleepsLine: sleepsLine(t.sleeps),
-      sleeps: t.sleeps,
+      sleeps: iso(String(t.sleeps)),
       long: t.long,
       countLine: fsi(tr("{n} of them", { n: mine.length })),
-      count: mine.length,
+      count: iso(String(mine.length)),
       floors: floorSpread(mine.map((r) => r.floor)),
       numbers: iso(mine.map((r) => r.n).join("   ")),
       fromPrice: money0(t.base),
       fromNote: tr("on a quiet weeknight — weekends and some seasons are dearer"),
-      has: t.has.map((h) => ({ label: h, icon: hasIcon(h) })),
+      has: t.has.map((h) => ({ label: h, icon: iconOf(hasIcon(h), "circle") })),
       openNote: !open
         ? null
         : left === Number.POSITIVE_INFINITY

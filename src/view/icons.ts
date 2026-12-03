@@ -216,3 +216,11 @@ export const ICONS: Record<string, LucideIcon> = {
   "wrench": Wrench,
   "x": X,
 };
+
+/** Every icon the house draws, by name: what the skin contract lists, and all a slot is ever given. */
+export const ICON_NAMES: readonly string[] = Object.keys(ICONS);
+
+/** A name from the house's data as one the house draws (an own key, never `toString`), else the fallback. */
+export function iconOf(name: string | null | undefined, fallback: string): string {
+  return typeof name === "string" && Object.hasOwn(ICONS, name) ? name : fallback;
+}
