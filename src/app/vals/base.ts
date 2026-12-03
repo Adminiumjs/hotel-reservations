@@ -3,6 +3,7 @@
  * clock, the house's name and telephone, the toasts — and the whole bag the
  * screens draw from: these, the guest's, the desk's and the sheets'.
  */
+import { ownerThemeOf } from "../theme.ts";
 import { dirFor, isLocaleTag, LOCALE_TAGS, LOCALES } from "../../i18n/locales.ts";
 import { tr } from "../../i18n/tr.ts";
 import { fDW, fLong, fT, iso, strip, taxWords } from "../fmt.ts";
@@ -85,7 +86,7 @@ export function renderVals(app: HouseApp): V {
     address: H?.address ?? "",
     houseName: H?.name ?? "",
     // The house's own look from its settings (`../brand.ts`, the header slot): null where the site keeps its own.
-    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: H?.accent ?? null, accentDark: H?.accentDark ?? null, skin: H?.skin ?? null },
+    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: H?.accent ?? null, accentDark: H?.accentDark ?? null, skin: H?.skin ?? null, theme: ownerThemeOf(H?.look ?? {}) },
     footLine: H === undefined ? "" : [`© ${app.day.slice(0, 4)} ${H.name}`.trim(), H.address].filter((part) => part !== "").join(" · "),
     taxLabel: H === undefined ? "" : taxWords(H.taxLabel, H.taxRate),
     clockShort: iso(`${strip(fDW(app.day))} · ${strip(fT(app.time))}`),

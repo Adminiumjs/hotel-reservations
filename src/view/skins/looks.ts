@@ -14,9 +14,9 @@
  */
 import type { FaceCatalogue, HoldLook } from "@adminiumjs/skin-kit";
 
-import { HOUSE_LOOK } from "../../app/brand.ts";
+import { HOUSE_LOOK } from "../../app/houseLook.ts";
 
-/** The skins, the house's own first: it keeps its id, and its shown name is the house's own ("House", N5). */
+/** The skins, the house's own first: it keeps its id, and its shown name is the house's own ("House"). */
 export const SKIN_IDS = ["house", "editorial", "soft", "postcard"] as const;
 export type SkinId = (typeof SKIN_IDS)[number];
 
@@ -56,6 +56,8 @@ const SHARED_FACES = ["manrope", "system", "serif", "rounded"] as const satisfie
 /** A skin as the theme layer reads it, its faces by id. */
 export interface SkinLook extends HoldLook {
   faces: { heading: readonly FaceId[]; text: readonly FaceId[] };
+  /** The accent's share in its tint (`--accent-soft`) per theme, where it is not the family's .10 and .20. */
+  accentSoft?: Readonly<Record<"light" | "dark", number>>;
 }
 
 /** The house's own (`../../app/tokens.css`; `../../app/tokens.test.ts` holds them equal). */
@@ -89,6 +91,7 @@ export const POSTCARD_LOOK: SkinLook = {
     dark: { "--bg": "#141715", "--surface": "#1c201d", "--surface-2": "#222723", "--surface-3": "#2b312c", "--fg": "#f2ecdf", "--fg-muted": "#cdc5b5", "--fg-subtle": "#b2ab9c", "--pos": "#86d36f", "--warn": "#e8ad5f", "--danger": "#ff8a7e", "--info": "#8db9f2", "--border-control": "#8f9a90", "--accent-fg": "#0f1d19", "--accent-2": "#ff8b7c", "--accent-2-fg": "#1d0d0a" },
   },
   faces: { heading: ["young-serif", "karla", ...SHARED_FACES], text: ["karla", ...SHARED_FACES] },
+  accentSoft: { light: 0.08, dark: 0.2 },
 };
 
 export const LOOKS: Readonly<Record<SkinId, SkinLook>> = { house: HOUSE_SKIN_LOOK, editorial: EDITORIAL_LOOK, soft: SOFT_LOOK, postcard: POSTCARD_LOOK };

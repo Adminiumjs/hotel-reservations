@@ -209,6 +209,11 @@ export interface HouseV {
   accentDark: string | null;
   /** The built-in skin the guest site wears (`src/view/skins/`): its id as the settings hold it, null for the house's own. */
   skin: string | null;
+  /**
+   * The settings row's look columns as served (the skin, the accent pair and the owner's theme layer, `theme.ts`
+   * `THEME_COLUMNS`), read by `theme.ts`'s readers; a column an install a release behind does not serve is absent.
+   */
+  look: Readonly<Record<string, unknown>>;
   address: string;
   town: string;
   phone: string;
@@ -272,6 +277,9 @@ export function tintOf(flat: string): string {
   return `radial-gradient(110% 85% at 18% 8%, rgba(255,255,255,.22), rgba(255,255,255,0) 62%), linear-gradient(135deg,${flat},#${dark})`;
 }
 
+/** The settings columns of the house's look on its guest site (`theme.ts`): the skin, the accent pair, the owner's theme. */
+export const LOOK_COLUMNS = ["skin", "accent", "accent_dark", "accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"] as const;
+
 export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
   const phone = str(settings["phone"]);
   const given = (v: unknown): string | null => (v === null || v === undefined || String(v).trim() === "" ? null : String(v).trim());
@@ -282,6 +290,7 @@ export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
     accent: given(settings["accent"]),
     accentDark: given(settings["accent_dark"]),
     skin: given(settings["skin"]),
+    look: Object.fromEntries(LOOK_COLUMNS.filter((c) => c in settings).map((c) => [c, settings[c]])),
     address: str(settings["address"]),
     town: str(settings["town"]),
     phone,

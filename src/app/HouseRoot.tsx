@@ -9,11 +9,13 @@ import { DeskView } from "../view/DeskView.tsx";
 import { GuestView } from "../view/GuestView.tsx";
 import { OverlaysView } from "../view/OverlaysView.tsx";
 import { ToastsView } from "../view/ToastsView.tsx";
-import { isRulesScreen } from "../view/skin/kit.tsx";
+import { isRulesScreen, SKIN } from "../view/skin/kit.tsx";
 import { skinFor, skinOf, useWornSkin, WornSkin } from "../view/skins/index.ts";
 import { tr } from "../i18n/tr.ts";
 import type { HouseApp } from "./house.ts";
-import { applyBrand } from "./brand.ts";
+import type { OwnerTheme } from "@adminiumjs/skin-kit";
+
+import { applyBrand, packageLook } from "./brand.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
 
@@ -125,12 +127,18 @@ function House({ app }: { app: HouseApp }) {
   }, [app]);
   const v = renderVals(app);
   // The built-in skin the house wears on its guest site (Settings › Skin; the demo's `?skin=`), never on the desk.
-  const brand = v["brand"] as { accent: string | null; accentDark: string | null; skin: string | null };
+  const brand = v["brand"] as { skin: string | null; theme: OwnerTheme };
   const guest = v["isGuest"] === true;
   const worn = skinOf(brand.skin);
   useWornSkin(guest ? worn : null);
-  // The house's own accent on its guest site, held to AA in both themes over the skin it wears; none keeps the skin's.
-  useEffect(() => (guest ? applyBrand(brand, skinFor(worn).look) : undefined), [guest, worn, brand.accent, brand.accentDark]);
+  // An install's own skin package over the built-in skin, while one is loaded: the owner's colours are held to its own.
+  const loaded = useSyncExternalStore(SKIN.subscribe, () => SKIN.getState().skin);
+  // The owner's theme on the guest site (`theme.ts`), every colour held to AA in both themes over the look it wears.
+  const themeKey = JSON.stringify(brand.theme);
+  useEffect(() => {
+    if (!guest) return undefined;
+    return applyBrand(JSON.parse(themeKey) as OwnerTheme, packageLook(skinFor(worn).look, loaded?.tokens ?? null), { packageWorn: loaded !== null });
+  }, [guest, worn, themeKey, loaded]);
   // Before the paint: the theme's tokens are on `<html>` (`tokens.css`), where a skin's sit too, never on the house's
   // inner root, so the first frame is drawn in the theme it was asked in.
   useLayoutEffect(() => {
