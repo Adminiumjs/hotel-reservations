@@ -25,7 +25,16 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
-const SHEETS = ["src/app/house.css", ...readdirSync(join(ROOT, "src/view")).filter((f) => f.endsWith(".css")).map((f) => `src/view/${f}`)];
+/** The built-in skins (`src/view/skins/<id>/`): each one's sheet and drawings; its `tokens.css` is where its values live. */
+const SKINS_DIR = join(ROOT, "src/view/skins");
+const SKIN_FILES = (exists(SKINS_DIR) ? readdirSync(SKINS_DIR, { withFileTypes: true }).filter((d) => d.isDirectory()) : []).flatMap((d) =>
+  readdirSync(join(SKINS_DIR, d.name)).map((f) => `src/view/skins/${d.name}/${f}`),
+);
+const SHEETS = [
+  "src/app/house.css",
+  ...readdirSync(join(ROOT, "src/view")).filter((f) => f.endsWith(".css")).map((f) => `src/view/${f}`),
+  ...SKIN_FILES.filter((f) => f.endsWith(".css") && !f.endsWith("/tokens.css")),
+];
 const SKIN_DIR = join(ROOT, "src/view/skin");
 const SCREENS = [
   "src/view/GuestView.tsx",
@@ -36,6 +45,8 @@ const SCREENS = [
   "src/view/legal.tsx",
   "src/app/HouseRoot.tsx",
   ...(exists(SKIN_DIR) ? readdirSync(SKIN_DIR).filter((f) => f.endsWith(".tsx")).map((f) => `src/view/skin/${f}`) : []),
+  ...(exists(SKINS_DIR) ? readdirSync(SKINS_DIR).filter((f) => f.endsWith(".tsx")).map((f) => `src/view/skins/${f}`) : []),
+  ...SKIN_FILES.filter((f) => f.endsWith(".tsx")),
 ];
 const VALUES = ["src/app/vals/guest.ts", "src/app/vals/overlays.ts", "src/app/vals/base.ts", "src/app/codes.ts"];
 
