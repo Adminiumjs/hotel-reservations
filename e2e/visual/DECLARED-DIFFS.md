@@ -154,3 +154,27 @@ the press refused, the texts read again, the line said: 1280, 390).
 Axe: no new violation and no new `ALLOWED` entry. Runs: Mac 122/122 after the
 update and again on compare; PC (`offload-runner:pw1.62.1`) 122/122 on update
 and 122/122 on compare. Linux: 112 PNGs.
+
+## 10. The built-in skins (Editorial, Soft, Postcard): no move, 102 added
+
+No state of the house's own table moved: the skins are scoped to `:root[data-skin=…]` and loaded only while worn,
+the postmark draws nothing unless Postcard is worn, and the contract button's tokens now read `--accent` (the
+house's `--wh-accent` under it: the same navy). Mac 224/224 (the 122 old states compared against their baselines);
+PC (`offload-runner:pw1.62.1`) `--update-snapshots=missing` matched all 122 old Linux baselines and wrote the new
+ones, then a compare 224/224.
+
+Added, per skin (`<skin>-<state>--…`, opened with the demo's `?skin=<id>`), the reduced table (§7.3), 34 a skin:
+
+- free screens: `home` (light and dark 1280, whole page at light 1280; light and dark 390; Arabic 390, standing in
+  for V24's phone menu: the guest header has none), `rooms` (light and dark 1280 and 390), `find` (1280, 390),
+  `not-found` (1280), `legal-band` (1280);
+- rules screens at light 1280 and dark 390: `results`, `type`, `reserve-book` (Postcard's postmark inside the
+  card), `conf` (the postmark over the ticket), `signin`, `list`, `one` (the postmark over the stay), `legal-terms`;
+  once at 1280: `reserve-price-moved`, `giftcard`, the overlays `cancel` and `change-dates`;
+- the German contract button at 390 with the EU parts on: `reserve-book-eu--light-390-de-DE`.
+
+Each shot holds the house's checks (no slot in a rules screen's main; every contract button the kit's, outside
+every slot, its words locked) and two more: the button's face is the house's Manrope, and its colour is the
+worn skin's accent in that theme (the owner's rule, 2026-12-03). Axe with contrast and target size on: green
+everywhere, no `ALLOWED` entry added. Linux: 214 PNGs, 21 MB (was 112, 10 MB: Editorial, Soft and Postcard
+about 3.7 MB each).

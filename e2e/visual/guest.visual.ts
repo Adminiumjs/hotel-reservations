@@ -68,9 +68,20 @@ import { join } from "node:path";
 
 import AxeBuilder from "@axe-core/playwright";
 import { contractLabelProblem } from "@adminiumjs/skin-kit";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 // ── the looks ───────────────────────────────────────────────────────────────
+
+/** The built-in skins a house may wear instead of its own (`src/view/skins/`), opened with the demo's `?skin=`. */
+const SKINS = ["editorial", "soft", "postcard"] as const;
+type Skin = (typeof SKINS)[number];
+/** Each skin's accent (its `tokens.css`): the contract button wears it (the owner's rule), in its own face and words. */
+const SKIN_ACCENT: Record<Skin, Record<"light" | "dark", string>> = {
+  editorial: { light: "#8a1d14", dark: "#f2a091" },
+  soft: { light: "#a83c62", dark: "#f4a9c3" },
+  postcard: { light: "#13695b", dark: "#6fcfba" },
+};
+const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
 
 type Theme = "light" | "dark";
 type Lang = "en-US" | "ar-EG" | "de-DE";
@@ -133,13 +144,14 @@ async function play(page: Page, id: string): Promise<void> {
   expect(error, `shortcut ${id}`).toBeNull();
 }
 
-/** A fresh Wren House in a look, opened as the website opens it, with its EU parts on or off. */
-async function open(page: Page, l: Look, eu: boolean): Promise<void> {
+/** A fresh Wren House in a look, opened as the website opens it, with its EU parts on or off, in a built-in skin. */
+async function open(page: Page, l: Look, eu: boolean, skin?: Skin): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
   const q = new URLSearchParams({ lang: l.lang, theme: l.theme });
   if (eu) q.set("eu", "on");
+  if (skin !== undefined) q.set("skin", skin);
   await page.goto(`./?${q.toString()}`);
   await page.waitForFunction(() => (window as unknown as { __house?: unknown }).__house !== undefined);
   await expect(page.locator("[data-wh-root] main")).toBeVisible();
@@ -148,6 +160,8 @@ async function open(page: Page, l: Look, eu: boolean): Promise<void> {
   await expect(page.locator("html")).toHaveAttribute("dir", l.lang === "ar-EG" ? "rtl" : "ltr");
   const euOn = await page.evaluate(() => (window as unknown as { __house: { app: { world(): { H: { euOn: boolean | null } } | null } } }).__house.app.world()?.H.euOn ?? null);
   expect(euOn, "the house's EU parts").toBe(eu);
+  if (skin === undefined) await expect(page.locator("html")).not.toHaveAttribute("data-skin", /./);
+  else await expect(page.locator("html")).toHaveAttribute("data-skin", skin);
 }
 
 /** Everything drawn and still: no toast passing, nothing loading, fonts in, then placed and two frames painted. */
@@ -572,61 +586,112 @@ const DUMP = process.env["VISUAL_AXE_DUMP"];
 
 // ── the run ─────────────────────────────────────────────────────────────────
 
+/** One state in one look (in a built-in skin, or the house's own): its screenshot, its rules, axe. */
+async function shoot(page: Page, info: TestInfo, state: State, l: Look, name: string, skin?: Skin): Promise<void> {
+  const outside: string[] = [];
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("request", (r) => {
+    const url = new URL(r.url());
+    if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
+  });
+
+  await open(page, l, state.eu === true, skin);
+  await state.drive(page);
+  await expect(page.locator(state.proof).first(), `never reached ${state.proof}`).toBeVisible({ timeout: 15_000 });
+  await still(page, state.overlay === true ? "here" : (state.at ?? "top"));
+
+  const whole = state.id === "home" && l.width === 1280;
+  await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole });
+
+  // A rules screen carries no slot in its main: only the header and the footer are a look's there.
+  if (!FREE_STATES.has(state.id)) expect(await page.locator("main [data-slot]").count(), "a slot inside a rules screen's main").toBe(0);
+
+  // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount;
+  // in the house's own face, and in a skin's accent while one is worn (the owner's rule).
+  const contracts = await page.locator(BOOK).evaluateAll((els) =>
+    els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim(), face: getComputedStyle(e).fontFamily, bg: getComputedStyle(e).backgroundColor, off: e.getAttribute("aria-disabled") === "true" })),
+  );
+  for (const c of contracts) {
+    expect(c.kit, `${c.words}: the kit's class`).toBe(true);
+    expect(c.inSlot, `${c.words}: inside a slot`).toBe(false);
+    expect(contractLabelProblem(c.words), c.words).toBeNull();
+    expect(c.face, `${c.words}: the house's own face`).toMatch(/^"?Manrope/);
+    if (skin !== undefined && !c.off) expect(c.bg, `${c.words}: the skin's accent`).toBe(rgb(SKIN_ACCENT[skin][l.theme]));
+  }
+
+  const result = await new AxeBuilder({ page })
+    .withTags(TAGS)
+    .options({ rules: { "color-contrast": { enabled: true }, "target-size": { enabled: true } } })
+    .analyze();
+  const nodes = (rules: typeof result.violations) => rules.flatMap((v) => v.nodes.map((n) => ({ rule: v.id, impact: v.impact ?? "?", target: n.target.join(" "), summary: n.failureSummary ?? "" })));
+  const found = nodes(result.violations);
+  if (DUMP !== undefined) {
+    mkdirSync(DUMP, { recursive: true });
+    writeFileSync(join(DUMP, `${name}.json`), JSON.stringify(found, null, 1));
+  }
+  // What axe could not decide (text over a picture, a gradient) is kept for a reader, not failed on.
+  await info.attach("axe.json", { body: JSON.stringify({ violations: found, incomplete: nodes(result.incomplete) }, null, 2), contentType: "application/json" });
+  expect(result.passes.length, "axe examined nothing").toBeGreaterThan(0);
+  const looked = new Set([...result.passes, ...result.violations, ...result.incomplete].map((r) => r.id));
+  for (const rule of MUST_RUN) expect(looked.has(rule), `${rule} never ran`).toBe(true);
+  expect(
+    found.filter((f) => !allowed(f.rule, f.target, state.id, l.theme)).map((f) => `${f.rule} (${f.impact}): ${f.target}`),
+    `${name}: axe found violations not in ALLOWED`,
+  ).toEqual([]);
+
+  expect(outside, "the page reached outside the static server").toEqual([]);
+  expect(errors, "the page threw").toEqual([]);
+}
+
 for (const state of STATES) {
   test.describe(state.id, () => {
     for (const l of state.looks ?? [BASE, ...(state.more ?? [])]) {
       const name = `${state.id}--${l.theme}-${String(l.width)}-${l.lang}`;
-      test(name, async ({ page }, info) => {
-        const outside: string[] = [];
-        const errors: string[] = [];
-        page.on("pageerror", (e) => errors.push(e.message));
-        page.on("request", (r) => {
-          const url = new URL(r.url());
-          if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
-        });
+      test(name, async ({ page }, info) => shoot(page, info, state, l, name));
+    }
+  });
+}
 
-        await open(page, l, state.eu === true);
-        await state.drive(page);
-        await expect(page.locator(state.proof).first(), `never reached ${state.proof}`).toBeVisible({ timeout: 15_000 });
-        await still(page, state.overlay === true ? "here" : (state.at ?? "top"));
+// ── the built-in skins: the reduced table (§7.3) ───────────────────────────
 
-        const whole = state.id === "home" && l.width === 1280;
-        await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole });
+/**
+ * Each built-in skin over the states it dresses or colours, about 34 a skin: its free screens (the home page whole at
+ * 1280, the rooms, Find us, no page) light and dark at 1280 and 390, the home page in Arabic at 390 (standing in for
+ * V24's phone menu: the guest header has none, its nav wraps); the rules screens and a legal page at 1280 light and
+ * 390 dark (the postmark beside the stay's card is Postcard's); two overlays once; the German contract button at 390
+ * with the EU parts on. The same checks as the house's table: no slot in a rules screen's main, every contract button
+ * the kit's (and here in the skin's accent), axe with contrast and target size on.
+ */
+const SKIN_TABLE: Record<string, Look[]> = {
+  home: [BASE, DARK, PHONE, PHONE_DARK, PHONE_AR],
+  rooms: [BASE, DARK, PHONE, PHONE_DARK],
+  find: [BASE, PHONE],
+  "not-found": [BASE],
+  results: [BASE, PHONE_DARK],
+  type: [BASE, PHONE_DARK],
+  "reserve-book": [BASE, PHONE_DARK],
+  "reserve-book-eu": [PHONE_DE],
+  "reserve-price-moved": [BASE],
+  conf: [BASE, PHONE_DARK],
+  signin: [BASE, PHONE_DARK],
+  list: [BASE, PHONE_DARK],
+  one: [BASE, PHONE_DARK],
+  cancel: [BASE],
+  "change-dates": [BASE],
+  giftcard: [BASE],
+  "legal-terms": [BASE, PHONE_DARK],
+  "legal-band": [BASE],
+};
 
-        // A rules screen carries no slot in its main: only the header and the footer are a look's there.
-        if (!FREE_STATES.has(state.id)) expect(await page.locator("main [data-slot]").count(), "a slot inside a rules screen's main").toBe(0);
-
-        // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
-        const contracts = await page.locator(BOOK).evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));
-        for (const c of contracts) {
-          expect(c.kit, `${c.words}: the kit's class`).toBe(true);
-          expect(c.inSlot, `${c.words}: inside a slot`).toBe(false);
-          expect(contractLabelProblem(c.words), c.words).toBeNull();
-        }
-
-        const result = await new AxeBuilder({ page })
-          .withTags(TAGS)
-          .options({ rules: { "color-contrast": { enabled: true }, "target-size": { enabled: true } } })
-          .analyze();
-        const nodes = (rules: typeof result.violations) => rules.flatMap((v) => v.nodes.map((n) => ({ rule: v.id, impact: v.impact ?? "?", target: n.target.join(" "), summary: n.failureSummary ?? "" })));
-        const found = nodes(result.violations);
-        if (DUMP !== undefined) {
-          mkdirSync(DUMP, { recursive: true });
-          writeFileSync(join(DUMP, `${name}.json`), JSON.stringify(found, null, 1));
-        }
-        // What axe could not decide (text over a picture, a gradient) is kept for a reader, not failed on.
-        await info.attach("axe.json", { body: JSON.stringify({ violations: found, incomplete: nodes(result.incomplete) }, null, 2), contentType: "application/json" });
-        expect(result.passes.length, "axe examined nothing").toBeGreaterThan(0);
-        const looked = new Set([...result.passes, ...result.violations, ...result.incomplete].map((r) => r.id));
-        for (const rule of MUST_RUN) expect(looked.has(rule), `${rule} never ran`).toBe(true);
-        expect(
-          found.filter((f) => !allowed(f.rule, f.target, state.id, l.theme)).map((f) => `${f.rule} (${f.impact}): ${f.target}`),
-          `${name}: axe found violations not in ALLOWED`,
-        ).toEqual([]);
-
-        expect(outside, "the page reached outside the static server").toEqual([]);
-        expect(errors, "the page threw").toEqual([]);
-      });
+for (const skin of SKINS) {
+  test.describe(skin, () => {
+    for (const [id, looks] of Object.entries(SKIN_TABLE)) {
+      const state = STATES.find((s) => s.id === id)!;
+      for (const l of looks) {
+        const name = `${skin}-${id}--${l.theme}-${String(l.width)}-${l.lang}`;
+        test(name, async ({ page }, info) => shoot(page, info, state, l, name, skin));
+      }
     }
   });
 }
