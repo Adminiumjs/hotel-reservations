@@ -167,9 +167,7 @@
   "Cash": "现金",
   "Change": "修改",
   "Change {ref}": "修改 {ref}",
-  "Change at {total}": "按 {total} 修改",
   "Change the dates": "修改日期",
-  "Change to these dates": "改为这些日期",
   "Changes are made at the desk now.": "现在请到前台修改。",
   "Changing the dates or the room type prices the nights again at today's rates.": "修改日期或房型后，各晚将按今天的房价重新计价。",
   "Changing…": "正在修改…",
@@ -545,7 +543,6 @@
   "the one kind that sleeps {n} is open across every night": "唯一一种可住 {n} 人的房型每晚都有空房",
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "这笔付款会以删除线形式保留在住宿结算单上，余额将增加 {amount}。",
   "The price for these dates is now {total} — it was {was} when you looked.": "这些日期的价格现在是 {total} — 您查看时是 {was}。",
-  "The price is now {total} — change at this price?": "现在价格是 {total} — 按此价格修改吗？",
   "The reference is given when you save.": "预订号在保存时生成。",
   "The reservation": "预订",
   "The room rack": "房态表",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "请在 Adminium 中填写：Studio › 法律文本。",
   "Your guest site has no legal notice yet.": "您的客人网站还没有法律声明。",
   "Your guest site has no privacy notice yet.": "您的客人网站还没有隐私声明。",
-  "Your guest site has no terms yet.": "您的客人网站还没有条款。"
+  "Your guest site has no terms yet.": "您的客人网站还没有条款。",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "现在价格是 {total}。点击“{button}”，按此价格改为这些日期。"
 }

@@ -167,9 +167,7 @@
   "Cash": "نقدًا",
   "Change": "تعديل",
   "Change {ref}": "تعديل {ref}",
-  "Change at {total}": "عدّل بسعر {total}",
   "Change the dates": "غيّر التواريخ",
-  "Change to these dates": "غيّر إلى هذه التواريخ",
   "Changes are made at the desk now.": "تُجرى التعديلات الآن عبر الاستقبال.",
   "Changing the dates or the room type prices the nights again at today's rates.": "تغيير التواريخ أو نوع الغرفة يعيد احتساب سعر الليالي بأسعار اليوم.",
   "Changing…": "جارٍ التعديل…",
@@ -545,7 +543,6 @@
   "the one kind that sleeps {n} is open across every night": "النوع الوحيد الذي يتسع لـ{n} متاح في كل الليالي",
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "تبقى الدفعة في حساب الإقامة مشطوبة، ويرتفع الرصيد مجددًا بمقدار {amount}.",
   "The price for these dates is now {total} — it was {was} when you looked.": "سعر هذه التواريخ الآن {total} — كان {was} عندما اطّلعت عليه.",
-  "The price is now {total} — change at this price?": "السعر الآن {total} — هل تعدّل بهذا السعر؟",
   "The reference is given when you save.": "يُعطى المرجع عند الحفظ.",
   "The reservation": "الحجز",
   "The room rack": "لوحة الغرف",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "اكتبها في Adminium: Studio › النصوص القانونية.",
   "Your guest site has no legal notice yet.": "ليس لموقع ضيوفك بيانات قانونية بعد.",
   "Your guest site has no privacy notice yet.": "ليس لموقع ضيوفك إشعار خصوصية بعد.",
-  "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد."
+  "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد.",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "السعر الآن {total}. اضغط «{button}» لتغيير التواريخ إلى هذه بهذا السعر."
 }

@@ -167,9 +167,7 @@
   "Cash": "Bar",
   "Change": "Ändern",
   "Change {ref}": "{ref} ändern",
-  "Change at {total}": "Für {total} ändern",
   "Change the dates": "Daten ändern",
-  "Change to these dates": "Auf diese Daten ändern",
   "Changes are made at the desk now.": "Änderungen nimmt jetzt die Rezeption vor.",
   "Changing the dates or the room type prices the nights again at today's rates.": "Wenn Sie die Daten oder die Zimmerart ändern, werden die Nächte zu den heutigen Preisen neu berechnet.",
   "Changing…": "Wird geändert…",
@@ -545,7 +543,6 @@
   "the one kind that sleeps {n} is open across every night": "die eine Zimmerart mit Platz für {n} ist in allen Nächten verfügbar",
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "Die Zahlung bleibt durchgestrichen auf der Gastrechnung, und der Saldo steigt wieder um {amount}.",
   "The price for these dates is now {total} — it was {was} when you looked.": "Der Preis für diese Daten beträgt jetzt {total} — vorhin waren es {was}.",
-  "The price is now {total} — change at this price?": "Der Preis beträgt jetzt {total} — zu diesem Preis ändern?",
   "The reference is given when you save.": "Die Referenz wird beim Speichern vergeben.",
   "The reservation": "Die Reservierung",
   "The room rack": "Der Zimmerspiegel",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "Schreiben Sie sie im Adminium unter Studio › Rechtstexte.",
   "Your guest site has no legal notice yet.": "Ihre Gästeseite hat noch kein Impressum.",
   "Your guest site has no privacy notice yet.": "Ihre Gästeseite hat noch keine Datenschutzerklärung.",
-  "Your guest site has no terms yet.": "Ihre Gästeseite hat noch keine AGB."
+  "Your guest site has no terms yet.": "Ihre Gästeseite hat noch keine AGB.",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Der Preis beträgt jetzt {total}. Klicken Sie auf „{button}“, um zu diesem Preis auf diese Daten zu ändern."
 }

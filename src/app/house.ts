@@ -1387,6 +1387,10 @@ export class HouseApp {
   openChg(st: StV): void {
     this.setState({ chg: { id: st.id, arrive: st.arrive, depart: st.depart, busy: false, moved: false, shown: null, err: "" } });
   }
+  /**
+   * New dates, at the total the guest was shown: priced again, a new duty to pay, so it is pressed on the contract
+   * button. The legal texts' version stays the stay's own: Adminium writes it once, when the stay is made.
+   */
   async confirmChg(total: string): Promise<void> {
     const c = this.state.chg;
     if (c === null || c.busy) return;

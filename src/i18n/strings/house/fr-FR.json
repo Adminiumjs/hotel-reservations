@@ -167,9 +167,7 @@
   "Cash": "Espèces",
   "Change": "Modifier",
   "Change {ref}": "Modifier {ref}",
-  "Change at {total}": "Modifier pour {total}",
   "Change the dates": "Changer les dates",
-  "Change to these dates": "Passer à ces dates",
   "Changes are made at the desk now.": "Les modifications se font désormais à la réception.",
   "Changing the dates or the room type prices the nights again at today's rates.": "Changer les dates ou le type de chambre recalcule le prix des nuits aux tarifs du jour.",
   "Changing…": "Modification…",
@@ -545,7 +543,6 @@
   "the one kind that sleeps {n} is open across every night": "le seul type pour {n} personnes est disponible toutes les nuits",
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "Le paiement reste sur la note du séjour, barré, et le solde augmente de {amount}.",
   "The price for these dates is now {total} — it was {was} when you looked.": "Le prix pour ces dates est maintenant de {total} — il était de {was} quand vous avez regardé.",
-  "The price is now {total} — change at this price?": "Le prix est maintenant de {total} — modifier à ce prix ?",
   "The reference is given when you save.": "La référence est attribuée à l'enregistrement.",
   "The reservation": "La réservation",
   "The room rack": "Le tableau des chambres",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "Rédigez-les dans Adminium : Studio › Textes juridiques.",
   "Your guest site has no legal notice yet.": "Votre site pour les clients n’a pas encore de mentions légales.",
   "Your guest site has no privacy notice yet.": "Votre site pour les clients n’a pas encore de politique de confidentialité.",
-  "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions."
+  "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions.",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Le prix est maintenant de {total}. Appuyez sur « {button} » pour passer à ces dates à ce prix."
 }

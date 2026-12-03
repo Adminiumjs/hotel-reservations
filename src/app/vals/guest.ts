@@ -1198,13 +1198,14 @@ export function chgVals(app: HouseApp, w: WorldV): V {
       lineIcon: stage === "outside" ? "shield-check" : "triangle-alert",
       roomKeptOn: roomRefused,
       movedOn: c.moved,
-      movedMsg: tr("The price is now {total} — change at this price?", { total: strip(money(total)) }),
+      movedMsg: tr("The price is now {total}. Press “{button}” to change to these dates at this price.", { total: strip(money(total)), button: BOOK_AND_PAY[locale()] }),
+      // Confirming new dates prices the stay again: a new duty to pay, so the press is the contract button in the law's
+      // words (`ContractButton`), never the amount; the new total stands beside it, and in the EU the law's line.
       busy: c.busy,
-      cantGo: !ok || c.busy,
-      btnLabel: c.busy ? tr("Changing…") : c.moved ? tr("Change at {total}", { total: strip(money(total)) }) : tr("Change to these dates"),
-      btnBg: ok && !c.busy ? "var(--accent)" : "var(--surface-3)",
-      btnFg: ok && !c.busy ? "var(--accent-fg)" : "var(--fg-subtle)",
-      btnCursor: ok && !c.busy ? "pointer" : "not-allowed",
+      cantGo: !ok,
+      busyLabel: tr("Changing…"),
+      noWdOn: w.H.euOn === true,
+      noWithdrawal: NO_WITHDRAWAL[locale()],
       confirm: () => {
         if (ok) void app.confirmChg(total);
       },

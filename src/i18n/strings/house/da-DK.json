@@ -167,9 +167,7 @@
   "Cash": "Kontant",
   "Change": "Ændr",
   "Change {ref}": "Ændr {ref}",
-  "Change at {total}": "Ændr til {total}",
   "Change the dates": "Ændr datoerne",
-  "Change to these dates": "Skift til disse datoer",
   "Changes are made at the desk now.": "Ændringer foretages nu i receptionen.",
   "Changing the dates or the room type prices the nights again at today's rates.": "Ændres datoerne eller værelsestypen, prissættes nætterne igen til dagens priser.",
   "Changing…": "Ændrer…",
@@ -545,7 +543,6 @@
   "the one kind that sleeps {n} is open across every night": "den ene slags med plads til {n} er ledig alle nætterne",
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "Betalingen bliver stående på opholdsregningen, overstreget, og saldoen stiger igen med {amount}.",
   "The price for these dates is now {total} — it was {was} when you looked.": "Prisen for disse datoer er nu {total} — den var {was}, da du kiggede.",
-  "The price is now {total} — change at this price?": "Prisen er nu {total} — ændre til denne pris?",
   "The reference is given when you save.": "Referencen gives, når du gemmer.",
   "The reservation": "Reservationen",
   "The room rack": "Værelsesoversigten",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "Skriv dem i Adminium: Studio › Juridiske tekster.",
   "Your guest site has no legal notice yet.": "Jeres gæsteside har endnu ingen virksomhedsoplysninger.",
   "Your guest site has no privacy notice yet.": "Jeres gæsteside har endnu ingen privatlivspolitik.",
-  "Your guest site has no terms yet.": "Jeres gæsteside har endnu ingen betingelser."
+  "Your guest site has no terms yet.": "Jeres gæsteside har endnu ingen betingelser.",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Prisen er nu {total}. Tryk på “{button}” for at skifte til disse datoer til denne pris."
 }

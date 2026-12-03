@@ -89,9 +89,7 @@
   "cash": "現金",
   "Cash": "現金",
   "Change": "變更",
-  "Change at {total}": "以 {total} 變更",
   "Change the dates": "變更日期",
-  "Change to these dates": "改為這些日期",
   "Change {ref}": "變更 {ref}",
   "Changes are made at the desk now.": "現在請由櫃檯為您變更。",
   "Changing the dates or the room type prices the nights again at today's rates.": "變更日期或房型時，會依今天的房價重新計算每晚費用。",
@@ -493,7 +491,6 @@
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "這筆付款會保留在住宿結算單上並加上刪除線，餘額會增加 {amount}。",
   "The price for these dates is now {total} — it was {was} when you looked.": "這些日期的價格現在是 {total} — 您查看時是 {was}。",
   "The price has changed since it was shown — look at it again.": "價格自顯示後已經變更 — 請再確認一次。",
-  "The price is now {total} — change at this price?": "價格現在是 {total} — 要以這個價格變更嗎？",
   "The rates have changed since this stay was booked, so the nights not stayed cannot be priced here": "自這筆住宿訂房後房價已經變更，因此無法在這裡為未入住的夜晚計價",
   "The reference is given when you save.": "儲存時會產生訂房編號。",
   "The reservation": "訂房",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "請在 Adminium 中填寫：Studio › 法律文本。",
   "Your guest site has no legal notice yet.": "您的客人網站還沒有法律聲明。",
   "Your guest site has no privacy notice yet.": "您的客人網站還沒有隱私聲明。",
-  "Your guest site has no terms yet.": "您的客人網站還沒有條款。"
+  "Your guest site has no terms yet.": "您的客人網站還沒有條款。",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "價格現在是 {total}。點擊「{button}」，以此價格改為這些日期。"
 }

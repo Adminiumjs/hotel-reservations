@@ -77,9 +77,7 @@
   "Card": "Karta",
   "Cash": "Hotovost",
   "Change": "Změnit",
-  "Change at {total}": "Změnit za {total}",
   "Change the dates": "Změnit termín",
-  "Change to these dates": "Změnit na tento termín",
   "Change {ref}": "Změnit {ref}",
   "Changes are made at the desk now.": "Změny teď provádí recepce.",
   "Changing the dates or the room type prices the nights again at today's rates.": "Při změně termínu nebo typu pokoje se noci přecení podle dnešních cen.",
@@ -449,7 +447,6 @@
   "The payment stays on the folio, struck through, and the balance goes back up by {amount}.": "Platba zůstane na účtu pobytu přeškrtnutá a zůstatek se zvýší o {amount}.",
   "The price for these dates is now {total} — it was {was} when you looked.": "Cena za tento termín je teď {total} — když jste se dívali, byla {was}.",
   "The price has changed since it was shown — look at it again.": "Cena se od zobrazení změnila — podívejte se na ni znovu.",
-  "The price is now {total} — change at this price?": "Cena je teď {total} — změnit za tuto cenu?",
   "The rates have changed since this stay was booked, so the nights not stayed cannot be priced here": "Ceny se od rezervace tohoto pobytu změnily, takže nestrávené noci tady nelze ocenit",
   "The reference is given when you save.": "Číslo rezervace se přidělí při uložení.",
   "The reservation": "Rezervace",
@@ -924,5 +921,6 @@
   "Write them in Adminium: Studio › Legal texts.": "Napište je v Adminiu: Studio › Právní texty.",
   "Your guest site has no legal notice yet.": "Váš web pro hosty zatím nemá právní informace.",
   "Your guest site has no privacy notice yet.": "Váš web pro hosty zatím nemá zásady ochrany soukromí.",
-  "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky."
+  "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky.",
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Cena je nyní {total}. Stiskněte „{button}“ a termín se za tuto cenu změní."
 }

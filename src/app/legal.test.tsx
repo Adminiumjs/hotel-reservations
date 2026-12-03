@@ -10,6 +10,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { DemoAdminium } from "../demo/adminium.ts";
 import { PEOPLE } from "../demo/desk.ts";
+import { Scenes } from "../demo/scenes.ts";
+import { OverlaysView } from "../view/OverlaysView.tsx";
 import { setLocale } from "../i18n/tr.ts";
 import { GuestView } from "../view/GuestView.tsx";
 import { HouseApp } from "./house.ts";
@@ -217,5 +219,29 @@ describe("Today's legal needs", () => {
       await tick();
     }
     expect(legalNeeds(desk)).toEqual([]);
+  });
+});
+
+describe("changing the dates of a reservation", () => {
+  it("is a contract press: the kit's button in the law's words, never the amount, the new total beside it, unavailable until priced", async () => {
+    const s = await site();
+    await new Scenes(s.app, s.demo).shortcuts["move-nadia"]!();
+    for (let i = 0; i < 8; i += 1) {
+      renderVals(s.app);
+      await tick();
+    }
+    const html = renderToString(<OverlaysView v={renderVals(s.app)} />);
+    const button = /<button[^>]*data-kit-contract[^>]*>(.*?)<\/button>/s.exec(html);
+    expect(button?.[0]).toContain("wh-contract--sheet");
+    expect(text(button?.[1] ?? "")).toBe("Book and pay");
+    expect(button?.[0]).not.toContain('aria-disabled="true"');
+    expect(text(/<div data-legal="contract-total"[^>]*>.*?<\/div>/s.exec(html)?.[0] ?? "")).toMatch(/^New total\$[\d,]+\.\d{2}$/);
+    expect(html.indexOf('data-legal="contract-total"')).toBeLessThan(html.indexOf("data-kit-contract"));
+    // The same dates as booked: nothing to price, the button says so without being natively disabled.
+    s.app.setState({ chg: { ...s.app.state.chg!, arrive: s.app.stay(s.app.state.chg!.id)!.arrive, depart: s.app.stay(s.app.state.chg!.id)!.depart } });
+    const same = renderToString(<OverlaysView v={renderVals(s.app)} />);
+    const idle = /<button[^>]*data-kit-contract[^>]*>/.exec(same)?.[0] ?? "";
+    expect(idle).toContain('aria-disabled="true"');
+    expect(idle).not.toMatch(/\sdisabled=""/);
   });
 });

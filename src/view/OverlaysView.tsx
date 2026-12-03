@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { DESK, GUEST } from "../app/sides.ts";
 import { tr } from "../i18n/tr.ts";
+import { ContractButton } from "./ContractButton.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 import { OverlaysDeskView } from "./OverlaysDeskView.tsx";
 
@@ -360,14 +361,20 @@ export function OverlaysView({ v }: { v: any }) {
                 {v.cd.foot}
               </div>
               {" "}
-              <button onClick={v.cd.confirm} disabled={v.cd.cantGo} style={st(`padding:12px 18px;border:0;border-radius:var(--radius-control);background:${v.cd.btnBg};color:${v.cd.btnFg};font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:${v.cd.btnCursor};white-space:nowrap;display:flex;align-items:center;gap:8px`)} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
-                {v.cd.busy ? (
-                  <>
-                    <span aria-hidden="true" style={st("inline-size:13px;block-size:13px;border-radius:var(--radius-pill);border:2px solid currentColor;border-inline-end-color:transparent;animation:wh-spin .7s linear infinite")}></span>
-                  </>
+              {/* New dates priced again make a new duty to pay: the kit's contract button in the law's words, never the
+                  amount; the new total in mono beside it and, in the EU, the law's line. */}
+              <div className="wh-chg-pay">
+                {v.cd.openOn ? (
+                  <div data-legal="contract-total" className="wh-chg-total">
+                    <span>{tr("New total")}</span>
+                    <span className="wh-chg-total-n">{v.cd.total}</span>
+                  </div>
                 ) : null}
-                {v.cd.btnLabel}
-              </button>
+                {v.cd.openOn && v.cd.noWdOn ? (
+                  <p data-legal="no-withdrawal" className="wh-chg-nowd">{v.cd.noWithdrawal}</p>
+                ) : null}
+                <ContractButton onClick={v.cd.confirm} busy={v.cd.busy} busyLabel={v.cd.busyLabel} unavailable={v.cd.cantGo} size="sheet" />
+              </div>
             </div>
           </aside>
         </div>

@@ -14,7 +14,9 @@
  * is happening instead of the law's words; its spinner is drawn by the
  * house's sheet (`guest.css`), so the words stay one string. Its layout, size
  * and states are the house's classes: `full` under the total on the reserve
- * card, `small` in the price-moved box.
+ * card, `small` in the price-moved box, `sheet` in the change-the-dates sheet
+ * (new dates priced again make a new duty to pay: the same button, the new
+ * total beside it; `unavailable` until they are priced).
  */
 import { ContractButton as KitContractButton } from "@adminiumjs/skin-kit/react";
 import type { ReactNode } from "react";
@@ -26,10 +28,10 @@ export function bookAndPay(): string {
   return BOOK_AND_PAY[locale()];
 }
 
-export function ContractButton(props: { onClick: () => void; busy?: boolean; busyLabel?: string; size: "full" | "small"; icon?: ReactNode }) {
+export function ContractButton(props: { onClick: () => void; busy?: boolean; busyLabel?: string; size: "full" | "small" | "sheet"; icon?: ReactNode; unavailable?: boolean }) {
   const busy = props.busy === true;
   return (
-    <KitContractButton type="button" onClick={props.onClick} busy={busy} className={`wh-contract wh-contract--${props.size}`} {...(busy || props.icon === undefined ? {} : { icon: props.icon })}>
+    <KitContractButton type="button" onClick={props.onClick} busy={busy} unavailable={props.unavailable === true} className={`wh-contract wh-contract--${props.size}`} {...(busy || props.icon === undefined ? {} : { icon: props.icon })}>
       {busy && props.busyLabel !== undefined ? props.busyLabel : bookAndPay()}
     </KitContractButton>
   );
