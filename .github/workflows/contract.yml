@@ -27,6 +27,10 @@
 #   the pages      `pages.test.ts`: the house's Landing pages drawn inside
 #                  the guest site at /pages/ (the Landing pages add-on
 #                  attached; a draft is the site's own 404).
+#   the surfaces   `surfaces.test.ts`: a members' surface and a switched-off
+#                  one beside the house's own, each on a domain of its own:
+#                  the gate each draws, the settings and legal pages open
+#                  behind it, and the config closed once the key is revoked.
 #   the add-ons    codes, vouchers, gift cards and linen
 #                  (`offers.test.ts`, `linen.test.ts`, `absent.test.ts`), with
 #                  Inventory and Offers & gift cards packed from the add-ons

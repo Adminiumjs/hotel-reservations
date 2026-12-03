@@ -35,6 +35,7 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { brandCss } from "../app/brand.ts";
+import { surfaceOf } from "../app/gate.ts";
 import { draftOf, saveOf, takes, withSkin } from "../app/skinDraft.ts";
 import { announcementOf, footerLinksOf, ownerThemeOf, shownSections, THEME_COLUMNS } from "../app/theme.ts";
 import { houseOf } from "../app/world.ts";
@@ -357,6 +358,17 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         expect(sheet).not.toContain("#777777");
         const behind = houseOf((await (await doorOn("last")).house()).settings);
         expect([behind.skin, Object.keys(behind.look)]).toEqual([null, []]);
+      });
+
+      it("serves neither house any Landing pages nor a gate: no pages add-on, one surface open to all", async () => {
+        for (const which of ["next", "last"] as const) {
+          const doc = (await served(which)) as { pages?: unknown; surface?: unknown };
+          expect(doc.pages, which).toBeUndefined();
+          // An install on this Adminium is served its one surface, open to all; the site draws no gate.
+          expect(surfaceOf(doc.surface) ?? { open: true, audience: "open" }, which).toMatchObject({ open: true, audience: "open" });
+          const page = await fetch(`${server.base}${mount[which]}_pages/our-story`);
+          expect(page.status, which).toBe(404);
+        }
       });
 
       it("gives the desk's Skin pane only the columns each install's row has, the one behind told to update", async () => {
