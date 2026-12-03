@@ -85,7 +85,7 @@ export function renderVals(app: HouseApp): V {
     address: H?.address ?? "",
     houseName: H?.name ?? "",
     // The house's own look from its settings (`../brand.ts`, the header slot): null where the site keeps its own.
-    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: H?.accent ?? null, accentDark: H?.accentDark ?? null },
+    brand: { logo: H?.logo ?? null, tagline: H?.tagline ?? null, accent: H?.accent ?? null, accentDark: H?.accentDark ?? null, skin: H?.skin ?? null },
     footLine: H === undefined ? "" : [`© ${app.day.slice(0, 4)} ${H.name}`.trim(), H.address].filter((part) => part !== "").join(" · "),
     taxLabel: H === undefined ? "" : taxWords(H.taxLabel, H.taxRate),
     clockShort: iso(`${strip(fDW(app.day))} · ${strip(fT(app.time))}`),

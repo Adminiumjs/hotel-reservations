@@ -59,7 +59,8 @@ export function sideOf(files: Set<string>): Side {
   if (of(DEMO_ONLY)) return "demo";
   const noDemo = all.filter((f) => !DEMO_ONLY.includes(f));
   if (noDemo.every((f) => (SURFACE_STAFF_ONLY as readonly string[]).includes(f))) return "desk";
-  if (noDemo.every((f) => GUEST_ONLY.includes(f))) return "guest";
+  // The built-in skins draw the guest site only.
+  if (noDemo.every((f) => GUEST_ONLY.includes(f) || f.startsWith("src/view/skins/"))) return "guest";
   return "shared";
 }
 

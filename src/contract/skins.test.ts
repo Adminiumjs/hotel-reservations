@@ -309,8 +309,8 @@ describe.skipIf(why !== null)(`a house's own skin on a built Adminium${why === n
           expect(await press.evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Manrope");
           expect(await press.evaluate((el) => el.classList.contains("kit-contract") && !(el as HTMLButtonElement).disabled)).toBe(true);
           expect(await press.textContent()).not.toMatch(/[$€£]|\d/);
-          // Its colour is the house's (or its owner's) accent, never the skin's.
-          expect(await press.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(30, 58, 138)");
+          // Its colour follows the worn skin's accent (the owner's rule): Fernlight's green; its face, shape and words stay the house's.
+          expect(await press.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(31, 75, 54)");
           expect(await face("#rv-first")).toContain("Manrope");
 
           // Signing in and the gift card's balance are rules screens too, at their own addresses.

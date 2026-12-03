@@ -104,6 +104,11 @@ async function bootDemo(mount: HTMLElement): Promise<void> {
   const scenes = new Scenes(app, demo);
   (window as unknown as { __house?: unknown }).__house = { app, demo, scenes };
   await app.start();
+  // The built-in skin the house wears (its settings; the demo also takes `?skin=`), on before the first paint.
+  if (side === "guest") {
+    const { skinOf, wearSkin } = await import("./view/skins/index.ts");
+    await wearSkin(skinOf(app.world()?.H?.skin));
+  }
   startDemoBridge(app, scenes);
   createRoot(mount).render(
     <StrictMode>

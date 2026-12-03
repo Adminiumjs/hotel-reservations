@@ -85,6 +85,9 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
   // The address bar's screen first, then where the guest's link or kept session takes them: the link wins.
   if (HOSTED) await attachToHost(app);
   if (app.persona === "guest") {
+    // The built-in skin the house chose (Settings › Skin), on before the first paint; an install's own package draws over it.
+    const { skinOf, wearSkin } = await import("../view/skins/index.ts");
+    await wearSkin(skinOf(app.world()?.H?.skin));
     await app.arrive(entry.place, entry.token);
     // "Your reservation" is the list for a guest already signed in.
     if (app.state.view === "signin" && app.state.signedIn !== null && entry.place === null) app.go("list");

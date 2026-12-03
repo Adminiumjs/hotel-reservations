@@ -14,8 +14,9 @@
  *  - the house's type steps, weights and its own faces (`--app-font-*`, the
  *    locked faces no skin reaches: the rules screens' figures and the contract
  *    button are drawn in them);
- *  - the contract button's own colours (`--app-contract-*`), read through the
- *    house's own accent (`--wh-accent`), never a skin's;
+ *  - the contract button's own colours (`--app-contract-*`): its colour follows
+ *    the accent in force (the house's navy, a worn skin's, the owner's held
+ *    one; owner, 2026-12-03), its face, shape and words are locked;
  *  - the house's own (`--wh-*`, no skin reaches them): its brand accent, its
  *    pictures (the bird mark, the hero, the map) and what is drawn on them, the
  *    dialog scrim, the toggles' knob. Their values are the ones the screens had
@@ -59,9 +60,9 @@
   /* The desk's name for the figures' face; the desk is staff, so it keeps the house's own. */
   --mono: var(--app-font-mono);
 
-  /* The contract button ("Book and pay"): the house's own accent, out of every skin's reach. */
-  --app-contract-bg: var(--wh-accent); --app-contract-fg: var(--wh-accent-fg); --app-contract-edge: transparent;
-  --app-contract-ring: var(--wh-accent); --app-contract-radius: calc(var(--radius-control) + 1px);
+  /* The contract button ("Book and pay"): in the accent in force (a worn skin's too); its face, shape and words locked. */
+  --app-contract-bg: var(--accent); --app-contract-fg: var(--accent-fg); --app-contract-edge: transparent;
+  --app-contract-ring: var(--accent); --app-contract-radius: calc(var(--radius-control) + 1px);
 
   /* The house's own pictures and what is drawn on them (the same in both themes). */
   --wh-mark: radial-gradient(110% 85% at 20% 10%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%), linear-gradient(140deg,#25415c,#3a6d92 48%,#4a7a5c);
@@ -107,7 +108,7 @@
   /* Read again here: the house's root carries the theme too, and a name read through another resolves where it is declared. */
   --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: color-mix(in srgb, var(--wh-accent) 20%, transparent);
   --focus-ring: var(--accent);
-  --app-contract-bg: var(--wh-accent); --app-contract-fg: var(--wh-accent-fg); --app-contract-ring: var(--wh-accent);
+  --app-contract-bg: var(--accent); --app-contract-fg: var(--accent-fg); --app-contract-ring: var(--accent);
   --accent-2: #f4f4f6; --accent-2-fg: #0f0f14;
   --pos: #3ecf8e; --pos-soft: rgba(62, 207, 142, 0.14); --warn: #e0a458; --warn-soft: rgba(224, 164, 88, 0.14); --warn-fg: #0f0f14;
   --danger: #ff6b6b; --danger-soft: rgba(255, 107, 107, 0.14); --danger-solid: #c42b3d; --info: #6ea8ff; --info-soft: rgba(110, 168, 255, 0.14);

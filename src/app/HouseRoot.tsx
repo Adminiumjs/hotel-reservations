@@ -10,6 +10,7 @@ import { GuestView } from "../view/GuestView.tsx";
 import { OverlaysView } from "../view/OverlaysView.tsx";
 import { ToastsView } from "../view/ToastsView.tsx";
 import { isRulesScreen } from "../view/skin/kit.tsx";
+import { skinFor, skinOf, useWornSkin, WornSkin } from "../view/skins/index.ts";
 import { tr } from "../i18n/tr.ts";
 import type { HouseApp } from "./house.ts";
 import { applyBrand } from "./brand.ts";
@@ -123,10 +124,13 @@ function House({ app }: { app: HouseApp }) {
     };
   }, [app]);
   const v = renderVals(app);
-  // The house's own accent on its guest site, held to AA in both themes (Settings); none keeps the house's navy.
-  const brand = v["brand"] as { accent: string | null; accentDark: string | null };
+  // The built-in skin the house wears on its guest site (Settings › Skin; the demo's `?skin=`), never on the desk.
+  const brand = v["brand"] as { accent: string | null; accentDark: string | null; skin: string | null };
   const guest = v["isGuest"] === true;
-  useEffect(() => (guest ? applyBrand(brand) : undefined), [guest, brand.accent, brand.accentDark]);
+  const worn = skinOf(brand.skin);
+  useWornSkin(guest ? worn : null);
+  // The house's own accent on its guest site, held to AA in both themes over the skin it wears; none keeps the skin's.
+  useEffect(() => (guest ? applyBrand(brand, skinFor(worn).look) : undefined), [guest, worn, brand.accent, brand.accentDark]);
   // Before the paint: the theme's tokens are on `<html>` (`tokens.css`), where a skin's sit too, never on the house's
   // inner root, so the first frame is drawn in the theme it was asked in.
   useLayoutEffect(() => {
@@ -141,7 +145,11 @@ function House({ app }: { app: HouseApp }) {
     <div data-wh-root="" data-theme={String(v["themeAttr"])} dir={String(v["dir"])} lang={String(v["langCode"])} style={{ minBlockSize: "100vh", background: "var(--surface-3)", color: "var(--fg)" }}>
       <div data-wh-frame="">
         <div style={{ minBlockSize: "100vh", display: "flex", flexDirection: "column", background: "var(--bg)" }}>
-          {GUEST ? <GuestView v={v} /> : null}
+          {GUEST ? (
+            <WornSkin.Provider value={guest ? worn : "house"}>
+              <GuestView v={v} />
+            </WornSkin.Provider>
+          ) : null}
           {DESK ? <DeskView v={v} /> : null}
           {guest && isRulesScreen(String(v["view"])) ? <div className="wh-rules-layer" data-kit-rules-main="">{overlays}</div> : overlays}
           <ToastsView v={v} />

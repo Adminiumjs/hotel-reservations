@@ -13,7 +13,8 @@
  *   - white on the photo scrim, over a white photo, 4.5:1;
  *   - the accent on its own tint over each ground, 4.5:1 (the house's own
  *     pair: the nights on the search, the chosen option);
- *   - the contract button's words on it and its ring on every ground.
+ *   - the contract button's words on it and its ring on every ground (its
+ *     colour is the accent in force: the owner's rule, 2026-12-03).
  *
  * It resolves the token chain from `tokens.css` itself (var, color-mix,
  * rgba), flattens any transparency onto the ground it sits on, and computes
@@ -174,13 +175,8 @@ for (const theme of ["light", "dark"] as const) {
       for (const g of GROUNDS) expect(on("--app-contract-ring", ground(g)), g).toBeGreaterThanOrEqual(3);
     });
 
-    it("keeps the contract button's colours out of every skin token's reach", () => {
-      // Each resolves through the house's own tokens only: never a token a skin may set.
-      const SKIN = new Set(["--accent", "--accent-fg", "--focus-ring", "--bg", "--surface", "--surface-2", "--surface-3", "--fg", "--fg-muted", "--border-control", "--radius-card", "--radius-chip", "--radius-pill"]);
-      for (const name of ["--app-contract-bg", "--app-contract-fg", "--app-contract-edge", "--app-contract-ring"]) {
-        const refs = [...(tokens.get(name) ?? "").matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]!);
-        expect(refs.filter((r) => SKIN.has(r)), name).toEqual([]);
-      }
+    it("colours the contract button in the accent in force, a worn skin's too (the owner's rule), and nothing else of a skin's", () => {
+      expect([tokens.get("--app-contract-bg"), tokens.get("--app-contract-fg"), tokens.get("--app-contract-ring"), tokens.get("--app-contract-edge")]).toEqual(["var(--accent)", "var(--accent-fg)", "var(--accent)", "transparent"]);
     });
 
     it("writes the colours a skin may set as #rrggbb where they are new to the set", () => {

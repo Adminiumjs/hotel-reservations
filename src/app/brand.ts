@@ -14,7 +14,9 @@
  * already reads is kept as it is; anything that is no colour is ignored. The
  * pair is written as `--wh-accent` (and its words' colour), the house's own
  * name under `--accent`, so the contract button (`--app-contract-*`) follows
- * the owner's brand too, and a skin never reaches it. The desk is staff: it
+ * the owner's brand too. Under a built-in skin (`../view/skins/`) the accent is
+ * held to that skin's grounds, not the house's, and outweighs the skin's own
+ * accent (four `:root`s, a skin's blocks have one). The desk is staff: it
  * keeps the house's own.
  */
 import { holdOwnerTheme, type HeldTheme, type HoldLook } from "@adminiumjs/skin-kit";
@@ -62,35 +64,39 @@ export const HOUSE_LOOK: HoldLook = {
 
 type Owner = Pick<HouseV, "accent" | "accentDark">;
 
-/** The owner's accent held over the house: each theme's accent and its words' colour; null where the house keeps its own. */
-export function heldAccent(house: Owner | null): { light: { accent: string; fg: string }; dark: { accent: string; fg: string } } | null {
-  const held: HeldTheme = holdOwnerTheme(HOUSE_LOOK, { accent: house?.accent ?? null, accentDark: house?.accentDark ?? null });
+/**
+ * The owner's accent held over the look the site wears (the house's, or a built-in skin's): each theme's accent and its
+ * words' colour; null where the look keeps its own.
+ */
+export function heldAccent(house: Owner | null, look: HoldLook = HOUSE_LOOK): { light: { accent: string; fg: string }; dark: { accent: string; fg: string } } | null {
+  const held: HeldTheme = holdOwnerTheme(look, { accent: house?.accent ?? null, accentDark: house?.accentDark ?? null });
   if (held.accentPair === null) return null;
-  const fg = (theme: "light" | "dark") => held.tokens[theme]["--accent-fg"] ?? HOUSE_LOOK.tokens[theme]["--accent-fg"]!;
+  const fg = (theme: "light" | "dark") => held.tokens[theme]["--accent-fg"] ?? look.tokens[theme]["--accent-fg"]!;
   return { light: { accent: held.accentPair.light, fg: fg("light") }, dark: { accent: held.accentPair.dark, fg: fg("dark") } };
 }
 
 /**
  * The rule the house's look sets on the page, or null when it has none of its
  * own. Every value is a colour the hold wrote, never what was typed, so nothing
- * but these properties can reach the page. Doubled so it outweighs
- * `tokens.css` on the page's root and on the house's own root, which carries
- * the theme too.
+ * but these properties can reach the page. Written on four `:root`s so it
+ * outweighs `tokens.css` and a worn skin's blocks (`:root[data-skin=…]`, and
+ * its dark one) whatever order the sheets load in, and on the house's own
+ * root, which carries the theme too.
  */
-export function brandCss(house: Owner | null): string | null {
-  const pair = heldAccent(house);
+export function brandCss(house: Owner | null, look: HoldLook = HOUSE_LOOK): string | null {
+  const pair = heldAccent(house, look);
   if (pair === null) return null;
   const one = (p: { accent: string; fg: string }) => `--wh-accent: ${p.accent}; --wh-accent-fg: ${p.fg};`;
   return [
-    `:root:root, [data-wh-root][data-wh-root] { ${one(pair.light)} }`,
-    `:root:root[data-theme="dark"], [data-wh-root][data-wh-root][data-theme="dark"] { ${one(pair.dark)} }`,
+    `:root:root:root:root, [data-wh-root][data-wh-root] { ${one(pair.light)} }`,
+    `:root:root:root:root[data-theme="dark"], [data-wh-root][data-wh-root][data-theme="dark"] { ${one(pair.dark)} }`,
   ].join("\n");
 }
 
-/** Set the house's look on the page; gives back what puts the page as it was. */
-export function applyBrand(house: Owner | null): () => void {
+/** Set the house's look on the page, held over the look it wears; gives back what puts the page as it was. */
+export function applyBrand(house: Owner | null, look: HoldLook = HOUSE_LOOK): () => void {
   if (typeof document === "undefined") return () => {};
-  const css = brandCss(house);
+  const css = brandCss(house, look);
   if (css === null) return () => {};
   const style = document.createElement("style");
   style.dataset["brand"] = "house";
