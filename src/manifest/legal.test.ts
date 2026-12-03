@@ -6,7 +6,9 @@
  */
 import { describe, expect, it } from "vitest";
 
+import { NO_WITHDRAWAL } from "../legal/texts.ts";
 import { buildManifest, LEGAL } from "./build.ts";
+import { MUST_CARRY } from "./emails.ts";
 import { ROLES } from "./roles.ts";
 import { TABLES } from "./tables.ts";
 
@@ -63,6 +65,34 @@ describe("the legal texts in the manifest", () => {
         expect(limits?.creatable ?? []).not.toContain(ref);
       }
       expect([role.key, role.permissions.includes("legal:@:edit")]).toEqual([role.key, role.key === "manager"]);
+    }
+  });
+
+  it("prints in each confirmation the terms its stay was made under, the no-withdrawal line, the version and its acceptance, kept in an edited copy", () => {
+    type Tpl = { key: string; mustCarry?: string[]; locales: Record<string, { blocks: { id: string; data: Record<string, unknown>; showWhen?: { var: string } }[]; footer: string }> };
+    const templates = manifest["emailTemplates"] as Tpl[];
+    const confirmations = templates.filter((t) => t.mustCarry !== undefined).map((t) => t.key);
+    expect(confirmations).toEqual(["hotel-stay-made", "hotel-stay-made-desk", "hotel-stay-made-pay"]);
+    for (const t of templates) {
+      for (const [tag, locale] of Object.entries(t.locales)) {
+        // Every e-mail names the house as Adminium keeps it for this install, never another's.
+        expect(locale.footer, `${t.key} ${tag}`).toContain("{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}");
+        if (!confirmations.includes(t.key)) {
+          expect(locale.blocks.map((b) => b.id)).not.toContain("terms");
+          continue;
+        }
+        const ids = locale.blocks.map((b) => b.id);
+        for (const id of MUST_CARRY) expect(ids, `${t.key} ${tag}`).toContain(id);
+        expect(t.mustCarry).toEqual([...MUST_CARRY]);
+        const block = (id: string) => locale.blocks.find((b) => b.id === id)!;
+        expect(block("terms").data).toEqual({ paras: ["{{stay.legal.terms}}"], onlyWith: "stay.legal.terms" });
+        expect(block("no-withdrawal").data).toEqual({ paras: [NO_WITHDRAWAL[tag as keyof typeof NO_WITHDRAWAL]], onlyWith: "practice.eu_on" });
+        expect(block("legal-version").showWhen).toEqual({ var: "stay.legal.version" });
+        expect(JSON.stringify(block("legal-version").data)).toContain("{{stay.legal.version}}");
+        expect(block("legal-accepted").showWhen).toEqual({ var: "stay.legal.accepted_at" });
+        // The legal parts come after the stay's figures and the house's own cancellation words.
+        expect(ids.indexOf("terms")).toBeGreaterThan(ids.indexOf("cancel"));
+      }
     }
   });
 });

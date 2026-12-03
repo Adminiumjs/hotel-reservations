@@ -15391,7 +15391,6 @@
       },
       "vars": [
         "manage_url",
-        "practice.address",
         "practice.arrive_from.time",
         "practice.email",
         "practice.leave_by.time",
@@ -15402,6 +15401,9 @@
         "stay.cancel_by.date",
         "stay.cancel_by.time",
         "stay.depart.day_month",
+        "stay.legal.accepted_at",
+        "stay.legal.terms",
+        "stay.legal.version",
         "stay.link_token",
         "stay.online_full.money",
         "stay.online_part.money",
@@ -15413,6 +15415,14 @@
         "stay.tax_rate.percent",
         "stay.total.money"
       ],
+      "mustCarry": [
+        "keep-it",
+        "terms-title",
+        "terms",
+        "no-withdrawal",
+        "legal-version",
+        "legal-accepted"
+      ],
       "locales": {
         "en-US": {
           "subject": "Your room at {{appName}}, {{stay.ref}}",
@@ -15423,6 +15433,16 @@
               "id": "heading",
               "data": {
                 "text": "You have a room, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "This e-mail confirms the contract. Keep it: it holds what was agreed and our terms."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -15599,15 +15619,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Terms and conditions",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "No right of withdrawal: a stay on set dates"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "The legal texts that apply are version {{stay.legal.version}}."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "You accepted them on {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -15619,7 +15680,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihr Zimmer bei {{appName}}, {{stay.ref}}",
@@ -15630,6 +15691,16 @@
               "id": "heading",
               "data": {
                 "text": "Ihr Zimmer ist reserviert, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Diese E-Mail bestätigt den Vertrag. Bewahren Sie sie auf: Sie enthält, was vereinbart wurde, und unsere Geschäftsbedingungen."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -15806,15 +15877,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Allgemeine Geschäftsbedingungen",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Es gilt Version {{stay.legal.version}} unserer Rechtstexte."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Sie haben sie am {{stay.legal.accepted_at}} angenommen."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -15826,7 +15938,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre chambre à {{appName}}, {{stay.ref}}",
@@ -15837,6 +15949,16 @@
               "id": "heading",
               "data": {
                 "text": "Votre chambre est réservée, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Cet e-mail confirme le contrat. Conservez-le : il contient ce qui a été convenu et nos conditions."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -16013,15 +16135,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Conditions générales",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Pas de droit de rétractation : un séjour à des dates fixées"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "La version {{stay.legal.version}} de nos textes juridiques s'applique."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Vous les avez acceptés le {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -16033,7 +16196,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Dit værelse på {{appName}}, {{stay.ref}}",
@@ -16044,6 +16207,16 @@
               "id": "heading",
               "data": {
                 "text": "Du har et værelse, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Denne e-mail bekræfter aftalen. Gem den: den indeholder det aftalte og vores betingelser."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -16220,15 +16393,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Handelsbetingelser",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Ingen fortrydelsesret: et ophold på faste datoer"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Version {{stay.legal.version}} af vores juridiske tekster gælder."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Du accepterede dem den {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -16240,7 +16454,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš pokoj v {{appName}}, {{stay.ref}}",
@@ -16251,6 +16465,16 @@
               "id": "heading",
               "data": {
                 "text": "Pokoj je váš, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Tento e-mail potvrzuje smlouvu. Uschovejte si ho: obsahuje, co bylo dohodnuto, a naše obchodní podmínky."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -16427,15 +16651,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Obchodní podmínky",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Platí verze {{stay.legal.version}} našich právních textů."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Přijali jste je dne {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -16447,7 +16712,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "غرفتك في {{appName}}، {{stay.ref}}",
@@ -16458,6 +16723,16 @@
               "id": "heading",
               "data": {
                 "text": "غرفتك محجوزة يا {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "تؤكد هذه الرسالة العقد. احتفظ بها: فهي تتضمن ما اتُّفق عليه وشروطنا."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -16634,15 +16909,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "الشروط والأحكام",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "يسري الإصدار {{stay.legal.version}} من نصوصنا القانونية."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "قبلتها في {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -16654,7 +16970,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您在 {{appName}} 的房间，{{stay.ref}}",
@@ -16665,6 +16981,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房间已订好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此邮件确认合同。请保存：其中包含约定内容及我们的条款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -16841,15 +17167,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "条款与条件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤销权：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "适用我们法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您于 {{stay.legal.accepted_at}} 接受了这些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -16861,7 +17228,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您在 {{appName}} 的房間，{{stay.ref}}",
@@ -16872,6 +17239,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房間已訂好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此郵件確認合約。請保存：其中包含約定內容及我們的條款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -17048,15 +17425,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "條款與條件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤銷權：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "適用我們法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您於 {{stay.legal.accepted_at}} 接受了這些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -17068,7 +17486,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -17085,7 +17503,6 @@
         "zh-TW": "櫃檯預訂"
       },
       "vars": [
-        "practice.address",
         "practice.arrive_from.time",
         "practice.email",
         "practice.leave_by.time",
@@ -17096,6 +17513,9 @@
         "stay.cancel_by.date",
         "stay.cancel_by.time",
         "stay.depart.day_month",
+        "stay.legal.accepted_at",
+        "stay.legal.terms",
+        "stay.legal.version",
         "stay.online_full.money",
         "stay.online_part.money",
         "stay.pay_pending.money",
@@ -17105,6 +17525,14 @@
         "stay.tax_label",
         "stay.tax_rate.percent",
         "stay.total.money"
+      ],
+      "mustCarry": [
+        "keep-it",
+        "terms-title",
+        "terms",
+        "no-withdrawal",
+        "legal-version",
+        "legal-accepted"
       ],
       "locales": {
         "en-US": {
@@ -17116,6 +17544,16 @@
               "id": "heading",
               "data": {
                 "text": "You have a room, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "This e-mail confirms the contract. Keep it: it holds what was agreed and our terms."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -17292,19 +17730,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Terms and conditions",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "No right of withdrawal: a stay on set dates"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "The legal texts that apply are version {{stay.legal.version}}."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "You accepted them on {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihr Zimmer bei {{appName}}, {{stay.ref}}",
@@ -17315,6 +17794,16 @@
               "id": "heading",
               "data": {
                 "text": "Ihr Zimmer ist reserviert, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Diese E-Mail bestätigt den Vertrag. Bewahren Sie sie auf: Sie enthält, was vereinbart wurde, und unsere Geschäftsbedingungen."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -17491,19 +17980,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Allgemeine Geschäftsbedingungen",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Es gilt Version {{stay.legal.version}} unserer Rechtstexte."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Sie haben sie am {{stay.legal.accepted_at}} angenommen."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre chambre à {{appName}}, {{stay.ref}}",
@@ -17514,6 +18044,16 @@
               "id": "heading",
               "data": {
                 "text": "Votre chambre est réservée, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Cet e-mail confirme le contrat. Conservez-le : il contient ce qui a été convenu et nos conditions."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -17690,19 +18230,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Conditions générales",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Pas de droit de rétractation : un séjour à des dates fixées"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "La version {{stay.legal.version}} de nos textes juridiques s'applique."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Vous les avez acceptés le {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Dit værelse på {{appName}}, {{stay.ref}}",
@@ -17713,6 +18294,16 @@
               "id": "heading",
               "data": {
                 "text": "Du har et værelse, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Denne e-mail bekræfter aftalen. Gem den: den indeholder det aftalte og vores betingelser."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -17889,19 +18480,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Handelsbetingelser",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Ingen fortrydelsesret: et ophold på faste datoer"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Version {{stay.legal.version}} af vores juridiske tekster gælder."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Du accepterede dem den {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš pokoj v {{appName}}, {{stay.ref}}",
@@ -17912,6 +18544,16 @@
               "id": "heading",
               "data": {
                 "text": "Pokoj je váš, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Tento e-mail potvrzuje smlouvu. Uschovejte si ho: obsahuje, co bylo dohodnuto, a naše obchodní podmínky."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -18088,19 +18730,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Obchodní podmínky",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Platí verze {{stay.legal.version}} našich právních textů."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Přijali jste je dne {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "غرفتك في {{appName}}، {{stay.ref}}",
@@ -18111,6 +18794,16 @@
               "id": "heading",
               "data": {
                 "text": "غرفتك محجوزة يا {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "تؤكد هذه الرسالة العقد. احتفظ بها: فهي تتضمن ما اتُّفق عليه وشروطنا."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -18287,19 +18980,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "الشروط والأحكام",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "يسري الإصدار {{stay.legal.version}} من نصوصنا القانونية."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "قبلتها في {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您在 {{appName}} 的房间，{{stay.ref}}",
@@ -18310,6 +19044,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房间已订好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此邮件确认合同。请保存：其中包含约定内容及我们的条款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -18486,19 +19230,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "条款与条件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤销权：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "适用我们法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您于 {{stay.legal.accepted_at}} 接受了这些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您在 {{appName}} 的房間，{{stay.ref}}",
@@ -18509,6 +19294,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房間已訂好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此郵件確認合約。請保存：其中包含約定內容及我們的條款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -18685,19 +19480,60 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "條款與條件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤銷權：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "適用我們法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您於 {{stay.legal.accepted_at}} 接受了這些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -18714,7 +19550,6 @@
         "zh-TW": "客人取消"
       },
       "vars": [
-        "practice.address",
         "practice.email",
         "practice.phone",
         "stay.online_back.money",
@@ -18780,7 +19615,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
@@ -18840,7 +19675,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
@@ -18900,7 +19735,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
@@ -18960,7 +19795,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
@@ -19020,7 +19855,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
@@ -19080,7 +19915,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
@@ -19140,7 +19975,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
@@ -19200,7 +20035,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -19217,7 +20052,6 @@
         "zh-TW": "客人逾期取消"
       },
       "vars": [
-        "practice.address",
         "practice.email",
         "practice.phone",
         "stay.cancel_by.date",
@@ -19271,7 +20105,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
@@ -19319,7 +20153,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
@@ -19367,7 +20201,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
@@ -19415,7 +20249,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
@@ -19463,7 +20297,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
@@ -19511,7 +20345,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
@@ -19559,7 +20393,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
@@ -19607,7 +20441,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -19624,7 +20458,6 @@
         "zh-TW": "應客人要求取消"
       },
       "vars": [
-        "practice.address",
         "practice.email",
         "practice.phone",
         "stay.online_back.money",
@@ -19690,7 +20523,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
@@ -19750,7 +20583,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
@@ -19810,7 +20643,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
@@ -19870,7 +20703,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
@@ -19930,7 +20763,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
@@ -19990,7 +20823,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
@@ -20050,7 +20883,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
@@ -20110,7 +20943,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -20127,7 +20960,6 @@
         "zh-TW": "應客人要求逾期取消"
       },
       "vars": [
-        "practice.address",
         "practice.email",
         "practice.phone",
         "stay.cancel_by.date",
@@ -20181,7 +21013,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
@@ -20229,7 +21061,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
@@ -20277,7 +21109,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
@@ -20325,7 +21157,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
@@ -20373,7 +21205,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
@@ -20421,7 +21253,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
@@ -20469,7 +21301,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
@@ -20517,7 +21349,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -20534,8 +21366,6 @@
         "zh-TW": "飯店取消"
       },
       "vars": [
-        "practice.address",
-        "practice.email",
         "practice.phone",
         "recipient.first_name",
         "room_type.name",
@@ -20604,7 +21434,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Wir mussten {{stay.ref}} stornieren",
@@ -20664,7 +21494,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Nous avons dû annuler {{stay.ref}}",
@@ -20724,7 +21554,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Vi har måttet aflyse {{stay.ref}}",
@@ -20784,7 +21614,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Museli jsme zrušit {{stay.ref}}",
@@ -20844,7 +21674,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "اضطررنا إلى إلغاء {{stay.ref}}",
@@ -20904,7 +21734,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "我们不得不取消 {{stay.ref}}",
@@ -20964,7 +21794,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "我們不得不取消 {{stay.ref}}",
@@ -21024,7 +21854,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -21041,8 +21871,6 @@
         "zh-TW": "我們沒等到您"
       },
       "vars": [
-        "practice.address",
-        "practice.email",
         "practice.phone",
         "recipient.first_name",
         "stay.arrive.day_month",
@@ -21095,7 +21923,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Wir haben Sie vermisst – {{stay.ref}}",
@@ -21143,7 +21971,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Nous vous attendions — {{stay.ref}}",
@@ -21191,7 +22019,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Vi savnede dig — {{stay.ref}}",
@@ -21239,7 +22067,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Chyběli jste nám — {{stay.ref}}",
@@ -21287,7 +22115,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "كنا بانتظارك — {{stay.ref}}",
@@ -21335,7 +22163,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "我们未能等到您 — {{stay.ref}}",
@@ -21383,7 +22211,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "我們沒等到您 — {{stay.ref}}",
@@ -21431,7 +22259,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -21448,7 +22276,6 @@
         "zh-TW": "日期已變更"
       },
       "vars": [
-        "practice.address",
         "practice.email",
         "practice.phone",
         "recipient.first_name",
@@ -21570,7 +22397,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Reisedaten wurden geändert – {{stay.ref}}",
@@ -21676,7 +22503,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Vos dates ont changé – {{stay.ref}}",
@@ -21782,7 +22609,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Dine datoer er ændret – {{stay.ref}}",
@@ -21888,7 +22715,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Termín vašeho pobytu se změnil – {{stay.ref}}",
@@ -21994,7 +22821,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "تغيّرت تواريخ إقامتك — {{stay.ref}}",
@@ -22100,7 +22927,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的入住日期已更改 — {{stay.ref}}",
@@ -22206,7 +23033,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的入住日期已變更 — {{stay.ref}}",
@@ -22312,7 +23139,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -22330,8 +23157,6 @@
       },
       "vars": [
         "manage_url",
-        "practice.address",
-        "practice.email",
         "practice.phone",
         "recipient.first_name",
         "stay.link_token",
@@ -22380,7 +23205,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ein neuer Link zu Ihrer Reservierung {{stay.ref}}",
@@ -22424,7 +23249,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Un nouveau lien vers votre réservation {{stay.ref}}",
@@ -22468,7 +23293,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Et nyt link til din reservation {{stay.ref}}",
@@ -22512,7 +23337,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Nový odkaz na vaši rezervaci {{stay.ref}}",
@@ -22556,7 +23381,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "رابط جديد لحجزك {{stay.ref}}",
@@ -22600,7 +23425,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 的新链接",
@@ -22644,7 +23469,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 的新連結",
@@ -22688,7 +23513,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -22710,9 +23535,6 @@
         "zh-TW": "住宿結算單"
       },
       "vars": [
-        "practice.address",
-        "practice.email",
-        "practice.phone",
         "recipient.first_name",
         "room_type.name",
         "stay.arrive.day_month",
@@ -22807,7 +23629,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Gastrechnung von {{appName}} – {{stay.ref}}",
@@ -22893,7 +23715,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre note du séjour de {{appName}} – {{stay.ref}}",
@@ -22979,7 +23801,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din opholdsregning fra {{appName}} – {{stay.ref}}",
@@ -23065,7 +23887,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš účet pobytu z {{appName}} – {{stay.ref}}",
@@ -23151,7 +23973,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "حساب إقامتك من {{appName}} — {{stay.ref}}",
@@ -23237,7 +24059,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您在{{appName}}的住宿结算单 — {{stay.ref}}",
@@ -23323,7 +24145,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您在{{appName}}的住宿結算單 — {{stay.ref}}",
@@ -23409,7 +24231,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -23431,9 +24253,6 @@
         "zh-TW": "目前的住宿結算單"
       },
       "vars": [
-        "practice.address",
-        "practice.email",
-        "practice.phone",
         "recipient.first_name",
         "room_type.name",
         "stay.arrive.day_month",
@@ -23528,7 +24347,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Zwischenrechnung – {{stay.ref}}",
@@ -23614,7 +24433,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre note du séjour à ce jour – {{stay.ref}}",
@@ -23700,7 +24519,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din opholdsregning indtil nu – {{stay.ref}}",
@@ -23786,7 +24605,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš dosavadní účet pobytu – {{stay.ref}}",
@@ -23872,7 +24691,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "حساب إقامتك حتى الآن — {{stay.ref}}",
@@ -23958,7 +24777,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您目前的住宿结算单 — {{stay.ref}}",
@@ -24044,7 +24863,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您目前的住宿結算單 — {{stay.ref}}",
@@ -24130,7 +24949,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -24148,7 +24967,6 @@
       },
       "vars": [
         "manage_url",
-        "practice.address",
         "practice.arrive_from.time",
         "practice.email",
         "practice.leave_by.time",
@@ -24159,6 +24977,9 @@
         "stay.cancel_by.date",
         "stay.cancel_by.time",
         "stay.depart.day_month",
+        "stay.legal.accepted_at",
+        "stay.legal.terms",
+        "stay.legal.version",
         "stay.link_token",
         "stay.online_full.money",
         "stay.online_part.money",
@@ -24170,6 +24991,14 @@
         "stay.tax_rate.percent",
         "stay.total.money"
       ],
+      "mustCarry": [
+        "keep-it",
+        "terms-title",
+        "terms",
+        "no-withdrawal",
+        "legal-version",
+        "legal-accepted"
+      ],
       "locales": {
         "en-US": {
           "subject": "Your room at {{appName}}, {{stay.ref}}",
@@ -24180,6 +25009,16 @@
               "id": "heading",
               "data": {
                 "text": "You have a room, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "This e-mail confirms the contract. Keep it: it holds what was agreed and our terms."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -24356,15 +25195,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Terms and conditions",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "No right of withdrawal: a stay on set dates"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "The legal texts that apply are version {{stay.legal.version}}."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "You accepted them on {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -24376,7 +25256,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihr Zimmer bei {{appName}}, {{stay.ref}}",
@@ -24387,6 +25267,16 @@
               "id": "heading",
               "data": {
                 "text": "Ihr Zimmer ist reserviert, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Diese E-Mail bestätigt den Vertrag. Bewahren Sie sie auf: Sie enthält, was vereinbart wurde, und unsere Geschäftsbedingungen."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -24563,15 +25453,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Allgemeine Geschäftsbedingungen",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Es gilt Version {{stay.legal.version}} unserer Rechtstexte."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Sie haben sie am {{stay.legal.accepted_at}} angenommen."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -24583,7 +25514,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre chambre à {{appName}}, {{stay.ref}}",
@@ -24594,6 +25525,16 @@
               "id": "heading",
               "data": {
                 "text": "Votre chambre est réservée, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Cet e-mail confirme le contrat. Conservez-le : il contient ce qui a été convenu et nos conditions."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -24770,15 +25711,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Conditions générales",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Pas de droit de rétractation : un séjour à des dates fixées"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "La version {{stay.legal.version}} de nos textes juridiques s'applique."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Vous les avez acceptés le {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -24790,7 +25772,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Dit værelse på {{appName}}, {{stay.ref}}",
@@ -24801,6 +25783,16 @@
               "id": "heading",
               "data": {
                 "text": "Du har et værelse, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Denne e-mail bekræfter aftalen. Gem den: den indeholder det aftalte og vores betingelser."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -24977,15 +25969,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Handelsbetingelser",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Ingen fortrydelsesret: et ophold på faste datoer"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Version {{stay.legal.version}} af vores juridiske tekster gælder."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Du accepterede dem den {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -24997,7 +26030,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš pokoj v {{appName}}, {{stay.ref}}",
@@ -25008,6 +26041,16 @@
               "id": "heading",
               "data": {
                 "text": "Pokoj je váš, {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "Tento e-mail potvrzuje smlouvu. Uschovejte si ho: obsahuje, co bylo dohodnuto, a naše obchodní podmínky."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -25184,15 +26227,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "Obchodní podmínky",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "Platí verze {{stay.legal.version}} našich právních textů."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "Přijali jste je dne {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -25204,7 +26288,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "غرفتك في {{appName}}، {{stay.ref}}",
@@ -25215,6 +26299,16 @@
               "id": "heading",
               "data": {
                 "text": "غرفتك محجوزة يا {{recipient.first_name}}."
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "تؤكد هذه الرسالة العقد. احتفظ بها: فهي تتضمن ما اتُّفق عليه وشروطنا."
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -25391,15 +26485,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "الشروط والأحكام",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "يسري الإصدار {{stay.legal.version}} من نصوصنا القانونية."
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "قبلتها في {{stay.legal.accepted_at}}."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -25411,7 +26546,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您在 {{appName}} 的房间，{{stay.ref}}",
@@ -25422,6 +26557,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房间已订好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此邮件确认合同。请保存：其中包含约定内容及我们的条款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -25598,15 +26743,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "条款与条件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤销权：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "适用我们法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您于 {{stay.legal.accepted_at}} 接受了这些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -25618,7 +26804,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您在 {{appName}} 的房間，{{stay.ref}}",
@@ -25629,6 +26815,16 @@
               "id": "heading",
               "data": {
                 "text": "{{recipient.first_name}}，您的房間已訂好。"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "keep-it",
+              "data": {
+                "paras": [
+                  "此郵件確認合約。請保存：其中包含約定內容及我們的條款。"
+                ],
+                "onlyWith": "practice.eu_on"
               }
             },
             {
@@ -25805,15 +27001,56 @@
               }
             },
             {
+              "block": "email.heading",
+              "id": "terms-title",
+              "data": {
+                "text": "條款與條件",
+                "level": 2,
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "terms",
+              "data": {
+                "paras": [
+                  "{{stay.legal.terms}}"
+                ],
+                "onlyWith": "stay.legal.terms"
+              }
+            },
+            {
               "block": "email.text",
               "id": "no-withdrawal",
               "data": {
                 "paras": [
                   "不享有撤銷權：指定日期的住宿"
+                ],
+                "onlyWith": "practice.eu_on"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-version",
+              "data": {
+                "paras": [
+                  "適用我們法律文本的第 {{stay.legal.version}} 版。"
                 ]
               },
               "showWhen": {
-                "var": "practice.eu_on"
+                "var": "stay.legal.version"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "legal-accepted",
+              "data": {
+                "paras": [
+                  "您於 {{stay.legal.accepted_at}} 接受了這些文本。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.legal.accepted_at"
               }
             },
             {
@@ -25825,7 +27062,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -25848,9 +27085,6 @@
       },
       "vars": [
         "pay_url",
-        "practice.address",
-        "practice.email",
-        "practice.phone",
         "recipient.first_name",
         "room_type.name",
         "stay.arrive.day_month",
@@ -25972,7 +27206,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Ihre Zwischenrechnung – {{stay.ref}}",
@@ -26085,7 +27319,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "Votre note du séjour à ce jour – {{stay.ref}}",
@@ -26198,7 +27432,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Din opholdsregning indtil nu – {{stay.ref}}",
@@ -26311,7 +27545,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Váš dosavadní účet pobytu – {{stay.ref}}",
@@ -26424,7 +27658,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "حساب إقامتك حتى الآن — {{stay.ref}}",
@@ -26537,7 +27771,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "您目前的住宿结算单 — {{stay.ref}}",
@@ -26650,7 +27884,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "您目前的住宿結算單 — {{stay.ref}}",
@@ -26763,7 +27997,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     },
@@ -26780,7 +28014,6 @@
         "zh-TW": "入住前"
       },
       "vars": [
-        "practice.address",
         "practice.arrive_from.time",
         "practice.email",
         "practice.finding",
@@ -26846,7 +28079,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us."
         },
         "de-DE": {
           "subject": "Bis bald, am {{stay.arrive.day_month}} — {{stay.ref}}",
@@ -26902,7 +28135,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns ein Zimmer reserviert haben."
         },
         "fr-FR": {
           "subject": "À bientôt, le {{stay.arrive.day_month}} — {{stay.ref}}",
@@ -26958,7 +28191,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez réservé une chambre chez nous."
         },
         "da-DK": {
           "subject": "Vi ses den {{stay.arrive.day_month}} — {{stay.ref}}",
@@ -27014,7 +28247,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har reserveret et værelse hos os."
         },
         "cs-CZ": {
           "subject": "Těšíme se na vás {{stay.arrive.day_month}} — {{stay.ref}}",
@@ -27070,7 +28303,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste si u nás rezervovali pokoj."
         },
         "ar-EG": {
           "subject": "نراك في {{stay.arrive.day_month}} — {{stay.ref}}",
@@ -27126,7 +28359,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك حجزت غرفة لدينا."
         },
         "zh-CN": {
           "subject": "{{stay.arrive.day_month}}见 — {{stay.ref}}",
@@ -27182,7 +28415,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。"
         },
         "zh-TW": {
           "subject": "{{stay.arrive.day_month}}見 — {{stay.ref}}",
@@ -27238,7 +28471,7 @@
               }
             }
           ],
-          "footer": "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
         }
       }
     }
@@ -27449,8 +28682,7 @@
       "table": "settings",
       "name": "name",
       "address": [
-        "address",
-        "town"
+        "address"
       ],
       "email": "email",
       "phone": "phone"

@@ -74,7 +74,8 @@ export const SKIN_CONTRACT = "1.1";
  */
 export const LEGAL = {
   kinds: ["legal_notice", "privacy", "terms"],
-  identity: { table: "settings", name: "name", address: ["address", "town"], email: "email", phone: "phone" },
+  // The house's address as its e-mails and site always printed it (its own line holds the town).
+  identity: { table: "settings", name: "name", address: ["address"], email: "email", phone: "phone" },
 };
 
 const ENV = {
