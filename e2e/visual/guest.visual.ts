@@ -240,10 +240,13 @@ const STATES: State[] = [
   { id: "home", drive: async () => undefined, proof: "#s-arrive", more: [DARK, PHONE, PHONE_AR, PHONE_DARK] },
   { id: "home-saturday", drive: shortcut("saturday"), proof: '#s-arrive' },
   { id: "rooms", drive: (p) => go(p, "rooms"), proof: "main article", more: [DARK, PHONE, PHONE_AR] },
+  // The EU look of the lists: "Prices before <tax>" once on each (phase 0, Q8), the house adding its tax on top.
+  { id: "rooms-eu", eu: true, drive: (p) => go(p, "rooms"), proof: '[data-legal="vat-note"]' },
   { id: "find", drive: (p) => go(p, "find"), proof: "main h1", more: [PHONE] },
 
   // What is open for the dates.
   { id: "results", drive: (p) => go(p, "results"), proof: "main article", more: [DARK, PHONE, PHONE_AR] },
+  { id: "results-eu", eu: true, drive: (p) => go(p, "results"), proof: '[data-legal="vat-note"]', more: [PHONE_AR] },
   { id: "results-four", drive: shortcut("four-guests"), proof: 'main [role="status"] button' },
   {
     id: "results-offline",
