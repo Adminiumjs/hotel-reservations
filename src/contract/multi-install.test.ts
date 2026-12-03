@@ -34,7 +34,10 @@ import { fileURLToPath } from "node:url";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { brandCss } from "../app/brand.ts";
+import { announcementOf, footerLinksOf, ownerThemeOf, shownSections } from "../app/theme.ts";
 import { houseOf } from "../app/world.ts";
+import { LOOKS } from "../view/skins/looks.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { DEMO_CURRENCY, DEMO_START, DEMO_ZONE } from "../demo/world.ts";
 import { ADMINIUM_REPO, appBundle, boot, Caller, commitBundle, ENGINES, missing, ok, PORTS_PER_ENGINE, skinBundle, until, type Engine, type Server } from "./harness.ts";
@@ -200,7 +203,7 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         const page = async (which: Which, path: string) => (await fetch(`${server.base}${mount[which]}${path}`)).text();
         for (const which of ["next", "last"] as const) {
           expect(await page(which, ""), which).not.toContain('data-app="hotel-customer"');
-          expect((JSON.parse(await page(which, "skin-contract.json")) as Row)["contract"], which).toBe("1.1");
+          expect((JSON.parse(await page(which, "skin-contract.json")) as Row)["contract"], which).toBe("1.2");
         }
       });
 
@@ -208,7 +211,8 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         const columnsOf = async (which: Which) => {
           const doc = await served(which);
           const config = ok(await new Caller(server.base, { origin: server.base, authorization: `Bearer ${doc.publishableKey}` }).get<{ data?: { refs?: Record<string, unknown> } }>("/api/v1/public/config"));
-          return JSON.stringify(Object.entries(config.data?.refs ?? {}).filter(([ref]) => ref.startsWith("hotel_settings")));
+          // The columns each settings ref exposes, as words (`"shape"` is also a key of the ref's own response options).
+          return JSON.stringify(Object.entries(config.data?.refs ?? {}).filter(([ref]) => ref.startsWith("hotel_settings")).map(([, r]) => (r as { expose?: string[] }).expose ?? []));
         };
         const [next, last] = [await columnsOf("next"), await columnsOf("last")];
         for (const column of BRAND_COLUMNS) {
@@ -330,6 +334,29 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
           await browser.close();
         }
       }, 120_000);
+
+      it("hands the updated house's site the owner's theme over its skin, held and checked; the one behind none", async () => {
+        const settings = await data("next", "settings");
+        const row = ok(await staff.get<{ data: Row[] }>(`${settings}?limit=1`)).data[0]!;
+        // The owner's theme over a built-in skin (the desk's Skin pane writes these columns): it reaches the updated
+        // house's site through its door held and checked: a grey page moved until it reads, a `javascript:` link never
+        // shown, the sections in the owner's order, the announcement with its link.
+        ok(
+          await staff.patch(`${settings}/${String(row.id)}`, {
+            values: { skin: "postcard", page_bg: "#777777", home_sections: "rooms,hero,-morning", announcement_text: "Garden rooms open again", announcement_link: "rooms", announcement_link_label: "See the rooms", footer_links: "Instagram https://instagram.com/wren\nFacebook javascript:alert(1)" },
+          }),
+        );
+        const themed = houseOf((await (await doorOn("next")).house()).settings);
+        expect(themed.skin).toBe("postcard");
+        expect(shownSections(themed.look["home_sections"])).toEqual(["rooms", "hero", "story", "visit"]);
+        expect(announcementOf(themed.look)).toEqual({ text: "Garden rooms open again", link: { label: "See the rooms", to: "rooms" } });
+        expect(footerLinksOf(themed.look["footer_links"])).toEqual([{ network: "Instagram", to: "https://instagram.com/wren" }]);
+        const sheet = brandCss(ownerThemeOf(themed.look), LOOKS.postcard)!;
+        expect(sheet).toMatch(/--bg: #[0-9a-f]{6};/);
+        expect(sheet).not.toContain("#777777");
+        const behind = houseOf((await (await doorOn("last")).house()).settings);
+        expect([behind.skin, Object.keys(behind.look)]).toEqual([null, []]);
+      });
     });
   });
 });
