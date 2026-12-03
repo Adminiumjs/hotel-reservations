@@ -5,7 +5,7 @@
  *
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, StayWithLines } from "../data/ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, StayWithLines } from "../data/ports.ts";
 import { ApiError, type CardCheck, type CodeFound, type LinenReply, type LinenRow, isApiError, type Id, type LiveFrame, type NightCount, type QuoteReply, type Row, type StayBody, type StayReply } from "../data/wire.ts";
 import { addDays } from "../lib/venueTime.ts";
 import { byPosition, Engine, notFound, refusedValue, type Writer } from "./engine.ts";
@@ -117,6 +117,13 @@ export class DemoDesk implements DeskPort {
   /** The demo's house plays one whose texts are set up, so the desk's box shows; no text ever leaves the demo. */
   async textsReady(): Promise<boolean> {
     return true;
+  }
+
+  /** What the house's legal texts still need, as the demo's Adminium keeps them: told to the manager, as Studio is. */
+  async legalNeeds(): Promise<LegalNeed[] | null> {
+    if (!this.person.roles.includes("manager")) return null;
+    const KIND = { legal_notice: "legalNotice", privacy: "privacy", terms: "terms" } as const;
+    return this.engine.legal.missing().map((kind) => KIND[kind]);
   }
 
   async house(): Promise<DeskHouse> {

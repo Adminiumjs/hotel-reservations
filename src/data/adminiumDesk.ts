@@ -18,7 +18,7 @@
  * by Adminium's own change quote, never here; a booking's save carries the
  * price the desk showed and a retry key, and a change the price it showed.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, PriceTable, StayWithLines } from "./ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, StayWithLines } from "./ports.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
@@ -212,6 +212,28 @@ export class AdminiumDesk implements DeskPort {
   }
 
   /** Whether the house's texts are set up (`GET /texts/ready`): the desk's box for texts is drawn only while they are. */
+  /**
+   * What this install's legal texts still need, as Adminium tells whoever may write them (0.3.86+, Studio › Legal
+   * texts): the texts, and the business named on them. Null where Adminium says this install reads no texts of it (one
+   * still on 0.3.5, served this build), tells this person nothing, or does not answer: Today then warns of nothing.
+   */
+  async legalNeeds(): Promise<LegalNeed[] | null> {
+    try {
+      type Needs = { missing?: string[]; identityMissing?: boolean };
+      const conn = this.cfg.connectionId ?? (await this.t.connection());
+      const reply = await this.t.get<{ data?: { reads?: boolean; needs?: Needs | null } }>(`/api/v1/legal/apps/${APP_KEY}?connectionId=${encodeURIComponent(conn)}`);
+      const needs = reply.data?.needs;
+      if (reply.data?.reads !== true || needs === undefined || needs === null) return null;
+      const KIND: Record<string, LegalNeed> = { legal_notice: "legalNotice", privacy: "privacy", terms: "terms" };
+      const found = new Set<LegalNeed>();
+      for (const kind of needs.missing ?? []) if (KIND[kind] !== undefined) found.add(KIND[kind]!);
+      if (needs.identityMissing === true) found.add("identity");
+      return (["legalNotice", "privacy", "terms", "identity"] as const).filter((need) => found.has(need));
+    } catch {
+      return null;
+    }
+  }
+
   async textsReady(): Promise<boolean> {
     return (await this.t.get<{ data: { ready: boolean } }>("/api/v1/texts/ready")).data.ready === true;
   }

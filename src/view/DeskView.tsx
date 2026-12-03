@@ -257,6 +257,16 @@ export function DeskView({ v }: { v: any }) {
                           <span data-icon="scale" style={st("display:inline-flex;inline-size:16px;block-size:16px;color:var(--warn)")}><Icon name={"scale"} /></span>
                           {tr("Your guest site and the law")}
                         </h2>
+                        {v.law.needsOn ? (
+                          <div data-legal="needs" style={st("display:flex;flex-direction:column;gap:6px")}>
+                            <ul style={st("margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.55;color:var(--fg)")}>
+                              {v.law.needs.map((n: any) => (
+                                <li key={n.key} data-need={n.key}>{n.text}</li>
+                              ))}
+                            </ul>
+                            <p style={st("margin:0;font-size:12.5px;line-height:1.5;color:var(--fg-muted)")}>{v.law.needsWhere}</p>
+                          </div>
+                        ) : null}
                         {v.law.countryOn ? (
                           <div style={st("display:flex;flex-direction:column;gap:8px")}>
                             <p style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.countryText}</p>
