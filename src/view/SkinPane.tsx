@@ -114,7 +114,7 @@ function Thumb({ skin, draft, name, onPick }: { skin: SkinId; draft: SkinDraft; 
       {/* A picture laid out left to right in any language: its words sit where its boxes are. */}
       <svg className="wh-sk-pic" viewBox="0 0 160 96" direction="ltr" aria-hidden="true" focusable="false">
         <rect width="160" height="96" fill={tk["--bg"]} />
-        <rect width="160" height="8" fill={tk["--accent-2"] ?? tk["--accent"]} />
+        <rect width="160" height="8" fill={tk["--accent-2"] ?? tk["--fg"]} />
         <text x="8" y="22" fill={tk["--fg"]} fontFamily={heading} fontSize="10">
           {name}
         </text>
@@ -173,7 +173,8 @@ function ColourField({ colour, theme, value, held, skin, onChange }: { colour: C
   const invalid = typed !== "" && hex === null;
   const [token, on] = COLOUR_TOKEN[colour];
   const tokens = held.tokens[theme] as Record<string, string>;
-  const shown = tokens[token] ?? LOOKS[skin].tokens[theme][token] ?? "#000000";
+  // The house's own second accent is its words' colour (`tokens.css`): its look names no `--accent-2` of its own.
+  const shown = tokens[token] ?? LOOKS[skin].tokens[theme][token] ?? (token === "--accent-2" ? (tokens["--fg"] ?? LOOKS[skin].tokens[theme]["--fg"]) : undefined) ?? "#000000";
   const own = (colour === "accent" ? LOOKS[skin].accent[theme] : LOOKS[skin].tokens[theme][token]) ?? shown;
   const msg: { tone: "danger" | "warn" | "plain"; body: ReactNode } | null = invalid
     ? { tone: "danger", body: tr("Not a hex colour, so it can't be saved. Use 6 digits like #f4efe6.") }
@@ -249,7 +250,7 @@ function useFocusAfterMove(): (id: string, fallback: string) => void {
 /** The pane, with its heading: the desk draws it on the `skin` screen. */
 export function SkinPane(props: SkinPaneProps) {
   return (
-    <section className="wh-sk" aria-labelledby="wh-sk-h1">
+    <div className="wh-sk">
       <h1 id="wh-sk-h1" className="wh-sk-h1">
         {tr("Skin")}
       </h1>
@@ -258,7 +259,7 @@ export function SkinPane(props: SkinPaneProps) {
       ) : (
         <SkinForm {...props} settings={props.settings} />
       )}
-    </section>
+    </div>
   );
 }
 
@@ -385,7 +386,7 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
       </div>
 
       {/* ── the skin ── */}
-      <section className="wh-sk-card" aria-labelledby="wh-sk-pick-h">
+      <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-pick-h">
         <div>
           <h2 id="wh-sk-pick-h">{tr("Skin")}</h2>
           <p className="wh-sk-hint">{tr("How the whole site is laid out and dressed. Each thumbnail uses your colours, faces and corners below.")}</p>
@@ -401,11 +402,11 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
             <span>{tr("Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.", { skin: NAME[draft.skin](), name: pkg })}</span>
           </p>
         )}
-      </section>
+      </div>
 
       {/* ── the colours ── */}
       {COLOURS.some((c) => has(COLOUR_COLUMNS[c].light)) ? (
-        <section className="wh-sk-card" aria-labelledby="wh-sk-col-h">
+        <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-col-h">
           <div>
             <h2 id="wh-sk-col-h">{tr("Colours")}</h2>
             <p className="wh-sk-hint">{tr("Hex values only. A dark-theme value is optional: without one the skin's own dark colour is used. If a colour would make text hard to read, the site shows a nearby colour that keeps it readable.")}</p>
@@ -425,12 +426,12 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
                 ))}
             </div>
           ))}
-        </section>
+        </div>
       ) : null}
 
       {/* ── the faces and the corners ── */}
       {has("heading_face") || has("shape") ? (
-        <section className="wh-sk-card" aria-labelledby="wh-sk-type-h">
+        <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-type-h">
           <h2 id="wh-sk-type-h">{tr("Faces and corners")}</h2>
           {has("heading_face") && has("text_face") ? (
             <div className="wh-sk-grid">
@@ -470,12 +471,12 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
               </div>
             </fieldset>
           ) : null}
-        </section>
+        </div>
       ) : null}
 
       {/* ── the home page's sections ── */}
       {has("home_sections") ? (
-        <section className="wh-sk-card" aria-labelledby="wh-sk-sec-h">
+        <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-sec-h">
           <div>
             <h2 id="wh-sk-sec-h">{tr("Home page sections")}</h2>
             <p className="wh-sk-hint">{tr("Top to bottom, as guests see them. The search for dates stays right under the welcome, or comes first when the welcome is hidden.")}</p>
@@ -507,12 +508,12 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
               );
             })}
           </ol>
-        </section>
+        </div>
       ) : null}
 
       {/* ── the announcement ── */}
       {has("announcement_text") ? (
-        <section className="wh-sk-card" aria-labelledby="wh-sk-ann-h">
+        <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-ann-h">
           <div className="wh-sk-switch-row">
             <span>
               <strong id="wh-sk-ann-h">{tr("Announcement")}</strong>
@@ -560,12 +561,12 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
               ) : null}
             </div>
           ) : null}
-        </section>
+        </div>
       ) : null}
 
       {/* ── the footer ── */}
       {has("footer_contact") || has("footer_links") ? (
-        <section className="wh-sk-card" aria-labelledby="wh-sk-foot-h">
+        <div className="wh-sk-card" role="group" aria-labelledby="wh-sk-foot-h">
           <div>
             <h2 id="wh-sk-foot-h">{tr("Footer")}</h2>
             <p className="wh-sk-hint">{tr("Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.")}</p>
@@ -641,7 +642,7 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
               </div>
             ) : null}
           </div>
-        </section>
+        </div>
       ) : null}
     </div>
   );
