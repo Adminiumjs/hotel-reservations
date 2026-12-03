@@ -195,3 +195,20 @@ above a rules screen is the house's, the contract button on the owner's held acc
 
 Runs: Mac 232/232 (the 224 old compared); PC (`offload-runner:pw1.62.1`, slot 4) `=missing` matched the 224 old
 Linux baselines and wrote the 8 new, then a compare 232/232 (2.6 min). Linux: 222 PNGs, 22 MB.
+
+## 12. The desk's Skin pane and its preview: no move, 7 added
+
+The preview band draws only in a tab the pane opened (or, in the demo, on its guest side after the pane's Preview),
+and the desk's new Skin screen is reached only from its own sidebar row: none of the 232 states moved.
+
+Added, each opened as the demo's manager (Owen Tremayne) on the desk's Skin screen:
+`skin-pane` (light and dark 1280, Arabic 390: the bar "Everything here is live.", the four skins as thumbnails in
+the house's colours, the colours card), `skin-pane-invalid` (1280, scrolled to the colours: an accent typed as
+`navy`, so the bar names "Accent, light theme" and "Make it live" is off; a card ground `#333333` too dark for the
+words, shown as the colour the site would draw), `skin-pane-changed` (1280, at the home page's sections: Postcard
+chosen, the rooms moved up, the announcement written; the bar names the three parts not yet live), and
+`skin-preview` (1280 and 390: the demo's guest side in the unsaved Postcard with the announcement, under the band
+"Preview: not live" with Make it live and Close preview). The desk is staff: no skin reaches the pane.
+
+Axe with contrast and target size on: green, with one `ALLOWED` entry for the pane's three states only: `region` on
+the desk's own top bar (its search field sits outside a landmark: the desk's shell as it always was, not the pane).

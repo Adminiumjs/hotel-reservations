@@ -236,6 +236,49 @@ async function priyaOne(page: Page): Promise<void> {
   await expect(page.locator('[data-screen-label="One reservation"]')).toBeVisible();
 }
 
+/** The desk's Skin pane, as the demo's manager opens it: the house's desk, the manager signed in, on Skin. */
+async function skinPane(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const h = (window as unknown as { __house: { app: { forget(k: string): void; setPersona(p: string): void; go(v: string): void }; demo: { desk: { person: unknown } } } }).__house;
+    h.demo.desk.person = { name: "Owen Tremayne", roles: ["manager"] };
+    h.app.forget("desk:me");
+    h.app.setPersona("desk");
+    h.app.go("skin");
+  });
+  await expect(page.locator("#wh-sk-bar-line")).toBeVisible({ timeout: 15_000 });
+}
+
+/**
+ * The pane with a field the site can't take: an accent that is no colour, the bar naming it, "Make it live" off; and
+ * a card ground too dark for the words, shown as the colour the site would use.
+ */
+async function skinPaneInvalid(page: Page): Promise<void> {
+  await skinPane(page);
+  await page.locator("#wh-sk-c-accent-light").fill("navy");
+  await page.locator("#wh-sk-c-surface-light").fill("#333333");
+  await expect(page.locator("#wh-sk-c-accent-light")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#wh-sk-c-surface-light-msg")).toContainText("so text stays readable");
+}
+
+/** The pane changed: Postcard chosen, the rooms moved up, the announcement written. */
+async function skinPaneChanged(page: Page): Promise<void> {
+  await skinPane(page);
+  await page.locator(".wh-sk-thumb input").nth(3).check();
+  await page.locator("#wh-sk-sec-rooms-up").click();
+  await page.locator("#wh-sk-ann-text").fill("The garden rooms open again on 1 August.");
+  await page.locator("#wh-sk-ann-link").selectOption("rooms");
+  await page.locator("#wh-sk-ann-label").fill("See the rooms");
+  await expect(page.locator(".wh-sk-bar button[data-primary]")).toBeEnabled();
+}
+
+/** The pane's Preview: the demo's guest side in the unsaved skin, under the band that says it is not live. */
+async function skinPreview(page: Page): Promise<void> {
+  await skinPaneChanged(page);
+  await page.locator(".wh-sk-bar button:not([data-primary])").click();
+  await expect(page.locator(".wh-preview")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "postcard");
+}
+
 const shortcut = (id: string, then?: (page: Page) => Promise<void>) => async (page: Page) => {
   await play(page, id);
   if (then !== undefined) await then(page);
@@ -551,10 +594,18 @@ const STATES: State[] = [
   { id: "owner-theme", owner: true, drive: async () => undefined, proof: '[role="region"] p', more: [DARK, PHONE_AR] },
   { id: "owner-theme-footer", owner: true, drive: async () => undefined, proof: "footer", at: "footer" },
   { id: "owner-theme-rules", owner: true, drive: reserveFilled, proof: BOOK, at: '[data-legal="before-book"]' },
+
+  // The desk's Skin pane (a manager's): the bar, the four skins in the owner's colours; a field the site can't take,
+  // named by the bar, with a colour shown as one that reads; a pane changed; and its Preview on the demo's guest side.
+  // The desk is staff: no skin reaches it, so these are shot in the house's own look only.
+  { id: "skin-pane", drive: skinPane, proof: ".wh-sk-thumbs", more: [DARK, PHONE_AR] },
+  { id: "skin-pane-invalid", drive: skinPaneInvalid, proof: "#wh-sk-c-accent-light-msg", at: "#wh-sk-c-surface-light" },
+  { id: "skin-pane-changed", drive: skinPaneChanged, proof: "#wh-sk-ann-label", at: "#wh-sk-sec-h" },
+  { id: "skin-preview", drive: skinPreview, proof: ".wh-preview", more: [PHONE] },
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 
@@ -582,6 +633,9 @@ const ALLOWED: Allowed[] = [
   { rule: "aria-allowed-role", target: /^aside$/, states: ["change-dates", "change-dates-closed"], why: "the change-of-dates sheet is an <aside> with role=dialog (OverlaysView); not a look" },
   // Not a look: Find us goes from its h1 to the cards' h3 ("Getting here", …) with no h2 between.
   // (The card's class is the hover class `fx()` numbers in the order the page first draws one.)
+  // Not the pane's: the desk's own top bar (its search and the person's menu) sits outside a landmark. The desk is shot
+  // only for its Skin pane; the shell around it is the desk's as it always was.
+  { rule: "region", target: /input/, states: ["skin-pane", "skin-pane-invalid", "skin-pane-changed"], why: "the desk's top bar has no landmark (DeskView's shell); not the Skin pane" },
   { rule: "heading-order", target: /^\.fx\d+:nth-child\(1\) > h3$/, states: ["find"], why: "Find us: the first card's h3 follows the page's h1 with no h2; not a look" },
 ];
 
