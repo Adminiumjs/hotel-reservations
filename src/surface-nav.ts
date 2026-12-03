@@ -17,7 +17,7 @@
 
 import type { View } from "./app/views.ts";
 import type { MessageKey } from "./i18n/messages/index.ts";
-import type { SurfaceNavEntry } from "./surface-types.ts";
+import type { SurfaceNavEntry, SurfaceParamEntry } from "./surface-types.ts";
 
 export const APP_KEY = "hotel";
 
@@ -52,6 +52,23 @@ export const SURFACE_NAV = [
   { id: "giftcard", path: "gift-card", view: "giftcard", side: "customer", labelKey: "chrome.nav.giftcard" },
 ] as const satisfies readonly Entry[];
 
+/** A page's address after `/pages/`: the Landing pages' slug rule (the skin kit's `PAGE_ADDRESS_RE`). */
+export const PAGE_ADDRESS = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
+
+/** Where the guest side shows pages (a Landing page the owner made, a skin's own): the skin contract names it. */
+export const PAGES_PREFIX = "pages";
+
+/**
+ * The screens a path with ONE parameter reaches, with no sidebar row:
+ * `pages/<address>`. The house routes by state, so the address is the
+ * screen's own value (`State.page`), kept in the URL and read back on a
+ * reload. Until the house draws pages it is the not-found screen, holding the
+ * address it was asked for.
+ */
+export const SURFACE_PARAMS = [
+  { id: "page", path: PAGES_PREFIX, view: "404", side: "customer", rest: PAGE_ADDRESS },
+] as const satisfies readonly SurfaceParamEntry<View>[];
+
 /**
  * Screens a side RENDERS but does not navigate to directly.
  *
@@ -63,6 +80,19 @@ export const SURFACE_EXTRAS = {
   staff: ["folio", "newbooking", "404"],
   customer: ["results", "type", "reserve", "conf", "list", "one", "404"],
 } as const satisfies Record<"staff" | "customer", readonly View[]>;
+
+/**
+ * Every screen the guest side's router reaches: each path's, each parameter
+ * path's, and the ones no path names. The skin contract's screens are held to
+ * this list (`view/skin/contract.test.ts`), never to the manifest's routes.
+ */
+export const GUEST_VIEWS: readonly View[] = [
+  ...new Set<View>([
+    ...SURFACE_NAV.filter((e) => e.side === "customer").map((e) => e.view),
+    ...SURFACE_PARAMS.filter((e) => e.side === "customer").map((e) => e.view),
+    ...SURFACE_EXTRAS.customer,
+  ]),
+];
 
 /**
  * The modules only the desk's build may carry — its screens, their values and

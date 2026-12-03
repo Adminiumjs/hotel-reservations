@@ -24,6 +24,17 @@ describe("where a guest's page was opened from", () => {
     expect(entryOf("/r/", "#tok-41-link-code&to=x")).toEqual({ place: "r", token: "tok-41-link-code" });
     expect(entryOf("/apps/hotel/customer/rooms", "#abcdEFGH1234")).toEqual({ place: null, token: null });
     expect(entryOf("/c", "#short")).toEqual({ place: "c", token: null });
+    // A page of the house's is never a guest's link, whatever its address is called.
+    expect(entryOf("/apps/hotel/customer/pages/c", "#abcdEFGH1234_-xy")).toEqual({ place: null, token: null });
+    expect(entryOf("/pages/paid/", "")).toEqual({ place: null, token: null });
+  });
+
+  it("forgets a page's address on the next screen", () => {
+    const app = new HouseApp({ guest: door({}) }, "guest");
+    app.go("404", { page: "our-story" });
+    expect([app.state.view, app.state.page]).toEqual(["404", "our-story"]);
+    app.go("rooms");
+    expect(app.state.page).toBeNull();
   });
 
   it("holds a sign-in link for Continue, then signs the guest in by it", async () => {

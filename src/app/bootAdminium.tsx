@@ -23,6 +23,8 @@ export type StartupFailure = (detail: string, code: string | null) => void;
  * pay page (`…/paid`, never with a code), or none of them.
  */
 export function entryOf(pathname: string, hash: string): { place: "c" | "r" | "g" | "p" | null; token: string | null } {
+  // A page of the house's (`…/pages/<address>`) is no link of a guest's, whatever its address says.
+  if (/\/pages\/[^/]+\/?$/.test(pathname)) return { place: null, token: null };
   const last = pathname.replace(/\/+$/, "").split("/").pop() ?? "";
   if (last === "paid") return { place: "p", token: null };
   const token = hash.replace(/^#/, "").split("&")[0] ?? "";
@@ -94,13 +96,16 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
  * dashboard's frame — its theme, its language, its sidebar — drives the app.
  */
 async function attachToHost(app: HouseApp): Promise<void> {
-  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }] = await Promise.all([import("../urlSync.ts"), import("../embed.ts"), import("../surface-nav.ts")]);
+  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, SURFACE_PARAMS, APP_KEY }] = await Promise.all([import("../urlSync.ts"), import("../embed.ts"), import("../surface-nav.ts")]);
   let bridge: { navigated: (path: string) => void } | null = null;
   const sync = attachUrlSync({
     nav: SURFACE_NAV,
+    params: SURFACE_PARAMS,
     side: SURFACE_SIDE,
-    go: (view) => app.go(view),
+    // A page's address is the screen's own value (`pages/<address>`): a reload keeps it.
+    go: (view, rest) => app.go(view, rest === undefined ? {} : { page: rest }),
     current: () => app.state.view ?? "home",
+    currentRest: () => app.state.page,
     onPath: (path) => bridge?.navigated(path),
   });
   bridge = await connectToHost(APP_KEY, SURFACE_SIDE as "staff" | "customer", sync.path(), {
@@ -109,9 +114,11 @@ async function attachToHost(app: HouseApp): Promise<void> {
     onPath: (path) => sync.applyPath(path),
   });
   let last = app.state.view;
+  let lastPage = app.state.page;
   app.subscribe(() => {
-    if (app.state.view === last) return;
+    if (app.state.view === last && app.state.page === lastPage) return;
     last = app.state.view;
+    lastPage = app.state.page;
     sync.reflect();
   });
 }

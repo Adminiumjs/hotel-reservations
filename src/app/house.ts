@@ -84,6 +84,8 @@ export const blankAuth = (): Auth => ({ stage: "form", email: "", token: null, b
 export function fresh(day: string) {
   return {
     view: null as View | null,
+    /** The address of the house's page a guest asked for (`/pages/<address>`), while they are on it; null elsewhere. */
+    page: null as string | null,
     navOpen: false,
     search: { arrive: plus(day, 6), depart: plus(day, 8), guests: 2 },
     searched: false,
@@ -591,7 +593,7 @@ export class HouseApp {
     // A code belongs to the stay it was typed on: going anywhere — to another screen, or to a fresh form on this one —
     // starts with none, and lets go of a check that is still out.
     this.codeAsk += 1;
-    this.setState({ view, navOpen: false, deskQuery: "", calDay: null, rowMenu: null, staffMenu: false, listMenu: false, newId: null, ...NO_CODES, ...patch });
+    this.setState({ view, page: null, navOpen: false, deskQuery: "", calDay: null, rowMenu: null, staffMenu: false, listMenu: false, newId: null, ...NO_CODES, ...patch });
     this.scrollTop();
     this.announce(view);
   }
