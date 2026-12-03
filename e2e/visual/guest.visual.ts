@@ -107,11 +107,27 @@ async function go(page: Page, view: string): Promise<void> {
 
 /** One of the card's shortcuts, awaited. */
 async function play(page: Page, id: string): Promise<void> {
-  await page.evaluate(async (s) => {
-    const run = (window as unknown as { __house: Handles }).__house.scenes.shortcuts[s];
+  // The run is held on the window and waited for from here: a promise only `evaluate` held was once collected
+  // mid-shortcut on the PC ("Resulting promise was garbage collected", close-309).
+  await page.evaluate((s) => {
+    const w = window as unknown as { __house: Handles; __visualPlay?: { done: boolean; error: string | null; run: Promise<void> } };
+    const run = w.__house.scenes.shortcuts[s];
     if (run === undefined) throw new Error(`no shortcut ${s}`);
-    await run();
+    const held: { done: boolean; error: string | null; run: Promise<void> } = { done: false, error: null, run: Promise.resolve() };
+    held.run = Promise.resolve()
+      .then(() => run())
+      .then(
+        () => void (held.done = true),
+        (e: unknown) => void (held.error = String(e)),
+      );
+    w.__visualPlay = held;
   }, id);
+  await page.waitForFunction(() => {
+    const held = (window as unknown as { __visualPlay?: { done: boolean; error: string | null } }).__visualPlay;
+    return held !== undefined && (held.done || held.error !== null);
+  }, undefined, { timeout: 15_000 });
+  const error = await page.evaluate(() => (window as unknown as { __visualPlay: { error: string | null } }).__visualPlay.error);
+  expect(error, `shortcut ${id}`).toBeNull();
 }
 
 /** A fresh Wren House in a look, opened as the website opens it, with its EU parts on or off. */
