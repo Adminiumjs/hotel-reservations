@@ -278,6 +278,16 @@ export interface DeskPort {
   closeRoom(values: { room_id: Id; from_date: string; to_date: string | null; reason: string | null }): Promise<Row>;
   endClosure(id: Id): Promise<Row>;
 
+  /**
+   * The Skin pane's write: the skin and the owner's theme over it, the settings row's look columns only (a manager's).
+   * The website's demo keeps it in its own house; the law card's `saveSettings` stays away there.
+   */
+  saveLook?(id: Id, values: Record<string, string | boolean | null>): Promise<Row>;
+  /** The guest site beside the desk (`/apps/hotel[/<slug>]/customer/`), where the Skin pane's Preview opens; null where it can't be told. */
+  customerAddress?(): string | null;
+  /** The install's own skin package the guest site wears, by its name, read as a guest's page reads it; null for none. */
+  skinPackage?(): Promise<string | null>;
+
   /** Ends the desk session (Adminium's own sign-out); the demo has none. */
   signOut?(): Promise<void>;
   /** The session is gone (signed out elsewhere, or timed out): off to Adminium's sign-in, back here after. */

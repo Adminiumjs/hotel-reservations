@@ -39,6 +39,8 @@ export const SURFACE_NAV = [
   { id: "rack", path: "rack", view: "rack", side: "staff", icon: "layout-grid", labelKey: "chrome.nav.rack" },
   { id: "calendar", path: "calendar", view: "calendar", side: "staff", icon: "calendar-days", labelKey: "chrome.nav.calendar" },
   { id: "reservations", path: "reservations", view: "reservations", side: "staff", icon: "clipboard-list", labelKey: "chrome.nav.reservations" },
+  // What guests see of the site: its skin and the owner's theme over it (a manager's; the desk says so to anyone else).
+  { id: "skin", path: "skin", view: "skin", side: "staff", icon: "palette", labelKey: "chrome.nav.skin" },
   /*
    * The guest side's entry screen takes the EMPTY path: a mapped domain serves
    * this app at `/`, and searching for a room is what someone arriving there
@@ -112,6 +114,9 @@ export const SURFACE_STAFF_ONLY = [
   "src/app/vals/desk.ts",
   "src/app/vals/overlaysDesk.ts",
   "src/app/law.ts",
+  "src/app/skinDraft.ts",
+  "src/app/skinPaneVals.ts",
+  "src/view/SkinPane.tsx",
   "src/data/adminiumDesk.ts",
   "src/data/sessionSource.ts",
 ] as const;

@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
+import { SkinPane } from "./SkinPane.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -1769,6 +1770,7 @@ export function DeskView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
+              {v.showSkin && v.skinPane !== null ? <SkinPane {...v.skinPane} /> : null}
               {v.show404desk ? (
                 <>
                   <section style={st("animation:wh-fade .22s ease-out;max-inline-size:520px;margin-inline:auto;text-align:center;padding-block:36px")}>

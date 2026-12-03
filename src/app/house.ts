@@ -8,6 +8,7 @@
  * asks through the ports (`../data/ports.ts`) and shows the answer, or the
  * refusal's words.
  */
+import type { PreviewValues } from "@adminiumjs/skin-kit/preview";
 import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
 import { isApiError, NO_LEGAL, yes, type CardCheck, type Id, type LegalTexts, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
@@ -305,7 +306,11 @@ export class HouseApp {
   private cache = new Map<string, Cached>();
   private worldMemo: { key: unknown; w: WorldV } | null = null;
   /** Set by the demo build: a clock the demo card moves, and a fault it arms. */
-  demo: { onClock?: (fn: (now: number) => void) => () => void } | null = null;
+  demo: {
+    onClock?: (fn: (now: number) => void) => () => void;
+    /** The demo's own guest side shows the Skin pane's unsaved skin, in the page, with "Make it live" saving it. */
+    previewHere?: (values: PreviewValues, makeLive: () => Promise<boolean>) => void;
+  } | null = null;
 
   constructor(ports: Ports, persona: "guest" | "desk", opts: { lang?: string; theme?: "light" | "dark" } = {}) {
     this.ports = ports;

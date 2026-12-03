@@ -116,7 +116,23 @@ async function bootDemo(mount: HTMLElement): Promise<void> {
   const side = params.get("side") === "desk" ? "desk" : "guest";
   const dark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
   const app = new HouseApp({ guest: demo.guest, desk: demo.desk }, side, { lang: params.get("lang") ?? "en-US", theme: params.get("theme") === "dark" || (params.get("theme") === null && dark) ? "dark" : "light" });
-  app.demo = { onClock: (fn) => demo.onClock(fn) };
+  const { showPreview, stopPreview } = await import("./app/preview.ts");
+  app.demo = {
+    onClock: (fn) => demo.onClock(fn),
+    // The Skin pane's Preview: the demo's own guest side shows the unsaved skin, "Make it live" saves it at the desk,
+    // and "Close preview" goes back to the pane.
+    previewHere: (values, makeLive) => {
+      app.setPersona("guest");
+      showPreview(values.settings, {
+        makeLive,
+        close: () => {
+          stopPreview();
+          app.setPersona("desk");
+          app.go("skin");
+        },
+      });
+    },
+  };
   const scenes = new Scenes(app, demo);
   (window as unknown as { __house?: unknown }).__house = { app, demo, scenes };
   await app.start();

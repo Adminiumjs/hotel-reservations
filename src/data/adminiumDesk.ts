@@ -116,6 +116,9 @@ export interface EventSourceLike {
   close(): void;
 }
 
+/** Where the desk is served: `/apps/<key>[/<slug>]/staff/`. */
+const STAFF_MOUNT = /^(\/apps\/[^/]+\/(?:[^/]+\/)?)staff\//;
+
 export class AdminiumDesk implements DeskPort {
   private readonly t: SessionTransport;
   private readonly cfg: StaffConfig;
@@ -816,6 +819,32 @@ export class AdminiumDesk implements DeskPort {
 
   saveSettings(id: Id, values: Record<string, unknown>): Promise<Row> {
     return answer(() => this.change("settings", id, values));
+  }
+
+  saveLook(id: Id, values: Record<string, string | boolean | null>): Promise<Row> {
+    return answer(() => this.change("settings", id, values));
+  }
+
+  /** The guest site beside the desk: Adminium serves an app's two sides as `/apps/<key>[/<slug>]/staff/` and `…/customer/`. */
+  customerAddress(): string | null {
+    if (typeof window === "undefined") return null;
+    const m = STAFF_MOUNT.exec(window.location.pathname);
+    return m === null ? null : `${window.location.origin}${m[1]!}customer/`;
+  }
+
+  /** The install's own skin package the guest site wears, by its name: what a guest's page reads (`surface-config.json`). */
+  async skinPackage(): Promise<string | null> {
+    const at = this.customerAddress();
+    if (at === null) return null;
+    try {
+      const res = await fetch(`${at}surface-config.json`, { credentials: "same-origin", cache: "no-store" });
+      if (!res.ok) return null;
+      const skin = ((await res.json()) as { skin?: { key?: unknown; name?: unknown } | null }).skin;
+      const name = typeof skin?.name === "string" && skin.name !== "" ? skin.name : skin?.key;
+      return typeof name === "string" && name !== "" ? name : null;
+    } catch {
+      return null;
+    }
   }
 
   savePrice(table: PriceTable, id: Id, values: Record<string, unknown>): Promise<Row> {

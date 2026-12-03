@@ -1,4 +1,4 @@
 /** Every screen of the house: the guest site's, then the desk's. */
 export type View =
   | "home" | "rooms" | "find" | "results" | "type" | "reserve" | "conf" | "signin" | "list" | "one" | "giftcard" | "legal" | "404"
-  | "today" | "newbooking" | "rack" | "calendar" | "reservations" | "folio";
+  | "today" | "newbooking" | "rack" | "calendar" | "reservations" | "folio" | "skin";
