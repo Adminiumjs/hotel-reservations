@@ -47,10 +47,14 @@ export const VERSION = "0.3.5";
  * the emails that follow whether the house takes payments online right now;
  * and (0.3.76) texts: text templates, text kinds of the outbox and their
  * number, the reservation's box for texts, a guest's mobile in `people`, and
- * the manager's reading of the texts guests send back.
+ * the manager's reading of the texts guests send back; and (0.3.88) the
+ * guest side's skin contract (`frontends[].skin`, read from 0.3.82; an
+ * install's own skin package served beside it, a second one attaching while
+ * the first is worn from 0.3.83), the skin and legal kits this build bundles
+ * at their 0.3.88, and the stricter skin fallback of 0.3.86.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.76";
+export const MIN_ADMINIUM = "0.3.88";
 
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
