@@ -104,9 +104,11 @@ describe("the guest site's skin contract", () => {
     for (const id of SLOT_IDS) expect(Object.keys(contract.slots[id]?.props ?? {}).sort(), id).toEqual([...SLOT_PROPS[id]].sort());
     // A list the rooms section draws is the card's own item, field for field.
     expect(contract.slots["home.rooms"]!.props["items"]!.of).toEqual(contract.slots["room.card"]!.props["item"]);
-    // No prop is a bare number or a colour: a count is its figure, and a colour is in no kind the kit has.
+    // No prop is a bare number or a colour: how many a room sleeps is its digits (a look may compare them), how many
+    // rooms a figure, and a colour is in no kind the kit has.
     const room = contract.slots["room.card"]!.props["item"]!.props!;
-    expect([room["sleeps"], room["count"], room["numbers"], room["fromPrice"], room["code"]]).toEqual(Array(5).fill({ kind: "figure" }));
+    expect(room["sleeps"]).toEqual({ kind: "text" });
+    expect([room["count"], room["numbers"], room["fromPrice"], room["code"]]).toEqual(Array(4).fill({ kind: "figure" }));
     expect(room["color"]).toBeUndefined();
     expect(fieldsOf(contract.slots["home.story"]!.props["kinds"]!.of)).toEqual(["count", "name"]);
     expect(HOUSE_ONLY).toEqual(["home.story.kinds[].color", "home.rooms.items[].color", "room.card.item.color"]);
@@ -135,6 +137,7 @@ describe("the guest site's skin contract", () => {
     for (const item of items) {
       expect(Object.keys(item).filter((k) => !houseOnly("room.card.item.").includes(k)).sort()).toEqual(fieldsOf(contract.slots["room.card"]!.props["item"]));
       for (const k of ["sleeps", "count", "numbers", "fromPrice", "code"]) expect(typeof item[k], k).toBe("string");
+      expect(item["sleeps"]).toMatch(/^[1-9]\d?$/);
       expect(ICON_NAMES).toContain(item["icon"]);
       for (const has of item["has"] as { icon: string }[]) expect(ICON_NAMES).toContain(has.icon);
     }

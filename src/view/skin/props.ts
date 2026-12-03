@@ -32,9 +32,10 @@
  *   image   `{ url, alt } | null`, only ever drawn through `src`
  *   route   a route id of the page's (`routes.ts`: `rooms`, `type:<id>`)
  *   icon    one of the house's own icons (`../icons.ts`), never another name
- * A slot's own words come as `t`, each already in the guest's language. A
- * count (`sleeps`, `count` on a room) is a figure, its digits as words: the
- * kit draws and compares words only, and has no kind for a bare number.
+ * A slot's own words come as `t`, each already in the guest's language. The
+ * kit draws and compares words only, and has no kind for a bare number: how
+ * many a room sleeps is its digits as text ("2"), which a look may compare
+ * (`when: "item.sleeps=1"`); how many rooms of a kind is a figure ("8").
  *
  * HOUSE ONLY (`HOUSE_ONLY`): a room type's colour (`#rrggbb`, the house's
  * data) is given to the house's own drawing, which paints its picture from
@@ -75,8 +76,8 @@ export type RoomItem = {
   icon: string;
   /** Who it sleeps, in words ("Sleeps 2"). */
   sleepsLine: string;
-  /** How many it sleeps, a figure ("2"). */
-  sleeps: Figure;
+  /** How many it sleeps, its digits ("2"): words a look may compare. */
+  sleeps: string;
   /** The house's longer words about it. */
   long: string;
   /** How many rooms of it, in words ("8 of them"). */

@@ -338,7 +338,7 @@
                 "kind": "text"
               },
               "sleeps": {
-                "kind": "figure"
+                "kind": "text"
               },
               "long": {
                 "kind": "text"
@@ -420,7 +420,7 @@
               "kind": "text"
             },
             "sleeps": {
-              "kind": "figure"
+              "kind": "text"
             },
             "long": {
               "kind": "text"

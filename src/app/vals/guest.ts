@@ -251,7 +251,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       color: t.flat,
       icon: iconOf(t.icon, "bed-double"),
       sleepsLine: sleepsLine(t.sleeps),
-      sleeps: iso(String(t.sleeps)),
+      sleeps: String(t.sleeps),
       long: t.long,
       countLine: fsi(tr("{n} of them", { n: mine.length })),
       count: iso(String(mine.length)),
