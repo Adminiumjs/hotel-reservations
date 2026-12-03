@@ -911,6 +911,14 @@ export const TABLES: Table[] = [
       bool("texts_ok", "Texts about the stay", false),
       // "Text me offers from …": a second box of its own, for offers, the guest's alone; never ticked for them, never needed.
       bool("offers_ok", "Offers by text", false),
+      // ── the legal texts (Adminium 0.3.86+) ──
+      // The version of the house's legal texts the guest was shown when they reserved: the page sends its number, and
+      // Adminium keeps that version's own id here (only the newest, or the one before it for two hours after a
+      // publish), stamps when the guest accepted it, and marks a reservation sent with none as assumed. Written once, by
+      // nobody but Adminium; a desk booking takes the newest, never accepted.
+      { ref: "legal_version", type: "text", nullable: true, maxLength: 30, label: l("Legal texts version"), rules: { personal: false, legalVersion: { acceptedAt: "terms_accepted_at", assumed: "legal_assumed" } } },
+      { ref: "terms_accepted_at", type: "timestamptz", nullable: true, label: l("Terms accepted") },
+      { ref: "legal_assumed", type: "bool", nullable: true, label: l("Legal texts version assumed") },
       // ── paying online ──
       // The guest chose to pay as they reserved (or was asked to): what they pay then is the deposit below.
       bool("pay_now", "Paying when booking", false),

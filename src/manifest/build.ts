@@ -63,6 +63,18 @@ export const MIN_ADMINIUM = "0.3.88";
  */
 export const SKIN_CONTRACT = "1.0";
 
+/**
+ * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed
+ * wherever the house is (a stay on set dates carries no right of withdrawal, so there is no withdrawal information to
+ * write and no "Cancel a contract"). The business is the house's own settings while the owner has named none in
+ * Studio, never another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated
+ * house starts with no version, and Studio says what it still needs.
+ */
+export const LEGAL = {
+  kinds: ["legal_notice", "privacy", "terms"],
+  identity: { table: "settings", name: "name", address: ["address", "town"], email: "email", phone: "phone" },
+};
+
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
   VITE_ADMINIUM_PUBLISHABLE_KEY: { required: false, example: "adm_pub_..." },
@@ -131,6 +143,9 @@ export function buildManifest(): Record<string, unknown> {
     textReplies: "on",
     // A stay paid online: one night or the whole stay as it is reserved, and what is left on its folio. Switched on in Adminium's Payments.
     payments: PAYMENTS,
+    // The house's legal texts, kept by Adminium per install (0.3.86+): written in Studio, numbered, shown on the guest
+    // site's band and pages, and the version a guest was shown kept on their reservation (`tables.ts`).
+    legal: LEGAL,
     // The house's own sample; and, while Inventory's sample is in, each room type linked to its "Room turnover" kit.
     sampleData: { file: "seeds/hotel.sample.json", addOns: { inventory: { file: "seeds/hotel.inventory.sample.json" } } },
   };

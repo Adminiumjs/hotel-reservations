@@ -1,6 +1,6 @@
 /**
- * The law's own words for a stay booked online, from `@adminiumjs/legal-kit`
- * (V15): the house places them, never words or translates them, and no skin
+ * The law's own words for a stay booked online, from `@adminiumjs/legal-kit`:
+ * the house places them, never words or translates them, and no skin
  * reaches them. Product research, not legal advice: the wording waits for the
  * owner's legal review.
  *

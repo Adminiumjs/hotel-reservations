@@ -5824,6 +5824,59 @@
             }
           },
           {
+            "ref": "legal_version",
+            "type": "text",
+            "nullable": true,
+            "maxLength": 30,
+            "label": {
+              "en-US": "Legal texts version",
+              "de-DE": "Version der Rechtstexte",
+              "fr-FR": "Version des textes juridiques",
+              "da-DK": "Version af de juridiske tekster",
+              "cs-CZ": "Verze právních textů",
+              "ar-EG": "إصدار النصوص القانونية",
+              "zh-CN": "法律文本版本",
+              "zh-TW": "法律文本版本"
+            },
+            "rules": {
+              "personal": false,
+              "legalVersion": {
+                "acceptedAt": "terms_accepted_at",
+                "assumed": "legal_assumed"
+              }
+            }
+          },
+          {
+            "ref": "terms_accepted_at",
+            "type": "timestamptz",
+            "nullable": true,
+            "label": {
+              "en-US": "Terms accepted",
+              "de-DE": "AGB angenommen",
+              "fr-FR": "Conditions acceptées",
+              "da-DK": "Betingelser accepteret",
+              "cs-CZ": "Podmínky přijaty",
+              "ar-EG": "تم قبول الشروط",
+              "zh-CN": "已接受条款",
+              "zh-TW": "已接受條款"
+            }
+          },
+          {
+            "ref": "legal_assumed",
+            "type": "bool",
+            "nullable": true,
+            "label": {
+              "en-US": "Legal texts version assumed",
+              "de-DE": "Version der Rechtstexte angenommen",
+              "fr-FR": "Version des textes juridiques supposée",
+              "da-DK": "Version af de juridiske tekster antaget",
+              "cs-CZ": "Verze právních textů předpokládána",
+              "ar-EG": "إصدار النصوص القانونية مفترض",
+              "zh-CN": "法律文本版本为推定",
+              "zh-TW": "法律文本版本為推定"
+            }
+          },
+          {
             "ref": "pay_now",
             "type": "bool",
             "default": false,
@@ -12629,7 +12682,8 @@
         "table:@messages:read_pii",
         "payments:@:refund",
         "texts:@:read",
-        "texts:@:reply"
+        "texts:@:reply",
+        "legal:@:edit"
       ],
       "limits": {
         "stay_codes": {
@@ -13660,7 +13714,8 @@
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -14150,7 +14205,8 @@
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -14370,7 +14426,8 @@
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -14591,7 +14648,8 @@
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -27380,6 +27438,23 @@
         }
       }
     ]
+  },
+  "legal": {
+    "kinds": [
+      "legal_notice",
+      "privacy",
+      "terms"
+    ],
+    "identity": {
+      "table": "settings",
+      "name": "name",
+      "address": [
+        "address",
+        "town"
+      ],
+      "email": "email",
+      "phone": "phone"
+    }
   },
   "sampleData": {
     "file": "seeds/hotel.sample.json",

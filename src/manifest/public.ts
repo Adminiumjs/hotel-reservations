@@ -227,6 +227,9 @@ const RESERVE = {
     "opt_in",
     "texts_ok",
     "offers_ok",
+    // The version of the legal texts the page showed: the page sends it only where the install's config names the
+    // column (an install still on 0.3.5 takes none), and Adminium keeps it (`tables.ts`).
+    "legal_version",
   ],
   requires: ["first_name", "last_name", "email"],
   claimedBy: { table: "customers", column: "customer_id", optional: true },

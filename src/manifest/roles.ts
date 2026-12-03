@@ -119,7 +119,8 @@ export const DECIDED: Readonly<Record<string, readonly string[]>> = {
  * moment it was made or priced, so nobody types them over — a stay's total would move under the guest.
  */
 export const KEPT_AS_MADE: Readonly<Record<string, readonly string[]>> = {
-  stays: ["vat_in_prices", "room_vat_in", "room_basis"],
+  // And the legal texts the guest was shown, with when they accepted them: Adminium's, written once (`tables.ts`).
+  stays: ["vat_in_prices", "room_vat_in", "room_basis", "legal_version", "terms_accepted_at", "legal_assumed"],
   stay_extras: ["vat_in"],
   charges: ["vat_in"],
   stay_credits: ["vat_in"],
@@ -218,6 +219,8 @@ export const ROLES = [
       // The texts guests send back ("running late"), in Adminium's Texts page, and the answers: every read audited.
       "texts:@:read",
       "texts:@:reply",
+      // The house's own legal texts and business in Adminium's Studio: this install's, never another's.
+      "legal:@:edit",
     ],
     limits: {
       // A code's whole text is typed and never read back, by a manager either.

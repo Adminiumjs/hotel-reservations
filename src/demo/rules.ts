@@ -1425,7 +1425,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -1915,7 +1916,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -2135,7 +2137,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -2356,7 +2359,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",

@@ -373,4 +373,8 @@ export const WORDS: Record<string, Translation> = {
   "VAT already in prices": w("Bereits in Preisen enthaltene MwSt.", "TVA déjà comprise dans les prix", "Moms allerede i priserne", "DPH již v cenách", "ضريبة القيمة المضافة المضمّنة في الأسعار", "价格中已含的增值税", "價格中已含的增值稅"),
   "With VAT inside": w("Mit enthaltener MwSt.", "TVA comprise", "Med moms", "S DPH", "شامل ضريبة القيمة المضافة", "含增值税", "含增值稅"),
   "Lines typed with VAT inside": w("Posten mit enthaltener MwSt.", "Lignes saisies TVA comprise", "Linjer indtastet med moms", "Položky zadané s DPH", "بنود مُدخلة شاملة ضريبة القيمة المضافة", "含增值税录入的项目", "含增值稅輸入的項目"),
+  // Adminium's legal texts store (0.3.86): the version a reservation was made under, and when it was accepted.
+  "Legal texts version": w("Version der Rechtstexte", "Version des textes juridiques", "Version af de juridiske tekster", "Verze právních textů", "إصدار النصوص القانونية", "法律文本版本", "法律文本版本"),
+  "Terms accepted": w("AGB angenommen", "Conditions acceptées", "Betingelser accepteret", "Podmínky přijaty", "تم قبول الشروط", "已接受条款", "已接受條款"),
+  "Legal texts version assumed": w("Version der Rechtstexte angenommen", "Version des textes juridiques supposée", "Version af de juridiske tekster antaget", "Verze právních textů předpokládána", "إصدار النصوص القانونية مفترض", "法律文本版本为推定", "法律文本版本為推定"),
 };

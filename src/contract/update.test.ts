@@ -107,9 +107,13 @@ const LAW_COLUMNS: Record<string, string[]> = {
 const BRAND_COLUMNS: Record<string, string[]> = {
   settings: ["accent", "accent_dark", "logo", "tagline"],
 };
+/** The legal texts (0.3.6, Adminium 0.3.86+): the version a stay was made under, when it was accepted, and whether it was assumed. */
+const LEGAL_COLUMNS: Record<string, string[]> = {
+  stays: ["legal_assumed", "legal_version", "terms_accepted_at"],
+};
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
-  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!].sort(),
+  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!].sort(),
   settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
   room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),
