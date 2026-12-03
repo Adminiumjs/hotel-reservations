@@ -81,7 +81,7 @@ describe("the slots", () => {
   });
 
   it("name the free screens; every other guest screen is a rules screen", () => {
-    expect([...FREE_VIEWS]).toEqual(["home", "rooms", "find", "404"]);
+    expect([...FREE_VIEWS]).toEqual(["home", "rooms", "find", "page", "404"]);
   });
 });
 

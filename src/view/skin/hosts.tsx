@@ -13,11 +13,13 @@ import { Fragment, type ReactNode } from "react";
 
 import { tr } from "../../i18n/tr.ts";
 import { Icon } from "../dom.tsx";
+import { useOwnerPages } from "../OwnerPage.tsx";
 import { useValues } from "./context.ts";
 import type { HostId } from "./props.ts";
 
 function NavHost() {
   const v = useValues();
+  const pages = useOwnerPages(v.landingList ?? []);
   return (
     <nav className="wh-nav">
       {(v.guestNav ?? []).map((g: { id: string; label: string; current: string; go: () => void }, i: number) => (
@@ -26,6 +28,12 @@ function NavHost() {
             {g.label}
           </button>
         </Fragment>
+      ))}
+      {/* The house's pages after its own places: the live Landing pages, then the worn skin package's own. */}
+      {pages.map((p) => (
+        <button key={`page:${p.address}`} onClick={() => v.goPage?.(p.address)} aria-current={v.view === "page" && v.pageAddress === p.address ? "page" : "false"} className="wh-nav-link">
+          {p.title}
+        </button>
       ))}
     </nav>
   );

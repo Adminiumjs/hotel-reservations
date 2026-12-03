@@ -67,11 +67,11 @@ export const PAGES_PREFIX = "pages";
  * The screens a path with ONE parameter reaches, with no sidebar row:
  * `pages/<address>`. The house routes by state, so the address is the
  * screen's own value (`State.page`), kept in the URL and read back on a
- * reload. Until the house draws pages it is the not-found screen, holding the
- * address it was asked for.
+ * reload. A page of the house's (`view/OwnerPage.tsx`): a live Landing page,
+ * or the worn skin package's own; any other address is the not-found page.
  */
 export const SURFACE_PARAMS = [
-  { id: "page", path: PAGES_PREFIX, view: "404", side: "customer", rest: PAGE_ADDRESS },
+  { id: "page", path: PAGES_PREFIX, view: "page", side: "customer", rest: PAGE_ADDRESS },
   // The house's legal texts: `legal/legal-notice`, `legal/terms`, `legal/privacy` (a page is linked once it is written).
   { id: "legal", path: "legal", view: "legal", side: "customer", rest: LEGAL_PAGE },
 ] as const satisfies readonly SurfaceParamEntry<View>[];

@@ -2,6 +2,7 @@
 // Every value comes from the screens' values bag `v` (../app/vals/*.ts).
 import { Fragment } from "react";
 
+import { OwnerPage, useOwnerPages } from "./OwnerPage.tsx";
 import { PreviewBand } from "./PreviewBand.tsx";
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
@@ -11,7 +12,8 @@ import { fx, Icon, st, trx } from "./dom.tsx";
 
 import { ValuesContext } from "./skin/context.ts";
 import { HouseSkin, isRulesScreen } from "./skin/kit.tsx";
-import type { RoomItem } from "./skin/props.ts";
+import type { Link, RoomItem } from "./skin/props.ts";
+import { pageRoute } from "./skin/routes.ts";
 import { Slot } from "./skin/slot.tsx";
 import { Postmark } from "./skins/postcard/index.tsx";
 
@@ -107,6 +109,32 @@ export function GuestView({ v }: { v: any }) {
                     ) : null}
                   </div>
   ) : null;
+  // The site's own "That page is not here": an unknown address, and a page of the house's that is not live.
+  const notFound = (
+                <section style={st("animation:wh-fade .22s ease-out;max-inline-size:560px;margin-inline:auto;text-align:center;padding-block:40px 20px")}>
+                  <div style={st("font-family:var(--font-mono);font-size:calc(var(--text-4xl) + 6px);font-weight:var(--weight-bold);letter-spacing:-.03em;color:var(--fg-subtle)")}>
+                    {"404"}
+                  </div>
+                  {" "}
+                  <h1 style={st("margin:14px 0 0;font-size:var(--text-2xl);font-weight:var(--weight-heavy);letter-spacing:-.02em")}>
+                    {tr("That page is not here")}
+                  </h1>
+                  {" "}
+                  <p style={st("margin:12px 0 0;font-size:calc(var(--text-md) + 0.5px);line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
+                    {tr("The rooms, the rates and what is included are all on the front page.")}
+                  </p>
+                  {" "}
+                  <div style={st("display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-block-start:22px")}>
+                    <button onClick={v.goHome} style={st("padding:11px 18px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-fg);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
+                      {tr("The front page")}
+                    </button>
+                    {" "}
+                    <button onClick={v.goRooms} style={st("padding:11px 18px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("background:var(--surface-2)", null)}>
+                      {tr("See the rooms")}
+                    </button>
+                  </div>
+                </section>
+  );
   return (
     <ValuesContext.Provider value={v}>
     {v.isGuest ? (
@@ -2328,37 +2356,13 @@ export function GuestView({ v }: { v: any }) {
               </section>
             ) : null}
             {" "}
-            {v.show404 ? (
-              <>
-                <section style={st("animation:wh-fade .22s ease-out;max-inline-size:560px;margin-inline:auto;text-align:center;padding-block:40px 20px")}>
-                  <div style={st("font-family:var(--font-mono);font-size:calc(var(--text-4xl) + 6px);font-weight:var(--weight-bold);letter-spacing:-.03em;color:var(--fg-subtle)")}>
-                    {"404"}
-                  </div>
-                  {" "}
-                  <h1 style={st("margin:14px 0 0;font-size:var(--text-2xl);font-weight:var(--weight-heavy);letter-spacing:-.02em")}>
-                    {tr("That page is not here")}
-                  </h1>
-                  {" "}
-                  <p style={st("margin:12px 0 0;font-size:calc(var(--text-md) + 0.5px);line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
-                    {tr("The rooms, the rates and what is included are all on the front page.")}
-                  </p>
-                  {" "}
-                  <div style={st("display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-block-start:22px")}>
-                    <button onClick={v.goHome} style={st("padding:11px 18px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-fg);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
-                      {tr("The front page")}
-                    </button>
-                    {" "}
-                    <button onClick={v.goRooms} style={st("padding:11px 18px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("background:var(--surface-2)", null)}>
-                      {tr("See the rooms")}
-                    </button>
-                  </div>
-                </section>
-              </>
-            ) : null}
+            {v.show404 ? notFound : null}
+            {/* One of the house's pages (`/pages/<address>`): a live Landing page, the skin's own, or the 404. */}
+            {v.showPage ? <OwnerPage address={v.pageAddress} read={v.pageRead} houseName={v.houseName} notFound={notFound} /> : null}
           </div>
         </main>
         {" "}
-        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: v.footLegal, lines: v.footLines ?? [], social: v.footSocial ?? [] }} />
+        <Footer v={v} />
         {/* The house's legal pages, after the footer and outside every slot: only the pages it has written. */}
         {v.bandOn ? <LegalBand links={v.band} /> : null}
       </HouseSkin>
@@ -2402,4 +2406,12 @@ function homeBlocks(sections: readonly string[]): HomeBlock[] {
     else out.push({ kind: "cards", cards: [section] });
   }
   return out;
+}
+
+/** The footer slot: the house's pages first (`page:<address>`, the live Landing pages then the skin's own), then the gift card's balance. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function Footer({ v }: { v: any }) {
+  const pages = useOwnerPages(v.landingList ?? []);
+  const links: Link[] = [...pages.map((p) => ({ label: p.title, to: pageRoute(p.address) })), ...(v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" as const }] : [])];
+  return <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links, legal: v.footLegal, lines: v.footLines ?? [], social: v.footSocial ?? [] }} />;
 }

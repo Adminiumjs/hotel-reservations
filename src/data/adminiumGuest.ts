@@ -17,6 +17,7 @@
  * for a stay, signing out everywhere, deleting their details — so a screen
  * never shows one the door cannot make.
  */
+import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
 import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
@@ -35,6 +36,8 @@ export interface GuestConfig {
   tables?: Readonly<Record<string, string>>;
   /** A staff member rehearsing the guest site in test mode: the token their writes carry. */
   rehearsal?: { csrfToken: string };
+  /** Where this install's live Landing pages are read (the config's `pages`); absent: the site shows none. */
+  pages?: PagesAt;
 }
 
 export interface GuestOptions {
@@ -127,8 +130,12 @@ export class AdminiumGuest implements GuestPort {
   /** The own link the last reservation was answered with, when the server sent one. */
   private lastLink: { key: string; token: string } | null = null;
 
+  /** The house's live Landing pages, read beside the site as plain data (`../app/pages.ts`); null: none served. */
+  private readonly pagesRead: ReturnType<typeof readPages> | null;
+
   constructor(config: GuestConfig, options: GuestOptions = {}) {
     const base = options.fetch ?? globalThis.fetch.bind(globalThis);
+    this.pagesRead = config.pages === undefined ? null : readPages(config.pages, base);
     const storage = options.storage === undefined ? tabStorage() : options.storage;
     this.refs = publicRefs(config.tables);
     this.baseUrl = config.baseUrl;
@@ -184,6 +191,16 @@ export class AdminiumGuest implements GuestPort {
   /** Whether the house's texts are set up (`client.texts.ready()`): a box for texts is drawn only while they are. */
   textsReady(): Promise<boolean> {
     return this.customer.texts.ready();
+  }
+
+  /** The house's live Landing pages, in Adminium's order; none while Adminium serves none to this install. */
+  landingPages(): Promise<PageEntry[]> {
+    return this.pagesRead === null ? Promise.resolve([]) : this.pagesRead.list();
+  }
+
+  /** One live Landing page by its address; null for any that isn't (a draft, switched off, never made). */
+  landingPage(address: string): Promise<ServedPage | null> {
+    return this.pagesRead === null ? Promise.resolve(null) : this.pagesRead.page(address);
   }
 
   /**

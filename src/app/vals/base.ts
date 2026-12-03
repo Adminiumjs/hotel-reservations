@@ -22,7 +22,7 @@ const given = (v: unknown): string | null => (v === null || v === undefined || S
 
 const CLOSED_SCREENS: V = {
   showHome: false, showRooms: false, showFind: false, showResults: false, showType: false, showReserve: false, showConf: false,
-  showSignin: false, showList: false, showOne: false, show404: false, showLookup: false,
+  showSignin: false, showList: false, showOne: false, show404: false, showPage: false, showLookup: false,
   showToday: false, showRack: false, showCal: false, showRes: false, showFolio: false, show404desk: false, showNew: false, showSkin: false,
   roomItems: [], offers: [], openTonight: [], typeChips: [], deskNav: [], searchHits: [], kpis: [], columns: [], notes: [],
   rt: { has: [], nights: [] }, rv: { extras: [], lines: [], times: [], alts: [], priceRows: [] }, cf: { nights: [], lines: [] },
@@ -121,6 +121,8 @@ export function renderVals(app: HouseApp): V {
       };
     }),
     lk: { hints: [], extras: [], rows: [], times: [] },
+    // One of the house's pages at `/pages/<address>`, from the nav or the footer.
+    goPage: (address: string) => app.go("page", { page: address }),
   };
   if (w === null || s.view === null) return { ...base, ...CLOSED_SCREENS };
   Object.assign(base, CLOSED_SCREENS);

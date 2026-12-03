@@ -53,7 +53,8 @@ export function renderIcon(name: string, className: string | undefined): ReactNo
 
 /**
  * The path under the site's mount a route id opens, or null for none of the house's: its screen's own path, and a
- * room type's page the Rooms' (a room type has no address of its own; a reload of it shows the rooms).
+ * room type's page the Rooms' (a room type has no address of its own; a reload of it shows the rooms); a page of the
+ * house's its own, `pages/<address>`.
  */
 export function pathOfRoute(to: string): string | null {
   const route = routeOf(to, false);
@@ -61,7 +62,7 @@ export function pathOfRoute(to: string): string | null {
   const view = route.view === "type" ? "rooms" : route.view;
   // A legal page has its own address, `legal/<page>`.
   const page = route.patch?.["page"];
-  if (view === "legal" && typeof page === "string") return pathForParam(SURFACE_PARAMS, view, page);
+  if ((view === "legal" || view === "page") && typeof page === "string") return pathForParam(SURFACE_PARAMS, view, page);
   const entry = SURFACE_NAV.find((e) => e.side === "customer" && e.view === view);
   return entry === undefined ? null : entry.path;
 }

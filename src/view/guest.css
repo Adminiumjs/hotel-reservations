@@ -181,3 +181,7 @@
 .wh-preview-btn[data-primary] { background: var(--bg); color: var(--fg); }
 .wh-preview-btn:disabled { cursor: default; opacity: 0.7; }
 .wh-preview :focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
+
+/* ── One of the house's pages at /pages/<address> (`OwnerPage.tsx`): the kit draws the page, the site its width. ─── */
+.wh-owner-page { animation: wh-fade 0.22s ease-out; max-inline-size: 880px; margin-inline: auto; }
+.wh-owner-page-wait { block-size: 220px; border-radius: var(--radius-card); background: var(--surface-2); }

@@ -8,6 +8,7 @@
  * asks through the ports (`../data/ports.ts`) and shows the answer, or the
  * refusal's words.
  */
+import type { PageEntry, ServedPage } from "./pages.ts";
 import type { PreviewValues } from "@adminiumjs/skin-kit/preview";
 import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
@@ -616,6 +617,23 @@ export class HouseApp {
     } catch {
       this.forget("guest:legal");
     }
+  }
+
+  /**
+   * The house's live Landing pages (`pages.ts`), in Adminium's order, read once and again when the tab is shown again;
+   * none on the desk, on a door that serves none, and until the first answer.
+   */
+  landingList(): PageEntry[] {
+    const port = this.ports.guest;
+    if (this.persona !== "guest" || port?.landingPages === undefined) return [];
+    return this.get("guest:pages", () => port.landingPages!()) ?? [];
+  }
+
+  /** One live Landing page by its address: undefined while it is read, null for none (a draft is none). */
+  landingPage(address: string): ServedPage | null | undefined {
+    const port = this.ports.guest;
+    if (this.persona !== "guest" || port?.landingPage === undefined) return null;
+    return this.get(`guest:page:${address}`, () => port.landingPage!(address));
   }
 
   /** A legal page, and where its "Back" returns. */

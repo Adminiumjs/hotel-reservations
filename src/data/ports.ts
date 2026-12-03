@@ -13,6 +13,7 @@
  * carrying Adminium's code, so a screen has one path whoever answers: the
  * real server, or the demo's stand-in, which plays the same rules.
  */
+import type { PageEntry, ServedPage } from "../app/pages.ts";
 import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
 /** The house as the guest site reads it. */
@@ -59,6 +60,13 @@ export interface GuestOffers {
 export interface GuestPort {
   /** Absent: every action is offered (the demo's Adminium serves them all). */
   readonly offers?: GuestOffers;
+  /**
+   * The house's live Landing pages (`../app/pages.ts`), while Adminium serves any to this install (the Landing pages
+   * add-on attached): the list, and one by its address (null for a draft, a page switched off or one never made).
+   * Absent from a door that serves none: the site shows no pages and `/pages/<address>` is the not-found page.
+   */
+  landingPages?(): Promise<PageEntry[]>;
+  landingPage?(address: string): Promise<ServedPage | null>;
   config(): Promise<PublicConfig>;
   house(): Promise<House>;
   /** Whether the house's texts are set up in Adminium: the boxes for texts are drawn only while they are. */

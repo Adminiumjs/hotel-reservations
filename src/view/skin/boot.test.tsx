@@ -169,15 +169,15 @@ describe("the skin start-up", () => {
     expect(document.documentElement.hasAttribute("data-kit-skin")).toBe(false);
   });
 
-  it("calls every guest screen but home, the rooms, Find us and not-found a rules screen, and one nobody names too", () => {
-    expect(GUEST_VIEWS.filter((v) => !isRulesScreen(v))).toEqual(["home", "rooms", "find", "404"]);
+  it("calls every guest screen but home, the rooms, Find us, the house's pages and not-found a rules screen, and one nobody names too", () => {
+    expect(GUEST_VIEWS.filter((v) => !isRulesScreen(v))).toEqual(["home", "rooms", "find", "page", "404"]);
     expect(isRulesScreen("somethingNew")).toBe(true);
     expect(["type", "reserve", "conf", "results", "signin", "list", "one", "giftcard"].every((v) => isRulesScreen(v))).toBe(true);
   });
 
   it("opens a skin's route at the screen's own address, a room type's page at the rooms'", () => {
-    expect(["home", "rooms", "find", "account", "giftcard", "type:7"].map(pathOfRoute)).toEqual(["", "rooms", "find-us", "my-reservation", "gift-card", "rooms"]);
-    for (const to of ["reserve", "conf", "https://evil.example", "", "type:"]) expect(pathOfRoute(to), to).toBeNull();
+    expect(["home", "rooms", "find", "account", "giftcard", "type:7", "page:our-story"].map(pathOfRoute)).toEqual(["", "rooms", "find-us", "my-reservation", "gift-card", "rooms", "pages/our-story"]);
+    for (const to of ["reserve", "conf", "https://evil.example", "", "type:", "page:", "page:Our Story"]) expect(pathOfRoute(to), to).toBeNull();
   });
 });
 

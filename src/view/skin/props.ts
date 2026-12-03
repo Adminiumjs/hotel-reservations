@@ -219,7 +219,7 @@ export const REUSABLE: readonly SlotId[] = ["room.card"];
 export const RULES_SLOTS: readonly SlotId[] = ["header", "footer"];
 
 /** The free guest screens, where every slot may draw; every other guest screen is a rules screen (the header and footer only). */
-export const FREE_VIEWS = ["home", "rooms", "find", "404"] as const;
+export const FREE_VIEWS = ["home", "rooms", "find", "page", "404"] as const;
 
 /**
  * A view's name as the contract writes screens: kebab-case, and the not-found

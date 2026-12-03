@@ -10,6 +10,8 @@
  *
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
+import type { PageEntry, ServedPage } from "../app/pages.ts";
+import { demoPage, demoPageList, pagesAsked } from "./pages.ts";
 import type { GuestPort, House, NightQuestion, StayWithLines } from "../data/ports.ts";
 import { ApiError, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer } from "../data/wire.ts";
 import { byPosition, Engine, notFound, randomCode, refusedValue, type Writer } from "./engine.ts";
@@ -102,6 +104,15 @@ export class DemoGuest implements GuestPort {
   }
 
   /** The house's legal texts, as the demo's Adminium keeps them: Wren House's samples, and any published since. */
+  /** The demo's Landing pages (`pages.ts`): served only when the demo was opened with `?pages=on`. */
+  async landingPages(): Promise<PageEntry[]> {
+    return pagesAsked() ? demoPageList() : [];
+  }
+
+  async landingPage(address: string): Promise<ServedPage | null> {
+    return pagesAsked() ? demoPage(address) : null;
+  }
+
   async legal(): Promise<LegalTexts> {
     await this.wait(this.latency.read);
     return this.engine.legal.read();

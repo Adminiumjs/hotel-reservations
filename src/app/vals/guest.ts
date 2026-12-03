@@ -6,6 +6,7 @@
  * availability and every price from its dry run.
  */
 import { lookNow } from "../preview.ts";
+import { PAGE_ADDRESS } from "../../surface-nav.ts";
 import { announcementOf, contactLinesOf, footerLinksOf, shownSections } from "../theme.ts";
 import type { NightAnswer, QuoteReply, TypeAvailability } from "../../data/wire.ts";
 import { key, locale, tr } from "../../i18n/tr.ts";
@@ -128,6 +129,9 @@ export function cancelNote(app: HouseApp, arrive: string, booked: boolean, cance
   return tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, arrive, cancelBy)) });
 }
 
+/** A page's address after `/pages/`, as the Landing pages write them. */
+const isPageAddress = (page: string | null): page is string => typeof page === "string" && PAGE_ADDRESS.test(page);
+
 export function guestVals(app: HouseApp, w: WorldV): V {
   const s = app.state;
   const H = w.H;
@@ -164,7 +168,13 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     showOne: view === "one" && signedOk,
     // The balance page is Offers & gift cards': without it in use, this house has no such page.
     showGiftCard: view === "giftcard" && app.cardsOn,
-    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)),
+    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)) || (view === "page" && !isPageAddress(s.page)),
+    // One of the house's pages (`../../view/OwnerPage.tsx`): its address, and the Landing page read there (undefined
+    // while it is read, null for none); the live ones the nav and the footer name.
+    showPage: view === "page" && isPageAddress(s.page),
+    pageAddress: s.page ?? "",
+    pageRead: view === "page" && isPageAddress(s.page) ? app.landingPage(s.page) : null,
+    landingList: app.landingList(),
     showLegal: view === "legal" && isLegalPage(s.page),
     cardsOn: app.cardsOn,
     goGiftCard: () => app.go("giftcard", { gcCode: "", gcAnswer: null }),

@@ -104,6 +104,10 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
     const { skinOf, wearSkin } = await import("../view/skins/index.ts");
     await wearSkin(skinOf(app.world()?.H?.skin));
     await app.arrive(entry.place, entry.token);
+    // The house's Landing pages are read again when the tab is shown again: a page switched on or off meanwhile shows.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") app.forget("guest:page");
+    });
     // "Your reservation" is the list for a guest already signed in.
     if (app.state.view === "signin" && app.state.signedIn !== null && entry.place === null) app.go("list");
   }
