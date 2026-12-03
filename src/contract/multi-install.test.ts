@@ -35,7 +35,8 @@ import { fileURLToPath } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { brandCss } from "../app/brand.ts";
-import { announcementOf, footerLinksOf, ownerThemeOf, shownSections } from "../app/theme.ts";
+import { draftOf, saveOf, takes, withSkin } from "../app/skinDraft.ts";
+import { announcementOf, footerLinksOf, ownerThemeOf, shownSections, THEME_COLUMNS } from "../app/theme.ts";
 import { houseOf } from "../app/world.ts";
 import { LOOKS } from "../view/skins/looks.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
@@ -356,6 +357,31 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         expect(sheet).not.toContain("#777777");
         const behind = houseOf((await (await doorOn("last")).house()).settings);
         expect([behind.skin, Object.keys(behind.look)]).toEqual([null, []]);
+      });
+
+      it("gives the desk's Skin pane only the columns each install's row has, the one behind told to update", async () => {
+        const rowOf = async (which: Which) => {
+          const settings = await data(which, "settings");
+          return { settings, row: ok(await staff.get<{ data: Row[] }>(`${settings}?limit=1`)).data[0]! };
+        };
+        const next = await rowOf("next");
+        const last = await rowOf("last");
+        // What the pane edits is what the row has: every look column on the updated house, none on the one behind
+        // (the pane says "Update Hotel Reservations…" there and writes nothing).
+        const columns = takes(next.row);
+        expect([...columns].sort()).toEqual(["skin", ...THEME_COLUMNS].sort());
+        expect(takes(last.row).size).toBe(0);
+        // The pane's own save: only what changed, through the settings row, and the site reads it.
+        const base = draftOf(next.row);
+        const values = saveOf({ ...withSkin(base, "editorial"), annText: "Breakfast on the quay" }, base, columns);
+        expect(values).toEqual({ skin: "editorial", announcement_text: "Breakfast on the quay" });
+        ok(await staff.patch(`${next.settings}/${String(next.row.id)}`, { values }));
+        const saved = houseOf((await (await doorOn("next")).house()).settings);
+        expect([saved.skin, announcementOf(saved.look)?.text]).toEqual(["editorial", "Breakfast on the quay"]);
+        // The one behind has no such column: a write of one is refused, and its site reads as its own.
+        const refused = await staff.patch(`${last.settings}/${String(last.row.id)}`, { values: { skin: "editorial" } });
+        expect(refused.status).toBeGreaterThanOrEqual(400);
+        expect(houseOf((await (await doorOn("last")).house()).settings).skin).toBeNull();
       });
     });
   });
