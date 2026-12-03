@@ -8,6 +8,7 @@ import { ContractButton } from "./ContractButton.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 import { ValuesContext } from "./skin/context.ts";
+import { HouseSkin, isRulesScreen } from "./skin/kit.tsx";
 import type { RoomItem } from "./skin/props.ts";
 import { Slot } from "./skin/slot.tsx";
 
@@ -19,10 +20,10 @@ export function GuestView({ v }: { v: any }) {
   return (
     <ValuesContext.Provider value={v}>
     {v.isGuest ? (
-      <>
+      <HouseSkin view={v.view} language={v.langCode}>
         <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
         {" "}
-        <main id="wh-main" style={st("flex:1")}>
+        <main id="wh-main" {...(isRulesScreen(v.view) ? { "data-kit-rules-main": "" } : {})} style={st("flex:1")}>
           <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
             {v.loading ? (
               <>
@@ -2297,7 +2298,7 @@ export function GuestView({ v }: { v: any }) {
         </main>
         {" "}
         <Slot id="footer" props={{ brand: { name: v.houseName, tagline: v.brand.tagline }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: [] }} />
-      </>
+      </HouseSkin>
     ) : null}
     </ValuesContext.Provider>
   );

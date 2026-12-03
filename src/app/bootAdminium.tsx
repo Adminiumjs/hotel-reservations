@@ -69,6 +69,12 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       return;
     }
     app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang, theme });
+    // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
+    // An open tab asks the config again when it is shown: a skin taken away drops at once.
+    if (served.skin !== undefined) {
+      const { bootSkin } = await import("../view/skin/kit.tsx");
+      await bootSkin(served.skin, async () => (await resolveSurfaceConfig())?.skin ?? null);
+    }
   }
 
   await app.start();

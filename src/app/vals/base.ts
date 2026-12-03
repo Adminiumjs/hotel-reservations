@@ -49,6 +49,8 @@ export function renderVals(app: HouseApp): V {
     },
     isGuest: guest,
     isDesk: !guest,
+    // The screen drawn, for a skin's provider (`../../view/skin/kit.tsx`): free or a rules screen.
+    view: s.view ?? (guest ? "home" : "today"),
     dir: dirFor(lang),
     langCode: lang,
     isNarrow: narrow,

@@ -117,3 +117,10 @@
    the house gives them no style of its own; their parts keep their inline styles on tokens. What is open: a room's
    offer (`wh-offer`); a room's page and reserving: the card beside the form (`wh-side`); the confirmation's card
    (`wh-ticket`); one reservation's card (`wh-stay`). ───────────────────────────────────────────────────────────── */
+
+/* Under a skin. The guest's sheets and dialogs over a rules screen sit in one layer that draws no box of its own. */
+.wh-rules-layer { display: contents; }
+/* A skin's icon: the house's own, sized to the words beside it. In a layer before the skin's, so its own class wins. */
+@layer wh-skin-base {
+  .wh-skin-icon { display: inline-flex; inline-size: 1.15em; block-size: 1.15em; vertical-align: -0.15em; }
+}
