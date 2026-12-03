@@ -3,12 +3,13 @@
  * and the design's screens drawn from them — the guest site or the desk, the
  * sheets and dialogs over either, and the toasts.
  */
-import { Component, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 
 import { DeskView } from "../view/DeskView.tsx";
 import { GuestView } from "../view/GuestView.tsx";
 import { OverlaysView } from "../view/OverlaysView.tsx";
 import { ToastsView } from "../view/ToastsView.tsx";
+import { isRulesScreen } from "../view/skin/kit.tsx";
 import { tr } from "../i18n/tr.ts";
 import type { HouseApp } from "./house.ts";
 import { applyBrand } from "./brand.ts";
@@ -126,18 +127,23 @@ function House({ app }: { app: HouseApp }) {
   const brand = v["brand"] as { accent: string | null; accentDark: string | null };
   const guest = v["isGuest"] === true;
   useEffect(() => (guest ? applyBrand(brand) : undefined), [guest, brand.accent, brand.accentDark]);
-  useEffect(() => {
+  // Before the paint: the theme's tokens are on `<html>` (`tokens.css`), where a skin's sit too, never on the house's
+  // inner root, so the first frame is drawn in the theme it was asked in.
+  useLayoutEffect(() => {
     document.documentElement.lang = String(v["langCode"]);
     document.documentElement.dir = String(v["dir"]);
     document.documentElement.dataset["theme"] = String(v["themeAttr"]);
   });
+  // The guest's sheets and dialogs (a reservation's menu, cancelling it, changing its dates, deleting their details)
+  // open over its rules screens and are part of them: under a skin they keep the house's own faces too.
+  const overlays = <OverlaysView v={v} />;
   return (
     <div data-wh-root="" data-theme={String(v["themeAttr"])} dir={String(v["dir"])} lang={String(v["langCode"])} style={{ minBlockSize: "100vh", background: "var(--surface-3)", color: "var(--fg)" }}>
       <div data-wh-frame="">
         <div style={{ minBlockSize: "100vh", display: "flex", flexDirection: "column", background: "var(--bg)" }}>
           {GUEST ? <GuestView v={v} /> : null}
           {DESK ? <DeskView v={v} /> : null}
-          <OverlaysView v={v} />
+          {guest && isRulesScreen(String(v["view"])) ? <div className="wh-rules-layer" data-kit-rules-main="">{overlays}</div> : overlays}
           <ToastsView v={v} />
           <div id="wh-said" className="wh-sr" role="status" aria-live="polite" />
         </div>

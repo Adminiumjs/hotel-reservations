@@ -91,7 +91,7 @@
   --wh-knob-shadow: 0 1px 3px rgba(0,0,0,.28);
   --wh-on-danger: #fff;
 }
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   --bg: #0a0a0d; --surface: #141419; --surface-2: #1a1a20; --surface-3: #24242c;
   --border: rgba(255, 255, 255, 0.07); --border-strong: rgba(255, 255, 255, 0.13);
   --border-control: #8b8b96;
