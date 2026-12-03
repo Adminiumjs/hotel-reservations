@@ -3,33 +3,34 @@
  * pay — paid now or at the desk, and the re-press after the price moved too —
  * so it says so in the law's words ("Book and pay" / "Zahlungspflichtig
  * buchen"), from `legal/texts.ts`, in the page's language, and never carries
- * the amount: the total stands in mono directly above it. Locked here, in the
- * app's own face: no skin, no slot and no translation file reaches the words.
- * While it is busy it says what is happening instead.
+ * the amount: the total stands in mono directly above it.
+ *
+ * It is the skin kit's own locked button (`ContractButton`, class
+ * `kit-contract`, mark `data-kit-contract`): drawn in the house's own text face
+ * and the house's own colours (`--app-contract-*`, read through the house's
+ * accent, `tokens.css`), which no skin, no slot and no translation file
+ * reaches. It is never natively disabled: while a press runs it keeps focus,
+ * says so (`aria-busy`, `aria-disabled`), swallows another press and says what
+ * is happening instead of the law's words; its spinner is drawn by the
+ * house's sheet (`guest.css`), so the words stay one string. Its layout, size
+ * and states are the house's classes: `full` under the total on the reserve
+ * card, `small` in the price-moved box.
  */
+import { ContractButton as KitContractButton } from "@adminiumjs/skin-kit/react";
 import type { ReactNode } from "react";
 
 import { locale } from "../i18n/tr.ts";
 import { BOOK_AND_PAY } from "../legal/texts.ts";
-import { st } from "./dom.tsx";
 
 export function bookAndPay(): string {
   return BOOK_AND_PAY[locale()];
 }
 
-export function ContractButton(props: { onClick: () => void; busy?: boolean; busyLabel?: string; disabled?: boolean; style: string; className?: string; icon?: ReactNode }) {
+export function ContractButton(props: { onClick: () => void; busy?: boolean; busyLabel?: string; size: "full" | "small"; icon?: ReactNode }) {
   const busy = props.busy === true;
   return (
-    <button
-      data-legal="contract-button"
-      onClick={props.onClick}
-      aria-busy={busy ? "true" : "false"}
-      disabled={props.disabled === true || busy}
-      style={st(`${props.style};font-family:inherit;font-variant:normal;text-transform:none;letter-spacing:normal`)}
-      className={props.className}
-    >
-      {busy ? <span aria-hidden="true" style={st("inline-size:14px;block-size:14px;border-radius:var(--radius-pill);border:2px solid currentColor;border-inline-end-color:transparent;animation:wh-spin .7s linear infinite")}></span> : (props.icon ?? null)}
+    <KitContractButton type="button" onClick={props.onClick} busy={busy} className={`wh-contract wh-contract--${props.size}`} {...(busy || props.icon === undefined ? {} : { icon: props.icon })}>
       {busy && props.busyLabel !== undefined ? props.busyLabel : bookAndPay()}
-    </button>
+    </KitContractButton>
   );
 }

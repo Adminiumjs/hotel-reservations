@@ -65,6 +65,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import AxeBuilder from "@axe-core/playwright";
+import { contractLabelProblem } from "@adminiumjs/skin-kit";
 import { expect, test, type Page } from "@playwright/test";
 
 // ── the looks ───────────────────────────────────────────────────────────────
@@ -164,7 +165,8 @@ async function still(page: Page, place: "top" | "here" | string): Promise<void> 
 
 // ── what a guest does ───────────────────────────────────────────────────────
 
-const BOOK = '[data-legal="contract-button"]';
+/** The contract button: the skin kit's locked one (`kit-contract`, `data-kit-contract`). */
+const BOOK = "[data-kit-contract]";
 
 /** The house's own words for a key in the page's language (`src/i18n/strings/house/`), to press a button by its name. */
 async function say(page: Page, key: string): Promise<string> {
@@ -538,6 +540,14 @@ for (const state of STATES) {
         const whole = state.id === "home" && l.width === 1280;
         await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: whole });
 
+        // Every contract button on the screen is the kit's locked one: its class and mark, outside every slot, never the amount.
+        const contracts = await page.locator(BOOK).evaluateAll((els) => els.map((e) => ({ kit: e.classList.contains("kit-contract"), inSlot: e.closest("[data-slot], [data-kit-slot]") !== null, words: (e.textContent ?? "").trim() })));
+        for (const c of contracts) {
+          expect(c.kit, `${c.words}: the kit's class`).toBe(true);
+          expect(c.inSlot, `${c.words}: inside a slot`).toBe(false);
+          expect(contractLabelProblem(c.words), c.words).toBeNull();
+        }
+
         const result = await new AxeBuilder({ page })
           .withTags(TAGS)
           .options({ rules: { "color-contrast": { enabled: true }, "target-size": { enabled: true } } })
@@ -581,7 +591,7 @@ for (const state of STATES) {
  *
  * `PICTURE_ALLOWED`: what reads under AA today, each with its measured ratio as
  * a floor (a change that makes it worse fails) and why it is not fixed here.
- * Found by this test in A1; not in the comp check's list (O1 ruled the control
+ * Found by this test in A1; not in the design check's list (the fixes ruled were the control
  * edges and the hero's mark); left for the owner to rule, not redrawn here.
  */
 interface PictureAllowed {

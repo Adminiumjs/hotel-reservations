@@ -7,6 +7,9 @@ import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { ContractButton } from "./ContractButton.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
+import "@adminiumjs/skin-kit/contract.css";
+import "./guest.css";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function GuestView({ v }: { v: any }) {
   return (
@@ -1551,7 +1554,7 @@ export function GuestView({ v }: { v: any }) {
                               </p>
                             ) : null}
                             <div style={st("display:flex;gap:7px;flex-wrap:wrap;margin-block-start:8px")}>
-                              <ContractButton onClick={v.rv.accept} busy={v.rv.busy} busyLabel={v.rv.busyLabel} style="padding:8px 12px;border:0;border-radius:calc(var(--radius-control) - 1px);background:var(--accent);color:var(--accent-fg);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-bold);cursor:pointer;display:flex;align-items:center;gap:7px" className={fx("filter:brightness(1.08)", null)} />
+                              <ContractButton onClick={v.rv.accept} busy={v.rv.busy} busyLabel={v.rv.busyLabel} size="small" />
                               {" "}
                               <button onClick={v.rv.changeDates} style={st("padding:8px 12px;border:1px solid var(--warn);border-radius:calc(var(--radius-control) - 1px);background:transparent;color:var(--warn);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-bold);cursor:pointer")} className={fx("background:var(--surface)", null)}>
                                 {tr("Change the dates")}
@@ -1599,8 +1602,7 @@ export function GuestView({ v }: { v: any }) {
                         onClick={v.rv.confirm}
                         busy={v.rv.busy}
                         busyLabel={v.rv.busyLabel}
-                        style={`inline-size:100%;margin-block-start:10px;padding:13px;border:0;border-radius:calc(var(--radius-control) + 1px);background:${v.rv.btnBg};color:${v.rv.btnFg};font-size:calc(var(--text-md) + 0.5px);font-weight:var(--weight-bold);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:filter .14s`}
-                        className={fx("filter:brightness(1.08)", "transform:scale(.97)")}
+                        size="full"
                         icon={v.rv.payOn ? <span data-icon="lock" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"lock"} /></span> : null}
                       />
                       </>

@@ -6,19 +6,19 @@ listed here, with what moved and why; a state not listed as moved must still
 match its baseline. Linux baselines are made again in the Playwright image
 (`mcr.microsoft.com/playwright:v1.62.1-noble`) only for the steps below.
 
-## 1. The skin seam (A1): no pixel moved
+## 1. The skin seam: no pixel moved
 
 The guest side moved onto the shared token set (`src/app/tokens.css`): every
 radius, type size, weight, face and colour of the guest screens' inline styles,
 `house.css` and the values bags now reads a token (`src/app/sheets.test.ts`
-guards it). One literal, one name, the same value (V23): a size or corner off a
+guards it). One literal, one name, the same value: a size or corner off a
 step is the step plus an offset (`calc(var(--text-xs) + 0.5px)`), so no two
 values were merged. Proven on the Mac with a zero-tolerance compare against the
 A0 baselines (`maxDiffPixels: 0`, `threshold: 0`): 93 of 95 identical, two
 differing in 8 and 7 pixels by 1/255 (anti-aliasing at a dialog scrim's and a
 field's edge). No baseline was remade for it.
 
-## 2. O1, the default look's AA fixes (comp map §7 O1, ruled A): every state moved
+## 2. The default look's AA fixes (ruled for the skin seam): every state moved
 
 | Where | Was | Now | Ratio |
 |---|---|---|---|
@@ -34,8 +34,18 @@ baselines are remade for it (in the Playwright image).
 Not moved here, and named in the run (`PICTURE_ALLOWED`, each with its measured
 ratio as a floor): words on the house's pictures that read under AA today, found
 by the new `words on pictures read at AA` test (axe cannot measure over a
-gradient) and not in the comp check's list: the hero's line (4.40 at 1280; 2.45
+gradient) and not in the design check's list: the hero's line (4.40 at 1280; 2.45
 at 390, where it crosses the bird drawn behind it), "Find us" on the map picture
 (3.76 / 3.11), and an unavailable room's chip on its tile faded to 45% (2.29).
 Left for the owner to rule; each needs its picture darkened under the words, not
 a token.
+
+## 3. The contract button is the skin kit's locked one: no move
+
+Both presses that create a duty to pay ("Book and pay" on the reserve card, and
+again in the price-moved box) are the kit's `ContractButton` (`kit-contract`,
+`data-kit-contract`), laid out by `src/view/guest.css` (`wh-contract--full`,
+`--small`). A zero-tolerance compare against the AA-fix baselines (section 2's): the 17 states
+that show the button with its lock differ in 8–32 pixels each, all on the lock's
+strokes, by at most 6/255 (the kit paints the button's colour behind the icon
+too); nothing else moved. No baseline remade for it.

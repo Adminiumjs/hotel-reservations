@@ -808,8 +808,6 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     // the choice above it, never on it. While it works, what is happening.
     busyLabel: pay.payOn ? tr("Taking you to the secure payment page…") : tr("Reserving…"),
     btnBusy: s.rvBusy || s.paying ? "true" : "false",
-    btnBg: s.rvBusy || s.paying ? "var(--surface-3)" : "var(--accent)",
-    btnFg: s.rvBusy || s.paying ? "var(--fg-muted)" : "var(--accent-fg)",
     confirm: () => {
       if (!app.state.rvBusy && !app.state.codeBusy) app.tryReserve();
     },

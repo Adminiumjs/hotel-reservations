@@ -7,6 +7,7 @@
  * still on 0.3.4) reading as it always did.
  */
 import { renderToString } from "react-dom/server";
+import { contractLabelProblem } from "@adminiumjs/skin-kit";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { HouseApp } from "../app/house.ts";
@@ -51,7 +52,7 @@ async function reserving(settings: Record<string, unknown> = {}, lang = "en-US")
 }
 
 /** The contract button's own markup, out of the page. */
-const button = (html: string) => /<button data-legal="contract-button"[^>]*>(.*?)<\/button>/s.exec(html)?.[1] ?? "";
+const button = (html: string) => /<button[^>]*data-kit-contract[^>]*>(.*?)<\/button>/s.exec(html)?.[1] ?? "";
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/[⁦-⁩]/g, "");
 
 describe("the contract button", () => {
@@ -64,10 +65,24 @@ describe("the contract button", () => {
 
   it("draws the words in the page's language, and while busy says what is happening", () => {
     setLocale("de-DE");
-    expect(text(renderToString(<ContractButton onClick={() => undefined} style="padding:1px" />))).toBe("Zahlungspflichtig buchen");
+    expect(text(renderToString(<ContractButton onClick={() => undefined} size="full" />))).toBe("Zahlungspflichtig buchen");
     setLocale("ar-EG");
-    expect(text(renderToString(<ContractButton onClick={() => undefined} style="padding:1px" />))).toBe("احجز مع الالتزام بالدفع");
-    expect(text(renderToString(<ContractButton onClick={() => undefined} busy busyLabel="…" style="padding:1px" />))).toBe("…");
+    expect(text(renderToString(<ContractButton onClick={() => undefined} size="full" />))).toBe("احجز مع الالتزام بالدفع");
+    expect(text(renderToString(<ContractButton onClick={() => undefined} busy busyLabel="…" size="full" />))).toBe("…");
+  });
+
+  it("is the skin kit's locked button: its class and mark, the house's classes for layout, never the amount, never natively disabled", () => {
+    const idle = renderToString(<ContractButton onClick={() => undefined} size="full" icon={<span data-icon="lock" />} />);
+    expect(idle).toMatch(/^<button type="button" class="kit-contract wh-contract wh-contract--full" data-kit-contract="">/);
+    expect(idle).toContain('<span class="kit-contract-icon" aria-hidden="true"><span data-icon="lock"></span></span>');
+    expect(contractLabelProblem(text(idle))).toBeNull();
+    // While a press runs it keeps focus and says so: aria, not the native disabled that drops focus to the page.
+    const busy = renderToString(<ContractButton onClick={() => undefined} busy busyLabel="Reserving…" size="small" icon={<span data-icon="lock" />} />);
+    expect(busy).toContain('aria-disabled="true"');
+    expect(busy).toContain('aria-busy="true"');
+    expect(busy).not.toMatch(/\sdisabled=""/);
+    expect(busy).not.toContain("kit-contract-icon");
+    expect(text(busy)).toBe("Reserving…");
   });
 
   it("is the reserve card's button, paid at the desk too, with the total in mono directly above and no amount on it", async () => {
@@ -76,7 +91,7 @@ describe("the contract button", () => {
     expect(text(button(page))).toBe("Book and pay");
     const before = /<div data-legal="before-book".*?<\/div><\/div>/s.exec(page)?.[0] ?? "";
     expect(text(before)).toContain("Total$370.60");
-    expect(page.indexOf('data-legal="before-book"')).toBeLessThan(page.indexOf('data-legal="contract-button"'));
+    expect(page.indexOf('data-legal="before-book"')).toBeLessThan(page.indexOf("data-kit-contract"));
   });
 
   it("reads Zahlungspflichtig buchen on a German page, whatever the way of paying", async () => {
@@ -99,7 +114,7 @@ describe("the no-withdrawal line", () => {
       const { html } = await reserving({ home_country: country }, "de-DE");
       const page = html();
       expect(text(/<p data-legal="no-withdrawal".*?<\/p>/s.exec(page)?.[0] ?? "")).toBe(NO_WITHDRAWAL["de-DE"]);
-      expect(page.indexOf('data-legal="no-withdrawal"')).toBeLessThan(page.indexOf('data-legal="contract-button"'));
+      expect(page.indexOf('data-legal="no-withdrawal"')).toBeLessThan(page.indexOf("data-kit-contract"));
     }
   });
 
