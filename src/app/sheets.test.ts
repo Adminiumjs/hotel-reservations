@@ -36,7 +36,7 @@ const SCREENS = [
   "src/app/HouseRoot.tsx",
   ...(exists(SKIN_DIR) ? readdirSync(SKIN_DIR).filter((f) => f.endsWith(".tsx")).map((f) => `src/view/skin/${f}`) : []),
 ];
-const VALUES = ["src/app/vals/guest.ts", "src/app/vals/overlays.ts", "src/app/vals/base.ts"];
+const VALUES = ["src/app/vals/guest.ts", "src/app/vals/overlays.ts", "src/app/vals/base.ts", "src/app/codes.ts"];
 
 function exists(dir: string): boolean {
   try {

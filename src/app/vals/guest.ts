@@ -507,7 +507,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     emailErrOn: a.emailErr !== "",
     emailErr: a.emailErr,
     emailInv: a.emailErr ? "true" : "false",
-    emailBorder: a.emailErr ? "var(--danger)" : "var(--border-strong)",
+    emailBorder: a.emailErr ? "var(--danger)" : "var(--border-control)",
     busy: a.busy,
     sendLabel: a.busy ? tr("Sending…") : tr("Send me a link"),
     send: () => {
@@ -763,15 +763,15 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     firstErrOn: !!firstErr,
     firstErr,
     firstInv: firstErr ? "true" : "false",
-    firstBorder: firstErr ? "var(--danger)" : "var(--border-strong)",
+    firstBorder: firstErr ? "var(--danger)" : "var(--border-control)",
     lastErrOn: !!lastErr,
     lastErr,
     lastInv: lastErr ? "true" : "false",
-    lastBorder: lastErr ? "var(--danger)" : "var(--border-strong)",
+    lastBorder: lastErr ? "var(--danger)" : "var(--border-control)",
     emailErrOn: !!emailErr,
     emailErr,
     emailInv: emailErr ? "true" : "false",
-    emailBorder: emailErr ? "var(--danger)" : "var(--border-strong)",
+    emailBorder: emailErr ? "var(--danger)" : "var(--border-control)",
     arrivalTime: f.arrivalTime,
     times: timeOptions(f.arrivalTime, w.H.lateArrival),
     extras: w.extras.map((e: ExtraV) => {
@@ -786,7 +786,7 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
         amtFg: on ? "var(--fg)" : "var(--fg-subtle)",
         border: on ? "var(--accent)" : "var(--border-strong)",
         bg: on ? "var(--accent-soft)" : "var(--surface-2)",
-        trackBg: on ? "var(--accent)" : "var(--border-strong)",
+        trackBg: on ? "var(--accent)" : "var(--border-control)",
         knobStart: on ? "20px" : "3px",
         toggle: () => app.setState({ form: { ...app.state.form, extras: { ...app.state.form.extras, [e.id]: !on } } }),
       };
@@ -871,7 +871,7 @@ function payVals(app: HouseApp, w: WorldV, q: QuoteReply | undefined): V {
       key: onKey,
       border: on ? "var(--accent)" : "var(--border-strong)",
       bg: on ? "var(--accent-soft)" : "var(--surface)",
-      ring: on ? "var(--accent)" : "var(--border-strong)",
+      ring: on ? "var(--accent)" : "var(--border-control)",
       dot: on ? "var(--accent)" : "transparent",
     };
   };
@@ -959,7 +959,7 @@ function giftCardVals(app: HouseApp): V {
     errOn: bad,
     err: a?.kind === "down" ? tr("We could not check that card just now. Try again in a moment.") : a?.kind === "wait" ? tr("Too many tries at once — wait a moment and try again.") : a?.kind === "short" ? tr("A gift card code has twelve letters and numbers after GC.") : a?.kind === "none" ? tr("That code is not valid.") : "",
     inv: bad ? "true" : "false",
-    border: bad ? "var(--danger)" : "var(--border-strong)",
+    border: bad ? "var(--danger)" : "var(--border-control)",
   };
 }
 
@@ -1072,7 +1072,7 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
         amtFg: on ? "var(--fg)" : "var(--fg-subtle)",
         border: on ? "var(--accent)" : "var(--border-strong)",
         bg: on ? "var(--accent-soft)" : "var(--surface-2)",
-        trackBg: on ? "var(--accent)" : "var(--border-strong)",
+        trackBg: on ? "var(--accent)" : "var(--border-control)",
         knobStart: on ? "20px" : "3px",
         opacity: s.extraBusy && !busy ? ".6" : "1",
         toggle: () => void app.toggleExtra(st, e.id, on),

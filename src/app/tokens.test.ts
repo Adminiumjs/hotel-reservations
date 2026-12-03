@@ -215,6 +215,12 @@ describe("the O1 fixes", () => {
     expect(tokensFor("light").get("--border-control")).toBe("#84848f");
     expect(tokensFor("dark").get("--border-control")).toBe("#8b8b96");
   });
+  it("draws the hero's small mark in white 94%, not 70% (3.6:1 on the hero's lighter end, P5's DEFAULT-LOOK AA)", () => {
+    const mark = resolve("var(--wh-hero-mark)", tokensFor("light"));
+    expect(mark.a).toBe(0.94);
+    // On the hero's lightest stop (#4a7a5c), the worst ground the mark can sit on.
+    expect(ratio(flatten(mark, resolve("#4a7a5c", new Map())), resolve("#4a7a5c", new Map()))).toBeGreaterThanOrEqual(4.5);
+  });
 });
 
 describe("the shared names", () => {

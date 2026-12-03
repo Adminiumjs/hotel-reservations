@@ -35,7 +35,7 @@ export function GuestView({ v }: { v: any }) {
               ))}
             </nav>
             {" "}
-            <button onClick={v.toggleTheme} aria-label={tr("Switch between light and dark")} title={v.themeTitle} style={st("inline-size:33px;block-size:33px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);cursor:pointer;color:var(--fg-muted);transition:filter .14s")} className={fx("filter:brightness(.97)", "transform:scale(.97)")}>
+            <button onClick={v.toggleTheme} aria-label={tr("Switch between light and dark")} title={v.themeTitle} style={st("inline-size:33px;block-size:33px;display:grid;place-items:center;border:1px solid var(--border-control);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);cursor:pointer;color:var(--fg-muted);transition:filter .14s")} className={fx("filter:brightness(.97)", "transform:scale(.97)")}>
               <span data-icon={v.themeIcon} style={st("display:inline-flex;inline-size:16px;block-size:16px")}><Icon name={v.themeIcon} /></span>
             </button>
           </div>
@@ -115,7 +115,7 @@ export function GuestView({ v }: { v: any }) {
                           {tr("Arriving")}
                         </span>
                         {" "}
-                        <input id="s-arrive" type="date" value={v.sArrive ?? ""} min={v.minDate} onChange={v.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                        <input id="s-arrive" type="date" value={v.sArrive ?? ""} min={v.minDate} onChange={v.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                       </label>
                       {" "}
                       <label style={st("display:flex;flex-direction:column;gap:6px")}>
@@ -123,7 +123,7 @@ export function GuestView({ v }: { v: any }) {
                           {tr("Leaving")}
                         </span>
                         {" "}
-                        <input type="date" value={v.sDepart ?? ""} min={v.minDepart} onChange={v.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                        <input type="date" value={v.sDepart ?? ""} min={v.minDepart} onChange={v.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                       </label>
                       {" "}
                       <label style={st("display:flex;flex-direction:column;gap:6px")}>
@@ -131,7 +131,7 @@ export function GuestView({ v }: { v: any }) {
                           {tr("Guests")}
                         </span>
                         {" "}
-                        <select value={v.sGuests} onChange={v.onGuests} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
+                        <select value={v.sGuests} onChange={v.onGuests} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
                           {[1, 2, 3, 4].map((g) => (
                             <option key={g} value={String(g)}>
                               {tr("{n} guest|{n} guests", { n: g })}
@@ -933,7 +933,7 @@ export function GuestView({ v }: { v: any }) {
                                 {tr("Arriving")}
                               </span>
                               {" "}
-                              <input id="rt-arrive" type="date" value={v.sArrive ?? ""} min={v.minDate} onChange={v.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                              <input id="rt-arrive" type="date" value={v.sArrive ?? ""} min={v.minDate} onChange={v.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                             </label>
                             {" "}
                             <label style={st("display:flex;flex-direction:column;gap:6px")}>
@@ -941,7 +941,7 @@ export function GuestView({ v }: { v: any }) {
                                 {tr("Leaving")}
                               </span>
                               {" "}
-                              <input type="date" value={v.sDepart ?? ""} min={v.minDepart} onChange={v.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                              <input type="date" value={v.sDepart ?? ""} min={v.minDepart} onChange={v.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                             </label>
                             {" "}
                             <label style={st("display:flex;flex-direction:column;gap:6px")}>
@@ -949,7 +949,7 @@ export function GuestView({ v }: { v: any }) {
                                 {tr("Guests")}
                               </span>
                               {" "}
-                              <select value={v.sGuests} onChange={v.onGuests} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
+                              <select value={v.sGuests} onChange={v.onGuests} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
                                 {[1, 2, 3, 4].map((g) => (
                                   <option key={g} value={String(g)}>
                                     {tr("{n} guest|{n} guests", { n: g })}
@@ -1197,7 +1197,7 @@ export function GuestView({ v }: { v: any }) {
                               {tr("Mobile")}
                             </label>
                             {" "}
-                            <input id="rv-mobile" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={v.rv.mobile ?? ""} onChange={v.rv.onMobile} placeholder="(207) 555-0123" aria-describedby={v.rv.textCheckOn ? "rv-mobile-hint rv-mobile-check" : "rv-mobile-hint"} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-family:var(--app-font-mono);font-size:var(--text-sm)")} />
+                            <input id="rv-mobile" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={v.rv.mobile ?? ""} onChange={v.rv.onMobile} placeholder="(207) 555-0123" aria-describedby={v.rv.textCheckOn ? "rv-mobile-hint rv-mobile-check" : "rv-mobile-hint"} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-family:var(--app-font-mono);font-size:var(--text-sm)")} />
                             {" "}
                             <span id="rv-mobile-hint" aria-live="polite" style={st("font-size:calc(var(--text-2xs) + 0.5px);color:var(--fg-subtle)")}>
                               {v.rv.mobileHint}
@@ -1276,7 +1276,7 @@ export function GuestView({ v }: { v: any }) {
                             {tr("What time do you think you will get here?")}
                           </span>
                           {" "}
-                          <select value={v.rv.arrivalTime} onChange={v.rv.onTime} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer;max-inline-size:320px")}>
+                          <select value={v.rv.arrivalTime} onChange={v.rv.onTime} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer;max-inline-size:320px")}>
                             {(v.rv.times ?? []).map((t: any, i_t: number) => (
                               <Fragment key={i_t}>
                                 <option value={t.value}>
@@ -1292,7 +1292,7 @@ export function GuestView({ v }: { v: any }) {
                             {tr("Anything we should know?")}
                           </span>
                           {" "}
-                          <textarea value={v.rv.note} onChange={v.rv.onNote} rows={3} placeholder={tr("A late ferry, a quiet room, a birthday — anything at all.")} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);resize:vertical;font-family:inherit")}></textarea>
+                          <textarea value={v.rv.note} onChange={v.rv.onNote} rows={3} placeholder={tr("A late ferry, a quiet room, a birthday — anything at all.")} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);resize:vertical;font-family:inherit")}></textarea>
                         </label>
                       </div>
                       {" "}
@@ -1963,7 +1963,7 @@ export function GuestView({ v }: { v: any }) {
                           <div role="group" aria-labelledby="au-code-l" dir="ltr" style={st("display:grid;grid-template-columns:repeat(6,minmax(0,46px));gap:8px;margin-block-start:9px")}>
                             {(v.au.boxes ?? []).map((b: any, i_b: number) => (
                               <Fragment key={i_b}>
-                                <input value={b.v ?? ""} onChange={b.onChange} onKeyDown={b.onKey} data-code={b.dc} inputMode="numeric" autoComplete="one-time-code" maxLength={6} aria-label={b.label} aria-invalid={v.au.codeInv} aria-describedby="au-code-err" disabled={b.locked} style={st("block-size:50px;min-inline-size:0;text-align:center;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-family:var(--app-font-mono);font-size:calc(var(--text-xl) - 1px);font-weight:var(--weight-bold)")} />
+                                <input value={b.v ?? ""} onChange={b.onChange} onKeyDown={b.onKey} data-code={b.dc} inputMode="numeric" autoComplete="one-time-code" maxLength={6} aria-label={b.label} aria-invalid={v.au.codeInv} aria-describedby="au-code-err" disabled={b.locked} style={st("block-size:50px;min-inline-size:0;text-align:center;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-family:var(--app-font-mono);font-size:calc(var(--text-xl) - 1px);font-weight:var(--weight-bold)")} />
                               </Fragment>
                             ))}
                           </div>
@@ -2053,7 +2053,7 @@ export function GuestView({ v }: { v: any }) {
                       {" "}
                       {v.ls.moreOn ? (
                         <>
-                      <button onClick={v.ls.toggleMenu} aria-haspopup="menu" aria-expanded={v.ls.menuExpanded} aria-label={tr("More")} title={tr("More")} style={st("inline-size:37px;block-size:37px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface);cursor:pointer;color:var(--fg-muted)")} className={fx("background:var(--surface-2)", null)}>
+                      <button onClick={v.ls.toggleMenu} aria-haspopup="menu" aria-expanded={v.ls.menuExpanded} aria-label={tr("More")} title={tr("More")} style={st("inline-size:37px;block-size:37px;display:grid;place-items:center;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface);cursor:pointer;color:var(--fg-muted)")} className={fx("background:var(--surface-2)", null)}>
                         <span data-icon="ellipsis" style={st("display:inline-flex;inline-size:16px;block-size:16px")}><Icon name={"ellipsis"} /></span>
                       </button>
                       {" "}
@@ -2258,7 +2258,7 @@ export function GuestView({ v }: { v: any }) {
                               {tr("What time do you think you will get here?")}
                             </span>
                             {" "}
-                            <select value={v.on.arrivalTime} onChange={v.on.onTime} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
+                            <select value={v.on.arrivalTime} onChange={v.on.onTime} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px);cursor:pointer")}>
                               {(v.on.times ?? []).map((t: any, i_t: number) => (
                                 <Fragment key={i_t}>
                                   <option value={t.value}>
@@ -2476,7 +2476,7 @@ export function GuestView({ v }: { v: any }) {
               <label style={st("display:flex;align-items:center;gap:8px;font-size:calc(var(--text-xs) + 0.5px);color:var(--fg-subtle)")}>
                 <span data-icon="languages" style={st("display:inline-flex;inline-size:14px;block-size:14px")}><Icon name={"languages"} /></span>
                 <span className="wh-sr">{v.langLabel}</span>
-                <select value={v.lang} onChange={v.onLang} style={st("padding:6px 10px;border:1px solid var(--border-strong);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold)")}>
+                <select value={v.lang} onChange={v.onLang} style={st("padding:6px 10px;border:1px solid var(--border-control);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold)")}>
                   {(v.languages ?? []).map((o: any, i_o: number) => (
                     <Fragment key={i_o}>
                       <option value={o.value} lang={o.value}>

@@ -564,3 +564,139 @@ for (const state of STATES) {
     }
   });
 }
+
+// ── words on the house's pictures ───────────────────────────────────────────
+
+/**
+ * Axe cannot measure words over a gradient (it reports them as incomplete), so
+ * this does. Every element with words of its own that sits on one of the
+ * house's pictures (the hero, the map, a room type's tint: a gradient met
+ * before any opaque ground, through any glass between) has its words hidden,
+ * is screenshotted, and its words' own colour is laid over every pixel of what
+ * was under them. The lightest (or darkest) pixel decides: 4.5:1, or 3:1 for
+ * large words (24px, or 18.66px bold). The screens that draw pictures, at 1280
+ * and 390, light (the pictures are the same paint in dark). Words another part
+ * covers (the hero's "est." mark, under the search card) are not seen, so not
+ * measured.
+ *
+ * `PICTURE_ALLOWED`: what reads under AA today, each with its measured ratio as
+ * a floor (a change that makes it worse fails) and why it is not fixed here.
+ * Found by this test in A1; not in the comp check's list (O1 ruled the control
+ * edges and the hero's mark); left for the owner to rule, not redrawn here.
+ */
+interface PictureAllowed {
+  shot: string;
+  width?: 390 | 1280;
+  words: RegExp;
+  /** The ratio measured in A1, rounded down: never let it get worse. */
+  floor: number;
+  why: string;
+}
+const PICTURE_ALLOWED: PictureAllowed[] = [
+  { shot: "home", width: 1280, words: /^34 rooms/, floor: 4.35, why: "the hero's line (white 86%) on the hero's lighter end; 90% would read 4.65" },
+  { shot: "home", width: 390, words: /^34 rooms/, floor: 2.4, why: "the hero's line crosses the bird drawn behind it and the gradient's light end at 390: even white reads 2.77 there; needs the picture darkened under the words" },
+  { shot: "find", words: /^Find us$/, floor: 3.05, why: "Find us's small label (white 72%) on the map picture: 86% reads 4.59 at 1280, 390 needs the picture darkened" },
+  { shot: "results", words: /^(SNG|LFT) · sleeps \d$/, floor: 2.2, why: "an unavailable room's tile, faded to 45% on purpose: its chip fades with it; the card's own words say the same" },
+];
+const PICTURED: { id: string; drive: (page: Page) => Promise<void>; proof: string }[] = [
+  { id: "home", drive: async () => undefined, proof: "#s-arrive" },
+  { id: "rooms", drive: (p) => go(p, "rooms"), proof: "main article" },
+  { id: "find", drive: (p) => go(p, "find"), proof: "main h1" },
+  { id: "results", drive: (p) => go(p, "results"), proof: "main article" },
+  { id: "type", drive: (p) => go(p, "type"), proof: "#rt-arrive" },
+];
+
+for (const shot of PICTURED) {
+  for (const l of [BASE, PHONE]) {
+    test(`words on pictures read at AA--${shot.id}-${String(l.width)}`, async ({ page }) => {
+      await open(page, l, false);
+      await shot.drive(page);
+      await expect(page.locator(shot.proof).first()).toBeVisible({ timeout: 15_000 });
+      await still(page, "top");
+      const count = await page.evaluate(() => {
+        let n = 0;
+        const painted = (el: Element): boolean => {
+          for (let at: Element | null = el; at !== null; at = at.parentElement) {
+            const cs = getComputedStyle(at);
+            if (cs.backgroundImage.includes("gradient")) return true;
+            const m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor);
+            const alpha = m === null ? 0 : Number(m[1]!.split(",")[3] ?? 1);
+            if (alpha >= 1) return false;
+          }
+          return false;
+        };
+        for (const el of Array.from(document.querySelectorAll("main *, header *"))) {
+          const own = Array.from(el.childNodes).some((c) => c.nodeType === Node.TEXT_NODE && (c.textContent ?? "").trim() !== "");
+          if (!own || (el as HTMLElement).offsetParent === null || !painted(el)) continue;
+          el.setAttribute("data-visual-pic", String(n));
+          n += 1;
+        }
+        return n;
+      });
+      expect(count, "no words on a picture").toBeGreaterThan(0);
+      const low: string[] = [];
+      for (let i = 0; i < count; i += 1) {
+        const el = page.locator(`[data-visual-pic="${String(i)}"]`);
+        await el.scrollIntoViewIfNeeded();
+        const seen = await el.evaluate((n) => {
+          const r = n.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return hit !== null && (hit === n || n.contains(hit));
+        });
+        if (!seen) continue;
+        const { colour, large } = await el.evaluate((n) => {
+          // Read before the words are hidden: a computed style is live.
+          const cs = getComputedStyle(n as HTMLElement);
+          const [colour, px, bold] = [cs.color, parseFloat(cs.fontSize), Number(cs.fontWeight) >= 700];
+          (n as HTMLElement).style.setProperty("color", "transparent", "important");
+          return { colour, large: px >= 24 || (bold && px >= 18.66) };
+        });
+        const box = (await el.boundingBox())!;
+        const png = await page.screenshot({ clip: box });
+        if (process.env["VISUAL_PIC_DUMP"] !== undefined) writeFileSync(join(process.env["VISUAL_PIC_DUMP"], `${shot.id}-${String(l.width)}-${String(i)}.png`), png);
+        await el.evaluate((n) => (n as HTMLElement).style.removeProperty("color"));
+        const worst = await page.evaluate(
+          async ([png, colour]) => {
+            const img = new Image();
+            img.src = `data:image/png;base64,${png}`;
+            await img.decode();
+            const canvas = document.createElement("canvas");
+            [canvas.width, canvas.height] = [img.width, img.height];
+            const ctx = canvas.getContext("2d")!;
+            ctx.drawImage(img, 0, 0);
+            const px = ctx.getImageData(0, 0, img.width, img.height).data;
+            // The words' colour as the browser computed it, in whatever syntax: painted once on a clear pixel and read back.
+            const probe = document.createElement("canvas").getContext("2d")!;
+            probe.fillStyle = colour;
+            probe.fillRect(0, 0, 1, 1);
+            const [r, g, b, alpha] = probe.getImageData(0, 0, 1, 1).data;
+            const a = alpha! / 255;
+            const lum = (c: number[]) => {
+              const f = (v: number) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+              return 0.2126 * f(c[0]!) + 0.7152 * f(c[1]!) + 0.0722 * f(c[2]!);
+            };
+            let low = 99;
+            // The outer 2px are a chip's anti-aliased corners, not a ground its words sit on.
+            for (let y = 2; y < img.height - 2; y++) {
+              for (let x = 2; x < img.width - 2; x++) {
+                const i = (y * img.width + x) * 4;
+                const under = [px[i]!, px[i + 1]!, px[i + 2]!];
+                const over = [r! * a + under[0]! * (1 - a), g! * a + under[1]! * (1 - a), b! * a + under[2]! * (1 - a)];
+                const [hi, lo] = [lum(over), lum(under)].sort((p, q) => q - p);
+                low = Math.min(low, (hi! + 0.05) / (lo! + 0.05));
+              }
+            }
+            return low;
+          },
+          [png.toString("base64"), colour] as const,
+        );
+        const need = large ? 3 : 4.5;
+        const words = ((await el.textContent()) ?? "").trim().slice(0, 40);
+        const known = PICTURE_ALLOWED.find((a) => a.shot === shot.id && (a.width === undefined || a.width === l.width) && a.words.test(words));
+        if (worst < need && (known === undefined || worst < known.floor)) low.push(`"${words}" ${worst.toFixed(2)} (needs ${String(need)})`);
+        if (process.env["VISUAL_PIC_DUMP"] !== undefined) console.log(`${shot.id}-${String(l.width)} "${words}" ${worst.toFixed(2)} / ${String(need)} ${colour} ${JSON.stringify(box)}`);
+      }
+      expect(low, "words under AA on a picture").toEqual([]);
+    });
+  }
+}

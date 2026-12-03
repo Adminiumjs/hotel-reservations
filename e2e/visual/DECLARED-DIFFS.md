@@ -5,3 +5,37 @@ in 0.3.5 (the default look). A later step that moves pixels on purpose is
 listed here, with what moved and why; a state not listed as moved must still
 match its baseline. Linux baselines are made again in the Playwright image
 (`mcr.microsoft.com/playwright:v1.62.1-noble`) only for the steps below.
+
+## 1. The skin seam (A1): no pixel moved
+
+The guest side moved onto the shared token set (`src/app/tokens.css`): every
+radius, type size, weight, face and colour of the guest screens' inline styles,
+`house.css` and the values bags now reads a token (`src/app/sheets.test.ts`
+guards it). One literal, one name, the same value (V23): a size or corner off a
+step is the step plus an offset (`calc(var(--text-xs) + 0.5px)`), so no two
+values were merged. Proven on the Mac with a zero-tolerance compare against the
+A0 baselines (`maxDiffPixels: 0`, `threshold: 0`): 93 of 95 identical, two
+differing in 8 and 7 pixels by 1/255 (anti-aliasing at a dialog scrim's and a
+field's edge). No baseline was remade for it.
+
+## 2. O1, the default look's AA fixes (comp map §7 O1, ruled A): every state moved
+
+| Where | Was | Now | Ratio |
+|---|---|---|---|
+| A control's edge (fields, selects, the note, the code boxes, the pay choice's ring, the extras' toggle track when off, the theme switch, the list's More, a sheet's Close) | `--border-strong` `#e2e2e8` / white 13% | `--border-control` `#84848f` / `#8b8b96` | 1.14–1.29 → 3.28–3.70 (light); 1.38–1.51 → 4.57–5.87 (dark) |
+| The hero's small mark ("WREN HOUSE · EST 1974") | white 70% | white 94% | 3.6 → 4.59+ on the hero's lightest stop; drawn under the search card today, so no pixel moved for it |
+
+The header's theme switch carries the control edge, so **all 95 states moved**
+(a zero-tolerance compare: 95 of 95); 27 of them past the run's 0.2% tolerance
+(every reserve state at 1280, the phone home, sign-in, the confirmation, one
+reservation, the gift card's balance, the change of dates). All 95 Linux
+baselines are remade for it (in the Playwright image).
+
+Not moved here, and named in the run (`PICTURE_ALLOWED`, each with its measured
+ratio as a floor): words on the house's pictures that read under AA today, found
+by the new `words on pictures read at AA` test (axe cannot measure over a
+gradient) and not in the comp check's list: the hero's line (4.40 at 1280; 2.45
+at 390, where it crosses the bird drawn behind it), "Find us" on the map picture
+(3.76 / 3.11), and an unavailable room's chip on its tile faded to 45% (2.29).
+Left for the owner to rule; each needs its picture darkened under the words, not
+a token.

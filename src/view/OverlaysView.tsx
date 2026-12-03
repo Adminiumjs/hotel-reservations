@@ -24,7 +24,7 @@ export function OverlaysView({ v }: { v: any }) {
                 {v.houseName}
               </div>
               {" "}
-              <button onClick={v.closeNav} aria-label={tr("Close")} style={st("margin-inline-start:auto;inline-size:30px;block-size:30px;border:1px solid var(--border-strong);border-radius:calc(var(--radius-chip) + 2px);background:var(--surface-2);display:grid;place-items:center;cursor:pointer")}>
+              <button onClick={v.closeNav} aria-label={tr("Close")} style={st("margin-inline-start:auto;inline-size:30px;block-size:30px;border:1px solid var(--border-control);border-radius:calc(var(--radius-chip) + 2px);background:var(--surface-2);display:grid;place-items:center;cursor:pointer")}>
                 <span data-icon="x" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"x"} /></span>
               </button>
             </div>
@@ -173,7 +173,7 @@ export function OverlaysView({ v }: { v: any }) {
                 </div>
               </div>
               {" "}
-              <button onClick={v.cd.close} aria-label={tr("Close")} style={st("inline-size:31px;block-size:31px;border:1px solid var(--border-strong);border-radius:calc(var(--radius-chip) + 2px);background:var(--surface-2);display:grid;place-items:center;cursor:pointer;flex:0 0 auto")}>
+              <button onClick={v.cd.close} aria-label={tr("Close")} style={st("inline-size:31px;block-size:31px;border:1px solid var(--border-control);border-radius:calc(var(--radius-chip) + 2px);background:var(--surface-2);display:grid;place-items:center;cursor:pointer;flex:0 0 auto")}>
                 <span data-icon="x" style={st("display:inline-flex;inline-size:15px;block-size:15px")}><Icon name={"x"} /></span>
               </button>
             </div>
@@ -186,7 +186,7 @@ export function OverlaysView({ v }: { v: any }) {
                       {tr("Arriving")}
                     </span>
                     {" "}
-                    <input type="date" value={v.cd.arrive ?? ""} min={v.cd.minDate} onChange={v.cd.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                    <input type="date" value={v.cd.arrive ?? ""} min={v.cd.minDate} onChange={v.cd.onArrive} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                   </label>
                   {" "}
                   <label style={st("display:flex;flex-direction:column;gap:6px")}>
@@ -194,7 +194,7 @@ export function OverlaysView({ v }: { v: any }) {
                       {tr("Leaving")}
                     </span>
                     {" "}
-                    <input type="date" value={v.cd.depart ?? ""} min={v.cd.minDepart} onChange={v.cd.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
+                    <input type="date" value={v.cd.depart ?? ""} min={v.cd.minDepart} onChange={v.cd.onDepart} style={st("padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--radius-control);background:var(--surface-2);font-size:calc(var(--text-sm) + 0.5px)")} />
                   </label>
                 </div>
                 {" "}
