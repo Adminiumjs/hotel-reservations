@@ -212,3 +212,27 @@ chosen, the rooms moved up, the announcement written; the bar names the three pa
 
 Axe with contrast and target size on: green, with one `ALLOWED` entry for the pane's three states only: `region` on
 the desk's own top bar (its search field sits outside a landmark: the desk's shell as it always was, not the pane).
+
+## 13. The house's Landing pages at /pages/<address>: no move, 8 added
+
+The demo serves no Landing page unless it is opened with `?pages=on` (an install with no Landing pages add-on is the
+default), so the nav and the footer name nothing new in any earlier state: none of the 239 states moved.
+
+Added, opened with `?pages=on` ("Our story" live, "Weddings" a draft): `owner-page` (light and dark 1280, Arabic 390:
+"Our story" drawn by the kit's page renderer inside the site's header and footer, opened from the nav, which names it
+as the page showing), `owner-page-footer` (1280, at the footer: its link first, before the gift card's balance),
+`owner-page-draft` (1280: the draft's address is the site's own "That page is not here"), and
+`<skin>-owner-page` at 1280 for Editorial, Soft and Postcard (the page is a free screen, so the skin dresses its
+header and footer). Axe green with contrast and target size on; no `ALLOWED` entry added.
+
+## 14. The customer surface's gate: no move, 7 added
+
+The demo is one surface open to all unless it is opened with `?surface=`, so no gate draws in any earlier state: none
+of the 247 states moved.
+
+Added: `gate-closed` (`?surface=closed`, light and dark 1280, Arabic 390: "This site is closed" in place of the home
+page, no nav, no announcement, the footer linking nothing the gate keeps shut, the legal band after it),
+`gate-terms` (1280: the terms page opens behind the closed gate), `gate-sign-in` (`?surface=sign-in`, 1280 and 390:
+the rooms asked for, the site's own sign-in drawn with a word of why above it), `gate-not-member`
+(`?surface=invited`, 1280: someone else signed in, "Write to Wren House" and "Sign in with another address"). Each is
+a rules screen (no slot in its main). Axe green with contrast and target size on; no `ALLOWED` entry added.

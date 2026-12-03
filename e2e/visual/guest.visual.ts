@@ -84,6 +84,7 @@ const SKIN_ACCENT: Record<Skin, Record<"light" | "dark", string>> = {
 const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
 
 type Theme = "light" | "dark";
+type Surface = "closed" | "sign-in" | "invited";
 type Lang = "en-US" | "ar-EG" | "de-DE";
 interface Look {
   theme: Theme;
@@ -145,7 +146,7 @@ async function play(page: Page, id: string): Promise<void> {
 }
 
 /** A fresh Wren House in a look, opened as the website opens it, with its EU parts on or off, in a built-in skin. */
-async function open(page: Page, l: Look, eu: boolean, skin?: Skin, owner = false): Promise<void> {
+async function open(page: Page, l: Look, eu: boolean, skin?: Skin, owner = false, pages = false, surface?: Surface): Promise<void> {
   await page.setViewportSize({ width: l.width, height: HEIGHT[l.width] });
   await page.emulateMedia({ colorScheme: l.theme, reducedMotion: "reduce" });
   await page.clock.setFixedTime(DEMO_START);
@@ -154,6 +155,10 @@ async function open(page: Page, l: Look, eu: boolean, skin?: Skin, owner = false
   if (skin !== undefined) q.set("skin", skin);
   // The owner's theme over the skin (the demo's `?owner=on`: an accent, the sections reordered, the announcement, footer lines).
   if (owner) q.set("owner", "on");
+  // The house's Landing pages (the demo's `?pages=on`: "Our story" live, "Weddings" a draft).
+  if (pages) q.set("pages", "on");
+  // A customer surface's gate (the demo's `?surface=`): switched off, for signed-in guests, or for invited guests.
+  if (surface !== undefined) q.set("surface", surface);
   await page.goto(`./?${q.toString()}`);
   await page.waitForFunction(() => (window as unknown as { __house?: unknown }).__house !== undefined);
   await expect(page.locator("[data-wh-root] main")).toBeVisible();
@@ -279,6 +284,17 @@ async function skinPreview(page: Page): Promise<void> {
   await expect(page.locator("html")).toHaveAttribute("data-skin", "postcard");
 }
 
+/** One of the house's pages, from the nav as a guest opens it, or by its address (`/pages/<address>`) for a draft. */
+async function ownerPage(page: Page, address: string): Promise<void> {
+  if (address === "our-story") {
+    await page.locator(".wh-nav-link", { hasText: "Our story" }).first().click();
+    await expect(page.locator("main .kit-page h1")).toHaveText("Our story");
+    return;
+  }
+  await page.evaluate((a) => (window as unknown as { __house: { app: { go(v: string, p: unknown): void } } }).__house.app.go("page", { page: a }), address);
+  await expect(page.locator("main h1")).toBeVisible();
+}
+
 const shortcut = (id: string, then?: (page: Page) => Promise<void>) => async (page: Page) => {
   await play(page, id);
   if (then !== undefined) await then(page);
@@ -296,6 +312,10 @@ interface State {
   eu?: boolean;
   /** Opened with the owner's theme set over the skin (`?owner=on`). */
   owner?: boolean;
+  /** Opened with the house's Landing pages served (`?pages=on`). */
+  pages?: boolean;
+  /** Opened as a customer surface's gate draws it (`?surface=`). */
+  surface?: Surface;
   /** The looks beyond `BASE`. */
   more?: Look[];
   /** Instead of `[BASE, ...more]`: a state that exists only at some widths. */
@@ -602,10 +622,24 @@ const STATES: State[] = [
   { id: "skin-pane-invalid", drive: skinPaneInvalid, proof: "#wh-sk-c-accent-light-msg", at: "#wh-sk-c-surface-light" },
   { id: "skin-pane-changed", drive: skinPaneChanged, proof: "#wh-sk-ann-label", at: "#wh-sk-sec-h" },
   { id: "skin-preview", drive: skinPreview, proof: ".wh-preview", more: [PHONE] },
+
+  // The house's Landing pages at /pages/<address> (the demo's `?pages=on`): "Our story" inside the site's header and
+  // footer, the nav naming it as the page showing; and the draft's address, the site's own not-found page.
+  { id: "owner-page", pages: true, drive: (p) => ownerPage(p, "our-story"), proof: "main .kit-page h1", more: [DARK, PHONE_AR] },
+  { id: "owner-page-footer", pages: true, drive: (p) => ownerPage(p, "our-story"), proof: "main .kit-page h1", at: "footer" },
+  { id: "owner-page-draft", pages: true, drive: (p) => ownerPage(p, "weddings"), proof: "main h1" },
+
+  // A customer surface's gate (the demo's `?surface=`): switched off, in place of every screen but the legal pages
+  // (the terms open behind it); for signed-in guests, the site's own sign-in with a word of why; for invited guests,
+  // someone else signed in, with a way to write to the house and to sign in with another address.
+  { id: "gate-closed", surface: "closed", drive: async () => undefined, proof: ".wh-gate h1", more: [DARK, PHONE_AR] },
+  { id: "gate-terms", surface: "closed", drive: (p) => legal(p, "terms"), proof: '[data-legal="page"] h1' },
+  { id: "gate-sign-in", surface: "sign-in", drive: (p) => go(p, "rooms"), proof: ".wh-gate-why", more: [PHONE] },
+  { id: "gate-not-member", surface: "invited", drive: async () => undefined, proof: ".wh-gate h1" },
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview", "owner-page", "owner-page-footer", "owner-page-draft"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 
@@ -661,7 +695,7 @@ async function shoot(page: Page, info: TestInfo, state: State, l: Look, name: st
     if (url.protocol !== "data:" && url.protocol !== "blob:" && url.host !== new URL(info.project.use.baseURL!).host) outside.push(r.url());
   });
 
-  await open(page, l, state.eu === true, skin, state.owner === true);
+  await open(page, l, state.eu === true, skin, state.owner === true, state.pages === true, state.surface);
   await state.drive(page);
   await expect(page.locator(state.proof).first(), `never reached ${state.proof}`).toBeVisible({ timeout: 15_000 });
   await still(page, state.overlay === true ? "here" : (state.at ?? "top"));
@@ -748,6 +782,7 @@ const SKIN_TABLE: Record<string, Look[]> = {
   "legal-terms": [BASE, PHONE_DARK],
   "legal-band": [BASE],
   "owner-theme": [BASE],
+  "owner-page": [BASE],
 };
 
 for (const skin of SKINS) {
