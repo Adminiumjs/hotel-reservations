@@ -8,6 +8,7 @@
  * asks through the ports (`../data/ports.ts`) and shows the answer, or the
  * refusal's words.
  */
+import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
 import { isApiError, yes, type CardCheck, type Id, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
 import { tr, setLocale } from "../i18n/tr.ts";
@@ -232,12 +233,13 @@ interface PayingMark {
   at: number;
   booking: { id: Id; nights: QuoteReply["nights"]; email: string; first: string; refs: string[] };
 }
-const PAYING_SLOT = "wh.paying";
+/** Named per install on a shared host (`../browser-keys.ts`). */
+const payingSlot = (): string => browserKey(KEYS.paying);
 const PAYING_FOR = 2 * 60 * 60_000;
 
 function keptPaying(): PayingMark | null {
   try {
-    const raw = typeof sessionStorage === "undefined" ? null : sessionStorage.getItem(PAYING_SLOT);
+    const raw = typeof sessionStorage === "undefined" ? null : sessionStorage.getItem(payingSlot());
     const mark = raw === null ? null : (JSON.parse(raw) as PayingMark);
     return mark !== null && typeof mark.at === "number" && Date.now() - mark.at < PAYING_FOR ? mark : null;
   } catch {
@@ -247,8 +249,8 @@ function keptPaying(): PayingMark | null {
 function keepPaying(mark: PayingMark | null): void {
   try {
     if (typeof sessionStorage === "undefined") return;
-    if (mark === null) sessionStorage.removeItem(PAYING_SLOT);
-    else sessionStorage.setItem(PAYING_SLOT, JSON.stringify(mark));
+    if (mark === null) sessionStorage.removeItem(payingSlot());
+    else sessionStorage.setItem(payingSlot(), JSON.stringify(mark));
   } catch {
     // storage refused: the guest comes back to their reservation by its link instead
   }
