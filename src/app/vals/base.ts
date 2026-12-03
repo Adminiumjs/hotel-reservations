@@ -100,7 +100,7 @@ export function renderVals(app: HouseApp): V {
         go: () => (g.id === "signin" && app.state.signedIn !== null ? app.go("list") : app.go(g.id)),
         bg: on ? "var(--surface-3)" : "transparent",
         fg: on ? "var(--fg)" : "var(--fg-muted)",
-        weight: on ? "700" : "600",
+        weight: on ? "var(--weight-bold)" : "var(--weight-semibold)",
       };
     }),
     lk: { hints: [], extras: [], rows: [], times: [] },

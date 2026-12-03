@@ -28,7 +28,7 @@ export function ContractButton(props: { onClick: () => void; busy?: boolean; bus
       style={st(`${props.style};font-family:inherit;font-variant:normal;text-transform:none;letter-spacing:normal`)}
       className={props.className}
     >
-      {busy ? <span aria-hidden="true" style={st("inline-size:14px;block-size:14px;border-radius:999px;border:2px solid currentColor;border-inline-end-color:transparent;animation:wh-spin .7s linear infinite")}></span> : (props.icon ?? null)}
+      {busy ? <span aria-hidden="true" style={st("inline-size:14px;block-size:14px;border-radius:var(--radius-pill);border:2px solid currentColor;border-inline-end-color:transparent;animation:wh-spin .7s linear infinite")}></span> : (props.icon ?? null)}
       {busy && props.busyLabel !== undefined ? props.busyLabel : bookAndPay()}
     </button>
   );
