@@ -1,7 +1,7 @@
 {
-  "$comment": "Hotel Reservations' skin contract: what a house's own skin package may fill on its guest site. A minor only adds; skin-contracts/ keeps each released one, and the kit's assertAdditive holds them. 1.0: the header (the nav, the theme switch, the guest's reservation and \"Search your dates\" are the site's own hosts; the nav and the theme switch are required), the footer (the house's name and line, its links, and the legal pages' links read-only; the language switch is a required host), the home page's hero, its three cards (the house, the morning, finding us) and a rooms section the house's own look leaves empty, and a room type's card (reused for each room of a list). The home page, the rooms, Find us and the not-found page are free screens; every other screen (what is open, a room type's page with its prices, reserving, the confirmation, signing in, the guest's reservations, one reservation, the gift card) is a rules screen, where only the header and the footer draw, and any screen not listed is one too. A room type's colour is the house's own drawing's, in no prop. Pages show at /pages/.",
+  "$comment": "Hotel Reservations' skin contract: what a house's own skin package may fill on its guest site. A minor only adds; skin-contracts/ keeps each released one, and the kit's assertAdditive holds them. 1.0: the header (the nav, the theme switch, the guest's reservation and \"Search your dates\" are the site's own hosts; the nav and the theme switch are required), the footer (the house's name and line, its links, and the legal pages' links read-only; the language switch is a required host), the home page's hero, its three cards (the house, the morning, finding us) and a rooms section the house's own look leaves empty, and a room type's card (reused for each room of a list). The home page, the rooms, Find us and the not-found page are free screens; every other screen (what is open, a room type's page with its prices, reserving, the confirmation, signing in, the guest's reservations, one reservation, the gift card) is a rules screen, where only the header and the footer draw, and any screen not listed is one too. A room type's colour is the house's own drawing's, in no prop. Pages show at /pages/. 1.1 adds the house's legal pages (the legal notice, the terms and the privacy notice, at legal/<page>, each a rules screen named legal, drawn by the house through legal-kit's small Markdown, the terms page with how the contract is made) as the route ids legal-notice, terms and privacy, and fills the footer's read-only legal links with the pages the house has written; the legal band after the footer, outside every slot, is guarded.",
   "app": "hotel",
-  "contract": "1.0",
+  "contract": "1.1",
   "kit": "1.1",
   "container": "house",
   "reservedFaces": [
@@ -27,7 +27,10 @@
     "rooms",
     "find",
     "account",
-    "giftcard"
+    "giftcard",
+    "legal-notice",
+    "terms",
+    "privacy"
   ],
   "pages": {
     "prefix": "/pages/"
@@ -479,7 +482,8 @@
       "signin",
       "list",
       "one",
-      "giftcard"
+      "giftcard",
+      "legal"
     ],
     "bare": []
   },
@@ -488,6 +492,7 @@
     "footer"
   ],
   "guards": [
+    "[data-kit-band]",
     "main#wh-main"
   ]
 }

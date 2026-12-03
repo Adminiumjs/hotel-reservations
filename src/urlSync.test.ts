@@ -20,7 +20,8 @@ import {
   type SurfaceNavEntry,
   type SurfaceParamEntry,
 } from './urlSync.ts';
-import { PAGE_ADDRESS, SURFACE_NAV, SURFACE_PARAMS } from './surface-nav.ts';
+import { LEGAL_PAGE, PAGE_ADDRESS, SURFACE_NAV, SURFACE_PARAMS } from './surface-nav.ts';
+import { LEGAL_PAGE_RE } from './app/legal.ts';
 
 type V = 'home' | 'orders' | 'open' | 'detail';
 
@@ -321,11 +322,19 @@ describe('a path with one parameter: the house\'s pages at pages/<address>', () 
     expect(replaced).toEqual([]);
   });
 
-  it('is the guest side\'s only parameter entry, with no sidebar row, and shadows no screen\'s path', () => {
-    expect(SURFACE_PARAMS.map((p) => [p.path, p.side])).toEqual([['pages', 'customer']]);
+  it('is one of the guest side\'s two parameter entries (with the legal pages), with no sidebar row, and shadows no screen\'s path', () => {
+    expect(SURFACE_PARAMS.map((p) => [p.path, p.side])).toEqual([['pages', 'customer'], ['legal', 'customer']]);
     const paths: readonly string[] = SURFACE_NAV.map((e) => e.path);
-    for (const path of paths) expect(path === 'pages' || path.startsWith('pages/'), path).toBe(false);
+    for (const path of paths) expect(['pages', 'legal'].some((p) => path === p || path.startsWith(`${p}/`)), path).toBe(false);
     // The rule is the Landing pages' slug rule, as the skin kit writes it.
     expect(PAGE_ADDRESS.source).toBe('^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$');
+  });
+
+  it('reaches a legal page at legal/<page>, only the three the house shows', () => {
+    expect(paramForPath(SURFACE_PARAMS, 'legal/terms')).toMatchObject({ entry: { view: 'legal' }, rest: 'terms' });
+    expect(paramForPath(SURFACE_PARAMS, 'legal/legal-notice')?.rest).toBe('legal-notice');
+    for (const bad of ['legal/withdrawal', 'legal/Terms', 'legal/terms/x', 'legal/']) expect(paramForPath(SURFACE_PARAMS, bad), bad).toBeNull();
+    expect(pathForParam(SURFACE_PARAMS, 'legal', 'privacy')).toBe('legal/privacy');
+    expect(LEGAL_PAGE.source).toBe(LEGAL_PAGE_RE.source);
   });
 });

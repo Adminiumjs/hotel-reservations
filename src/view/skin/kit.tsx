@@ -30,8 +30,8 @@ import type { MouseEvent, ReactNode } from "react";
 
 import CONTRACT_JSON from "../../../public/skin-contract.json";
 import { tr } from "../../i18n/tr.ts";
-import { SURFACE_NAV } from "../../surface-nav.ts";
-import { surfaceBase } from "../../urlSync.ts";
+import { SURFACE_NAV, SURFACE_PARAMS } from "../../surface-nav.ts";
+import { pathForParam, surfaceBase } from "../../urlSync.ts";
 import { Icon } from "../dom.tsx";
 import { useFollow } from "./context.ts";
 import { HOST_DRAWERS } from "./hosts.tsx";
@@ -59,6 +59,9 @@ export function pathOfRoute(to: string): string | null {
   const route = routeOf(to, false);
   if (route === null) return null;
   const view = route.view === "type" ? "rooms" : route.view;
+  // A legal page has its own address, `legal/<page>`.
+  const page = route.patch?.["page"];
+  if (view === "legal" && typeof page === "string") return pathForParam(SURFACE_PARAMS, view, page);
   const entry = SURFACE_NAV.find((e) => e.side === "customer" && e.view === view);
   return entry === undefined ? null : entry.path;
 }
