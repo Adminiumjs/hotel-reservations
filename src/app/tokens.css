@@ -69,7 +69,7 @@
   --wh-hero: radial-gradient(120% 90% at 16% 8%, rgba(255,255,255,.22), rgba(255,255,255,0) 58%), linear-gradient(140deg,#25415c,#3a6d92 46%,#4a7a5c);
   --wh-hero-min: 38px; --wh-hero-max: 58px;
   --wh-hero-bird: rgba(255,255,255,.13);
-  /* The hero's small mark: white 94% (O1; was 70%, 3.6:1 on the hero's lighter end), though the search card covers it today. */
+  /* The hero's small mark: white 94% (an AA fix; was 70%, 3.6:1 on the hero's lighter end), though the search card covers it today. */
   --wh-hero-mark: rgba(255,255,255,.94);
   --wh-hero-line: rgba(255,255,255,.86);
   --wh-on-picture: #fff;

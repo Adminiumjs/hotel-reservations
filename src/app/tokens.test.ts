@@ -23,7 +23,7 @@
  *
  * One kit pair is left out on purpose: the status tone on the kit's DERIVED
  * chip (the tone at 12% over --surface). The kit derives that chip from a
- * worn skin's own tones; the house draws its own fixed chips (CD41: today's
+ * worn skin's own tones; the house draws its own fixed chips (today's
  * look kept 1:1), which are measured instead. The words drawn on the house's
  * pictures (the hero, the map, a room's tint) are measured in a real browser
  * (`e2e/visual/guest.visual.ts`): a gradient has no one colour.
@@ -208,14 +208,14 @@ describe("the skin kit's own checks", () => {
   });
 });
 
-describe("the O1 fixes", () => {
-  // The default look's AA failures, ruled fixed in A1 (comp map O1): each value as it was and as it is.
+describe("the default look's AA fixes", () => {
+  // The default look's AA failures, ruled fixed with the skin seam: each value as it was and as it is.
   it("draws a control's edge in #84848f (light) and #8b8b96 (dark), not --border-strong's 1.1–1.5:1", () => {
     expect(tokensFor("light").get("--border-strong")).toBe("#e2e2e8");
     expect(tokensFor("light").get("--border-control")).toBe("#84848f");
     expect(tokensFor("dark").get("--border-control")).toBe("#8b8b96");
   });
-  it("draws the hero's small mark in white 94%, not 70% (3.6:1 on the hero's lighter end, P5's DEFAULT-LOOK AA)", () => {
+  it("draws the hero's small mark in white 94%, not 70% (3.6:1 on the hero's lighter end, as the design check measured it)", () => {
     const mark = resolve("var(--wh-hero-mark)", tokensFor("light"));
     expect(mark.a).toBe(0.94);
     // On the hero's lightest stop (#4a7a5c), the worst ground the mark can sit on.
