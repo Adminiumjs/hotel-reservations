@@ -253,7 +253,7 @@ const n = (v: unknown): number => Number(v ?? 0);
 const ymd = (v: unknown): string => str(v).slice(0, 10);
 
 /** The design's darker end of a type's colour: the flat colour at a little over half its light. */
-function tintOf(flat: string): string {
+export function tintOf(flat: string): string {
   const m = /^#([0-9a-f]{6})$/i.exec(flat);
   if (m === null) return flat;
   const x = parseInt(m[1]!, 16);

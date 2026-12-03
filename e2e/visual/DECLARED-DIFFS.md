@@ -49,3 +49,17 @@ again in the price-moved box) are the kit's `ContractButton` (`kit-contract`,
 that show the button with its lock differ in 8–32 pixels each, all on the lock's
 strokes, by at most 6/255 (the kit paints the button's colour behind the icon
 too); nothing else moved. No baseline remade for it.
+
+## 4. The slots and their hosts: no move
+
+The header, the footer, the home page's hero and three cards, and a room
+type's card are slots (`src/view/skin/`), each drawn by the house's own look
+from its props, element for element, with its styles moved from inline values
+onto classes (`src/view/guest.css`, the same declarations on the same tokens).
+The home page gains an empty `home.rooms` slot point (no box). A
+zero-tolerance compare against the AA-fix baselines: every state identical but
+the dialog-scrim and field-edge noise of section 1, and one state,
+`reserve-pay-first--light-390-en-US`, whose sticky header's bird mark
+rasterises differently on two runs in three (up to 199 pixels, at most 38/255,
+scrolled to the button); it passes the run's tolerance six times in six. No
+baseline remade for it.

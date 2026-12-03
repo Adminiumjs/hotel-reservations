@@ -7,42 +7,20 @@ import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { ContractButton } from "./ContractButton.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
+import { ValuesContext } from "./skin/context.ts";
+import type { RoomItem } from "./skin/props.ts";
+import { Slot } from "./skin/slot.tsx";
+
 import "@adminiumjs/skin-kit/contract.css";
 import "./guest.css";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function GuestView({ v }: { v: any }) {
   return (
-    <>
+    <ValuesContext.Provider value={v}>
     {v.isGuest ? (
       <>
-        <header style={st("position:sticky;inset-block-start:0;z-index:30;background:var(--surface);border-block-end:1px solid var(--border)")}>
-          <div style={st("max-inline-size:1120px;margin-inline:auto;padding:13px 22px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap")}>
-            <button onClick={v.goHome} style={st("display:flex;align-items:center;gap:11px;border:0;background:transparent;padding:0;cursor:pointer;text-align:start")}>
-              <span style={st("inline-size:32px;block-size:32px;border-radius:var(--radius-control);display:grid;place-items:center;background:var(--wh-mark);color:var(--wh-mark-fg)")}>
-                <span data-icon="bird" style={st("display:inline-flex;inline-size:17px;block-size:17px")}><Icon name={"bird"} /></span>
-              </span>
-              {" "}
-              <span style={st("font-size:var(--text-lg);font-weight:var(--weight-heavy);letter-spacing:-.015em")}>
-                {v.houseName}
-              </span>
-            </button>
-            {" "}
-            <nav style={st("display:flex;gap:2px;margin-inline-start:auto;align-items:center;flex-wrap:wrap")}>
-              {(v.guestNav ?? []).map((g: any, i_g: number) => (
-                <Fragment key={i_g}>
-                  <button onClick={g.go} aria-current={g.current} style={st(`padding:8px 12px;border:0;border-radius:calc(var(--radius-control) - 1px);background:${g.bg};color:${g.fg};font-size:calc(var(--text-sm) + 0.5px);font-weight:${g.weight};cursor:pointer;transition:background .14s`)} className={fx("background:var(--surface-3)", null)}>
-                    {g.label}
-                  </button>
-                </Fragment>
-              ))}
-            </nav>
-            {" "}
-            <button onClick={v.toggleTheme} aria-label={tr("Switch between light and dark")} title={v.themeTitle} style={st("inline-size:33px;block-size:33px;display:grid;place-items:center;border:1px solid var(--border-control);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);cursor:pointer;color:var(--fg-muted);transition:filter .14s")} className={fx("filter:brightness(.97)", "transform:scale(.97)")}>
-              <span data-icon={v.themeIcon} style={st("display:inline-flex;inline-size:16px;block-size:16px")}><Icon name={v.themeIcon} /></span>
-            </button>
-          </div>
-        </header>
+        <Slot id="header" props={{ brand: { name: v.houseName, logo: null, tagline: null } }} />
         {" "}
         <main style={st("flex:1")}>
           <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
@@ -83,23 +61,7 @@ export function GuestView({ v }: { v: any }) {
             {v.showHome ? (
               <>
                 <section style={st("animation:wh-fade .22s ease-out")}>
-                  <div style={st(`position:relative;border-radius:calc(var(--radius-card) + 4px);overflow:hidden;background:var(--wh-hero);padding:${v.heroPad};min-block-size:${v.heroH};display:flex;flex-direction:column;justify-content:flex-end`)}>
-                    <span data-icon="bird" style={st("position:absolute;inset-block-start:-18px;inset-inline-end:-14px;inline-size:210px;block-size:210px;color:var(--wh-hero-bird);display:inline-flex")}><Icon name={"bird"} /></span>
-                    {" "}
-                    <span style={st("position:absolute;inset-block-end:14px;inset-inline-start:20px;font-family:var(--font-mono);font-size:calc(var(--text-2xs) - 0.5px);font-weight:var(--weight-semibold);letter-spacing:.06em;color:var(--wh-hero-mark)")}>
-                      {v.heroMark}
-                    </span>
-                    {" "}
-                    <div style={st("position:relative")}>
-                      <h1 style={st(`margin:0;font-size:${v.heroSize};font-weight:var(--weight-heavy);letter-spacing:-.03em;line-height:1;color:var(--wh-on-picture)`)}>
-                        {v.houseName}
-                      </h1>
-                      {" "}
-                      <p style={st("margin:12px 0 30px;max-inline-size:44ch;font-size:calc(var(--text-base) + 0.5px);line-height:1.55;color:var(--wh-hero-line);text-wrap:pretty")}>
-                        {v.heroLine}
-                      </p>
-                    </div>
-                  </div>
+                  <Slot id="home.hero" props={{ title: v.houseName, sub: v.heroLine, mark: v.heroMark, since: v.heroSince }} />
                   {" "}
                   <div style={st("margin-block-start:-38px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow-lift);padding:18px")}>
                     <div style={st("display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block-end:14px")}>
@@ -187,65 +149,13 @@ export function GuestView({ v }: { v: any }) {
                   </div>
                   {" "}
                   <div style={st(`display:grid;grid-template-columns:${v.triCols};gap:14px;margin-block-start:26px`)}>
-                    <div style={st("background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius-card) - 1px);padding:18px;transition:transform .16s,box-shadow .16s")} className={fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}>
-                      <span style={st("inline-size:34px;block-size:34px;border-radius:var(--radius-control);background:var(--surface-3);color:var(--fg-muted);display:grid;place-items:center")}>
-                        <span data-icon="house" style={st("display:inline-flex;inline-size:18px;block-size:18px")}><Icon name={"house"} /></span>
-                      </span>
-                      {" "}
-                      <h3 style={st("margin:13px 0 7px;font-size:calc(var(--text-base) + 0.5px);font-weight:var(--weight-heavy)")}>
-                        {tr("The house")}
-                      </h3>
-                      {" "}
-                      <p style={st("margin:0 0 12px;font-size:calc(var(--text-sm) + 0.5px);line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
-                        {v.houseLine}
-                      </p>
-                      {" "}
-                      <div style={st("display:flex;flex-wrap:wrap;gap:6px")}>
-                        {(v.typeChips ?? []).map((c: any, i_c: number) => (
-                          <Fragment key={i_c}>
-                            <span style={st("display:flex;align-items:center;gap:6px;font-size:calc(var(--text-2xs) + 0.5px);font-weight:var(--weight-bold);padding:4px 9px;border-radius:var(--radius-pill);background:var(--surface-2);border:1px solid var(--border-strong)")}>
-                              <span style={st(`inline-size:9px;block-size:9px;border-radius:calc(var(--radius-chip) - 3px);background:${c.flat}`)}></span>
-                              {c.label}
-                            </span>
-                          </Fragment>
-                        ))}
-                      </div>
-                    </div>
+                    <Slot id="home.story" props={{ text: v.houseLine, kinds: v.typeChips ?? [] }} />
                     {" "}
-                    <div style={st("background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius-card) - 1px);padding:18px;transition:transform .16s,box-shadow .16s")} className={fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}>
-                      <span style={st("inline-size:34px;block-size:34px;border-radius:var(--radius-control);background:var(--surface-3);color:var(--fg-muted);display:grid;place-items:center")}>
-                        <span data-icon="sunrise" style={st("display:inline-flex;inline-size:18px;block-size:18px")}><Icon name={"sunrise"} /></span>
-                      </span>
-                      {" "}
-                      <h3 style={st("margin:13px 0 7px;font-size:calc(var(--text-base) + 0.5px);font-weight:var(--weight-heavy)")}>
-                        {tr("In the morning")}
-                      </h3>
-                      {" "}
-                      <p style={st("margin:0 0 12px;font-size:calc(var(--text-sm) + 0.5px);line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
-                        {v.morningLine}
-                      </p>
-                      {" "}
-                      <div style={st("font-size:var(--text-sm);color:var(--fg-subtle);line-height:1.6")}>
-                        {trx("A proper breakfast in the dining room is {how} — add it when you reserve or later on.", { how: <strong style={st("color:var(--fg-muted);font-weight:var(--weight-bold)")}>{v.breakfastHow}</strong> })}
-                      </div>
-                    </div>
+                    <Slot id="home.morning" props={{ text: v.morningLine, fromPrice: v.breakfastPrice }} />
                     {" "}
-                    <div style={st("background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--radius-card) - 1px);overflow:hidden;transition:transform .16s,box-shadow .16s")} className={fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}>
-                      <div style={st("position:relative;block-size:118px;background:var(--wh-map)")}>
-                        <span data-icon="map-pin" style={st("position:absolute;inset-block-start:-8px;inset-inline-end:6px;inline-size:104px;block-size:104px;color:var(--wh-map-pin);display:inline-flex")}><Icon name={"map-pin"} /></span>
-                      </div>
-                      {" "}
-                      <div style={st("padding:16px 18px 18px")}>
-                        <h3 style={st("margin:0 0 7px;font-size:calc(var(--text-base) + 0.5px);font-weight:var(--weight-heavy)")}>
-                          {tr("Finding us")}
-                        </h3>
-                        {" "}
-                        <p style={st("margin:0;font-size:calc(var(--text-sm) + 0.5px);line-height:1.6;color:var(--fg-muted);text-wrap:pretty")}>
-                          {v.findingLine}
-                        </p>
-                      </div>
-                    </div>
+                    <Slot id="home.visit" props={{ text: v.findingLine, more: { label: tr("Find us"), to: "find" } }} />
                   </div>
+                  <Slot id="home.rooms" props={{ items: v.roomItems ?? [], all: { label: tr("See the rooms"), to: "rooms" } }} />
                 </section>
               </>
             ) : null}
@@ -267,86 +177,9 @@ export function GuestView({ v }: { v: any }) {
                   ) : null}
                   {" "}
                   <div style={st("display:flex;flex-direction:column;gap:16px;margin-block-start:22px")}>
-                    {(v.roomsList ?? []).map((r: any, i_r: number) => (
+                    {(v.roomItems ?? []).map((item: RoomItem, i_r: number) => (
                       <Fragment key={i_r}>
-                        <article style={st("background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;transition:transform .16s,box-shadow .16s")} className={fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}>
-                          <div style={st(`display:grid;grid-template-columns:${v.roomsCols}`)}>
-                            <div style={st(`position:relative;min-block-size:190px;background:${r.tint}`)}>
-                              <span data-icon={r.icon} style={st("position:absolute;inset-block-start:50%;inset-inline:0;margin-inline:auto;transform:translateY(-50%);inline-size:96px;block-size:96px;color:var(--wh-room-icon);display:inline-flex")}><Icon name={r.icon} /></span>
-                              {" "}
-                              <span style={st("position:absolute;inset-block-end:10px;inset-inline-start:10px;font-family:var(--font-mono);font-size:calc(var(--text-2xs) - 1px);font-weight:var(--weight-semibold);letter-spacing:.05em;padding:3px 8px;border-radius:var(--radius-chip);background:var(--wh-tag-shade);color:var(--wh-tag-fg)")}>
-                                {r.code}
-                              </span>
-                              {" "}
-                              <span style={st("position:absolute;inset-block-start:10px;inset-inline-end:10px;font-family:var(--font-mono);font-size:calc(var(--text-2xs) - 1px);font-weight:var(--weight-semibold);padding:3px 8px;border-radius:var(--radius-chip);background:var(--wh-tag-shade);color:var(--wh-tag-fg)")}>
-                                {r.count}
-                              </span>
-                            </div>
-                            {" "}
-                            <div style={st("padding:20px 22px")}>
-                              <div style={st("display:flex;align-items:baseline;gap:10px;flex-wrap:wrap")}>
-                                <h2 style={st("margin:0;font-size:calc(var(--text-xl) - 1px);font-weight:var(--weight-heavy);letter-spacing:-.02em")}>
-                                  {r.name}
-                                </h2>
-                                {" "}
-                                <span style={st("font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold);color:var(--fg-subtle)")}>
-                                  {r.sleeps}
-                                </span>
-                              </div>
-                              {" "}
-                              <p style={st("margin:9px 0 0;font-size:var(--text-md);line-height:1.65;color:var(--fg-muted);max-inline-size:60ch;text-wrap:pretty")}>
-                                {r.long}
-                              </p>
-                              {" "}
-                              <div style={st("display:flex;flex-wrap:wrap;gap:7px;margin-block-start:14px")}>
-                                {(r.has ?? []).map((h: any, i_h: number) => (
-                                  <Fragment key={i_h}>
-                                    <span style={st("display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface-2);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--fg-muted)")}>
-                                      <span data-icon={h.icon} style={st("display:inline-flex;inline-size:13px;block-size:13px;color:var(--fg-subtle)")}><Icon name={h.icon} /></span>
-                                      {h.label}
-                                    </span>
-                                  </Fragment>
-                                ))}
-                              </div>
-                              {" "}
-                              <div style={st("display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block-start:14px;font-size:var(--text-xs);color:var(--fg-subtle)")}>
-                                <span style={st("font-weight:var(--weight-semibold)")}>
-                                  {r.floors}
-                                </span>
-                                {" "}
-                                <span style={st("font-family:var(--font-mono);letter-spacing:.02em")}>
-                                  {r.numbers}
-                                </span>
-                              </div>
-                              {" "}
-                              <div style={st("display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-block-start:18px;padding-block-start:15px;border-block-start:1px solid var(--border)")}>
-                                <div>
-                                  <div style={st("font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold);color:var(--fg-subtle)")}>
-                                    {trx("from {price} a night", { price: <span style={st("font-family:var(--font-mono);font-size:var(--text-xl);font-weight:var(--weight-bold);letter-spacing:-.02em;color:var(--fg)")}>{r.from}</span> })}
-                                  </div>
-                                  {" "}
-                                  <div style={st("font-size:var(--text-xs);color:var(--fg-subtle);margin-block-start:3px")}>
-                                    {r.fromNote}
-                                  </div>
-                                </div>
-                                {" "}
-                                <div style={st("display:flex;align-items:center;gap:11px;margin-inline-start:auto")}>
-                                  {r.hasOpenNote ? (
-                                    <>
-                                      <span style={st("font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--fg-subtle)")}>
-                                        {r.openNote}
-                                      </span>
-                                    </>
-                                  ) : null}
-                                  {" "}
-                                  <button onClick={r.goType} style={st("padding:10px 17px;border:0;border-radius:var(--radius-control);background:var(--accent);color:var(--accent-fg);font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-bold);cursor:pointer;white-space:nowrap;transition:filter .14s")} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
-                                    {tr("Look at this room")}
-                                  </button>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </article>
+                        <Slot id="room.card" props={{ item }} />
                       </Fragment>
                     ))}
                   </div>
@@ -662,7 +495,7 @@ export function GuestView({ v }: { v: any }) {
                   <div style={st("display:flex;flex-direction:column;gap:14px;margin-block-start:18px")}>
                     {(v.offers ?? []).map((o: any, i_o: number) => (
                       <Fragment key={i_o}>
-                        <article style={st(`background:var(--surface);border:1px solid ${o.border};border-radius:var(--radius-card);overflow:hidden;transition:transform .16s,box-shadow .16s`)} className={fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}>
+                        <article style={st(`background:var(--surface);border:1px solid ${o.border};border-radius:var(--radius-card);overflow:hidden;transition:transform .16s,box-shadow .16s`)} className={`wh-offer ${fx("transform:translateY(-3px);box-shadow:var(--shadow-lift)", null)}`}>
                           <div style={st(`display:grid;grid-template-columns:${o.cols}`)}>
                             <div style={st(`position:relative;min-block-size:${o.tileH};background:${o.tint};opacity:${o.tileOpacity}`)}>
                               <span data-icon={o.icon} style={st("position:absolute;inset-block-start:50%;inset-inline:0;margin-inline:auto;transform:translateY(-50%);inline-size:88px;block-size:88px;color:var(--wh-type-icon);display:inline-flex")}><Icon name={o.icon} /></span>
@@ -923,7 +756,7 @@ export function GuestView({ v }: { v: any }) {
                       </div>
                     </div>
                     {" "}
-                    <div style={st(`background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:18px;position:${v.rt.sticky};inset-block-start:84px`)}>
+                    <div className="wh-side" style={st(`background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:18px;position:${v.rt.sticky};inset-block-start:84px`)}>
                       {v.rt.askDates ? (
                         <>
                           <div style={st("font-size:calc(var(--text-xs) + 0.5px);color:var(--fg-subtle);font-weight:var(--weight-semibold)")}>
@@ -1340,7 +1173,7 @@ export function GuestView({ v }: { v: any }) {
                       </div>
                     </div>
                     {" "}
-                    <div style={st(`background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:18px;position:${v.rv.sticky};inset-block-start:84px`)}>
+                    <div className="wh-side" style={st(`background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:18px;position:${v.rv.sticky};inset-block-start:84px`)}>
                       {v.rv.payBand ? (
                         <div role="note" style={st("display:flex;gap:10px;align-items:flex-start;margin:-18px -18px 16px;padding:12px 16px;border-start-start-radius:var(--radius-card);border-start-end-radius:var(--radius-card);background:var(--warn-soft);color:var(--warn);border-block-end:1px solid var(--border)")}>
                           <span data-icon="flask-conical" style={st("display:inline-flex;inline-size:16px;block-size:16px;flex:0 0 auto;margin-block-start:2px")}><Icon name={"flask-conical"} /></span>
@@ -1689,7 +1522,7 @@ export function GuestView({ v }: { v: any }) {
                     </div>
                   ) : null}
                   {" "}
-                  <div style={st("margin-block-start:26px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
+                  <div className="wh-ticket" style={st("margin-block-start:26px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
                     <div style={st(`display:grid;grid-template-columns:${v.cf.twoCols}`)}>
                       <div style={st("padding:18px 20px;border-inline-end:1px solid var(--border);border-block-end:1px solid var(--border)")}>
                         <div style={st("font-size:calc(var(--text-2xs) + 0.5px);font-weight:var(--weight-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--fg-subtle)")}>
@@ -2162,7 +1995,7 @@ export function GuestView({ v }: { v: any }) {
                     {v.on.leaveLabel}
                   </button>
                   {" "}
-                  <div style={st("background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
+                  <div className="wh-stay" style={st("background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
                     <div style={st("padding:18px 20px;display:flex;align-items:flex-start;gap:13px;border-block-end:1px solid var(--border);background:var(--surface-2)")}>
                       <span style={st(`inline-size:48px;block-size:48px;border-radius:calc(var(--radius-control) + 1px);background:${v.on.tint};flex:0 0 auto;display:grid;place-items:center`)}>
                         <span data-icon={v.on.icon} style={st("display:inline-flex;inline-size:24px;block-size:24px;color:var(--wh-tint-icon)")}><Icon name={v.on.icon} /></span>
@@ -2463,37 +2296,10 @@ export function GuestView({ v }: { v: any }) {
           </div>
         </main>
         {" "}
-        <footer style={st("border-block-start:1px solid var(--border);background:var(--surface)")}>
-          <div style={st("max-inline-size:1120px;margin-inline:auto;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between")}>
-            <span style={st("font-size:calc(var(--text-xs) + 0.5px);color:var(--fg-subtle)")}>
-              {v.footLine}
-            </span>
-            {" "}
-            <div style={st("display:flex;align-items:center;gap:12px;flex-wrap:wrap")}>
-              {v.cardsOn ? (
-                <button type="button" onClick={v.goGiftCard} style={st("padding:0;border:0;background:transparent;font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold);color:var(--fg-muted);text-decoration:underline;cursor:pointer")}>
-                  {tr("Gift card balance")}
-                </button>
-              ) : null}
-              <label style={st("display:flex;align-items:center;gap:8px;font-size:calc(var(--text-xs) + 0.5px);color:var(--fg-subtle)")}>
-                <span data-icon="languages" style={st("display:inline-flex;inline-size:14px;block-size:14px")}><Icon name={"languages"} /></span>
-                <span className="wh-sr">{v.langLabel}</span>
-                <select value={v.lang} onChange={v.onLang} style={st("padding:6px 10px;border:1px solid var(--border-control);border-radius:calc(var(--radius-control) - 1px);background:var(--surface-2);font-size:calc(var(--text-xs) + 0.5px);font-weight:var(--weight-semibold)")}>
-                  {(v.languages ?? []).map((o: any, i_o: number) => (
-                    <Fragment key={i_o}>
-                      <option value={o.value} lang={o.value}>
-                        {o.label}
-                      </option>
-                    </Fragment>
-                  ))}
-                </select>
-              </label>
-            </div>
-          </div>
-        </footer>
+        <Slot id="footer" props={{ brand: { name: v.houseName, tagline: null }, line: v.footLine, links: v.cardsOn ? [{ label: tr("Gift card balance"), to: "giftcard" }] : [], legal: [] }} />
       </>
     ) : null}
-    </>
+    </ValuesContext.Provider>
   );
 }
 

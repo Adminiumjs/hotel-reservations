@@ -504,7 +504,8 @@ const ALLOWED: Allowed[] = [
   // may not take the dialog role. The sheet is read as a dialog all the same.
   { rule: "aria-allowed-role", target: /^aside$/, states: ["change-dates", "change-dates-closed"], why: "the change-of-dates sheet is an <aside> with role=dialog (OverlaysView); not a look" },
   // Not a look: Find us goes from its h1 to the cards' h3 ("Getting here", …) with no h2 between.
-  { rule: "heading-order", target: /^\.fx4:nth-child\(1\) > h3$/, states: ["find"], why: "Find us: the first card's h3 follows the page's h1 with no h2; not a look" },
+  // (The card's class is the hover class `fx()` numbers in the order the page first draws one.)
+  { rule: "heading-order", target: /^\.fx\d+:nth-child\(1\) > h3$/, states: ["find"], why: "Find us: the first card's h3 follows the page's h1 with no h2; not a look" },
 ];
 
 /** The two rules this run exists for: each must have looked at something, or the run proves nothing about it. */

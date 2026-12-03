@@ -203,11 +203,13 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     houseName: H.name,
     maxNights: String(H.maxNights),
     morningLine: H.morning,
+    heroSince: H.since === null ? null : String(H.since),
     heroMark: H.since === null ? H.name.toUpperCase() : tr("{name} · EST {since}", { name: H.name.toUpperCase(), since: H.since }),
     // The counts are the house's rooms; the words about it are its own (settings), never this app's.
     heroLine: `${houseFacts(rooms.length, floors, kinds)}.${H.about ? ` ${H.about}` : ""}`,
     houseLine: `${houseFacts(rooms.length, floors, kinds)}.`,
-    breakfastHow: ex("BRK") === undefined ? "" : tr("{price} per person, per night", { price: strip(money0(ex("BRK")!.amount)) }),
+    // What breakfast costs a person a night, a figure; the home page's morning card says it in its own words.
+    breakfastPrice: ex("BRK") === undefined ? null : strip(money0(ex("BRK")!.amount)),
     findingLine: H.finding,
     roomsIntro: tr("{kinds} kinds of room over {floors} floors. Rates move with the night, so the numbers here are where a quiet weeknight starts. Put your dates in and we will show you the real ones.", { kinds, floors }),
     roomsSearchLine: tr("Know your dates? The search on the front page checks all {kinds} at once.", { kinds }),
@@ -218,7 +220,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     breakfastHours: iso(H.breakfastHours),
     address: H.address,
     notes: w.notes,
-    typeChips: w.types.map((t) => ({ flat: t.flat, label: `${t.name} ×${String(rooms.filter((r) => r.type === t.id).length)}` })),
+    typeChips: w.types.map((t) => ({ name: t.name, count: String(rooms.filter((r) => r.type === t.id).length), color: t.flat })),
     resRange: iso(`${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`),
     resNights: nights(n),
     resGuests: guestsW(guests),
@@ -235,31 +237,35 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   // Said once a list of prices: "Prices incl. VAT" (or, in the EU while the prices are still before tax, so).
   v["vatNote"] = priceNote(w.H);
   v["roomsCols"] = narrow ? "1fr" : "300px 1fr";
-  v["roomsList"] = w.types.map((t) => {
+  // A room type's card (the Rooms page; a look may show them on the home page too): the slot's props, `RoomItem`.
+  v["roomItems"] = w.types.map((t) => {
     const mine = rooms.filter((r) => r.type === t.id);
     const left = problem !== null ? 0 : leftOf(byType.get(t.id));
     const range = `${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`;
+    const open = s.searched && problem === null && answer !== undefined && byType.has(t.id);
     return {
       name: t.name,
-      tint: t.tint,
-      icon: t.icon,
+      to: `type:${t.id}`,
       code: t.code,
+      color: t.flat,
+      icon: t.icon,
+      sleepsLine: sleepsLine(t.sleeps),
+      sleeps: t.sleeps,
       long: t.long,
-      sleeps: sleepsLine(t.sleeps),
-      count: fsi(tr("{n} of them", { n: mine.length })),
-      from: money0(t.base),
+      countLine: fsi(tr("{n} of them", { n: mine.length })),
+      count: mine.length,
+      floors: floorSpread(mine.map((r) => r.floor)),
+      numbers: iso(mine.map((r) => r.n).join("   ")),
+      fromPrice: money0(t.base),
       fromNote: tr("on a quiet weeknight — weekends and some seasons are dearer"),
       has: t.has.map((h) => ({ label: h, icon: hasIcon(h) })),
-      hasOpenNote: s.searched && problem === null && answer !== undefined && byType.has(t.id),
-      openNote:
-        left === Number.POSITIVE_INFINITY
+      openNote: !open
+        ? null
+        : left === Number.POSITIVE_INFINITY
           ? fsi(tr("Open for {range}", { range }))
           : left > 0
             ? fsi(tr("{n} left for {range}", { n: left, range }))
             : fsi(tr("Nothing open for {range}", { range })),
-      numbers: iso(mine.map((r) => r.n).join("   ")),
-      floors: floorSpread(mine.map((r) => r.floor)),
-      goType: () => app.go("type", { pickedType: t.id }),
     };
   });
 

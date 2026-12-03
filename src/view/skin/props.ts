@@ -1,0 +1,170 @@
+/**
+ * THE GUEST SIDE'S SKIN SLOTS AND THEIR PROPS, AS TYPES.
+ *
+ * The house's chrome, its home page and a room's card are cut into slots a
+ * look may draw: the header, the footer, the home page's hero and its three
+ * cards (the house, the morning, finding us), a rooms section the house itself
+ * does not draw, and a room type's card (the Rooms page's list). Each slot is
+ * given exactly the props below and nothing else, so a skin sees what the page
+ * chooses to show and never the house's rows behind it. The house's own look
+ * (`house.tsx`) is the built-in drawing of each, from the same props. The
+ * contract as data says the same once it is written; until then these types
+ * are the list.
+ *
+ * What is never a slot, whatever the look:
+ *   - the contract button ("Book and pay"), the total and the lines above it
+ *     (the no-withdrawal line), and every figure on a rules screen;
+ *   - the home page's search (the dates, the guests, "See what is open"): the
+ *     house's own form, between the hero and the cards;
+ *   - anything on a rules screen (what is open, a room's page with prices,
+ *     reserving, the confirmation, signing in, the guest's reservations, one
+ *     reservation, the gift card): only the header and the footer draw there.
+ *
+ * Not yet a slot: the announcement (the house has none to show today; it comes
+ * with the owner's setting for it) and a text page (the house has no legal or
+ * text pages yet; they come with the legal wiring).
+ *
+ * Prop kinds, as the kit names them (`@adminiumjs/skin-kit`'s `Picture`,
+ * `Figure`, `Link`):
+ *   text    plain words, the page's or the house's
+ *   figure  words drawn in the app's mono face: a price, a count, a room number
+ *   image   `{ url, alt } | null`, only ever drawn through `src`
+ *   route   a route id of the page's (`routes.ts`: `rooms`, `type:<id>`)
+ *   icon    one of the house's own icons (`../icons.ts`)
+ *   colour  a room type's own colour, `#rrggbb`, from the house's data
+ * A slot's own words come as `t`, each already in the guest's language. A
+ * number below (`sleeps`, `count` on a room) is the figure's value for a look
+ * that draws it its own way.
+ */
+import type { Figure, Image, Link as KitLink } from "@adminiumjs/skin-kit";
+
+import type { RouteId } from "./routes.ts";
+
+export type { Figure, Image };
+export type Link = KitLink<RouteId>;
+
+/** A slot's own words, each in the guest's language. */
+type Words<K extends string> = { readonly [k in K]: string };
+type NoWords = { readonly [k in never]: string };
+
+/** The house as its chrome shows it. */
+export type Brand = {
+  /** The house's name (its settings). */
+  name: string;
+  /** The house's logo; null while it has none (the house draws its bird). */
+  logo: Image;
+  /** The line under its name; null while it has none. */
+  tagline: string | null;
+};
+
+/** One room type as its card shows it. */
+export type RoomItem = {
+  name: string;
+  /** Its page: `type:<id>`. */
+  to: RouteId;
+  /** Its short code ("GDN"), a figure. */
+  code: Figure;
+  /** Its own colour (`#rrggbb`), the house's data: the house paints its picture from it. */
+  color: string;
+  /** Its icon (`../icons.ts`). */
+  icon: string;
+  /** Who it sleeps, in words ("Sleeps 2"). */
+  sleepsLine: string;
+  /** How many it sleeps. */
+  sleeps: number;
+  /** The house's longer words about it. */
+  long: string;
+  /** How many rooms of it, in words ("8 of them"). */
+  countLine: string;
+  /** How many rooms of it. */
+  count: number;
+  /** Which floors, in words ("First and second floor"). */
+  floors: string;
+  /** The rooms' numbers, a figure ("201   202   203"). */
+  numbers: Figure;
+  /** Where a night starts ("$170"), a figure. */
+  fromPrice: Figure;
+  /** What that price is ("on a quiet weeknight …"). */
+  fromNote: string;
+  /** What each room of it has. */
+  has: { label: string; icon: string }[];
+  /** What is open of it for the guest's dates, once they searched; null before. */
+  openNote: string | null;
+};
+
+export type SlotProps = {
+  header: { brand: Brand; t: NoWords };
+  footer: {
+    brand: { name: string; tagline: string | null };
+    /** The house's line: its © and address. */
+    line: string;
+    /** The footer's links (the gift card's balance, while the house sells gift cards). */
+    links: Link[];
+    /** The legal pages' links, read-only: a skin may repeat them, never replace them (none until the legal wiring). */
+    legal: Link[];
+    t: NoWords;
+  };
+  "home.hero": {
+    /** The house's name. */
+    title: string;
+    /** The house's counts and its own words about itself. */
+    sub: string;
+    /** The small mark ("WREN HOUSE · EST 1974"). */
+    mark: string;
+    /** The year the house opened; null when it does not say. */
+    since: Figure | null;
+    t: NoWords;
+  };
+  "home.story": {
+    /** The house's counts, in words. */
+    text: string;
+    /** Its kinds of room and how many of each. */
+    kinds: { name: string; count: Figure; color: string }[];
+    t: Words<"title">;
+  };
+  "home.morning": {
+    /** The house's own words about its mornings. */
+    text: string;
+    /** What breakfast costs a person a night; null when the house serves none. */
+    fromPrice: Figure | null;
+    t: Words<"title">;
+  };
+  "home.visit": {
+    /** The house's own words about finding it. */
+    text: string;
+    /** The Find us page. */
+    more: Link;
+    t: Words<"title">;
+  };
+  "home.rooms": {
+    items: RoomItem[];
+    /** The Rooms page. */
+    all: Link;
+    t: Words<"title" | "look">;
+  };
+  "room.card": { item: RoomItem; t: Words<"look"> };
+};
+
+export type SlotId = keyof SlotProps;
+
+/** The page's own controls a slot may place: each drawn by the page (`hosts.tsx`). */
+export const HOSTS = ["nav", "theme", "account", "check", "language"] as const;
+export type HostId = (typeof HOSTS)[number];
+
+/** Where each slot may place a host, and which the house's own drawing places. */
+export const SLOT_HOSTS: { readonly [K in SlotId]: readonly HostId[] } = {
+  header: ["nav", "theme", "account", "check"],
+  footer: ["language", "theme"],
+  "home.hero": ["check"],
+  "home.story": [],
+  "home.morning": [],
+  "home.visit": [],
+  "home.rooms": [],
+  "room.card": [],
+};
+
+/** The slots a rules screen draws (the header and the footer only). */
+export const RULES_SLOTS: readonly SlotId[] = ["header", "footer"];
+
+/** The free guest screens, where every slot may draw; every other guest screen is a rules screen (the header and footer only). */
+export const FREE_VIEWS = ["home", "rooms", "find", "404"] as const;

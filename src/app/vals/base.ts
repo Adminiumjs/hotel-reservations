@@ -6,7 +6,8 @@
 import { dirFor, isLocaleTag, LOCALE_TAGS, LOCALES } from "../../i18n/locales.ts";
 import { tr } from "../../i18n/tr.ts";
 import { fDW, fLong, fT, iso, strip, taxWords } from "../fmt.ts";
-import type { HouseApp, View } from "../house.ts";
+import type { HouseApp, State, View } from "../house.ts";
+import { routeOf } from "../../view/skin/routes.ts";
 import { deskVals } from "./desk.ts";
 import { guestVals } from "./guest.ts";
 import { overlayVals } from "./overlays.ts";
@@ -18,7 +19,7 @@ const CLOSED_SCREENS: V = {
   showHome: false, showRooms: false, showFind: false, showResults: false, showType: false, showReserve: false, showConf: false,
   showSignin: false, showList: false, showOne: false, show404: false, showLookup: false,
   showToday: false, showRack: false, showCal: false, showRes: false, showFolio: false, show404desk: false, showNew: false,
-  roomsList: [], offers: [], openTonight: [], typeChips: [], deskNav: [], searchHits: [], kpis: [], columns: [], notes: [],
+  roomItems: [], offers: [], openTonight: [], typeChips: [], deskNav: [], searchHits: [], kpis: [], columns: [], notes: [],
   rt: { has: [], nights: [] }, rv: { extras: [], lines: [], times: [], alts: [], priceRows: [] }, cf: { nights: [], lines: [] },
   au: { boxes: [] }, ls: { groups: [] }, on: { extras: [], rows: [], times: [] }, rangeSum: {}, noneFits: {},
   nb: { types: [], extras: [], times: [], nightRows: [], extraLines: [], languages: [] }, fo: { rows: [], chips: [], actions: [] },
@@ -68,6 +69,11 @@ export function renderVals(app: HouseApp): V {
     deskPad: narrow ? "18px 16px 96px" : "22px 20px 110px",
     goHome: () => app.go(guest ? "home" : "today"),
     go404: () => app.go("404"),
+    // A slot's link (a route id, `../../view/skin/routes.ts`), followed with the house's own navigation.
+    goRoute: (to: string) => {
+      const route = routeOf(to, app.state.signedIn !== null);
+      if (route !== null) app.go(route.view, route.patch as Partial<State>);
+    },
     openNav: () => app.setState({ navOpen: true }),
     closeNav: () => app.setState({ navOpen: false }),
     arriveFrom: H === undefined ? "" : fT(H.arriveFrom),
