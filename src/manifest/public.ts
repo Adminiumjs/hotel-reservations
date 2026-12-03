@@ -123,6 +123,8 @@ export const SETTINGS_SELECT = [
   "tagline",
   "accent",
   "accent_dark",
+  // The built-in skin the guest site wears.
+  "skin",
   "tax_rate",
   "tax_label",
   "arrive_from",

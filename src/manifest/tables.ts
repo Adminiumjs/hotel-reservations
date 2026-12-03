@@ -445,6 +445,8 @@ export const TABLES: Table[] = [
       text("tagline", 60, "Tagline", opt),
       text("accent", 7, "Accent colour", opt),
       text("accent_dark", 7, "Accent colour, dark theme", opt),
+      // The built-in skin the guest site wears (`src/view/skins/`): empty is the house's own, shown as "House".
+      choice("skin", "Skin", { house: "House", editorial: "Editorial", soft: "Soft", postcard: "Postcard" }, opt),
       { ref: "tax_rate", type: "decimal", scale: 3, default: 0, label: l("Tax rate (%)"), rules: { validation: { min: 0, max: 100 } } },
       text("tax_label", 60, "Tax name", { default: "Tax" }),
       // The house's words for a credit of nights not stayed, as its folio prints it.

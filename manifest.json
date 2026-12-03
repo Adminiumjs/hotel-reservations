@@ -768,6 +768,73 @@
             "nullable": true
           },
           {
+            "ref": "skin",
+            "type": "enum",
+            "enum": [
+              "house",
+              "editorial",
+              "soft",
+              "postcard"
+            ],
+            "label": {
+              "en-US": "Skin",
+              "de-DE": "Skin",
+              "fr-FR": "Habillage",
+              "da-DK": "Skin",
+              "cs-CZ": "Vzhled",
+              "ar-EG": "المظهر",
+              "zh-CN": "外观",
+              "zh-TW": "外觀"
+            },
+            "nullable": true,
+            "rules": {
+              "enumLabels": {
+                "labels": {
+                  "house": {
+                    "en-US": "House",
+                    "de-DE": "Haus",
+                    "fr-FR": "Maison",
+                    "da-DK": "Hus",
+                    "cs-CZ": "Dům",
+                    "ar-EG": "البيت",
+                    "zh-CN": "本馆",
+                    "zh-TW": "本館"
+                  },
+                  "editorial": {
+                    "en-US": "Editorial",
+                    "de-DE": "Editorial",
+                    "fr-FR": "Éditorial",
+                    "da-DK": "Redaktionel",
+                    "cs-CZ": "Redakční",
+                    "ar-EG": "تحريري",
+                    "zh-CN": "编辑风",
+                    "zh-TW": "編輯風"
+                  },
+                  "soft": {
+                    "en-US": "Soft",
+                    "de-DE": "Sanft",
+                    "fr-FR": "Doux",
+                    "da-DK": "Blød",
+                    "cs-CZ": "Jemný",
+                    "ar-EG": "ناعم",
+                    "zh-CN": "柔和",
+                    "zh-TW": "柔和"
+                  },
+                  "postcard": {
+                    "en-US": "Postcard",
+                    "de-DE": "Postkarte",
+                    "fr-FR": "Carte postale",
+                    "da-DK": "Postkort",
+                    "cs-CZ": "Pohlednice",
+                    "ar-EG": "بطاقة بريدية",
+                    "zh-CN": "明信片",
+                    "zh-TW": "明信片"
+                  }
+                }
+              }
+            }
+          },
+          {
             "ref": "tax_rate",
             "type": "decimal",
             "scale": 3,
@@ -11783,6 +11850,9 @@
                 {
                   "column": "accent_dark",
                   "control": "mono"
+                },
+                {
+                  "column": "skin"
                 }
               ]
             },
@@ -13598,6 +13668,7 @@
         "tagline",
         "accent",
         "accent_dark",
+        "skin",
         "tax_rate",
         "tax_label",
         "arrive_from",

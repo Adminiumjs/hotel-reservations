@@ -105,7 +105,7 @@ const LAW_COLUMNS: Record<string, string[]> = {
 };
 /** The house's own look on its guest site (0.3.6): its logo, tagline and accent pair. */
 const BRAND_COLUMNS: Record<string, string[]> = {
-  settings: ["accent", "accent_dark", "logo", "tagline"],
+  settings: ["accent", "accent_dark", "logo", "skin", "tagline"],
 };
 /** The legal texts (0.3.6, Adminium 0.3.86+): the version a stay was made under, when it was accepted, and whether it was assumed. */
 const LEGAL_COLUMNS: Record<string, string[]> = {

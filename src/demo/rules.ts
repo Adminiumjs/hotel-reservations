@@ -261,6 +261,12 @@ export const MANIFEST_RULES = {
   },
   "enums": {
     "settings": {
+      "skin": [
+        "house",
+        "editorial",
+        "soft",
+        "postcard"
+      ],
       "pay_at_booking": [
         "none",
         "optional",
@@ -1309,6 +1315,7 @@ export const MANIFEST_RULES = {
         "tagline",
         "accent",
         "accent_dark",
+        "skin",
         "tax_rate",
         "tax_label",
         "arrive_from",

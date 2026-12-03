@@ -207,6 +207,8 @@ export interface HouseV {
   tagline: string | null;
   accent: string | null;
   accentDark: string | null;
+  /** The built-in skin the guest site wears (`src/view/skins/`): its id as the settings hold it, null for the house's own. */
+  skin: string | null;
   address: string;
   town: string;
   phone: string;
@@ -279,6 +281,7 @@ export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
     tagline: given(settings["tagline"]),
     accent: given(settings["accent"]),
     accentDark: given(settings["accent_dark"]),
+    skin: given(settings["skin"]),
     address: str(settings["address"]),
     town: str(settings["town"]),
     phone,

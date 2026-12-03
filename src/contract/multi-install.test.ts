@@ -60,8 +60,8 @@ const thisBuild = (): { text: string; version: string } => {
   return { text: `${JSON.stringify({ ...doc, version }, null, 2)}\n`, version };
 };
 const NEXT = thisBuild().version;
-/** The settings' columns this build adds (the house's own look): the release behind has none of them. */
-const BRAND_COLUMNS = ["logo", "tagline", "accent", "accent_dark"];
+/** The settings' columns this build adds (the house's own look and the built-in skin it wears): the release behind has none of them. */
+const BRAND_COLUMNS = ["logo", "tagline", "accent", "accent_dark", "skin"];
 
 type Row = Record<string, unknown> & { id: number };
 type Which = "next" | "last";
@@ -226,7 +226,7 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         expect(behind.settings["name"]).toBe("Wren House");
         for (const column of BRAND_COLUMNS) expect(column in behind.settings, column).toBe(false);
         const look = houseOf(behind.settings, behind.logoUrl);
-        expect([look.logo, look.tagline, look.accent, look.accentDark]).toEqual([null, null, null, null]);
+        expect([look.logo, look.tagline, look.accent, look.accentDark, look.skin]).toEqual([null, null, null, null, null]);
         expect(behind.types.length).toBe(4);
         expect(fresh.types.length).toBe(4);
       });
