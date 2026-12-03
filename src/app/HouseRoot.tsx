@@ -14,6 +14,7 @@ import type { HouseApp } from "./house.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
 
+import "./tokens.css";
 import "./house.css";
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -83,9 +84,9 @@ class Safe extends Component<{ children: ReactNode }, { failed: boolean }> {
     if (!this.state.failed) return this.props.children;
     return (
       <main style={{ maxInlineSize: "34rem", margin: "12vh auto", padding: "0 20px", fontFamily: "system-ui, sans-serif", lineHeight: 1.55 }}>
-        <h1 style={{ fontSize: "22px", margin: "0 0 10px" }}>{tr("This page could not be drawn.")}</h1>
+        <h1 style={{ fontSize: "calc(var(--text-2xl) - 2px)", margin: "0 0 10px" }}>{tr("This page could not be drawn.")}</h1>
         <p style={{ margin: "0 0 16px" }}>{tr("Something in it did not add up. Reloading usually puts it right.")}</p>
-        <button onClick={() => window.location.reload()} style={{ padding: "10px 16px", borderRadius: "10px", border: "1px solid currentColor", background: "transparent", color: "inherit", font: "inherit", fontWeight: 700, cursor: "pointer" }}>
+        <button onClick={() => window.location.reload()} style={{ padding: "10px 16px", borderRadius: "var(--radius-control)", border: "1px solid currentColor", background: "transparent", color: "inherit", font: "inherit", fontWeight: "var(--weight-bold)", cursor: "pointer" }}>
           {tr("Reload")}
         </button>
       </main>

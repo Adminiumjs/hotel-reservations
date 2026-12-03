@@ -1,0 +1,111 @@
+/*
+ * THE HOUSE'S TOKENS: every value the guest side is drawn with, named once.
+ *
+ * The shared names are the skin kit's (`SKIN_TOKENS`, `APP_TOKENS`, the
+ * locked faces and the contract button's own), with the house's look, as it
+ * shipped, for their values: a skin, a built-in look and later the owner's
+ * theme move the guest side by setting tokens, never by touching a screen.
+ * The guest screens' inline styles and `house.css` read only these
+ * (`sheets.test.ts` fails on a literal); `tokens.test.ts` measures every pair
+ * a skin is held to, here, in both themes.
+ *
+ * Kinds of name:
+ *  - the kit's colour, shadow, radius and face tokens (a skin may set them);
+ *  - the house's type steps, weights and its own faces (`--app-font-*`, the
+ *    locked faces no skin reaches: the rules screens' figures and the contract
+ *    button are drawn in them);
+ *  - the contract button's own colours (`--app-contract-*`), read through the
+ *    house's own accent (`--wh-accent`), never a skin's;
+ *  - the house's own (`--wh-*`, no skin reaches them): its brand accent, its
+ *    pictures (the bird mark, the hero, the map) and what is drawn on them, the
+ *    dialog scrim, the toggles' knob. Their values are the ones the screens had
+ *    typed in, one name per value (no two values merged).
+ *
+ * Sizes and corners off a step are written on the step with an offset
+ * (`calc(var(--text-xs) + 0.5px)`), so the house keeps every half pixel it
+ * drew while following the steps a look sets. The desk (staff) keeps its own
+ * literals: no look reaches it.
+ */
+:root {
+  --bg: #f6f6f8; --surface: #ffffff; --surface-2: #fafafa; --surface-3: #f1f1f4;
+  --border: #ececef; --border-strong: #e2e2e8;
+  /* A control's own edge (a field, a select, a radio ring, a toggle's track, an icon button): 3:1 on every ground. */
+  --border-control: #84848f;
+  --fg: #191920; --fg-muted: #4a4a54; --fg-subtle: #5a5a65;
+  --wh-accent: #1e3a8a; --wh-accent-fg: #ffffff;
+  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: rgba(30, 58, 138, 0.1);
+  /* The second accent: the house draws nothing in it; a look may. */
+  --accent-2: #191920; --accent-2-fg: #ffffff;
+  --pos: #0b7d59; --pos-soft: #e6f5ee; --warn: #a95800; --warn-soft: #fbf0e2; --warn-fg: #ffffff;
+  --danger: #cf273c; --danger-soft: #fdecec; --danger-solid: #cf273c; --info: #1c59e0; --info-soft: #e7edfd;
+  --focus-ring: var(--accent);
+  --shadow-color: rgba(16, 16, 24, 0.6);
+  --shadow: 0 1px 2px rgba(16, 16, 24, 0.04), 0 8px 24px rgba(16, 16, 24, 0.06);
+  --shadow-md: 0 2px 4px rgba(16, 16, 24, 0.06), 0 14px 34px rgba(16, 16, 24, 0.1);
+  --shadow-lg: var(--shadow-md);
+  --shadow-lift: var(--shadow-md);
+  --scrim-photo: rgba(10, 10, 15, 0.6); --scrim-fg: #ffffff;
+
+  --radius-card: 16px; --radius-control: 10px; --radius-chip: 6px; --radius-pill: 999px;
+
+  --text-2xs: 11px; --text-xs: 12px; --text-sm: 13px; --text-md: 14px; --text-base: 15px;
+  --text-lg: 17px; --text-xl: 20px; --text-2xl: 24px; --text-3xl: 29px; --text-4xl: 58px;
+  --weight-normal: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-heavy: 800;
+
+  /* The house's own faces: literal family lists, locked (no skin token reaches them). */
+  --app-font-text: "Manrope", system-ui, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--app-font-text); --font-heading: var(--app-font-text); --font-text: var(--app-font-text); --font-mono: var(--app-font-mono);
+  /* The desk's name for the figures' face; the desk is staff, so it keeps the house's own. */
+  --mono: var(--app-font-mono);
+
+  /* The contract button ("Book and pay"): the house's own accent, out of every skin's reach. */
+  --app-contract-bg: var(--wh-accent); --app-contract-fg: var(--wh-accent-fg); --app-contract-edge: transparent;
+  --app-contract-ring: var(--wh-accent); --app-contract-radius: calc(var(--radius-control) + 1px);
+
+  /* The house's own pictures and what is drawn on them (the same in both themes). */
+  --wh-mark: radial-gradient(110% 85% at 20% 10%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%), linear-gradient(140deg,#25415c,#3a6d92 48%,#4a7a5c);
+  --wh-mark-fg: rgba(255,255,255,.94);
+  --wh-hero: radial-gradient(120% 90% at 16% 8%, rgba(255,255,255,.22), rgba(255,255,255,0) 58%), linear-gradient(140deg,#25415c,#3a6d92 46%,#4a7a5c);
+  --wh-hero-min: 38px; --wh-hero-max: 58px;
+  --wh-hero-bird: rgba(255,255,255,.13);
+  --wh-hero-mark: rgba(255,255,255,.7);
+  --wh-hero-line: rgba(255,255,255,.86);
+  --wh-on-picture: #fff;
+  --wh-map: radial-gradient(110% 85% at 22% 12%, rgba(255,255,255,.22), rgba(255,255,255,0) 60%), linear-gradient(135deg,#3a6d92,#25415c);
+  --wh-map-pin: rgba(255,255,255,.2);
+  --wh-find-pin: rgba(255,255,255,.18);
+  --wh-find-label: rgba(255,255,255,.72);
+  --wh-room-icon: rgba(255,255,255,.26);
+  --wh-type-icon: rgba(255,255,255,.28);
+  --wh-tint-icon: rgba(255,255,255,.82);
+  --wh-sheet-icon: rgba(255,255,255,.84);
+  --wh-tag-shade: rgba(0,0,0,.28);
+  --wh-tag-glass: rgba(10,10,15,.34);
+  --wh-tag-fg: rgba(255,255,255,.92);
+  --wh-left-bg: rgba(10,10,15,.42);
+  --wh-left-fg: rgba(255,255,255,.94);
+  --wh-scrim: rgba(10,10,15,.55);
+  --wh-knob: #fff;
+  --wh-knob-shadow: 0 1px 3px rgba(0,0,0,.28);
+  --wh-on-danger: #fff;
+}
+[data-theme="dark"] {
+  --bg: #0a0a0d; --surface: #141419; --surface-2: #1a1a20; --surface-3: #24242c;
+  --border: rgba(255, 255, 255, 0.07); --border-strong: rgba(255, 255, 255, 0.13);
+  --border-control: #8b8b96;
+  --fg: #f4f4f6; --fg-muted: #b7b7c3; --fg-subtle: #a1a1ad;
+  --wh-accent: #9db4f5; --wh-accent-fg: #0f0f14;
+  /* Read again here: the house's root carries the theme too, and a name read through another resolves where it is declared. */
+  --accent: var(--wh-accent); --accent-fg: var(--wh-accent-fg); --accent-soft: rgba(157, 180, 245, 0.2);
+  --focus-ring: var(--accent);
+  --app-contract-bg: var(--wh-accent); --app-contract-fg: var(--wh-accent-fg); --app-contract-ring: var(--wh-accent);
+  --accent-2: #f4f4f6; --accent-2-fg: #0f0f14;
+  --pos: #3ecf8e; --pos-soft: rgba(62, 207, 142, 0.14); --warn: #e0a458; --warn-soft: rgba(224, 164, 88, 0.14); --warn-fg: #0f0f14;
+  --danger: #ff6b6b; --danger-soft: rgba(255, 107, 107, 0.14); --danger-solid: #c42b3d; --info: #6ea8ff; --info-soft: rgba(110, 168, 255, 0.14);
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.55), 0 14px 34px rgba(0, 0, 0, 0.5);
+  --shadow-lg: var(--shadow-md);
+  --shadow-lift: var(--shadow-md);
+}
