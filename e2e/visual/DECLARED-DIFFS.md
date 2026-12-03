@@ -163,10 +163,10 @@ house's `--wh-accent` under it: the same navy). Mac 224/224 (the 122 old states 
 PC (`offload-runner:pw1.62.1`) `--update-snapshots=missing` matched all 122 old Linux baselines and wrote the new
 ones, then a compare 224/224.
 
-Added, per skin (`<skin>-<state>--…`, opened with the demo's `?skin=<id>`), the reduced table (§7.3), 34 a skin:
+Added, per skin (`<skin>-<state>--…`, opened with the demo's `?skin=<id>`), the reduced table, 34 a skin:
 
 - free screens: `home` (light and dark 1280, whole page at light 1280; light and dark 390; Arabic 390, standing in
-  for V24's phone menu: the guest header has none), `rooms` (light and dark 1280 and 390), `find` (1280, 390),
+  for the phone menu: the guest header has none), `rooms` (light and dark 1280 and 390), `find` (1280, 390),
   `not-found` (1280), `legal-band` (1280);
 - rules screens at light 1280 and dark 390: `results`, `type`, `reserve-book` (Postcard's postmark inside the
   card), `conf` (the postmark over the ticket), `signin`, `list`, `one` (the postmark over the stay), `legal-terms`;

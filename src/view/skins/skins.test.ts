@@ -4,14 +4,14 @@
  *
  *   - the house's choice, its own when it chose none or something unknown; the
  *     demo's `?skin=` only in the demo build;
- *   - the house's own keeps its id and draws every slot itself (N5); each other
+ *   - the house's own keeps its id and draws every slot itself; each other
  *     skin draws every slot of the house's;
  *   - every rule of a skin's sheet is scoped to it, on its own classes (drawn
  *     by its slots only), the page's own controls inside them, or Postcard's
- *     postmark (CD43);
+ *     postmark (a built-in skin may decorate the house's blocks);
  *   - no skin rule touches the contract button, the legal band, the
  *     no-withdrawal line, the legal texts or a rules screen's main
- *     (CD32–34, CD42): they stay the house's, coloured by the skin's tokens;
+ *     they stay the house's, coloured by the skin's tokens;
  *   - the settings offer exactly these skins, the house's own first.
  */
 import { readFileSync } from "node:fs";

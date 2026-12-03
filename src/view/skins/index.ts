@@ -18,9 +18,9 @@
  * as they colour the page, and the contract button wears the skin's accent,
  * the owner's rule). The rules screens (what is open, a room's prices,
  * reserving, the confirmation, the guest's reservations) are inline-styled on
- * tokens (V23): a skin reaches them through its tokens and, Postcard only,
- * with its postmark beside the dates (CD43: decoration from the house's data,
- * hidden from screen readers).
+ * tokens: a skin reaches them through its tokens and, Postcard only,
+ * with its postmark beside the dates (a built-in skin may decorate the house's
+ * blocks: decoration from the house's data, hidden from screen readers).
  */
 import { useEffect, useLayoutEffect, type ComponentType } from "react";
 

@@ -653,12 +653,12 @@ for (const state of STATES) {
   });
 }
 
-// ── the built-in skins: the reduced table (§7.3) ───────────────────────────
+// ── the built-in skins: the reduced table ─────────────────────────────────
 
 /**
  * Each built-in skin over the states it dresses or colours, about 34 a skin: its free screens (the home page whole at
  * 1280, the rooms, Find us, no page) light and dark at 1280 and 390, the home page in Arabic at 390 (standing in for
- * V24's phone menu: the guest header has none, its nav wraps); the rules screens and a legal page at 1280 light and
+ * the phone menu: the guest header has none, its nav wraps); the rules screens and a legal page at 1280 light and
  * 390 dark (the postmark beside the stay's card is Postcard's); two overlays once; the German contract button at 390
  * with the EU parts on. The same checks as the house's table: no slot in a rules screen's main, every contract button
  * the kit's (and here in the skin's accent), axe with contrast and target size on.
