@@ -805,6 +805,8 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
         toggle: () => app.setState({ form: { ...app.state.form, extras: { ...app.state.form.extras, [e.id]: !on } } }),
       };
     }),
+    // The stay's dates, as a postmark beside the card says them (a built-in skin's decoration: Postcard).
+    range: iso(`${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`),
     nightsLabel: nights(n),
     roomTotal: q === undefined ? wait : money(q.data["room_total"]),
     code,

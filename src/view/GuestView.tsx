@@ -12,6 +12,7 @@ import { ValuesContext } from "./skin/context.ts";
 import { HouseSkin, isRulesScreen } from "./skin/kit.tsx";
 import type { RoomItem } from "./skin/props.ts";
 import { Slot } from "./skin/slot.tsx";
+import { Postmark } from "./skins/postcard/index.tsx";
 
 import "@adminiumjs/skin-kit/contract.css";
 import "./guest.css";
@@ -1177,6 +1178,7 @@ export function GuestView({ v }: { v: any }) {
                     </div>
                     {" "}
                     <div className="wh-side" style={st(`background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:18px;position:${v.rv.sticky};inset-block-start:84px`)}>
+                      <Postmark dates={v.rv.range} nights={v.rv.nightsLabel} inside />
                       {v.rv.payBand ? (
                         <div role="note" style={st("display:flex;gap:10px;align-items:flex-start;margin:-18px -18px 16px;padding:12px 16px;border-start-start-radius:var(--radius-card);border-start-end-radius:var(--radius-card);background:var(--warn-soft);color:var(--warn);border-block-end:1px solid var(--border)")}>
                           <span data-icon="flask-conical" style={st("display:inline-flex;inline-size:16px;block-size:16px;flex:0 0 auto;margin-block-start:2px")}><Icon name={"flask-conical"} /></span>
@@ -1548,6 +1550,7 @@ export function GuestView({ v }: { v: any }) {
                     </div>
                   ) : null}
                   {" "}
+                  <Postmark dates={`${v.cf.arrive} → ${v.cf.depart}`} nights={v.cf.nightsLabel} />
                   <div className="wh-ticket" style={st("margin-block-start:26px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
                     <div style={st(`display:grid;grid-template-columns:${v.cf.twoCols}`)}>
                       <div style={st("padding:18px 20px;border-inline-end:1px solid var(--border);border-block-end:1px solid var(--border)")}>
@@ -2021,6 +2024,7 @@ export function GuestView({ v }: { v: any }) {
                     {v.on.leaveLabel}
                   </button>
                   {" "}
+                  <Postmark dates={v.on.range} nights={v.on.nightsLabel} />
                   <div className="wh-stay" style={st("background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow)")}>
                     <div style={st("padding:18px 20px;display:flex;align-items:flex-start;gap:13px;border-block-end:1px solid var(--border);background:var(--surface-2)")}>
                       <span style={st(`inline-size:48px;block-size:48px;border-radius:calc(var(--radius-control) + 1px);background:${v.on.tint};flex:0 0 auto;display:grid;place-items:center`)}>
