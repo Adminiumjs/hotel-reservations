@@ -138,7 +138,7 @@ describe.skipIf(why !== null)(`a house's own skin on a built Adminium${why === n
         expect((await read(`${fern!.base}manifest.json`)).status).toBe(404);
         // The guest build carries the contract Adminium read it from.
         const contract = (await (await read(`${at("fern")}skin-contract.json`)).json()) as Json;
-        expect([contract["app"], contract["contract"]]).toEqual(["hotel", "1.0"]);
+        expect([contract["app"], contract["contract"]]).toEqual(["hotel", "1.1"]);
       });
 
       it("says in Studio which house wears which skin", async () => {
@@ -326,6 +326,27 @@ describe.skipIf(why !== null)(`a house's own skin on a built Adminium${why === n
           await page.waitForSelector("main#wh-main h1", { timeout: 20_000 });
           expect(await page.locator("[data-kit-rules-main]").count()).toBe(0);
           expect(await face("main#wh-main")).toContain("Archivo");
+
+          // The house's legal texts (contract 1.1), once written in Studio: the band after the footer, outside every slot
+          // and guarded whatever the skin draws; a legal page is a rules screen in the house's faces, the terms page with
+          // how the contract is made; the skin's footer repeats the links it is given, by their route ids.
+          const fern = `?connectionId=${encodeURIComponent(db["fern"]!)}`;
+          for (const [kind, body] of Object.entries({ legal_notice: "Wren House, Four Quay Steps", privacy: "We keep your name and e-mail.", terms: "## Your stay\nRooms are yours from 15:00." })) {
+            ok(await staff.put(`/api/v1/legal/apps/hotel/drafts/${kind}${fern}`, { body }));
+          }
+          ok(await staff.post(`/api/v1/legal/apps/hotel/publish${fern}`, {}));
+          await open("fern", "legal/terms", "[data-kit-band]");
+          const band = page.locator("[data-kit-band]");
+          expect(await band.isVisible()).toBe(true);
+          expect(await band.evaluate((el) => el.closest("[data-kit-slot], [data-slot]") === null)).toBe(true);
+          expect(await band.locator("a").allTextContents()).toEqual(["Legal notice", "Terms", "Privacy"]);
+          expect(await band.locator("a").nth(1).getAttribute("href")).toBe(`${at("fern")}legal/terms`);
+          await page.waitForSelector("main#wh-main[data-kit-rules-main] h1", { timeout: 20_000 });
+          expect(await page.locator("main#wh-main h1").textContent()).toBe("Terms");
+          expect(await page.locator('[data-kit-slot]:not([data-kit-slot="header"]):not([data-kit-slot="footer"])').count()).toBe(0);
+          expect(await face("main#wh-main .wh-legal-text")).toContain("Manrope");
+          expect(await page.locator('main#wh-main [data-legal="contract-steps"] h2').textContent()).toBe("How your contract is made");
+          expect(await page.locator('[data-kit-slot="footer"]').textContent()).toContain("Privacy");
 
           // The site without its skin: the house's own look.
           await open("fern", "?skin=off", "header.wh-header");

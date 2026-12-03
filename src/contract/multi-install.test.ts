@@ -14,7 +14,9 @@
  *     (this build's new columns, added empty); the other's don't, and this
  *     build's site reads that house as its own look, with nothing missing;
  *   - this build's site reserves a stay on both, sending only the columns
- *     each install's door takes;
+ *     each install's door takes: the version of the legal texts it showed
+ *     only to the updated one, whose config names the column (the one on
+ *     0.3.5 keeps no legal texts and reserves as it always did);
  *   - a house's own skin is worn only by the install whose build speaks the
  *     contract it was written for: attached to the one on 0.3.5, it is never
  *     handed out;
@@ -198,7 +200,7 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         const page = async (which: Which, path: string) => (await fetch(`${server.base}${mount[which]}${path}`)).text();
         for (const which of ["next", "last"] as const) {
           expect(await page(which, ""), which).not.toContain('data-app="hotel-customer"');
-          expect((JSON.parse(await page(which, "skin-contract.json")) as Row)["contract"], which).toBe("1.0");
+          expect((JSON.parse(await page(which, "skin-contract.json")) as Row)["contract"], which).toBe("1.1");
         }
       });
 
@@ -230,16 +232,40 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
       });
 
       it("reserves a stay through this build's site on both, sending only what each door takes", async () => {
+        // The updated house's owner publishes its legal texts in Studio: only its config names a version column.
+        for (const [kind, body] of Object.entries({ legal_notice: "Wren House, Four Quay Steps", privacy: "We keep your name.", terms: "Rooms are yours from 15:00." })) {
+          ok(await staff.put(`/api/v1/legal/apps/hotel/drafts/${kind}?connectionId=${encodeURIComponent(db.next)}`, { body }));
+        }
+        expect(ok(await staff.post<{ data: { number: number } }>(`/api/v1/legal/apps/hotel/publish?connectionId=${encodeURIComponent(db.next)}`, {})).data.number).toBe(1);
+        const legalOf = async (which: Which) => {
+          const doc = await served(which);
+          return ok(await new Caller(server.base, { origin: server.base, authorization: `Bearer ${doc.publishableKey}` }).get<{ data: { legal?: { version: number | null; legalVersion?: Record<string, string> } } }>("/api/v1/public/config")).data.legal;
+        };
+        expect((await legalOf("next"))?.version).toBe(1);
+        expect(Object.values((await legalOf("next"))?.legalVersion ?? {})).toContain("legal_version");
+        expect(await legalOf("last")).toBeUndefined();
         for (const which of ["next", "last"] as const) {
           const door = await doorOn(which);
+          const shown = (await door.legal()).version;
+          expect(shown, which).toBe(which === "next" ? 1 : null);
           const garden = (await door.house()).types.find((t) => t["name"] === "Garden double")!;
+          // A page that showed version 1 (one build serves both): the install on 0.3.5 is still sent none.
           const made = await door.reserve(
-            { values: { room_type_id: garden.id, arrive: "2026-09-14", depart: "2026-09-16", guests: 2, first_name: "Two", last_name: which === "next" ? "Next" : "Last", email: `two.${which}.${engine}@wrenhouse.test` }, children: { stay_extras: [] } },
+            { values: { room_type_id: garden.id, arrive: "2026-09-14", depart: "2026-09-16", guests: 2, first_name: "Two", last_name: which === "next" ? "Next" : "Last", email: `two.${which}.${engine}@wrenhouse.test` }, children: { stay_extras: [] }, legalVersion: shown ?? 1 },
             `two${which}${engine}`.padEnd(43, "k"),
           );
           const row = ok(await staff.get<{ data: Row }>(`${await data(which, "stays")}/${String(made.data.id)}`)).data;
           expect([row["last_name"], row["arrive"]], which).toEqual([which === "next" ? "Next" : "Last", "2026-09-14"]);
+          if (which === "next") {
+            expect(String(row["legal_version"])).toMatch(/^lgv_[0-9a-z]{26}$/i);
+            expect(row["terms_accepted_at"]).toBeTruthy();
+          } else expect("legal_version" in row).toBe(false);
         }
+        // Every create the updated house was sent (a door the house's setting keeps shut is tried, then the next) said 1.
+        const toNext = sent.filter((s) => s.which === "next").map((s) => s.values["legal_version"]);
+        expect(toNext.length).toBeGreaterThan(0);
+        expect(new Set(toNext)).toEqual(new Set(["1"]));
+        expect(sent.filter((s) => s.which === "last").some((s) => "legal_version" in s.values)).toBe(false);
         // What the site sent each install is what that install's own door lets a browser write.
         for (const which of ["next", "last"] as const) {
           const doc = await served(which);
