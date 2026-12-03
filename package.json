@@ -24,6 +24,7 @@
     "strings": "vite-node scripts/write-strings.ts"
   },
   "dependencies": {
+    "@adminiumjs/legal-kit": "^0.3.88",
     "@adminiumjs/public-client": "^0.3.88",
     "@adminiumjs/skin-kit": "^0.3.88",
     "lucide-react": "^0.462.0",

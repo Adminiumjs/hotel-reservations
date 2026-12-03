@@ -7,6 +7,7 @@
  * still on 0.3.4) reading as it always did.
  */
 import { renderToString } from "react-dom/server";
+import { BUTTON_WORDS, NO_WITHDRAWAL as KIT_NO_WITHDRAWAL } from "@adminiumjs/legal-kit";
 import { contractLabelProblem } from "@adminiumjs/skin-kit";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -61,6 +62,17 @@ describe("the contract button", () => {
     expect(BOOK_AND_PAY["de-DE"]).toBe("Zahlungspflichtig buchen");
     expect(BOOK_AND_PAY["en-US"]).toBe("Book and pay");
     for (const words of Object.values(BOOK_AND_PAY)) expect(words).not.toMatch(/[\d{}$€£]/);
+  });
+
+  it("takes the button's words and the no-withdrawal line from legal-kit, the words 0.3.5 showed", () => {
+    for (const tag of LOCALE_TAGS) {
+      expect(BOOK_AND_PAY[tag]).toBe(BUTTON_WORDS[tag].book);
+      expect(NO_WITHDRAWAL[tag]).toBe(KIT_NO_WITHDRAWAL[tag].lodgingSetDates);
+    }
+    // 0.3.5's own copy, held here so a kit release cannot move what a guest reads unseen.
+    expect(NO_WITHDRAWAL["en-US"]).toBe("No right of withdrawal: a stay on set dates");
+    expect(NO_WITHDRAWAL["de-DE"]).toBe("Kein Widerrufsrecht: ein Aufenthalt zu festen Daten");
+    expect(BOOK_AND_PAY["fr-FR"]).toBe("Réservation avec obligation de paiement");
   });
 
   it("draws the words in the page's language, and while busy says what is happening", () => {

@@ -1,70 +1,45 @@
 /**
- * The law's own words for a stay booked online, kept in one file so the later
- * move to `@adminiumjs/legal-kit` is one import. Each is copied
- * from legal-kit's locked lines; none is the house's to change, and no skin
+ * The law's own words for a stay booked online, from `@adminiumjs/legal-kit`
+ * (V15): the house places them, never words or translates them, and no skin
  * reaches them. Product research, not legal advice: the wording waits for the
  * owner's legal review.
  *
- *   - `BOOK_AND_PAY`: the contract button's words (section 312j BGB). Every press
- *     that makes a reservation makes a duty to pay, paid now or at the desk,
- *     so the button always says so, and never carries the amount: the total
- *     stands in mono directly above it.
+ *   - `BOOK_AND_PAY`: the contract button's words (section 312j BGB), the kit's
+ *     `book`. Every press that makes a reservation makes a duty to pay, paid
+ *     now or at the desk, so the button always says so, and never carries the
+ *     amount: the total stands in mono directly above it.
  *   - `NO_WITHDRAWAL`: lodging on set dates carries no right of withdrawal
- *     (section 312g(2) no. 9 BGB). Said in the words before the button and in the
- *     confirmation e-mail while the house's EU parts show. The house's own
- *     cancellation rules are a different thing and stay as they are.
- *   - `EU_COUNTRIES` and `euOnFormula`: whether the EU parts show, as
- *     legal-kit decides it: the owner's yes or no; unsaid, the house's
- *     country; no country yet, on.
+ *     (section 312g(2) no. 9 BGB), the kit's `lodgingSetDates`. Said before the
+ *     button and in the confirmation e-mail while the house's EU parts show. The
+ *     house's own cancellation rules are a different thing and stay as they are.
+ *   - `EU_COUNTRIES`, `euOnFormula`, `euOn`: whether the EU parts show, as the
+ *     kit decides it: the owner's yes or no; unsaid, the house's country; no
+ *     country yet, on.
+ *
+ * Hotel 0.3.5 kept its own copy of these lines; they were the kit's word for
+ * word (`law.test.tsx` holds them still), so nothing a guest reads moved.
  */
-import type { LocaleTag } from "../i18n/locales.ts";
+import { BUTTON_WORDS, EU_COUNTRIES, euOn as kitEuOn, euOnFormula, NO_WITHDRAWAL as KIT_NO_WITHDRAWAL } from "@adminiumjs/legal-kit";
+
+import { LOCALE_TAGS, type LocaleTag } from "../i18n/locales.ts";
 
 type InEvery = Record<LocaleTag, string>;
 
+const every = (pick: (tag: LocaleTag) => string): InEvery => Object.fromEntries(LOCALE_TAGS.map((tag) => [tag, pick(tag)])) as InEvery;
+
 /** The contract button: "Book and pay" / "Zahlungspflichtig buchen" (legal-kit `BUTTON_WORDS.book`). */
-export const BOOK_AND_PAY: InEvery = {
-  "en-US": "Book and pay",
-  "de-DE": "Zahlungspflichtig buchen",
-  "fr-FR": "Réservation avec obligation de paiement",
-  "da-DK": "Booking med betalingsforpligtelse",
-  "cs-CZ": "Rezervace zavazující k platbě",
-  "ar-EG": "احجز مع الالتزام بالدفع",
-  "zh-CN": "预订并付款",
-  "zh-TW": "預訂並付款",
-};
+export const BOOK_AND_PAY: InEvery = every((tag) => BUTTON_WORDS[tag].book);
 
 /** No right of withdrawal: a stay on set dates (legal-kit `NO_WITHDRAWAL.lodgingSetDates`, section 312g(2) no. 9 BGB). */
-export const NO_WITHDRAWAL: InEvery = {
-  "en-US": "No right of withdrawal: a stay on set dates",
-  "de-DE": "Kein Widerrufsrecht: ein Aufenthalt zu festen Daten",
-  "fr-FR": "Pas de droit de rétractation : un séjour à des dates fixées",
-  "da-DK": "Ingen fortrydelsesret: et ophold på faste datoer",
-  "cs-CZ": "Od smlouvy nelze odstoupit: pobyt v pevně daných termínech",
-  "ar-EG": "لا يوجد حق في الانسحاب: إقامة في تواريخ محددة",
-  "zh-CN": "不享有撤销权：指定日期的住宿",
-  "zh-TW": "不享有撤銷權：指定日期的住宿",
-};
+export const NO_WITHDRAWAL: InEvery = every((tag) => KIT_NO_WITHDRAWAL[tag].lodgingSetDates);
 
-/** The EU's member states (ISO 3166-1 alpha-2), as legal-kit lists them. */
-export const EU_COUNTRIES = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"] as const;
+export { EU_COUNTRIES, euOnFormula };
 
 /**
- * The `eu_on` formula (legal-kit `euOnFormula`): 1 while the EU parts show,
- * empty while they do not. On while the owner says yes, or said nothing and
- * the country is in the EU or not set.
+ * The kit's rule for a browser or a test, with the country read as the settings keep it: trimmed, any case ("de" is
+ * Germany, as 0.3.5 read it; the kit compares the code as given).
  */
-export function euOnFormula(): Record<string, unknown> {
-  const chunks: string[][] = [];
-  for (let i = 0; i < EU_COUNTRIES.length; i += 8) chunks.push(EU_COUNTRIES.slice(i, i + 8));
-  const inTheEu = { or: chunks.map((chunk) => ({ or: chunk.map((code) => ({ eq: ["home_country", code] })) })) };
-  const followsCountry = { and: [{ isNull: "sells_eu" }, { or: [{ isNull: "home_country" }, inTheEu] }] };
-  return { if: [{ or: [{ eq: ["sells_eu", true] }, followsCountry] }, 1, { div: [0, 0] }] };
-}
-
-/** The same rule for a browser or a test. */
 export function euOn(sellsEu: boolean | null | undefined, country: string | null | undefined): boolean {
-  if (sellsEu === true) return true;
-  if (sellsEu === false) return false;
-  if (country === null || country === undefined || country.trim() === "") return true;
-  return (EU_COUNTRIES as readonly string[]).includes(country.trim().toUpperCase());
+  const code = country === null || country === undefined ? null : country.trim().toUpperCase();
+  return kitEuOn(sellsEu ?? null, code === "" ? null : code);
 }
