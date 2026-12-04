@@ -12,11 +12,16 @@ import {
   attachUrlSync,
   entryForPath,
   instanceBase,
+  paramForPath,
+  pathForParam,
   pathForView,
   pathUnderBase,
   surfaceBase,
   type SurfaceNavEntry,
+  type SurfaceParamEntry,
 } from './urlSync.ts';
+import { LEGAL_PAGE, PAGE_ADDRESS, SURFACE_NAV, SURFACE_PARAMS } from './surface-nav.ts';
+import { LEGAL_PAGE_RE } from './app/legal.ts';
 
 type V = 'home' | 'orders' | 'open' | 'detail';
 
@@ -263,5 +268,73 @@ describe("instance mounts", () => {
 
   it("refuses a side name in the slug position", () => {
     expect(instanceBase(BAKED, "/apps/clients/staff/staff")).toBeNull();
+  });
+});
+
+describe('a path with one parameter: the house\'s pages at pages/<address>', () => {
+  type P = V | 'page';
+  const PARAMS: SurfaceParamEntry<P>[] = [{ id: 'page', path: 'pages', view: 'page', side: 'customer', rest: PAGE_ADDRESS }];
+  const GUEST: SurfaceNavEntry<P>[] = [...(NAV as SurfaceNavEntry<P>[]), { id: 'rooms', path: 'rooms', view: 'home', side: 'customer' }];
+
+  it('reads the address as the screen\'s own value, one segment held to the slug rule', () => {
+    expect(paramForPath(PARAMS, 'pages/our-story')).toEqual({ entry: PARAMS[0], rest: 'our-story' });
+    for (const bad of ['pages', 'pages/', 'pages/Our-Story', 'pages/our_story', 'pages/a/b', 'pages/..', 'pages/%2e%2e', 'pages/-x', 'pages/%E0%A4%A', 'rooms/our-story']) {
+      expect(paramForPath(PARAMS, bad), bad).toBeNull();
+    }
+    expect(pathForParam(PARAMS, 'page', 'our-story')).toBe('pages/our-story');
+    expect(pathForParam(PARAMS, 'page', null)).toBeNull();
+    expect(pathForParam(PARAMS, 'home', 'our-story')).toBeNull();
+  });
+
+  it('keeps the address on a reload: the boot path lands on the page with it, the URL untouched', () => {
+    const { replaced } = fakeWindow('/pages/our-story');
+    const seen: [P, string | undefined][] = [];
+    const sync = attachUrlSync<P>({ nav: GUEST, params: PARAMS, side: 'customer', go: (v, rest) => seen.push([v, rest]), current: () => 'page', currentRest: () => 'our-story' });
+    expect(seen).toEqual([['page', 'our-story']]);
+    expect(replaced).toEqual([]);
+    expect(sync.path()).toBe('pages/our-story');
+    // The store's subscription after it writes nothing again.
+    sync.reflect();
+    expect(replaced).toEqual([]);
+  });
+
+  it('reflects a page the app opens, and leaves it for a plain screen', () => {
+    const { replaced } = fakeWindow('/rooms');
+    let view: P = 'home';
+    let rest: string | null = null;
+    const sync = attachUrlSync<P>({ nav: GUEST, params: PARAMS, side: 'customer', go: () => {}, current: () => view, currentRest: () => rest });
+    view = 'page';
+    rest = 'breakfast';
+    sync.reflect();
+    rest = 'the-garden';
+    sync.reflect();
+    view = 'home';
+    rest = null;
+    sync.reflect();
+    expect(replaced).toEqual(['/pages/breakfast', '/pages/the-garden', '/rooms']);
+  });
+
+  it('never routes a bad address: the app keeps the screen it booted with', () => {
+    const { replaced } = fakeWindow('/pages/Bad_Address');
+    const seen: P[] = [];
+    attachUrlSync<P>({ nav: GUEST, params: PARAMS, side: 'customer', go: (v) => seen.push(v), current: () => 'home' });
+    expect(seen).toEqual([]);
+    expect(replaced).toEqual([]);
+  });
+
+  it('is one of the guest side\'s two parameter entries (with the legal pages), with no sidebar row, and shadows no screen\'s path', () => {
+    expect(SURFACE_PARAMS.map((p) => [p.path, p.side])).toEqual([['pages', 'customer'], ['legal', 'customer']]);
+    const paths: readonly string[] = SURFACE_NAV.map((e) => e.path);
+    for (const path of paths) expect(['pages', 'legal'].some((p) => path === p || path.startsWith(`${p}/`)), path).toBe(false);
+    // The rule is the Landing pages' slug rule, as the skin kit writes it.
+    expect(PAGE_ADDRESS.source).toBe('^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$');
+  });
+
+  it('reaches a legal page at legal/<page>, only the three the house shows', () => {
+    expect(paramForPath(SURFACE_PARAMS, 'legal/terms')).toMatchObject({ entry: { view: 'legal' }, rest: 'terms' });
+    expect(paramForPath(SURFACE_PARAMS, 'legal/legal-notice')?.rest).toBe('legal-notice');
+    for (const bad of ['legal/withdrawal', 'legal/Terms', 'legal/terms/x', 'legal/']) expect(paramForPath(SURFACE_PARAMS, bad), bad).toBeNull();
+    expect(pathForParam(SURFACE_PARAMS, 'legal', 'privacy')).toBe('legal/privacy');
+    expect(LEGAL_PAGE.source).toBe(LEGAL_PAGE_RE.source);
   });
 });

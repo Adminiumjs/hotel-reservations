@@ -17,12 +17,14 @@
  * for a stay, signing out everywhere, deleting their details — so a screen
  * never shows one the door cannot make.
  */
-import { createPublicClient, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
+import { EARS, isSurfaceRefusal, listenForSurface, type SurfaceEars } from "../app/gate.ts";
+import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
+import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
 import { keptSession, tabStorage, type KeptSession } from "./keptSession.ts";
 import { publicRefs, type Refs } from "./publicRefs.ts";
-import { ApiError, appliedOf, type Applied, type ClaimReply, type ExtraAvailability, type Id, type PublicConfig, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer, type Night } from "./wire.ts";
+import { ApiError, appliedOf, LEGAL_KINDS, NO_LEGAL, type Applied, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type PublicConfig, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer, type Night } from "./wire.ts";
 
 export interface GuestConfig {
   /** Where the public API is: `""` for this same origin. */
@@ -35,12 +37,16 @@ export interface GuestConfig {
   tables?: Readonly<Record<string, string>>;
   /** A staff member rehearsing the guest site in test mode: the token their writes carry. */
   rehearsal?: { csrfToken: string };
+  /** Where this install's live Landing pages are read (the config's `pages`); absent: the site shows none. */
+  pages?: PagesAt;
 }
 
 export interface GuestOptions {
   fetch?: typeof fetch;
   storage?: Storage | null;
   clock?: () => number;
+  /** What hears the customer surface's refusals (tests); the site's own gate by default. */
+  ears?: SurfaceEars;
 }
 
 /**
@@ -53,9 +59,15 @@ const PAGE = 200;
 /** Offers & gift cards' gift cards, as its own public entry names them on the page's key. */
 const OFFERS_CARDS = "offers_gift_cards";
 
-/** The public client's refusal as the screens read one. */
+/**
+ * The public client's refusal as the screens read one. A moved legal texts version carries the newest number as the
+ * client hands it on (`legalVersionMoved.latest`, 0.3.87+).
+ */
 export function asApiError(error: unknown): unknown {
-  if (error instanceof PublicApiError) return new ApiError(error.status, error.code, error.message, { ...error.params });
+  if (error instanceof PublicApiError) {
+    const moved = error.legalVersionMoved;
+    return new ApiError(error.status, error.code, error.message, { ...error.params, ...(moved === null ? {} : { latest: moved.latest }) });
+  }
   return error;
 }
 
@@ -121,8 +133,14 @@ export class AdminiumGuest implements GuestPort {
   /** The own link the last reservation was answered with, when the server sent one. */
   private lastLink: { key: string; token: string } | null = null;
 
+  /** The house's live Landing pages, read beside the site as plain data (`../app/pages.ts`); null: none served. */
+  private readonly pagesRead: ReturnType<typeof readPages> | null;
+
   constructor(config: GuestConfig, options: GuestOptions = {}) {
-    const base = options.fetch ?? globalThis.fetch.bind(globalThis);
+    // Every answer heard for the customer surface's own reasons (`../app/gate.ts`): a refusal moves the gate, a
+    // sign-in link for another surface sends the site there. The answer reaches the client untouched.
+    const base = listenForSurface(options.fetch ?? globalThis.fetch.bind(globalThis), options.ears ?? EARS);
+    this.pagesRead = config.pages === undefined ? null : readPages(config.pages, base);
     const storage = options.storage === undefined ? tabStorage() : options.storage;
     this.refs = publicRefs(config.tables);
     this.baseUrl = config.baseUrl;
@@ -168,7 +186,11 @@ export class AdminiumGuest implements GuestPort {
 
   config(): Promise<PublicConfig> {
     return answer(async () => {
-      const c = await this.customer.config();
+      // Behind a surface's gate the config may be refused: the site then draws the gate, in its zone-free defaults.
+      const c = await this.customer.config().catch((error: unknown) => {
+        if (isSurfaceRefusal(asApiError(error))) return { timezone: null, currency: null, refs: {} } as unknown as Awaited<ReturnType<PublicClient["config"]>>;
+        throw error;
+      });
       // Offers & gift cards joins the page's key with its own entry while it is in use for the house: that is how the page knows.
       const offers = Object.keys(c.refs ?? {}).some((ref) => ref.startsWith(OFFERS_CARDS));
       return { timezone: c.timezone, currency: c.currency, ...(c.now === undefined ? {} : { now: c.now }), offers };
@@ -180,19 +202,73 @@ export class AdminiumGuest implements GuestPort {
     return this.customer.texts.ready();
   }
 
+  /** The house's live Landing pages, in Adminium's order; none while Adminium serves none to this install. */
+  landingPages(): Promise<PageEntry[]> {
+    return this.pagesRead === null ? Promise.resolve([]) : this.pagesRead.list();
+  }
+
+  /** One live Landing page by its address; null for any that isn't (a draft, switched off, never made). */
+  landingPage(address: string): Promise<ServedPage | null> {
+    return this.pagesRead === null ? Promise.resolve(null) : this.pagesRead.page(address);
+  }
+
+  /**
+   * The house's legal texts (`client.legal()`, never cached): the newest version, its texts by kind, the business. A
+   * read refused or not answered reads as none kept, and the pages say what they can without them.
+   */
+  async legal(): Promise<LegalTexts> {
+    try {
+      const got = await this.customer.legal();
+      const texts: LegalTexts["texts"] = {};
+      for (const kind of LEGAL_KINDS) {
+        const body = got.texts[kind]?.body;
+        if (typeof body === "string" && body.trim() !== "") texts[kind] = body;
+      }
+      const who = got.identity;
+      const business = who === null ? null : { ...(who.name === undefined ? {} : { name: who.name }), ...(who.address === undefined ? {} : { address: who.address }), ...(who.email === undefined ? {} : { email: who.email }), ...(who.phone === undefined ? {} : { phone: who.phone }) };
+      return { version: typeof got.version === "number" ? got.version : null, texts, business };
+    } catch {
+      return NO_LEGAL;
+    }
+  }
+
+  /**
+   * The column a reservation through `ref` sends the version of the texts it showed, as this install's own config
+   * names it; null where it names none (an install still on 0.3.5, served this build), so nothing is sent.
+   */
+  private async legalColumn(ref: string): Promise<string | null> {
+    try {
+      const column = (await this.customer.config()).legal?.legalVersion?.[ref];
+      return typeof column === "string" && column !== "" ? column : null;
+    } catch {
+      return null;
+    }
+  }
+
   house(): Promise<House> {
     return answer(async () => {
       const r = this.refs;
+      // The settings are open on every surface; the rest is the surface's to give. Behind its gate a list it refuses
+      // is none, and the site draws the gate with the house's name and address.
+      const gated = (ref: string) => all(this.customer, ref).catch((error: unknown) => {
+        if (isSurfaceRefusal(asApiError(error))) return [] as Row[];
+        throw error;
+      });
       const [settings, types, features, rooms, extras, notes] = await Promise.all([
         all(this.customer, r.settings),
-        all(this.customer, r.types),
-        all(this.customer, r.features),
-        all(this.customer, r.rooms),
-        all(this.customer, r.extras),
-        all(this.customer, r.notes),
+        gated(r.types),
+        gated(r.features),
+        gated(r.rooms),
+        gated(r.extras),
+        gated(r.notes),
       ]);
+      const row = settings[0] ?? ({ id: 0 } as Row);
+      // The logo is a picture served with the row: its address, from the key's own config (an install that serves no
+      // logo has none, and the site draws its bird).
+      const logoUrl = row["logo"] === null || row["logo"] === undefined || row["logo"] === "" ? null : await this.customer.config().then((config) => pictureUrl(this.baseUrl, config, r.settings, String(row["id"]), "logo", row["logo"]), () => null);
       return {
-        settings: settings[0] ?? ({ id: 0 } as Row),
+        logoUrl,
+        settings: row,
         types: types.sort(byPosition),
         features: features.sort(byPosition),
         rooms: rooms.sort((a, b) => String(a["number"]).localeCompare(String(b["number"]))),
@@ -295,8 +371,9 @@ export class AdminiumGuest implements GuestPort {
   private reserveAt(ref: string, body: StayBody, clientKey: string): Promise<StayReply> {
     return answer(async () => {
       this.lastLink = null;
+      const column = body.legalVersion === undefined ? null : await this.legalColumn(ref);
       const got = await this.customer.createTree<Row>(ref, {
-        values: { ...body.values, client_key: clientKey },
+        values: { ...body.values, client_key: clientKey, ...(column === null ? {} : { [column]: String(body.legalVersion) }) },
         children: body.children,
         ...(body.expect === undefined ? {} : { expect: body.expect }),
       });

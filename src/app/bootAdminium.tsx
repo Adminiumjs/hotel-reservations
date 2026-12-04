@@ -23,12 +23,23 @@ export type StartupFailure = (detail: string, code: string | null) => void;
  * pay page (`…/paid`, never with a code), or none of them.
  */
 export function entryOf(pathname: string, hash: string): { place: "c" | "r" | "g" | "p" | null; token: string | null } {
+  // A page of the house's (`…/pages/<address>`) is no link of a guest's, whatever its address says.
+  if (/\/pages\/[^/]+\/?$/.test(pathname)) return { place: null, token: null };
   const last = pathname.replace(/\/+$/, "").split("/").pop() ?? "";
   if (last === "paid") return { place: "p", token: null };
   const token = hash.replace(/^#/, "").split("&")[0] ?? "";
   // A gift card's emailed link lands on the balance page (`…/gift-card#<code>`), with or without a code.
   const place = last === "c" || last === "r" ? last : last === "gift-card" && token !== "" ? "g" : null;
   return { place, token: place !== null && /^[A-Za-z0-9_-]{8,128}$/.test(token) ? token : null };
+}
+
+/** The origin of an address (the Adminium the site talks to), or the page's own where it is none. */
+function originOf(url: string): string {
+  try {
+    return new URL(url, window.location.href).origin;
+  } catch {
+    return window.location.origin;
+  }
 }
 
 export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Promise<void> {
@@ -66,7 +77,40 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       );
       return;
     }
+    // Adminium closed this surface with nothing to read by (its key taken back, its host's surface gone): the site says
+    // so, in the visitor's language, and draws nothing else.
+    if (served === "closed") {
+      const { showClosedAlone } = await import("../view/ClosedAlone.tsx");
+      showClosedAlone(mount, lang, theme);
+      return;
+    }
+    // The customer surface the site was served for (`./gate.ts`): one the owner switched off is behind its gate from
+    // the start, and only what every surface keeps open is read.
+    const { leaveForHome, setGate, whenElsewhere } = await import("./gate.ts");
+    if (served.surface?.open === false) setGate("closed");
     app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang, theme });
+    const guestApp = app;
+    // A sign-in link (or its code) for another surface, refused here having spent nothing: that surface's own address,
+    // where the same link opens (or the same code is typed).
+    whenElsewhere((home) => {
+      const token = guestApp.state.auth.token;
+      leaveForHome(home, typeof token === "string" && token !== "" ? `c#${token}` : "my-reservation");
+    });
+    // A tab the desk's Skin pane opened as its preview takes the unsaved skin from it, and only from it: the site's own
+    // origin and the Adminium's it talks to, from the served config (`./preview.ts`). Never inside Adminium's frame.
+    if (window.parent === window) {
+      const { startSkinPreview } = await import("./preview.ts");
+      startSkinPreview([window.location.origin, originOf(served.baseUrl)]);
+    }
+    // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
+    // An open tab asks the config again when it is shown: a skin taken away drops at once.
+    if (served.skin !== undefined) {
+      const { bootSkin } = await import("../view/skin/kit.tsx");
+      await bootSkin(served.skin, async () => {
+        const again = await resolveSurfaceConfig();
+        return again === null || again === "closed" ? null : (again.skin ?? null);
+      });
+    }
   }
 
   await app.start();
@@ -77,7 +121,24 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
   // The address bar's screen first, then where the guest's link or kept session takes them: the link wins.
   if (HOSTED) await attachToHost(app);
   if (app.persona === "guest") {
+    // The built-in skin the house chose (Settings › Skin), on before the first paint; an install's own package draws over it.
+    const { skinOf, wearSkin } = await import("../view/skins/index.ts");
+    await wearSkin(skinOf(app.world()?.H?.skin));
     await app.arrive(entry.place, entry.token);
+    // Signed in behind the sign-in gate: the site is read again as the guest may see it (a guest the house did not
+    // invite is then told so: the next refusal puts the site behind that gate).
+    const { gateNow, setGate } = await import("./gate.ts");
+    app.subscribe(() => {
+      if (gateNow() === "sign-in" && app.state.signedIn !== null) {
+        setGate(null);
+        app.forget("");
+        app.go("home");
+      }
+    });
+    // The house's Landing pages are read again when the tab is shown again: a page switched on or off meanwhile shows.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") app.forget("guest:page");
+    });
     // "Your reservation" is the list for a guest already signed in.
     if (app.state.view === "signin" && app.state.signedIn !== null && entry.place === null) app.go("list");
   }
@@ -94,13 +155,16 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
  * dashboard's frame — its theme, its language, its sidebar — drives the app.
  */
 async function attachToHost(app: HouseApp): Promise<void> {
-  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, APP_KEY }] = await Promise.all([import("../urlSync.ts"), import("../embed.ts"), import("../surface-nav.ts")]);
+  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, SURFACE_PARAMS, APP_KEY }] = await Promise.all([import("../urlSync.ts"), import("../embed.ts"), import("../surface-nav.ts")]);
   let bridge: { navigated: (path: string) => void } | null = null;
   const sync = attachUrlSync({
     nav: SURFACE_NAV,
+    params: SURFACE_PARAMS,
     side: SURFACE_SIDE,
-    go: (view) => app.go(view),
+    // A page's address is the screen's own value (`pages/<address>`): a reload keeps it.
+    go: (view, rest) => app.go(view, rest === undefined ? {} : { page: rest }),
     current: () => app.state.view ?? "home",
+    currentRest: () => app.state.page,
     onPath: (path) => bridge?.navigated(path),
   });
   bridge = await connectToHost(APP_KEY, SURFACE_SIDE as "staff" | "customer", sync.path(), {
@@ -109,9 +173,11 @@ async function attachToHost(app: HouseApp): Promise<void> {
     onPath: (path) => sync.applyPath(path),
   });
   let last = app.state.view;
+  let lastPage = app.state.page;
   app.subscribe(() => {
-    if (app.state.view === last) return;
+    if (app.state.view === last && app.state.page === lastPage) return;
     last = app.state.view;
+    lastPage = app.state.page;
     sync.reflect();
   });
 }

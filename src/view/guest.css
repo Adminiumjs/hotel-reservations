@@ -1,0 +1,204 @@
+/*
+ * The guest side's own classes: the parts a look restyles or the kit locks,
+ * drawn from the house's tokens (`src/app/tokens.css`). Every value here reads
+ * a token (`src/app/sheets.test.ts`); the screens' other parts keep their
+ * inline styles, on the same tokens.
+ */
+
+/* The contract button ("Book and pay"): the kit's locked button (`kit-contract`), laid out by the house. Its face and
+   colours are the kit's (`@adminiumjs/skin-kit/contract.css`, through `--app-contract-*`); its size and states are these. */
+.wh-contract { display: flex; align-items: center; border: 0; font-weight: var(--weight-bold); cursor: pointer; }
+.wh-contract--full { inline-size: 100%; margin-block-start: 10px; padding: 13px; justify-content: center; gap: 9px; font-size: calc(var(--text-md) + 0.5px); transition: filter 0.14s; }
+.wh-contract--full[aria-disabled="true"] { --app-contract-bg: var(--surface-3); --app-contract-fg: var(--fg-muted); }
+.wh-contract--sheet { padding: 12px 18px; gap: 8px; font-size: calc(var(--text-sm) + 0.5px); white-space: nowrap; }
+.wh-contract--sheet[aria-disabled="true"] { --app-contract-bg: var(--surface-3); --app-contract-fg: var(--fg-subtle); }
+.wh-contract--small { --app-contract-radius: calc(var(--radius-control) - 1px); padding: 8px 12px; gap: 7px; font-size: calc(var(--text-xs) + 0.5px); }
+@media (hover: hover) { .wh-contract:hover:not([aria-disabled="true"]) { filter: brightness(1.08); } }
+.wh-contract--full:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+/* While a press runs: a spinner before the words, drawn here so the words stay one string. */
+.wh-contract[aria-busy="true"]::before { content: ""; flex: 0 0 auto; inline-size: 14px; block-size: 14px; border-radius: var(--radius-pill); border: 2px solid currentColor; border-inline-end-color: transparent; animation: wh-spin 0.7s linear infinite; }
+/* The lock before the words lays out as the button's own item, as it always did. The kit gives everything inside the
+   button the button's corner; on the icon's own picture that would clip the lock's corners, so the picture keeps none. */
+.wh-contract .kit-contract-icon { display: contents; }
+.wh-contract .kit-contract-icon svg { border-radius: 0; }
+
+/* ── The slot point: draws no box, marks where a slot's DOM begins and ends (`data-slot`). ─────────────────────── */
+.wh-slot { display: contents; }
+
+/* ── Icons, sized as their spans were. ───────────────────────────────────────────────────────────────────────── */
+.wh-icon-14 { display: inline-flex; inline-size: 14px; block-size: 14px; }
+.wh-icon-16 { display: inline-flex; inline-size: 16px; block-size: 16px; }
+.wh-icon-17 { display: inline-flex; inline-size: 17px; block-size: 17px; }
+.wh-icon-18 { display: inline-flex; inline-size: 18px; block-size: 18px; }
+
+/* ── The house's look: the header slot and its hosts (the nav, the theme switch). ────────────────────────────── */
+.wh-header { position: sticky; inset-block-start: 0; z-index: 30; background: var(--surface); border-block-end: 1px solid var(--border); }
+.wh-header-in { max-inline-size: 1120px; margin-inline: auto; padding: 13px 22px; display: flex; align-items: center; gap: 12px 18px; flex-wrap: wrap; }
+.wh-brand { display: flex; align-items: center; gap: 11px; border: 0; background: transparent; padding: 0; cursor: pointer; text-align: start; }
+.wh-brand-mark { inline-size: 32px; block-size: 32px; border-radius: var(--radius-control); display: grid; place-items: center; background: var(--wh-mark); color: var(--wh-mark-fg); }
+.wh-brand-name { font-size: var(--text-lg); font-weight: var(--weight-heavy); letter-spacing: -0.015em; }
+/* The owner's logo in the mark's place, and the line under the name: drawn only when the house's settings give them. */
+.wh-brand-logo { display: block; block-size: 32px; inline-size: auto; max-inline-size: 140px; object-fit: contain; border-radius: var(--radius-control); }
+.wh-brand-words { display: flex; flex-direction: column; gap: 1px; }
+.wh-brand-tagline { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--fg-subtle); }
+.wh-nav { display: flex; gap: 2px; margin-inline-start: auto; align-items: center; flex-wrap: wrap; }
+.wh-nav-link { padding: 8px 12px; border: 0; border-radius: calc(var(--radius-control) - 1px); background: transparent; color: var(--fg-muted); font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-semibold); cursor: pointer; transition: background 0.14s; }
+.wh-nav-link[aria-current="page"] { background: var(--surface-3); color: var(--fg); font-weight: var(--weight-bold); }
+@media (hover: hover) { .wh-nav-link:hover:not(:disabled) { background: var(--surface-3); } }
+.wh-icon-button { inline-size: 33px; block-size: 33px; display: grid; place-items: center; border: 1px solid var(--border-control); border-radius: calc(var(--radius-control) - 1px); background: var(--surface-2); cursor: pointer; color: var(--fg-muted); transition: filter 0.14s; }
+@media (hover: hover) { .wh-icon-button:hover:not(:disabled) { filter: brightness(0.97); } }
+.wh-icon-button:active:not(:disabled) { transform: scale(0.97); }
+.wh-check { display: flex; align-items: center; gap: 7px; padding: 9px 15px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); font-size: var(--text-sm); font-weight: var(--weight-bold); cursor: pointer; }
+@media (hover: hover) { .wh-check:hover:not(:disabled) { filter: brightness(0.97); } }
+
+/* ── The footer slot and its host (the language switch). ─────────────────────────────────────────────────────── */
+.wh-footer { border-block-start: 1px solid var(--border); background: var(--surface); }
+.wh-footer-in { max-inline-size: 1120px; margin-inline: auto; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.wh-footer-line { font-size: calc(var(--text-xs) + 0.5px); color: var(--fg-subtle); }
+.wh-footer-end { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wh-footer-link { padding: 0; border: 0; background: transparent; font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); color: var(--fg-muted); text-decoration: underline; cursor: pointer; }
+.wh-lang { display: flex; align-items: center; gap: 8px; font-size: calc(var(--text-xs) + 0.5px); color: var(--fg-subtle); }
+.wh-lang-select { padding: 6px 10px; border: 1px solid var(--border-control); border-radius: calc(var(--radius-control) - 1px); background: var(--surface-2); font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); }
+
+/* ── The home page's hero slot (its padding and height per width come from the page). ────────────────────────── */
+.wh-hero { position: relative; border-radius: calc(var(--radius-card) + 4px); overflow: hidden; background: var(--wh-hero); display: flex; flex-direction: column; justify-content: flex-end; }
+.wh-hero-bird { position: absolute; inset-block-start: -18px; inset-inline-end: -14px; inline-size: 210px; block-size: 210px; color: var(--wh-hero-bird); display: inline-flex; }
+.wh-hero::after { content: ""; position: absolute; inset: 0; background: var(--wh-hero-scrim); pointer-events: none; }
+.wh-hero-mark { position: absolute; z-index: 1; inset-block-end: 14px; inset-inline-start: 20px; font-family: var(--font-mono); font-size: calc(var(--text-2xs) - 0.5px); font-weight: var(--weight-semibold); letter-spacing: 0.06em; color: var(--wh-hero-mark); }
+.wh-hero-text { position: relative; z-index: 1; }
+.wh-hero-title { margin: 0; font-weight: var(--weight-heavy); letter-spacing: -0.03em; line-height: 1; color: var(--wh-on-picture); }
+.wh-hero-line { margin: 12px 0 30px; max-inline-size: 44ch; font-size: calc(var(--text-base) + 0.5px); line-height: 1.55; color: var(--wh-hero-line); text-wrap: pretty; }
+
+/* ── The home page's three cards: the house, the morning, finding us. ────────────────────────────────────────── */
+.wh-home-card { background: var(--surface); border: 1px solid var(--border); border-radius: calc(var(--radius-card) - 1px); padding: 18px; transition: transform 0.16s, box-shadow 0.16s; }
+.wh-home-card--map { padding: 0; overflow: hidden; }
+@media (hover: hover) { .wh-home-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); } }
+.wh-home-icon { inline-size: 34px; block-size: 34px; border-radius: var(--radius-control); background: var(--surface-3); color: var(--fg-muted); display: grid; place-items: center; }
+.wh-home-h { margin: 13px 0 7px; font-size: calc(var(--text-base) + 0.5px); font-weight: var(--weight-heavy); }
+.wh-home-h--top { margin: 0 0 7px; }
+.wh-home-p { margin: 0 0 12px; font-size: calc(var(--text-sm) + 0.5px); line-height: 1.6; color: var(--fg-muted); text-wrap: pretty; }
+.wh-home-p--last { margin: 0; }
+.wh-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.wh-kind { display: flex; align-items: center; gap: 6px; font-size: calc(var(--text-2xs) + 0.5px); font-weight: var(--weight-bold); padding: 4px 9px; border-radius: var(--radius-pill); background: var(--surface-2); border: 1px solid var(--border-strong); }
+.wh-kind-dot { inline-size: 9px; block-size: 9px; border-radius: calc(var(--radius-chip) - 3px); }
+.wh-morning-more { font-size: var(--text-sm); color: var(--fg-subtle); line-height: 1.6; }
+.wh-morning-price { color: var(--fg-muted); font-weight: var(--weight-bold); }
+.wh-map { position: relative; block-size: 118px; background: var(--wh-map); }
+.wh-map-pin { position: absolute; inset-block-start: -8px; inset-inline-end: 6px; inline-size: 104px; block-size: 104px; color: var(--wh-map-pin); display: inline-flex; }
+.wh-home-body { padding: 16px 18px 18px; }
+
+/* ── A room type's card (the Rooms page; its columns per width come from the page). ──────────────────────────── */
+.wh-room { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; transition: transform 0.16s, box-shadow 0.16s; }
+@media (hover: hover) { .wh-room:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); } }
+.wh-room-grid { display: grid; }
+.wh-room-tile { position: relative; min-block-size: 190px; }
+.wh-room-icon { position: absolute; inset-block-start: 50%; inset-inline: 0; margin-inline: auto; transform: translateY(-50%); inline-size: 96px; block-size: 96px; color: var(--wh-room-icon); display: inline-flex; }
+.wh-room-tag { position: absolute; inset-block-end: 10px; inset-inline-start: 10px; font-family: var(--font-mono); font-size: calc(var(--text-2xs) - 1px); font-weight: var(--weight-semibold); letter-spacing: 0.05em; padding: 3px 8px; border-radius: var(--radius-chip); background: var(--wh-tag-shade); color: var(--wh-tag-fg); }
+.wh-room-count { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; font-family: var(--font-mono); font-size: calc(var(--text-2xs) - 1px); font-weight: var(--weight-semibold); padding: 3px 8px; border-radius: var(--radius-chip); background: var(--wh-tag-shade); color: var(--wh-tag-fg); }
+.wh-room-body { padding: 20px 22px; }
+.wh-room-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.wh-room-name { margin: 0; font-size: calc(var(--text-xl) - 1px); font-weight: var(--weight-heavy); letter-spacing: -0.02em; }
+.wh-room-sleeps { font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); color: var(--fg-subtle); }
+.wh-room-long { margin: 9px 0 0; font-size: var(--text-md); line-height: 1.65; color: var(--fg-muted); max-inline-size: 60ch; text-wrap: pretty; }
+.wh-room-has { display: flex; flex-wrap: wrap; gap: 7px; margin-block-start: 14px; }
+.wh-room-has-item { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--surface-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--fg-muted); }
+.wh-room-has-icon { display: inline-flex; inline-size: 13px; block-size: 13px; color: var(--fg-subtle); }
+.wh-room-where { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-block-start: 14px; font-size: var(--text-xs); color: var(--fg-subtle); }
+.wh-room-floors { font-weight: var(--weight-semibold); }
+.wh-room-numbers { font-family: var(--font-mono); letter-spacing: 0.02em; }
+.wh-room-foot { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-block-start: 18px; padding-block-start: 15px; border-block-start: 1px solid var(--border); }
+.wh-room-from { font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); color: var(--fg-subtle); }
+.wh-room-price { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: var(--weight-bold); letter-spacing: -0.02em; color: var(--fg); }
+.wh-room-from-note { font-size: var(--text-xs); color: var(--fg-subtle); margin-block-start: 3px; }
+.wh-room-act { display: flex; align-items: center; gap: 11px; margin-inline-start: auto; }
+.wh-room-open { font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--fg-subtle); }
+.wh-room-look { padding: 10px 17px; border: 0; border-radius: var(--radius-control); background: var(--accent); color: var(--accent-fg); font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-bold); cursor: pointer; white-space: nowrap; transition: filter 0.14s; }
+@media (hover: hover) { .wh-room-look:hover:not(:disabled) { filter: brightness(1.08); } }
+.wh-room-look:active:not(:disabled) { transform: scale(0.97); }
+
+/* ── Hooks on the rules screens' main blocks, for a built-in look's decoration only (a postmark beside the dates, say):
+   the house gives them no style of its own; their parts keep their inline styles on tokens. What is open: a room's
+   offer (`wh-offer`); a room's page and reserving: the card beside the form (`wh-side`); the confirmation's card
+   (`wh-ticket`); one reservation's card (`wh-stay`). ───────────────────────────────────────────────────────────── */
+
+/* Under a skin. The guest's sheets and dialogs over a rules screen sit in one layer that draws no box of its own. */
+.wh-rules-layer { display: contents; }
+/* A skin's icon: the house's own, sized to the words beside it. In a layer before the skin's, so its own class wins. */
+@layer wh-skin-base {
+  .wh-skin-icon { display: inline-flex; inline-size: 1.15em; block-size: 1.15em; vertical-align: -0.15em; }
+}
+
+/* ── The house's legal parts, never in a slot: the band after the footer, a legal page, how the contract is made. ── */
+.wh-band { border-block-start: 1px solid var(--border); background: var(--surface-2); }
+.wh-band-in { max-inline-size: 1120px; margin-inline: auto; padding: 10px 22px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.wh-band-link { font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); color: var(--fg-muted); text-decoration: underline; }
+.wh-band-link[aria-current="page"] { color: var(--fg); }
+.wh-legal-page { animation: wh-fade .22s ease-out; max-inline-size: 760px; margin-inline: auto; padding-block: 8px 24px; }
+.wh-legal-title { margin: 0; font-size: var(--text-2xl); font-weight: var(--weight-heavy); letter-spacing: -.02em; }
+.wh-legal-none { margin: 14px 0 0; font-size: var(--text-md); line-height: 1.6; color: var(--fg-muted); }
+.wh-legal-text { margin-block-start: 14px; font-size: var(--text-md); line-height: 1.65; color: var(--fg); }
+.wh-legal-text p { margin: 0 0 12px; white-space: pre-line; }
+.wh-legal-text ul, .wh-legal-text ol { margin: 0 0 12px; padding-inline-start: 22px; }
+.wh-legal-text li { margin-block-end: 4px; }
+.wh-legal-h { margin: 20px 0 8px; font-size: var(--text-lg); font-weight: var(--weight-bold); }
+.wh-legal-a { color: var(--accent); text-decoration: underline; }
+.wh-legal-back { margin-block-start: 20px; padding: 10px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--fg); font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-bold); cursor: pointer; }
+.wh-steps { margin-block-start: 22px; padding: 14px 16px; border: 1px solid var(--border); border-radius: calc(var(--radius-card) - 2px); background: var(--surface); }
+.wh-steps-title { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-heavy); }
+.wh-steps .wh-legal-text { margin-block-start: 8px; font-size: var(--text-sm); line-height: 1.6; }
+.wh-steps .wh-legal-text p:last-child { margin-block-end: 0; }
+.wh-steps--fold { margin-block-start: 14px; padding: 9px 12px; border-radius: calc(var(--radius-control) - 1px); background: var(--surface-2); }
+.wh-steps-sum { cursor: pointer; font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-bold); color: var(--fg-muted); }
+.wh-steps--fold .wh-legal-text { font-size: var(--text-xs); }
+.wh-accept { margin: 10px 0 0; font-size: calc(var(--text-xs) + 0.5px); line-height: 1.5; color: var(--fg-muted); }
+.wh-terms-moved { margin-block-start: 14px; display: flex; align-items: flex-start; gap: 8px; padding: 12px 13px; border-radius: calc(var(--radius-control) + 2px); background: var(--warn-soft); color: var(--warn); font-size: var(--text-sm); font-weight: var(--weight-semibold); line-height: 1.5; }
+.wh-terms-moved .wh-legal-a { color: inherit; }
+.wh-terms-moved-icon { display: inline-flex; inline-size: 15px; block-size: 15px; flex: 0 0 auto; margin-block-start: 2px; }
+.wh-chg-pay { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.wh-chg-total { display: flex; align-items: baseline; gap: 8px; font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-heavy); color: var(--fg); }
+.wh-chg-total-n { font-family: var(--app-font-mono); font-size: var(--text-md); font-weight: var(--weight-bold); }
+.wh-chg-nowd { margin: 0; max-inline-size: 260px; font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: 1.45; color: var(--fg-muted); text-align: end; }
+
+/* ── The owner's one line above the header (contract 1.2), on the house's navy: its words and its ring in the accent's own words. ── */
+.wh-ann { background: var(--accent); color: var(--accent-fg); }
+.wh-ann-in { max-inline-size: 1120px; margin: 0 auto; padding: 8px 22px; font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-semibold); line-height: 1.5; text-align: center; }
+.wh-ann-link { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wh-ann-link:hover { color: inherit; }
+/* The owner's own footer lines and their pages elsewhere. */
+.wh-own-lines { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: calc(var(--text-xs) + 0.5px); color: var(--fg-subtle); }
+.wh-social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.wh-social-link { font-size: calc(var(--text-xs) + 0.5px); font-weight: var(--weight-semibold); color: var(--fg-muted); text-decoration: underline; }
+
+/* ── The owner's skin preview (`../app/preview.ts`): a band across the top of a tab the desk opened, never on the live
+   site and never in a slot. On the page's own words' colour, so it reads in every skin and theme. ─────────────────── */
+.wh-preview { background: var(--fg); color: var(--bg); padding-block: 10px; padding-inline: 16px; }
+.wh-preview-in { max-inline-size: 1120px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: var(--text-sm); }
+.wh-preview-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--weight-heavy); }
+.wh-preview-icon { display: inline-flex; inline-size: 15px; block-size: 15px; }
+.wh-preview-line { flex: 1 1 240px; min-inline-size: 0; }
+.wh-preview-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.wh-preview-btn { min-block-size: 36px; padding: 7px 14px; border: 1px solid var(--bg); border-radius: var(--radius-control); background: transparent; color: var(--bg); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
+.wh-preview-btn[data-primary] { background: var(--bg); color: var(--fg); }
+.wh-preview-btn:disabled { cursor: default; opacity: 0.7; }
+.wh-preview :focus-visible { outline: 2px solid var(--bg); outline-offset: 2px; }
+
+/* ── One of the house's pages at /pages/<address> (`OwnerPage.tsx`): the kit draws the page, the site its width. ─── */
+.wh-owner-page { animation: wh-fade 0.22s ease-out; max-inline-size: 880px; margin-inline: auto; }
+.wh-owner-page-wait { block-size: 220px; border-radius: var(--radius-card); background: var(--surface-2); }
+
+/* ── A surface Adminium closed with nothing to serve (`ClosedAlone.tsx`): the title and one line, nothing else. ──── */
+html:has([data-wh-closed]) { background: var(--bg); }
+.wh-closed { max-inline-size: 34rem; margin: 16vh auto 0; padding-inline: 20px; color: var(--fg); font-family: var(--font-text); }
+.wh-closed h1 { margin: 0 0 10px; font-size: var(--text-2xl); font-weight: var(--weight-heavy); letter-spacing: -0.02em; }
+.wh-closed p { margin: 0; color: var(--fg-muted); font-size: var(--text-md); line-height: 1.6; }
+
+/* ── The customer surface's gate (`../app/gate.ts`): closed, or for invited guests only; and the sign-in's why. ──── */
+.wh-gate { animation: wh-fade 0.22s ease-out; max-inline-size: 560px; margin-inline: auto; padding-block: 40px 20px; text-align: center; }
+.wh-gate-icon { display: inline-grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--fg-muted); }
+.wh-gate-icon svg { inline-size: 24px; block-size: 24px; }
+.wh-gate h1 { margin: 16px 0 0; font-size: var(--text-2xl); font-weight: var(--weight-heavy); letter-spacing: -0.02em; }
+.wh-gate p { margin: 12px 0 0; font-size: calc(var(--text-md) + 0.5px); line-height: 1.6; color: var(--fg-muted); text-wrap: pretty; }
+.wh-gate-acts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-block-start: 22px; }
+.wh-gate-btn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 11px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--fg); font: inherit; font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-bold); text-decoration: none; cursor: pointer; }
+.wh-gate-btn[data-primary] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+.wh-gate-why { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 18px; padding: 11px 13px; border-radius: var(--radius-control); background: var(--info-soft); color: var(--fg); font-size: var(--text-sm); line-height: 1.5; }

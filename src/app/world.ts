@@ -198,6 +198,22 @@ export interface StV {
 /** The house's settings, as the screens read them. */
 export interface HouseV {
   name: string;
+  /**
+   * The house's own look (`brand.ts`), each null where the site keeps its own: its logo's address, the line under its
+   * name, its accent (#rrggbb, or anything typed: the hold ignores what is no colour) in light and dark. An install
+   * that serves none of them (one from before) reads as the site's own.
+   */
+  logo: string | null;
+  tagline: string | null;
+  accent: string | null;
+  accentDark: string | null;
+  /** The built-in skin the guest site wears (`src/view/skins/`): its id as the settings hold it, null for the house's own. */
+  skin: string | null;
+  /**
+   * The settings row's look columns as served (the skin, the accent pair and the owner's theme layer, `theme.ts`
+   * `THEME_COLUMNS`), read by `theme.ts`'s readers; a column an install a release behind does not serve is absent.
+   */
+  look: Readonly<Record<string, unknown>>;
   address: string;
   town: string;
   phone: string;
@@ -253,7 +269,7 @@ const n = (v: unknown): number => Number(v ?? 0);
 const ymd = (v: unknown): string => str(v).slice(0, 10);
 
 /** The design's darker end of a type's colour: the flat colour at a little over half its light. */
-function tintOf(flat: string): string {
+export function tintOf(flat: string): string {
   const m = /^#([0-9a-f]{6})$/i.exec(flat);
   if (m === null) return flat;
   const x = parseInt(m[1]!, 16);
@@ -261,10 +277,20 @@ function tintOf(flat: string): string {
   return `radial-gradient(110% 85% at 18% 8%, rgba(255,255,255,.22), rgba(255,255,255,0) 62%), linear-gradient(135deg,${flat},#${dark})`;
 }
 
-export function houseOf(settings: Row): HouseV {
+/** The settings columns of the house's look on its guest site (`theme.ts`): the skin, the accent pair, the owner's theme. */
+export const LOOK_COLUMNS = ["skin", "accent", "accent_dark", "accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"] as const;
+
+export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
   const phone = str(settings["phone"]);
+  const given = (v: unknown): string | null => (v === null || v === undefined || String(v).trim() === "" ? null : String(v).trim());
   return {
     name: str(settings["name"]),
+    logo: given(settings["logo"]) === null ? null : logoUrl,
+    tagline: given(settings["tagline"]),
+    accent: given(settings["accent"]),
+    accentDark: given(settings["accent_dark"]),
+    skin: given(settings["skin"]),
+    look: Object.fromEntries(LOOK_COLUMNS.filter((c) => c in settings).map((c) => [c, settings[c]])),
     address: str(settings["address"]),
     town: str(settings["town"]),
     phone,
@@ -486,7 +512,7 @@ export function worldOf(house: House | DeskHouse, stays: StayWithLines[], zone: 
   // A stay of a type the house no longer offers (a guest reads only offered types) is still drawn: as a plain room.
   for (const st of staysV) if (byId[st.type] === undefined) byId[st.type] = { id: st.type, code: "", name: tr("Room"), sleeps: st.guests, base: 0, flat: "#6b6b76", tint: tintOf("#6b6b76"), icon: "bed-double", line: "", long: "", has: [] };
   return {
-    H: houseOf(house.settings),
+    H: houseOf(house.settings, house.logoUrl ?? null),
     types,
     typeById: byId,
     rooms,

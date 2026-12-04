@@ -847,11 +847,9 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
         expect([textSaid(yes.service), yes.service.answer?.by !== null, textSaid(yes.marketing)]).toEqual([["yes", "staff", "v1 en-US"], true, ["not-asked", null, null]]);
       }, 240_000);
 
-      // ENGINE GAP, not worked around: a staff save that changes the box on a row that links no person (a desk booking
-      // with no guest account) records nothing after the create; the create keeps the answer on the row itself, a later
-      // change finds no person (`people/consent-writes.ts`, `answerOf`). This flips to a pass once the engine falls back
-      // to the row on a change too.
-      it.fails("records the desk's untick, on a booking with no guest account, as the staff member's no", async () => {
+      // A staff save that changes the box on a row that links no person (a desk booking with no guest account) is
+      // recorded from Adminium 0.3.77, the row standing for the person as on its create (it recorded nothing before).
+      it("records the desk's untick, on a booking with no guest account, as the staff member's no", async () => {
         const { desk } = await deskOf(staff);
         await desk.edit(deskStay as number, { texts_ok: false });
         expect(textSaid((await standingOf(deskStay)).service).slice(0, 2)).toEqual(["no", "staff"]);

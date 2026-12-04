@@ -30,6 +30,8 @@
  * opens the stay for. A change of dates says the dates before (`was.*`, kept
  * on the message) and now.
  */
+import { legalEmailIntro, legalEmailParts, versionSource, type IdentityVars } from "@adminiumjs/legal-kit/manifest";
+
 import { NO_WITHDRAWAL } from "../legal/texts.ts";
 import { PAY_WORDS, type PayWords } from "./email-pay-words.ts";
 import { EMAIL_AR, EMAIL_CS, EMAIL_DA, EMAIL_DE, EMAIL_FR, EMAIL_ZH_CN, EMAIL_ZH_TW } from "./email-words.ts";
@@ -83,7 +85,7 @@ export const EMAIL_EN: EmailWords = {
   paid: "Paid",
   balanceLine: "Still to settle",
   attached: "Your folio for the {{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}, is attached.",
-  foot: "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}. You are getting this because you reserved a room with us.",
+  foot: "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you reserved a room with us.",
   "stay-made": {
     name: "Reservation made",
     subject: "Your room at {{appName}}, {{stay.ref}}",
@@ -199,23 +201,44 @@ export const EMAIL_EN: EmailWords = {
 
 /**
  * The law's lines in a confirmation (product research, not legal advice): a stay on set dates carries no
- * right of withdrawal (`NO_WITHDRAWAL`, sent while the house's EU parts show, `practice.eu_on`), and a stay whose
- * prices include VAT says the VAT inside its total under it ("incl. Taxes (7%)"), where one with tax on top adds it.
+ * right of withdrawal (legal-kit's `lodgingSetDates` line, sent while the house's EU parts show, `practice.eu_on`), and
+ * a stay whose prices include VAT says the VAT inside its total under it ("incl. Taxes (7%)"), where one with tax on
+ * top adds it. The version of the house's legal texts the stay was made under, and when the guest accepted them, are
+ * the house's own lines (each sent only while the stay holds it).
  */
 export interface LegalWords {
   noWithdrawal: string;
   taxIncluded: string;
+  versionLine: string;
+  acceptedLine: string;
 }
+const VERSION = "{{stay.legal.version}}";
+const ACCEPTED = "{{stay.legal.accepted_at}}";
 export const LEGAL_WORDS: Record<Tag, LegalWords> = {
-  "en-US": { noWithdrawal: NO_WITHDRAWAL["en-US"], taxIncluded: "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "de-DE": { noWithdrawal: NO_WITHDRAWAL["de-DE"], taxIncluded: "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "fr-FR": { noWithdrawal: NO_WITHDRAWAL["fr-FR"], taxIncluded: "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "da-DK": { noWithdrawal: NO_WITHDRAWAL["da-DK"], taxIncluded: "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "cs-CZ": { noWithdrawal: NO_WITHDRAWAL["cs-CZ"], taxIncluded: "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "ar-EG": { noWithdrawal: NO_WITHDRAWAL["ar-EG"], taxIncluded: "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})" },
-  "zh-CN": { noWithdrawal: NO_WITHDRAWAL["zh-CN"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）" },
-  "zh-TW": { noWithdrawal: NO_WITHDRAWAL["zh-TW"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）" },
+  "en-US": { noWithdrawal: NO_WITHDRAWAL["en-US"], taxIncluded: "incl. {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `The legal texts that apply are version ${VERSION}.`, acceptedLine: `You accepted them on ${ACCEPTED}.` },
+  "de-DE": { noWithdrawal: NO_WITHDRAWAL["de-DE"], taxIncluded: "inkl. {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `Es gilt Version ${VERSION} unserer Rechtstexte.`, acceptedLine: `Sie haben sie am ${ACCEPTED} angenommen.` },
+  "fr-FR": { noWithdrawal: NO_WITHDRAWAL["fr-FR"], taxIncluded: "dont {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `La version ${VERSION} de nos textes juridiques s'applique.`, acceptedLine: `Vous les avez acceptés le ${ACCEPTED}.` },
+  "da-DK": { noWithdrawal: NO_WITHDRAWAL["da-DK"], taxIncluded: "heraf {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `Version ${VERSION} af vores juridiske tekster gælder.`, acceptedLine: `Du accepterede dem den ${ACCEPTED}.` },
+  "cs-CZ": { noWithdrawal: NO_WITHDRAWAL["cs-CZ"], taxIncluded: "včetně {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `Platí verze ${VERSION} našich právních textů.`, acceptedLine: `Přijali jste je dne ${ACCEPTED}.` },
+  "ar-EG": { noWithdrawal: NO_WITHDRAWAL["ar-EG"], taxIncluded: "شاملًا {{stay.tax_label}} ({{stay.tax_rate.percent}})", versionLine: `يسري الإصدار ${VERSION} من نصوصنا القانونية.`, acceptedLine: `قبلتها في ${ACCEPTED}.` },
+  "zh-CN": { noWithdrawal: NO_WITHDRAWAL["zh-CN"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）", versionLine: `适用我们法律文本的第 ${VERSION} 版。`, acceptedLine: `您于 ${ACCEPTED} 接受了这些文本。` },
+  "zh-TW": { noWithdrawal: NO_WITHDRAWAL["zh-TW"], taxIncluded: "含{{stay.tax_label}}（{{stay.tax_rate.percent}}）", versionLine: `適用我們法律文本的第 ${VERSION} 版。`, acceptedLine: `您於 ${ACCEPTED} 接受了這些文本。` },
 };
+
+/**
+ * The house behind every e-mail, as Adminium keeps it for this install (Studio's business, else the house's own
+ * settings, never another install's): its name is `appName`; an empty address, phone or e-mail leaves its part empty.
+ */
+export const BUSINESS: IdentityVars & { phone: string } = { name: "{{appName}}", address: "{{legal.business.address|}}", email: "{{legal.business.email|}}", phone: "{{legal.business.phone|}}" };
+
+/** Where a confirmation reads the texts its stay was made under: that version's, never one published since. */
+const STAY_TEXTS = versionSource("stay.legal");
+
+/**
+ * The legal blocks every edited copy of a confirmation must keep (`mustCarry`): Adminium adds the app's own back to a
+ * copy that dropped one. The house's terms, the no-withdrawal line, the version and its acceptance.
+ */
+export const MUST_CARRY = ["keep-it", "terms-title", "terms", "no-withdrawal", "legal-version", "legal-accepted"] as const;
 
 /** A block of an email; `showWhen` sends it only while that value is there, and `otherwise` says other words in its place. */
 type Block = { block: string; id: string; data: Record<string, unknown>; showWhen?: { var: string }; otherwise?: string };
@@ -278,10 +301,12 @@ const REDUCTIONS: Block = {
 /** The emails that set out the stay and what it costs. */
 const WITH_STAY: ReadonlySet<Kind> = new Set(["stay-made", "stay-made-desk", "stay-made-pay"]);
 
-function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords) {
+function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag: Tag) {
   const w = all[kind];
   const blocks: Block[] = [];
   if (w.heading !== undefined) blocks.push({ block: "email.heading", id: "heading", data: { text: w.heading } });
+  // Under a confirmation's heading, while the EU parts show: keep this e-mail, it holds what was agreed and the terms.
+  if (WITH_STAY.has(kind)) blocks.push(legalEmailIntro(STAY_TEXTS, tag, { noWithdrawal: "lodgingSetDates" }));
   blocks.push({ block: "email.stats", id: "reference", data: { items: [{ label: all.reference, value: "{{stay.ref}}" }] } });
   // Sent only with the document: an email that went without it says nothing of it.
   if (FOLIO.has(kind)) blocks.push({ block: "email.text", id: "attached", data: { paras: [all.attached], withAttachment: true } });
@@ -345,8 +370,12 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords) {
     });
     blocks.push(...settleBlocks(all, pay));
     blocks.push(para("cancel", all.cancelBy, all.lateOrEarly));
-    // The house's own cancellation rules above stay as they are; the law's line is a different thing.
-    blocks.push({ ...para("no-withdrawal", legal.noWithdrawal), showWhen: { var: "practice.eu_on" } });
+    // The house's own cancellation rules above stay as they are; the law's parts are a different thing: the terms the
+    // stay was made under (left out while there are none), and while the EU parts show, that a stay on set dates
+    // carries no right of withdrawal (legal-kit's words); then the version and when the guest accepted it.
+    blocks.push(...legalEmailParts(STAY_TEXTS, tag, { noWithdrawal: "lodgingSetDates", identity: BUSINESS }));
+    blocks.push(when("legal-version", "legal.version", legal.versionLine));
+    blocks.push(when("legal-accepted", "legal.accepted_at", legal.acceptedLine));
   }
   if (kind === "stay-arriving") {
     // How to find the house, in its own words, when it has written them; then who to tell when plans change.
@@ -393,7 +422,7 @@ function withPayKinds(w: EmailWords, pay: PayWords): AllWords {
 
 /** The variables each template reads, for the template editor's list. */
 function varsOf(kind: Kind): string[] {
-  const text = JSON.stringify(layout(kind, withPayKinds(EMAIL_EN, PAY_WORDS["en-US"]), PAY_WORDS["en-US"], LEGAL_WORDS["en-US"]));
+  const text = JSON.stringify(layout(kind, withPayKinds(EMAIL_EN, PAY_WORDS["en-US"]), PAY_WORDS["en-US"], LEGAL_WORDS["en-US"], "en-US"));
   const found = new Set<string>();
   for (const [, name] of text.matchAll(/\{\{([A-Za-z_.]+)\}\}/g)) found.add(name!);
   return [...found].filter((name) => /^[a-z_]+(\.[a-z_]+)*$/.test(name) && !name.startsWith("row.")).sort();
@@ -407,6 +436,7 @@ export function emailTemplates(kinds: readonly Kind[]): unknown[] {
     ...(FOLIO.has(kind) ? { attach: { kind: "invoice", link: "stay", optional: true } } : {}),
     name: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, w[kind].name])),
     vars: varsOf(kind),
-    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, layout(kind, w, PAY_WORDS[tag as Tag], LEGAL_WORDS[tag as Tag])])),
+    ...(WITH_STAY.has(kind) ? { mustCarry: [...MUST_CARRY] } : {}),
+    locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, layout(kind, w, PAY_WORDS[tag as Tag], LEGAL_WORDS[tag as Tag], tag as Tag)])),
   }));
 }

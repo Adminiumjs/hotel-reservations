@@ -88,7 +88,7 @@ export function codeVals(app: HouseApp, quote: QuoteReply | undefined, ask: (cod
     errOn: s.codeErr !== "",
     err: s.codeErr,
     inv: s.codeErr !== "" ? "true" : "false",
-    border: s.codeErr !== "" ? "var(--danger)" : "var(--border-strong)",
+    border: s.codeErr !== "" ? "var(--danger)" : "var(--border-control)",
     // The figures keep their last answer while a code is checked, and dim.
     dim: s.codeBusy ? "0.45" : "1",
   };

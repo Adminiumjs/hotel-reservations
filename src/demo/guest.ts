@@ -10,8 +10,10 @@
  *
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
+import type { PageEntry, ServedPage } from "../app/pages.ts";
+import { demoPage, demoPageList, pagesAsked } from "./pages.ts";
 import type { GuestPort, House, NightQuestion, StayWithLines } from "../data/ports.ts";
-import { ApiError, type ClaimReply, type ExtraAvailability, type Id, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer } from "../data/wire.ts";
+import { ApiError, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer } from "../data/wire.ts";
 import { byPosition, Engine, notFound, randomCode, refusedValue, type Writer } from "./engine.ts";
 import { MANIFEST_RULES } from "./rules.ts";
 
@@ -99,6 +101,21 @@ export class DemoGuest implements GuestPort {
   async cardBalance(by: { code: string } | { token: string }): Promise<{ balance: string; expiresOn: string | null } | null> {
     await this.wait(this.latency.read);
     return "code" in by ? this.engine.addOns.balance(by.code) : null;
+  }
+
+  /** The house's legal texts, as the demo's Adminium keeps them: Wren House's samples, and any published since. */
+  /** The demo's Landing pages (`pages.ts`): served only when the demo was opened with `?pages=on`. */
+  async landingPages(): Promise<PageEntry[]> {
+    return pagesAsked() ? demoPageList() : [];
+  }
+
+  async landingPage(address: string): Promise<ServedPage | null> {
+    return pagesAsked() ? demoPage(address) : null;
+  }
+
+  async legal(): Promise<LegalTexts> {
+    await this.wait(this.latency.read);
+    return this.engine.legal.read();
   }
 
   /** The demo's house plays one whose texts are set up, so its boxes show; no text ever leaves the demo. */
@@ -243,6 +260,8 @@ export class DemoGuest implements GuestPort {
     }
     if (fault === "room-gone") throw new ApiError(409, "PUBLIC_NO_ROOM", "That has just gone for those nights.", { column: "room_type_id" });
     const values = this.values(body);
+    // The demo's install is this build's: it takes the version the page showed, as an updated install's door does.
+    if (body.legalVersion !== undefined) values["legal_version"] = String(body.legalVersion);
     const extras = this.extrasOf(body);
     const codes = (body.children.stay_codes ?? []).map((c) => c.values.typed);
     this.engine.addOns.judge(codes, "public");

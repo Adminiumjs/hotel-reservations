@@ -86,7 +86,7 @@ function words(
   };
 }
 
-const FOOT = "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}.";
+const FOOT = "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}.";
 
 export const EMAIL_DE = words(
   {
@@ -491,7 +491,7 @@ export const EMAIL_ZH_CN = words(
     paid: "已付",
     balanceLine: "待结清",
     attached: "附件是您入住{{room_type.name}}（{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}）的住宿结算单。",
-    foot: "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到此邮件，是因为您在我们这里预订了房间。",
+    foot: "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到此邮件，是因为您在我们这里预订了房间。",
   },
   {
     madeName: "预订成功",
@@ -562,7 +562,7 @@ export const EMAIL_ZH_TW = words(
     paid: "已付",
     balanceLine: "待結清",
     attached: "附件是您入住{{room_type.name}}（{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}）的住宿結算單。",
-    foot: "{{appName}} · {{practice.address}} · {{practice.phone}} · {{practice.email}}。您收到這封郵件，是因為您在我們這裡預訂了房間。",
+    foot: "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。",
   },
   {
     madeName: "預訂成功",

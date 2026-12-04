@@ -122,6 +122,57 @@ describe("the real guest door", () => {
     expect(error).toMatchObject({ status: 409, code: "PUBLIC_PRICE_CHANGED", params: { total: "575.07" } });
   });
 
+  it("reads the house's legal texts, never cached, the written kinds and the business only", async () => {
+    let version = 2;
+    const s = server({
+      "GET /api/v1/public/legal": () =>
+        json({ data: { version, publishedAt: "2026-07-01T09:00:00.000Z", texts: { terms: { body: "## Rooms\nYours.", source: "own" }, privacy: { body: "  ", source: "own" }, legal_notice: { body: "Wren House", source: "server" } }, identity: { name: "Wren House", address: "Four Quay Steps\nBellhaven", vatId: "x" } } }),
+    });
+    const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });
+    expect(await guest.legal()).toEqual({ version: 2, texts: { legal_notice: "Wren House", terms: "## Rooms\nYours." }, business: { name: "Wren House", address: "Four Quay Steps\nBellhaven" } });
+    version = 3;
+    expect((await guest.legal()).version).toBe(3);
+    expect(s.calls.filter((c) => c.path === "/api/v1/public/legal")).toHaveLength(2);
+  });
+
+  it("reads none kept from an Adminium that keeps no legal texts, or does not answer", async () => {
+    const guest = new AdminiumGuest(CONFIG, { fetch: server({}).fetch, storage: new Memory() });
+    expect(await guest.legal()).toEqual({ version: null, texts: {}, business: null });
+  });
+
+  it("sends the version the page showed only where the install's own config names the column for the door", async () => {
+    const reserved = () => json({ data: { id: 41, ref: "WH-1001", total: "570.07" }, children: { stay_extras: [] } }, 201);
+    const body = { values: { room_type_id: 1 }, children: { stay_extras: [] }, legalVersion: 3 };
+    const config = (legal: unknown) => () => json({ data: { version: 1, side: "customer", timezone: "America/New_York", currency: "USD", refs: { hotel_stays_verified_3: { methods: ["POST"] } }, ...(legal === null ? {} : { legal }) } });
+    // An updated install: its config names the column on this door's ref.
+    const updated = server({ "GET /api/v1/public/config": config({ scope: "inst_1", version: 3, legalVersion: { hotel_stays_verified_3: "legal_version" } }), [`POST ${R}/hotel_stays_verified_3`]: reserved });
+    await new AdminiumGuest(CONFIG, { fetch: updated.fetch, storage: new Memory() }).reserve(body, "k1");
+    expect((updated.calls.find((c) => c.method === "POST")!.body as { values: unknown }).values).toEqual({ room_type_id: 1, client_key: "k1", legal_version: "3" });
+    // An install still on 0.3.5, served this build: its config has no legal part, and nothing is sent.
+    const older = server({ "GET /api/v1/public/config": config(null), [`POST ${R}/hotel_stays_verified_3`]: reserved });
+    await new AdminiumGuest(CONFIG, { fetch: older.fetch, storage: new Memory() }).reserve(body, "k2");
+    expect((older.calls.find((c) => c.method === "POST")!.body as { values: unknown }).values).toEqual({ room_type_id: 1, client_key: "k2" });
+    // A config that names another ref only: not this door's, so nothing.
+    const other = server({ "GET /api/v1/public/config": config({ scope: "inst_1", version: 3, legalVersion: { hotel_orders: "legal_version" } }), [`POST ${R}/hotel_stays_verified_3`]: reserved });
+    await new AdminiumGuest(CONFIG, { fetch: other.fetch, storage: new Memory() }).reserve(body, "k3");
+    expect((other.calls.find((c) => c.method === "POST")!.body as { values: unknown }).values).toEqual({ room_type_id: 1, client_key: "k3" });
+    // No version shown (nothing published): the config is not even asked.
+    const none = server({ [`POST ${R}/hotel_stays_verified_3`]: reserved });
+    await new AdminiumGuest(CONFIG, { fetch: none.fetch, storage: new Memory() }).reserve({ values: { room_type_id: 1 }, children: { stay_extras: [] } }, "k4");
+    expect(none.calls.map((c) => c.method)).toEqual(["POST"]);
+  });
+
+  it("says a moved legal texts version in its own code, with the newest number", async () => {
+    const s = server({
+      "GET /api/v1/public/config": () => json({ data: { version: 1, side: "customer", timezone: "UTC", currency: "USD", refs: {}, legal: { scope: "i", version: 4, legalVersion: { hotel_stays_verified_3: "legal_version" } } } }),
+      [`POST ${R}/hotel_stays_verified_3`]: () => json({ error: { code: "LEGAL_VERSION_MOVED", message: "The legal texts changed.", params: { latest: 4 } } }, 409),
+    });
+    const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });
+    const error = await guest.reserve({ values: {}, children: { stay_extras: [] }, legalVersion: 2 }, "k").catch((e: unknown) => e);
+    expect(isApiError(error)).toBe(true);
+    expect(error).toMatchObject({ status: 409, code: "LEGAL_VERSION_MOVED", params: { latest: 4 } });
+  });
+
   it("opens a stay by its own link on the link key, and reads it and its lines there", async () => {
     const s = server({
       "POST /api/v1/public/claim/token": () => json({ data: { session: "link-session", expiresAt: 1 } }),

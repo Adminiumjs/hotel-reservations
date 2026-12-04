@@ -17,6 +17,8 @@
  * ended (the server's "not found" for a guest's own rows).
  */
 
+import { browserKey, KEYS } from "../browser-keys.ts";
+
 const SESSION_HEADER = "x-adminium-public-session";
 const OPENS = /\/api\/v1\/public\/claim(\/link\/verify|\/token)$/;
 const ENDS = /\/api\/v1\/public\/session$/;
@@ -43,8 +45,9 @@ export function tabStorage(): Storage | null {
   }
 }
 
-export function keptSession(name: string, storage: Storage | null, base: typeof fetch, clock: () => number = Date.now): KeptSession {
-  const slot = `wh.session.${name}`;
+export function keptSession(name: "customer" | "link", storage: Storage | null, base: typeof fetch, clock: () => number = Date.now): KeptSession {
+  // Named per install on a shared host (`../browser-keys.ts`).
+  const slot = browserKey(name === "link" ? KEYS.linkSession : KEYS.customerSession);
   let memory: Kept | null = null;
 
   const kept = (): Kept | null => {

@@ -71,14 +71,30 @@ export async function goTo(page: Page, persona: "guest" | "desk", view: string):
   );
 }
 
-/** Plays one of the card's shortcuts. */
+/**
+ * Plays one of the card's shortcuts. The run is held on the window and waited for from here: a promise only
+ * `evaluate` held was collected mid-shortcut ("Resulting promise was garbage collected"), as the visual run found.
+ */
 export async function play(page: Page, shortcut: string): Promise<void> {
-  await page.evaluate(async (id) => {
-    const h = (window as unknown as { __house: HouseHandles }).__house;
-    const run = h.scenes.shortcuts[id];
+  await page.evaluate((id) => {
+    const w = window as unknown as { __house: HouseHandles; __e2ePlay?: { done: boolean; error: string | null; run: Promise<void> } };
+    const run = w.__house.scenes.shortcuts[id];
     if (run === undefined) throw new Error(`no shortcut ${id}`);
-    await run();
+    const held: { done: boolean; error: string | null; run: Promise<void> } = { done: false, error: null, run: Promise.resolve() };
+    held.run = Promise.resolve()
+      .then(() => run())
+      .then(
+        () => void (held.done = true),
+        (e: unknown) => void (held.error = String(e)),
+      );
+    w.__e2ePlay = held;
   }, shortcut);
+  await page.waitForFunction(() => {
+    const held = (window as unknown as { __e2ePlay?: { done: boolean; error: string | null } }).__e2ePlay;
+    return held !== undefined && (held.done || held.error !== null);
+  }, undefined, { timeout: 15_000 });
+  const error = await page.evaluate(() => (window as unknown as { __e2ePlay: { error: string | null } }).__e2ePlay.error);
+  if (error !== null) throw new Error(`shortcut ${shortcut}: ${error}`);
 }
 
 /**

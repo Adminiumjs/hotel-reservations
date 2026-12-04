@@ -12,3 +12,9 @@ e2e-results
 .env
 .env.*
 !.env.example
+
+# The visual run's output; its Linux baselines under e2e/visual/__screenshots__/linux/ are committed, a Mac's are not.
+/test-results
+/playwright-report
+e2e/visual/__screenshots__/darwin/
+e2e/visual/__screenshots__/win32/

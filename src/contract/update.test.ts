@@ -103,10 +103,19 @@ const LAW_COLUMNS: Record<string, string[]> = {
   charges: ["gross_part", "vat_in"],
   stay_credits: ["gross_part", "vat_in"],
 };
+/** The house's own look on its guest site (0.3.6): its logo, tagline and accent pair, the skin it wears and the owner's theme over it. */
+const THEME_COLUMNS = ["accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"];
+const BRAND_COLUMNS: Record<string, string[]> = {
+  settings: ["accent", "accent_dark", "logo", "skin", "tagline", ...THEME_COLUMNS],
+};
+/** The legal texts (0.3.6, Adminium 0.3.86+): the version a stay was made under, when it was accepted, and whether it was assumed. */
+const LEGAL_COLUMNS: Record<string, string[]> = {
+  stays: ["legal_assumed", "legal_version", "terms_accepted_at"],
+};
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
-  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!].sort(),
-  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!].sort(),
+  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!].sort(),
+  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
   room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),
   messages: TEXT_COLUMNS["messages"]!,
@@ -169,7 +178,8 @@ const NO = ["0", "false", "f"];
 /** A whole name as Adminium joins it: the parts that have a value, one space between. */
 const joined = (...parts: unknown[]) => parts.map((p) => (typeof p === "string" ? p.trim() : "")).filter((p) => p !== "").join(" ") || null;
 
-const yesNoColumns = (ref: string): string[] => (TABLES.find((t) => t.ref === ref)?.columns ?? []).filter((c) => c.type === "bool").map((c) => c.ref);
+/** The yes/no columns with a default (a row there before reads no); one with none (whether a stay's legal texts version was assumed) is left empty. */
+const yesNoColumns = (ref: string): string[] => (TABLES.find((t) => t.ref === ref)?.columns ?? []).filter((c) => c.type === "bool" && (c as { default?: unknown }).default !== undefined).map((c) => c.ref);
 const realNow = () => performance.timeOrigin + performance.now();
 
 const released = why === null ? releasedBundle() : null;

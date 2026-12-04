@@ -218,6 +218,37 @@ function setKey(columns: readonly string[]): string {
  * index is first made on each linked column of the set no other index
  * leads with — the one a table made by this version gets with its key.
  */
+/**
+ * Whether the plan uses the table as the app's own: one it made (its own
+ * record, not one it adopted), never a table found here and used as it is
+ * ("use the existing tables", a different prefix) or shared.
+ */
+function ownMade(table: RequiredTable, plan: InstallTablePlan): boolean {
+  return plan.action === 'reuse' && plan.class === 'own-leftover' && plan.adopted !== true && table.shape === undefined && table.builtOn === undefined;
+}
+
+/**
+ * Whether an update makes a column of the app's own table optional, as its
+ * new version declares (the caller has seen the app let it be empty and the
+ * table keep it NOT NULL). Only on an update of a table the app made itself
+ * and declared before, never one it took over, found here or shares; and
+ * only where the installed version declared the column required, or the new
+ * one requires it only on a condition. A condition (`requiredWhen`) cannot
+ * be kept on a column that is never empty, so such a column is made optional
+ * even where a person made it NOT NULL in Studio: kept, the update would stop
+ * at its rules. The update's review lists the step, and finishing an update
+ * again says what it made optional. Never the other way: an update makes no
+ * column required.
+ */
+function loosens(table: RequiredTable, column: RequiredColumn, plan: InstallTablePlan, context: PlanContext): boolean {
+  if (!ownMade(table, plan)) return false;
+  const before = context.installed?.requiredSchema?.tables.find((t) => t.ref === table.ref);
+  if (before === undefined || before.shape !== undefined || before.builtOn !== undefined) return false;
+  const was = before.columns?.find((c) => c.ref === column.ref);
+  if (was !== undefined && was.nullable !== true) return true;
+  return column.rules?.requiredWhen !== undefined;
+}
+
 function droppedSets(
   table: RequiredTable,
   existing: SchemaModelView['tables'][number],
@@ -226,7 +257,7 @@ function droppedSets(
   takenNames: Set<string>,
   derived: readonly { columns: readonly string[]; unique: boolean }[],
 ): PlanEdit[] {
-  if (plan.action !== 'reuse' || plan.adopted === true || table.shape !== undefined || table.builtOn !== undefined) return [];
+  if (!ownMade(table, plan)) return [];
   const before = context.installed?.requiredSchema?.tables.find((t) => t.ref === table.ref);
   if (before === undefined || before.shape !== undefined || before.builtOn !== undefined || existing.uniques === undefined) return [];
   const kept = new Set<string>([
@@ -640,8 +671,19 @@ export function planWithContext(
           }
           continue;
         }
-        // Let be empty by the app, required by the table: nothing here relaxes it, and the person is told.
-        if (column.nullable === true && have.nullable === false && have.isPrimaryKey !== true) (plan.stillRequired ??= []).push(column.ref);
+        /*
+         * Let be empty by the app, required by the table. An update of a table
+         * the app made itself lets it be empty, as the new version declares,
+         * where the installed version declared it required or the new one
+         * requires it only on a condition (`requiredWhen`, which a column that
+         * is never empty cannot carry): a loosening that loses nothing
+         * (`loosens`). Any other such column is left as it is, and the person
+         * is told.
+         */
+        if (column.nullable === true && have.nullable === false && have.isPrimaryKey !== true) {
+          if (loosens(table, column, plan, context)) plan.edits.push({ kind: 'drop-not-null', column: column.ref });
+          else (plan.stillRequired ??= []).push(column.ref);
+        }
         if (column.role === 'pk' && (column.type === 'int' || column.type === 'bigint') && have.isIdentity === false) {
           plan.edits.push({ kind: 'set-identity', column: column.ref });
         }

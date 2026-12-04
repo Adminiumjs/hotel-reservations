@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
+import { SkinPane } from "./SkinPane.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -62,7 +63,7 @@ export function DeskView({ v }: { v: any }) {
           ) : null}
           {" "}
           <div style={st("flex:1;min-inline-size:0;display:flex;flex-direction:column")}>
-            <div style={st("position:sticky;inset-block-start:0;z-index:25;background:var(--surface);border-block-end:1px solid var(--border);padding:11px 20px;display:flex;align-items:center;gap:12px")}>
+            <header style={st("position:sticky;inset-block-start:0;z-index:25;background:var(--surface);border-block-end:1px solid var(--border);padding:11px 20px;display:flex;align-items:center;gap:12px")}>
               {v.isNarrow ? (
                 <>
                   <button onClick={v.openNav} aria-label={tr("Open the desk menu")} style={st("inline-size:34px;block-size:34px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-2);cursor:pointer;flex:0 0 auto")}>
@@ -163,7 +164,7 @@ export function DeskView({ v }: { v: any }) {
                   </>
                 ) : null}
               </div>
-            </div>
+            </header>
             {" "}
             <main style={st(`flex:1;padding:${v.deskPad}`)}>
               {v.reconnecting ? (
@@ -257,6 +258,16 @@ export function DeskView({ v }: { v: any }) {
                           <span data-icon="scale" style={st("display:inline-flex;inline-size:16px;block-size:16px;color:var(--warn)")}><Icon name={"scale"} /></span>
                           {tr("Your guest site and the law")}
                         </h2>
+                        {v.law.needsOn ? (
+                          <div data-legal="needs" style={st("display:flex;flex-direction:column;gap:6px")}>
+                            <ul style={st("margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.55;color:var(--fg)")}>
+                              {v.law.needs.map((n: any) => (
+                                <li key={n.key} data-need={n.key}>{n.text}</li>
+                              ))}
+                            </ul>
+                            <p style={st("margin:0;font-size:12.5px;line-height:1.5;color:var(--fg-muted)")}>{v.law.needsWhere}</p>
+                          </div>
+                        ) : null}
                         {v.law.countryOn ? (
                           <div style={st("display:flex;flex-direction:column;gap:8px")}>
                             <p style={st("margin:0;font-size:13px;line-height:1.55;color:var(--fg-muted)")}>{v.law.countryText}</p>
@@ -1759,6 +1770,7 @@ export function DeskView({ v }: { v: any }) {
                 </>
               ) : null}
               {" "}
+              {v.showSkin && v.skinPane !== null ? <SkinPane {...v.skinPane} /> : null}
               {v.show404desk ? (
                 <>
                   <section style={st("animation:wh-fade .22s ease-out;max-inline-size:520px;margin-inline:auto;text-align:center;padding-block:36px")}>

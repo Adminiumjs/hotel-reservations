@@ -5,7 +5,8 @@
  *
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, StayWithLines } from "../data/ports.ts";
+import { LOOK_COLUMNS } from "../app/world.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, StayWithLines } from "../data/ports.ts";
 import { ApiError, type CardCheck, type CodeFound, type LinenReply, type LinenRow, isApiError, type Id, type LiveFrame, type NightCount, type QuoteReply, type Row, type StayBody, type StayReply } from "../data/wire.ts";
 import { addDays } from "../lib/venueTime.ts";
 import { byPosition, Engine, notFound, refusedValue, type Writer } from "./engine.ts";
@@ -119,11 +120,19 @@ export class DemoDesk implements DeskPort {
     return true;
   }
 
+  /** What the house's legal texts still need, as the demo's Adminium keeps them: told to the manager, as Studio is. */
+  async legalNeeds(): Promise<LegalNeed[] | null> {
+    if (!this.person.roles.includes("manager")) return null;
+    const KIND = { legal_notice: "legalNotice", privacy: "privacy", terms: "terms" } as const;
+    return this.engine.legal.missing().map((kind) => KIND[kind]);
+  }
+
   async house(): Promise<DeskHouse> {
     const all = (table: "room_types" | "room_type_features" | "rooms" | "extras" | "house_notes" | "room_closures" | "rate_rules" | "charge_items") =>
       this.reads(table) ? this.world.all(table).map((row) => ({ ...row })).sort(byPosition) : [];
     return {
-      settings: { ...this.world.settings() },
+      // Every look column, as Adminium serves the row (empty until the Skin pane sets one).
+      settings: { ...Object.fromEntries(LOOK_COLUMNS.map((column) => [column, null])), ...this.world.settings() },
       types: all("room_types"),
       features: all("room_type_features"),
       rooms: all("rooms").sort((a, b) => String(a["number"]).localeCompare(String(b["number"]))),
@@ -480,6 +489,15 @@ export class DemoDesk implements DeskPort {
   }
 
   // ── rooms ──────────────────────────────────────────────────────────────────
+
+  /** The Skin pane's write, in the demo's house: the look columns only, as a manager may (the guest side reads them). */
+  async saveLook(id: Id, values: Record<string, string | boolean | null>): Promise<Row> {
+    return this.engine.write(() => {
+      if (!this.person.roles.includes("manager")) throw new ApiError(403, "FORBIDDEN", "Not for your role.", { table: "settings", action: "update" });
+      const look = Object.fromEntries(Object.entries(values).filter(([column]) => (LOOK_COLUMNS as readonly string[]).includes(column)));
+      return { ...this.world.update("settings", id, look) };
+    });
+  }
 
   async setRoom(id: Id, values: { status?: "ready" | "cleaning" | "occupied"; note?: string | null }): Promise<Row> {
     return this.engine.write(() => {

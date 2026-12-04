@@ -15,6 +15,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
+    "visual": "playwright test -c e2e/visual/playwright.config.ts",
+    "visual:update": "playwright test -c e2e/visual/playwright.config.ts --update-snapshots",
     "dev:hosted": "VITE_ADMINIUM_SURFACE_SIDE=staff vite",
     "manifest": "vite-node scripts/write-manifest.ts",
     "sample": "vite-node scripts/write-sample.ts && vite-node scripts/write-sample-columns.ts",
@@ -22,7 +24,9 @@
     "strings": "vite-node scripts/write-strings.ts"
   },
   "dependencies": {
-    "@adminiumjs/public-client": "^0.3.76",
+    "@adminiumjs/legal-kit": "^0.3.88",
+    "@adminiumjs/public-client": "^0.3.88",
+    "@adminiumjs/skin-kit": "^0.3.88",
     "lucide-react": "^0.462.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -34,6 +38,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "happy-dom": "18.0.1",
     "playwright-core": "1.62.1",
     "typescript": "^5.7.2",
     "vite": "^7.0.0",

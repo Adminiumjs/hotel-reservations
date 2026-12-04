@@ -87,6 +87,10 @@ const opt = { nullable: true } as const;
 function text(ref: string, maxLength: number, label: string, more: Partial<Column> = {}): Column {
   return { ref, type: "text", maxLength, label: l(label), ...more };
 }
+/** A picture the guest site shows: a file a visitor may see, served with its row. */
+function picture(ref: string, label: string): Column {
+  return { ref, type: "text", maxLength: 64, nullable: true, semantic: "image", label: l(label), rules: { file: { accept: ["png", "jpeg", "webp"], maxBytes: 5242880 } } };
+}
 function int(ref: string, label: string, more: Partial<Column> = {}): Column {
   return { ref, type: "int", label: l(label), ...more };
 }
@@ -410,6 +414,47 @@ const EXTRA_NIGHTLY = {
 
 // ── the tables ──────────────────────────────────────────────────────────────
 
+/** The faces an owner may choose over a skin, by the id the settings keep (`src/view/skins/looks.ts` `FACES`). */
+const FACE_CHOICES: Record<string, string> = {
+  manrope: "Manrope",
+  system: "The device's own",
+  serif: "Serif",
+  rounded: "Rounded",
+  fraunces: "Fraunces",
+  "libre-franklin": "Libre Franklin",
+  nunito: "Nunito",
+  pacifico: "Pacifico",
+  "young-serif": "Young Serif",
+  karla: "Karla",
+};
+
+/**
+ * The owner's theme over the chosen skin (the desk's Skin pane; `src/app/theme.ts` reads them), each empty until set,
+ * so the skin decides and nothing a guest sees changes on an update. The colours are `#rrggbb`, a light value and an
+ * optional dark one, each held to AA by the site against the worn skin's own text before it is drawn; the faces one of
+ * the worn skin's list; the corners a shape; the home page's sections in the owner's order (`-` = hidden); the
+ * announcement one line of the owner's words and a link (a page of the house's by its route id, or an `https:` or
+ * `mailto:` address); the footer's own contact lines and links elsewhere.
+ */
+export const THEME_SETTINGS: Column[] = [
+  text("accent_2", 7, "Second accent", opt),
+  text("accent_2_dark", 7, "Second accent, dark theme", opt),
+  text("page_bg", 7, "Page background", opt),
+  text("page_bg_dark", 7, "Page background, dark theme", opt),
+  text("surface_bg", 7, "Surface colour", opt),
+  text("surface_bg_dark", 7, "Surface colour, dark theme", opt),
+  choice("heading_face", "Heading face", FACE_CHOICES, opt),
+  choice("text_face", "Text face", FACE_CHOICES, opt),
+  choice("shape", "Corners", { square: "Square", soft: "Slightly rounded", round: "Round" }, opt),
+  text("home_sections", 120, "Home page sections", opt),
+  { ref: "announcement_on", type: "bool", nullable: true, label: l("Announcement shown") },
+  text("announcement_text", 160, "Announcement", { ...opt, rules: { personal: false } }),
+  text("announcement_link", 300, "Announcement link", { ...opt, rules: { personal: false } }),
+  text("announcement_link_label", 40, "Announcement link label", { ...opt, rules: { personal: false } }),
+  text("footer_contact", 400, "Footer contact lines", { ...opt, rules: { personal: false } }),
+  text("footer_links", 1000, "Footer links", { ...opt, rules: { personal: false } }),
+];
+
 export const TABLES: Table[] = [
   {
     ref: "settings",
@@ -434,6 +479,16 @@ export const TABLES: Table[] = [
       text("directions_foot", 280, "On foot", opt),
       text("breakfast_hours", 40, "Breakfast hours", opt),
       text("late_arrival_note", 80, "Late arrival words", opt),
+      // The house's own look on its guest site (`src/app/brand.ts`): its logo, the line under its name, its accent in
+      // each theme. Each empty keeps the site's own (the bird, no line, the navy); an accent is held to AA whatever is
+      // typed, and a value that is no colour is ignored.
+      picture("logo", "Logo"),
+      text("tagline", 60, "Tagline", opt),
+      text("accent", 7, "Accent colour", opt),
+      text("accent_dark", 7, "Accent colour, dark theme", opt),
+      // The built-in skin the guest site wears (`src/view/skins/`): empty is the house's own, shown as "House".
+      choice("skin", "Skin", { house: "House", editorial: "Editorial", soft: "Soft", postcard: "Postcard" }, opt),
+      ...THEME_SETTINGS,
       { ref: "tax_rate", type: "decimal", scale: 3, default: 0, label: l("Tax rate (%)"), rules: { validation: { min: 0, max: 100 } } },
       text("tax_label", 60, "Tax name", { default: "Tax" }),
       // The house's words for a credit of nights not stayed, as its folio prints it.
@@ -900,6 +955,14 @@ export const TABLES: Table[] = [
       bool("texts_ok", "Texts about the stay", false),
       // "Text me offers from …": a second box of its own, for offers, the guest's alone; never ticked for them, never needed.
       bool("offers_ok", "Offers by text", false),
+      // ── the legal texts (Adminium 0.3.86+) ──
+      // The version of the house's legal texts the guest was shown when they reserved: the page sends its number, and
+      // Adminium keeps that version's own id here (only the newest, or the one before it for two hours after a
+      // publish), stamps when the guest accepted it, and marks a reservation sent with none as assumed. Written once, by
+      // nobody but Adminium; a desk booking takes the newest, never accepted.
+      { ref: "legal_version", type: "text", nullable: true, maxLength: 30, label: l("Legal texts version"), rules: { personal: false, legalVersion: { acceptedAt: "terms_accepted_at", assumed: "legal_assumed" } } },
+      { ref: "terms_accepted_at", type: "timestamptz", nullable: true, label: l("Terms accepted") },
+      { ref: "legal_assumed", type: "bool", nullable: true, label: l("Legal texts version assumed") },
       // ── paying online ──
       // The guest chose to pay as they reserved (or was asked to): what they pay then is the deposit below.
       bool("pay_now", "Paying when booking", false),

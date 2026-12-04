@@ -261,6 +261,41 @@ export const MANIFEST_RULES = {
   },
   "enums": {
     "settings": {
+      "skin": [
+        "house",
+        "editorial",
+        "soft",
+        "postcard"
+      ],
+      "heading_face": [
+        "manrope",
+        "system",
+        "serif",
+        "rounded",
+        "fraunces",
+        "libre-franklin",
+        "nunito",
+        "pacifico",
+        "young-serif",
+        "karla"
+      ],
+      "text_face": [
+        "manrope",
+        "system",
+        "serif",
+        "rounded",
+        "fraunces",
+        "libre-franklin",
+        "nunito",
+        "pacifico",
+        "young-serif",
+        "karla"
+      ],
+      "shape": [
+        "square",
+        "soft",
+        "round"
+      ],
       "pay_at_booking": [
         "none",
         "optional",
@@ -1305,6 +1340,27 @@ export const MANIFEST_RULES = {
         "directions_foot",
         "breakfast_hours",
         "late_arrival_note",
+        "logo",
+        "tagline",
+        "accent",
+        "accent_dark",
+        "skin",
+        "accent_2",
+        "accent_2_dark",
+        "page_bg",
+        "page_bg_dark",
+        "surface_bg",
+        "surface_bg_dark",
+        "heading_face",
+        "text_face",
+        "shape",
+        "home_sections",
+        "announcement_on",
+        "announcement_text",
+        "announcement_link",
+        "announcement_link_label",
+        "footer_contact",
+        "footer_links",
         "tax_rate",
         "tax_label",
         "arrive_from",
@@ -1322,7 +1378,11 @@ export const MANIFEST_RULES = {
         "sells_eu",
         "eu_on",
         "vat_in_prices"
-      ]
+      ],
+      "pictures": [
+        "logo"
+      ],
+      "everySurface": true
     },
     {
       "table": "house_notes",
@@ -1418,7 +1478,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -1908,7 +1969,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -2128,7 +2190,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",
@@ -2349,7 +2412,8 @@ export const MANIFEST_RULES = {
         "client_key",
         "opt_in",
         "texts_ok",
-        "offers_ok"
+        "offers_ok",
+        "legal_version"
       ],
       "requires": [
         "first_name",

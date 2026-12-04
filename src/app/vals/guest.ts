@@ -5,6 +5,10 @@
  * them. The values are the design's; what is open comes from Adminium's night
  * availability and every price from its dry run.
  */
+import { drawnView, gateNow } from "../gate.ts";
+import { lookNow } from "../preview.ts";
+import { PAGE_ADDRESS } from "../../surface-nav.ts";
+import { announcementOf, contactLinesOf, footerLinksOf, shownSections } from "../theme.ts";
 import type { NightAnswer, QuoteReply, TypeAvailability } from "../../data/wire.ts";
 import { key, locale, tr } from "../../i18n/tr.ts";
 import { days, dow, fD, fDW, fT, guestsW, fsi, iso, money, money0, nights, nightsOf, people, plus, strip, taxWords } from "../fmt.ts";
@@ -12,8 +16,12 @@ import { codeVals } from "../codes.ts";
 import { okEmail, type HouseApp } from "../house.ts";
 import { offersBoxVals, textBoxVals } from "../textBox.ts";
 import { inclWords, priceNote, vatInside } from "../vat.ts";
-import { NO_WITHDRAWAL } from "../../legal/texts.ts";
+import { BOOK_AND_PAY, NO_WITHDRAWAL } from "../../legal/texts.ts";
+import { bandLinks, blocksOf, isLegalPage, KIND_OF, pageName, reservationHref, stepsFor, written, type LegalPage, type StayFacts } from "../legal.ts";
+import { HOSTED } from "../../surface.ts";
+import { surfaceBase } from "../../urlSync.ts";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
+import { iconOf } from "../../view/icons.ts";
 
 type V = Record<string, unknown>;
 
@@ -122,11 +130,16 @@ export function cancelNote(app: HouseApp, arrive: string, booked: boolean, cance
   return tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, arrive, cancelBy)) });
 }
 
+/** A page's address after `/pages/`, as the Landing pages write them. */
+const isPageAddress = (page: string | null): page is string => typeof page === "string" && PAGE_ADDRESS.test(page);
+
 export function guestVals(app: HouseApp, w: WorldV): V {
   const s = app.state;
   const H = w.H;
   const narrow = app.narrow();
-  const view = s.view;
+  // Behind a customer surface's gate, the screen drawn is the gate's (or the sign-in), wherever the view is not open.
+  const gate = gateNow();
+  const view = s.view === null ? null : drawnView(s.view, gate);
   const sr = s.search;
   const n = nightsOf(sr.arrive, sr.depart);
   const problem = app.problemOf(sr.arrive, sr.depart);
@@ -158,17 +171,46 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     showOne: view === "one" && signedOk,
     // The balance page is Offers & gift cards': without it in use, this house has no such page.
     showGiftCard: view === "giftcard" && app.cardsOn,
-    show404: view === "404" || (view === "giftcard" && !app.cardsOn),
+    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)) || (view === "page" && !isPageAddress(s.page)),
+    // One of the house's pages (`../../view/OwnerPage.tsx`): its address, and the Landing page read there (undefined
+    // while it is read, null for none); the live ones the nav and the footer name.
+    showPage: view === "page" && isPageAddress(s.page),
+    pageAddress: s.page ?? "",
+    pageRead: view === "page" && isPageAddress(s.page) ? app.landingPage(s.page) : null,
+    landingList: gate === null ? app.landingList() : [],
+    // The customer surface's gate (`../gate.ts`): closed, or for invited guests only; behind the sign-in gate, the
+    // sign-in says why it is asked.
+    gate,
+    showGate: view === "gate",
+    gateClosed: gate === "closed",
+    gateWhy: gate === "sign-in" && view === "signin" ? tr("{house} keeps this site for its guests. Sign in with your e-mail address to see it.", { house: H.name }) : null,
+    gateTitle: gate === "closed" ? tr("This site is closed") : tr("This site is for invited guests"),
+    gateLine:
+      gate === "closed"
+        ? tr("{house} is not taking reservations here just now. The legal pages below are still open.", { house: H.name })
+        : tr("You are signed in as {email}, which is not on {house}'s list.", { email: s.signedIn ?? "", house: H.name }),
+    gateWrite: gate === "not-member" && okEmail(H.email) ? { href: `mailto:${H.email}`, label: tr("Write to {house}", { house: H.name }) } : null,
+    gateOther: () => void app.signOut(false).then(() => app.go("signin")),
+    showLegal: view === "legal" && isLegalPage(s.page),
     cardsOn: app.cardsOn,
     goGiftCard: () => app.go("giftcard", { gcCode: "", gcAnswer: null }),
     gc: giftCardVals(app),
     showLookup: false,
-    h1Size: narrow ? "24px" : "29px",
+    h1Size: narrow ? "var(--text-2xl)" : "var(--text-3xl)",
     heroPad: narrow ? "26px 20px 54px" : "40px 34px 62px",
     heroH: narrow ? "230px" : "300px",
-    heroSize: narrow ? "38px" : "58px",
+    heroSize: narrow ? "var(--wh-hero-min)" : "var(--wh-hero-max)",
     searchCols: narrow ? "1fr" : "1fr 1fr .8fr auto",
     triCols: narrow ? "1fr" : "repeat(3,1fr)",
+    // The home page's sections in the owner's order, the hidden ones left out (`../theme.ts`; the house's own order
+    // while the owner sets none). The search stays right under the hero, or first when the hero is hidden.
+    homeSections: shownSections(lookNow(app.world()?.H?.look)["home_sections"]),
+    searchTop: shownSections(lookNow(app.world()?.H?.look)["home_sections"]).includes("hero") ? "-38px" : "0",
+    // The owner's one line above the header, and the footer's own lines and pages elsewhere (contract 1.2; `../theme.ts`).
+    announcement: gate === null ? announcementOf(lookNow(app.world()?.H?.look)) : null,
+    footLines: contactLinesOf(lookNow(app.world()?.H?.look)["footer_contact"]),
+    footSocial: footerLinksOf(lookNow(app.world()?.H?.look)["footer_links"]).map((l) => ({ label: l.network, to: l.to })),
+    cardCols: (n: number) => (narrow || n === 1 ? "1fr" : n === 3 ? "repeat(3,1fr)" : `repeat(${String(n)},1fr)`),
     minDate: today,
     minDepart: plus(sr.arrive, 1),
     sArrive: sr.arrive,
@@ -203,11 +245,13 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     houseName: H.name,
     maxNights: String(H.maxNights),
     morningLine: H.morning,
+    heroSince: H.since === null ? null : String(H.since),
     heroMark: H.since === null ? H.name.toUpperCase() : tr("{name} · EST {since}", { name: H.name.toUpperCase(), since: H.since }),
     // The counts are the house's rooms; the words about it are its own (settings), never this app's.
     heroLine: `${houseFacts(rooms.length, floors, kinds)}.${H.about ? ` ${H.about}` : ""}`,
     houseLine: `${houseFacts(rooms.length, floors, kinds)}.`,
-    breakfastHow: ex("BRK") === undefined ? "" : tr("{price} per person, per night", { price: strip(money0(ex("BRK")!.amount)) }),
+    // What breakfast costs a person a night, a figure; the home page's morning card says it in its own words.
+    breakfastPrice: ex("BRK") === undefined ? null : strip(money0(ex("BRK")!.amount)),
     findingLine: H.finding,
     roomsIntro: tr("{kinds} kinds of room over {floors} floors. Rates move with the night, so the numbers here are where a quiet weeknight starts. Put your dates in and we will show you the real ones.", { kinds, floors }),
     roomsSearchLine: tr("Know your dates? The search on the front page checks all {kinds} at once.", { kinds }),
@@ -218,7 +262,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     breakfastHours: iso(H.breakfastHours),
     address: H.address,
     notes: w.notes,
-    typeChips: w.types.map((t) => ({ flat: t.flat, label: `${t.name} ×${String(rooms.filter((r) => r.type === t.id).length)}` })),
+    typeChips: w.types.map((t) => ({ name: t.name, count: String(rooms.filter((r) => r.type === t.id).length), color: t.flat })),
     resRange: iso(`${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`),
     resNights: nights(n),
     resGuests: guestsW(guests),
@@ -235,31 +279,35 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   // Said once a list of prices: "Prices incl. VAT" (or, in the EU while the prices are still before tax, so).
   v["vatNote"] = priceNote(w.H);
   v["roomsCols"] = narrow ? "1fr" : "300px 1fr";
-  v["roomsList"] = w.types.map((t) => {
+  // A room type's card (the Rooms page; a look may show them on the home page too): the slot's props, `RoomItem`.
+  v["roomItems"] = w.types.map((t) => {
     const mine = rooms.filter((r) => r.type === t.id);
     const left = problem !== null ? 0 : leftOf(byType.get(t.id));
     const range = `${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`;
+    const open = s.searched && problem === null && answer !== undefined && byType.has(t.id);
     return {
       name: t.name,
-      tint: t.tint,
-      icon: t.icon,
+      to: `type:${t.id}`,
       code: t.code,
+      color: t.flat,
+      icon: iconOf(t.icon, "bed-double"),
+      sleepsLine: sleepsLine(t.sleeps),
+      sleeps: String(t.sleeps),
       long: t.long,
-      sleeps: sleepsLine(t.sleeps),
-      count: fsi(tr("{n} of them", { n: mine.length })),
-      from: money0(t.base),
+      countLine: fsi(tr("{n} of them", { n: mine.length })),
+      count: iso(String(mine.length)),
+      floors: floorSpread(mine.map((r) => r.floor)),
+      numbers: iso(mine.map((r) => r.n).join("   ")),
+      fromPrice: money0(t.base),
       fromNote: tr("on a quiet weeknight — weekends and some seasons are dearer"),
-      has: t.has.map((h) => ({ label: h, icon: hasIcon(h) })),
-      hasOpenNote: s.searched && problem === null && answer !== undefined && byType.has(t.id),
-      openNote:
-        left === Number.POSITIVE_INFINITY
+      has: t.has.map((h) => ({ label: h, icon: iconOf(hasIcon(h), "circle") })),
+      openNote: !open
+        ? null
+        : left === Number.POSITIVE_INFINITY
           ? fsi(tr("Open for {range}", { range }))
           : left > 0
             ? fsi(tr("{n} left for {range}", { n: left, range }))
             : fsi(tr("Nothing open for {range}", { range })),
-      numbers: iso(mine.map((r) => r.n).join("   ")),
-      floors: floorSpread(mine.map((r) => r.floor)),
-      goType: () => app.go("type", { pickedType: t.id }),
     };
   });
 
@@ -389,8 +437,8 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       chip: `${pt.code} · ${tr("sleeps {n}", { n: pt.sleeps })}`,
       hasLeft: left > 0 && left <= 4,
       leftText: tr("{n} left|{n} left", { n: left }),
-      leftBg: left <= 2 ? "var(--warn)" : "rgba(10,10,15,.42)",
-      leftFg: left <= 2 ? "var(--warn-fg)" : "rgba(255,255,255,.94)",
+      leftBg: left <= 2 ? "var(--warn)" : "var(--wh-left-bg)",
+      leftFg: left <= 2 ? "var(--warn-fg)" : "var(--wh-left-fg)",
       name: pt.name,
       sleeps: sleepsLine(pt.sleeps),
       from: money0(pt.base),
@@ -425,6 +473,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
   } else v["rt"] = { cols: "1fr", has: [], nights: [], priced: false, askDates: false };
 
   // ── reserve
+  Object.assign(v, legalVals(app, w));
   if (pt !== null) v["rv"] = reserveVals(app, w, pt, n, s.pair === null ? guests : s.pair.guests[s.pair.step], narrow);
   else v["rv"] = { cols: "1fr", extras: [], lines: [], times: [], alts: [], priceRows: [] };
 
@@ -507,7 +556,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     emailErrOn: a.emailErr !== "",
     emailErr: a.emailErr,
     emailInv: a.emailErr ? "true" : "false",
-    emailBorder: a.emailErr ? "var(--danger)" : "var(--border-strong)",
+    emailBorder: a.emailErr ? "var(--danger)" : "var(--border-control)",
     busy: a.busy,
     sendLabel: a.busy ? tr("Sending…") : tr("Send me a link"),
     send: () => {
@@ -628,13 +677,15 @@ function offer(app: HouseApp, w: WorldV, t: TypeV, a: TypeAvailability | undefin
     cols: narrow ? "1fr" : "216px 1fr",
     tileH: narrow ? "150px" : "100%",
     tint: t.tint,
-    tileOpacity: open ? "1" : ".45",
+    // Nothing open of it: the picture faded under the card's own ground, its chip kept readable on a darker glass.
+    faded: !open,
+    tagBg: open ? "var(--wh-tag-glass)" : "var(--wh-tag-faded)",
     icon: t.icon,
     chip: `${t.code} · ${tr("sleeps {n}", { n: t.sleeps })}`,
     hasLeft: open && left <= 4,
     leftText: tr("{n} left|{n} left", { n: left }),
-    leftBg: left <= 2 ? "var(--warn)" : "rgba(10,10,15,.42)",
-    leftFg: left <= 2 ? "var(--warn-fg)" : "rgba(255,255,255,.94)",
+    leftBg: left <= 2 ? "var(--warn)" : "var(--wh-left-bg)",
+    leftFg: left <= 2 ? "var(--warn-fg)" : "var(--wh-left-fg)",
     name: t.name,
     sleeps: small ? tr("{sleeps} — too small for {n}", { sleeps: sleepsLine(t.sleeps), n: guests }) : sleepsLine(t.sleeps),
     line: t.line,
@@ -763,15 +814,15 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     firstErrOn: !!firstErr,
     firstErr,
     firstInv: firstErr ? "true" : "false",
-    firstBorder: firstErr ? "var(--danger)" : "var(--border-strong)",
+    firstBorder: firstErr ? "var(--danger)" : "var(--border-control)",
     lastErrOn: !!lastErr,
     lastErr,
     lastInv: lastErr ? "true" : "false",
-    lastBorder: lastErr ? "var(--danger)" : "var(--border-strong)",
+    lastBorder: lastErr ? "var(--danger)" : "var(--border-control)",
     emailErrOn: !!emailErr,
     emailErr,
     emailInv: emailErr ? "true" : "false",
-    emailBorder: emailErr ? "var(--danger)" : "var(--border-strong)",
+    emailBorder: emailErr ? "var(--danger)" : "var(--border-control)",
     arrivalTime: f.arrivalTime,
     times: timeOptions(f.arrivalTime, w.H.lateArrival),
     extras: w.extras.map((e: ExtraV) => {
@@ -786,11 +837,13 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
         amtFg: on ? "var(--fg)" : "var(--fg-subtle)",
         border: on ? "var(--accent)" : "var(--border-strong)",
         bg: on ? "var(--accent-soft)" : "var(--surface-2)",
-        trackBg: on ? "var(--accent)" : "var(--border-strong)",
+        trackBg: on ? "var(--accent)" : "var(--border-control)",
         knobStart: on ? "20px" : "3px",
         toggle: () => app.setState({ form: { ...app.state.form, extras: { ...app.state.form.extras, [e.id]: !on } } }),
       };
     }),
+    // The stay's dates, as a postmark beside the card says them (a built-in skin's decoration: Postcard).
+    range: iso(`${strip(fDW(sr.arrive))} → ${strip(fDW(sr.depart))}`),
     nightsLabel: nights(n),
     roomTotal: q === undefined ? wait : money(q.data["room_total"]),
     code,
@@ -798,6 +851,10 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     tax: q === undefined ? wait : money(q.data["tax"]),
     total: q === undefined ? wait : money(q.data["total"]),
     ...taxTold(q, w),
+    // How the contract is made, before the button (legal-kit's words from the house's facts); the house's terms and
+    // privacy notice, once written, linked above it; and, after new texts were published while the guest reserved, the
+    // line that says so.
+    ...reserveLegalVals(app, w),
     // The law's line before the button, while the house's EU parts show: a stay on set dates carries no right of withdrawal.
     noWdOn: w.H.euOn === true,
     noWithdrawal: NO_WITHDRAWAL[locale()],
@@ -808,8 +865,6 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     // the choice above it, never on it. While it works, what is happening.
     busyLabel: pay.payOn ? tr("Taking you to the secure payment page…") : tr("Reserving…"),
     btnBusy: s.rvBusy || s.paying ? "true" : "false",
-    btnBg: s.rvBusy || s.paying ? "var(--surface-3)" : "var(--accent)",
-    btnFg: s.rvBusy || s.paying ? "var(--fg-muted)" : "var(--accent-fg)",
     confirm: () => {
       if (!app.state.rvBusy && !app.state.codeBusy) app.tryReserve();
     },
@@ -871,7 +926,7 @@ function payVals(app: HouseApp, w: WorldV, q: QuoteReply | undefined): V {
       key: onKey,
       border: on ? "var(--accent)" : "var(--border-strong)",
       bg: on ? "var(--accent-soft)" : "var(--surface)",
-      ring: on ? "var(--accent)" : "var(--border-strong)",
+      ring: on ? "var(--accent)" : "var(--border-control)",
       dot: on ? "var(--accent)" : "transparent",
     };
   };
@@ -959,7 +1014,7 @@ function giftCardVals(app: HouseApp): V {
     errOn: bad,
     err: a?.kind === "down" ? tr("We could not check that card just now. Try again in a moment.") : a?.kind === "wait" ? tr("Too many tries at once — wait a moment and try again.") : a?.kind === "short" ? tr("A gift card code has twelve letters and numbers after GC.") : a?.kind === "none" ? tr("That code is not valid.") : "",
     inv: bad ? "true" : "false",
-    border: bad ? "var(--danger)" : "var(--border-strong)",
+    border: bad ? "var(--danger)" : "var(--border-control)",
   };
 }
 
@@ -1072,7 +1127,7 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
         amtFg: on ? "var(--fg)" : "var(--fg-subtle)",
         border: on ? "var(--accent)" : "var(--border-strong)",
         bg: on ? "var(--accent-soft)" : "var(--surface-2)",
-        trackBg: on ? "var(--accent)" : "var(--border-strong)",
+        trackBg: on ? "var(--accent)" : "var(--border-control)",
         knobStart: on ? "20px" : "3px",
         opacity: s.extraBusy && !busy ? ".6" : "1",
         toggle: () => void app.toggleExtra(st, e.id, on),
@@ -1182,13 +1237,14 @@ export function chgVals(app: HouseApp, w: WorldV): V {
       lineIcon: stage === "outside" ? "shield-check" : "triangle-alert",
       roomKeptOn: roomRefused,
       movedOn: c.moved,
-      movedMsg: tr("The price is now {total} — change at this price?", { total: strip(money(total)) }),
+      movedMsg: tr("The price is now {total}. Press “{button}” to change to these dates at this price.", { total: strip(money(total)), button: BOOK_AND_PAY[locale()] }),
+      // Confirming new dates prices the stay again: a new duty to pay, so the press is the contract button in the law's
+      // words (`ContractButton`), never the amount; the new total stands beside it, and in the EU the law's line.
       busy: c.busy,
-      cantGo: !ok || c.busy,
-      btnLabel: c.busy ? tr("Changing…") : c.moved ? tr("Change at {total}", { total: strip(money(total)) }) : tr("Change to these dates"),
-      btnBg: ok && !c.busy ? "var(--accent)" : "var(--surface-3)",
-      btnFg: ok && !c.busy ? "var(--accent-fg)" : "var(--fg-subtle)",
-      btnCursor: ok && !c.busy ? "pointer" : "not-allowed",
+      cantGo: !ok,
+      busyLabel: tr("Changing…"),
+      noWdOn: w.H.euOn === true,
+      noWithdrawal: NO_WITHDRAWAL[locale()],
       confirm: () => {
         if (ok) void app.confirmChg(total);
       },
@@ -1198,3 +1254,62 @@ export function chgVals(app: HouseApp, w: WorldV): V {
 }
 
 export { fD };
+
+/** The facts "How your contract is made" is worded from: only what the house can stand behind. */
+export function stayFacts(w: WorldV): StayFacts {
+  const href = HOSTED && typeof window !== "undefined" ? reservationHref(surfaceBase(window.location.pathname, import.meta.env.BASE_URL)) : undefined;
+  return { emailsOn: w.H.emailsOn, page: { name: tr("Your reservation"), ...(href === undefined ? {} : { href }) } };
+}
+
+/**
+ * The legal texts on every guest screen: the band's links (only the pages written), the footer's read-only copy of
+ * them for a skin, and a legal page (`legal/<page>`): its text as the house wrote it, and on the terms page how the
+ * contract is made.
+ */
+export function legalVals(app: HouseApp, w: WorldV): V {
+  const s = app.state;
+  const legal = app.legalTexts();
+  const links = bandLinks(legal);
+  const here = s.view === "legal" && isLegalPage(s.page) ? s.page : null;
+  const page: LegalPage | null = here;
+  const lgBack = s.legalBack;
+  return {
+    bandOn: links.length > 0,
+    band: links.map((link) => ({ page: link.page, label: link.label, current: link.page === here, go: () => app.openLegal(link.page) })),
+    // For a skin's footer: the same links, read-only, by their route ids.
+    footLegal: links.map((link) => ({ label: link.label, to: link.page })),
+    lg: {
+      title: page === null ? "" : pageName(page),
+      writtenOn: page !== null && written(legal, page),
+      blocks: page === null ? [] : blocksOf(legal.texts[KIND_OF[page]]),
+      notWritten: tr("{house} has not written this page yet.", { house: w.H.name }),
+      // How the contract is made, on the terms page, whether the terms are written yet or not.
+      stepsOn: page === "terms",
+      steps: page === "terms" ? stepsFor(stayFacts(w)) : null,
+      backOn: lgBack !== null,
+      backLabel: lgBack === "reserve" ? tr("Back to reserving") : tr("Back"),
+      back: () => (lgBack === null ? app.go("home") : app.go(lgBack)),
+    },
+  };
+}
+
+/** Above the contract button: how the contract is made, the house's terms and privacy notice, and a version that moved. */
+function reserveLegalVals(app: HouseApp, w: WorldV): V {
+  const legal = app.legalTexts();
+  const terms = written(legal, "terms");
+  const privacy = written(legal, "privacy");
+  const open = (page: LegalPage) => () => app.openLegal(page, "reserve");
+  return {
+    steps: stepsFor(stayFacts(w)),
+    // "Read our Terms and Privacy before you book.", each a link to its page, while the house has written them.
+    acceptOn: terms || privacy,
+    acceptText: terms && privacy ? tr("Read our {terms} and {privacy} before you book.") : tr("Read our {page} before you book."),
+    acceptLinks: [
+      ...(terms ? [{ name: privacy ? "terms" : "page", page: "terms", label: pageName("terms"), go: open("terms") }] : []),
+      ...(privacy ? [{ name: terms ? "privacy" : "page", page: "privacy", label: pageName("privacy"), go: open("privacy") }] : []),
+    ],
+    termsMovedOn: app.state.rvAnswer?.kind === "terms",
+    termsMoved: tr("Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.", { button: BOOK_AND_PAY[locale()] }),
+    termsMovedLinks: bandLinks(legal).map((link) => ({ page: link.page, label: link.label, go: open(link.page) })),
+  };
+}

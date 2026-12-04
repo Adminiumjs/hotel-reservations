@@ -48,7 +48,7 @@ export function collect(): string[] {
   return [...collectWhere().keys()].sort((a, b) => a.localeCompare(b, "en"));
 }
 
-const GUEST_ONLY = ["src/app/vals/guest.ts", "src/view/GuestView.tsx"];
+const GUEST_ONLY = ["src/app/vals/guest.ts", "src/view/GuestView.tsx", "src/view/skin/house.tsx", "src/view/skin/hosts.tsx", "src/view/skin/slot.tsx", "src/view/PreviewBand.tsx", "src/view/OwnerPage.tsx", "src/view/ClosedAlone.tsx"];
 const DEMO_ONLY = ["src/demo/scenes.ts"];
 export type Side = "shared" | "guest" | "desk" | "demo";
 
@@ -59,7 +59,8 @@ export function sideOf(files: Set<string>): Side {
   if (of(DEMO_ONLY)) return "demo";
   const noDemo = all.filter((f) => !DEMO_ONLY.includes(f));
   if (noDemo.every((f) => (SURFACE_STAFF_ONLY as readonly string[]).includes(f))) return "desk";
-  if (noDemo.every((f) => GUEST_ONLY.includes(f))) return "guest";
+  // The built-in skins draw the guest site only.
+  if (noDemo.every((f) => GUEST_ONLY.includes(f) || f.startsWith("src/view/skins/"))) return "guest";
   return "shared";
 }
 

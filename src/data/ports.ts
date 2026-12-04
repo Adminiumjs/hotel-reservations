@@ -13,7 +13,8 @@
  * carrying Adminium's code, so a screen has one path whoever answers: the
  * real server, or the demo's stand-in, which plays the same rules.
  */
-import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
+import type { PageEntry, ServedPage } from "../app/pages.ts";
+import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
 /** The house as the guest site reads it. */
 export interface House {
@@ -23,6 +24,8 @@ export interface House {
   rooms: Row[];
   extras: Row[];
   notes: Row[];
+  /** The address of the house's logo (its settings' `logo`, served as a picture); null or absent while it has none. */
+  logoUrl?: string | null;
 }
 
 /** A stay with the rows that hang on it. */
@@ -57,10 +60,23 @@ export interface GuestOffers {
 export interface GuestPort {
   /** Absent: every action is offered (the demo's Adminium serves them all). */
   readonly offers?: GuestOffers;
+  /**
+   * The house's live Landing pages (`../app/pages.ts`), while Adminium serves any to this install (the Landing pages
+   * add-on attached): the list, and one by its address (null for a draft, a page switched off or one never made).
+   * Absent from a door that serves none: the site shows no pages and `/pages/<address>` is the not-found page.
+   */
+  landingPages?(): Promise<PageEntry[]>;
+  landingPage?(address: string): Promise<ServedPage | null>;
   config(): Promise<PublicConfig>;
   house(): Promise<House>;
   /** Whether the house's texts are set up in Adminium: the boxes for texts are drawn only while they are. */
   textsReady(): Promise<boolean>;
+  /**
+   * The house's legal texts, as Adminium keeps them for this install (0.3.86+): the newest version, never cached, so
+   * a publish shows on the next read. Absent from a door that cannot read them; `NO_LEGAL` from an Adminium or an
+   * install that keeps none.
+   */
+  legal?(): Promise<LegalTexts>;
 
   /** Each room type that sleeps the party, over the nights asked. */
   availability(question: NightQuestion): Promise<NightAnswer>;
@@ -142,6 +158,9 @@ export interface GuestPort {
   forget(): Promise<void>;
 }
 
+/** One thing the install's legal texts still need: a text, or the business named on them. */
+export type LegalNeed = "legalNotice" | "privacy" | "terms" | "identity";
+
 /** Who is signed in to the desk, and what they may do. */
 /** The house's lists of prices: a room type's rate, a rate rule, an extra, a charge item. */
 export type PriceTable = "room_types" | "rate_rules" | "extras" | "charge_items";
@@ -178,6 +197,12 @@ export interface DeskPort {
   house(): Promise<DeskHouse>;
   /** Whether the house's texts are set up in Adminium: the desk's box for texts is drawn only while they are. */
   textsReady(): Promise<boolean>;
+  /**
+   * What this install's legal texts still need, as Adminium tells whoever may write them (0.3.86+, Studio › Legal
+   * texts): each text, the business named on them. Null where Adminium tells this person nothing, says this install
+   * reads no texts of it (one still on 0.3.5), or does not answer: Today then warns of nothing it cannot see.
+   */
+  legalNeeds?(): Promise<LegalNeed[] | null>;
 
   /** Every stay on the book, with its extras. */
   stays(): Promise<StayWithLines[]>;
@@ -260,6 +285,16 @@ export interface DeskPort {
   savePrice?(table: PriceTable, id: Id, values: Record<string, unknown>): Promise<Row>;
   closeRoom(values: { room_id: Id; from_date: string; to_date: string | null; reason: string | null }): Promise<Row>;
   endClosure(id: Id): Promise<Row>;
+
+  /**
+   * The Skin pane's write: the skin and the owner's theme over it, the settings row's look columns only (a manager's).
+   * The website's demo keeps it in its own house; the law card's `saveSettings` stays away there.
+   */
+  saveLook?(id: Id, values: Record<string, string | boolean | null>): Promise<Row>;
+  /** The guest site beside the desk (`/apps/hotel[/<slug>]/customer/`), where the Skin pane's Preview opens; null where it can't be told. */
+  customerAddress?(): string | null;
+  /** The install's own skin package the guest site wears, by its name, read as a guest's page reads it; null for none. */
+  skinPackage?(): Promise<string | null>;
 
   /** Ends the desk session (Adminium's own sign-out); the demo has none. */
   signOut?(): Promise<void>;

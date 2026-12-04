@@ -14,6 +14,7 @@ import { okEmail, type HouseApp, type View } from "../house.ts";
 import { textBoxVals } from "../textBox.ts";
 import { inclWords, vatInside } from "../vat.ts";
 import { lawCard } from "../law.ts";
+import { skinPaneVals } from "../skinPaneVals.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { creditLabel, extraDetail, pillOf, timeOptions } from "./guest.ts";
 import { backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
@@ -238,6 +239,9 @@ export function deskVals(app: HouseApp, w: WorldV): V {
     showFolio: view === "folio" && s.folioId !== null && app.stay(s.folioId) !== null,
     showNew: view === "newbooking" && s.nb !== null,
     show404desk: view === "404",
+    // What guests see of the site (`../../view/SkinPane.tsx`): a manager's to set.
+    showSkin: view === "skin",
+    skinPane: view === "skin" ? skinPaneVals(app) : null,
     goToday: () => app.go("today"),
     pastCheckout: past && dueNow > 0,
     pastLine: tr("Past {time} — {n} departure is due|Past {time} — {n} departures are due", { time: strip(fT(H.leaveBy)), n: dueNow }),
@@ -262,6 +266,8 @@ export function deskVals(app: HouseApp, w: WorldV): V {
         { id: "calendar", label: tr("Calendar"), icon: "calendar-days" },
         { id: "reservations", label: tr("Reservations"), icon: "book-open" },
         { id: "newbooking", label: tr("Take a booking"), icon: "square-pen" },
+        // The site's skin: a manager's, so only a manager's sidebar offers it.
+        ...(app.isManager() ? [{ id: "skin" as View, label: tr("Skin"), icon: "sparkles" }] : []),
       ];
   v["deskNav"] = NAV.map((n) => {
     const on = view === n.id;

@@ -118,6 +118,29 @@ export const SETTINGS_SELECT = [
   "directions_foot",
   "breakfast_hours",
   "late_arrival_note",
+  // The house's own look: its logo (a picture served with the row), tagline and accent pair.
+  "logo",
+  "tagline",
+  "accent",
+  "accent_dark",
+  // The built-in skin the guest site wears, and the owner's theme over it (`src/app/theme.ts`).
+  "skin",
+  "accent_2",
+  "accent_2_dark",
+  "page_bg",
+  "page_bg_dark",
+  "surface_bg",
+  "surface_bg_dark",
+  "heading_face",
+  "text_face",
+  "shape",
+  "home_sections",
+  "announcement_on",
+  "announcement_text",
+  "announcement_link",
+  "announcement_link_label",
+  "footer_contact",
+  "footer_links",
   "tax_rate",
   "tax_label",
   "arrive_from",
@@ -222,6 +245,9 @@ const RESERVE = {
     "opt_in",
     "texts_ok",
     "offers_ok",
+    // The version of the legal texts the page showed: the page sends it only where the install's config names the
+    // column (an install still on 0.3.5 takes none), and Adminium keeps it (`tables.ts`).
+    "legal_version",
   ],
   requires: ["first_name", "last_name", "email"],
   claimedBy: { table: "customers", column: "customer_id", optional: true },
@@ -306,7 +332,9 @@ export const PUBLIC_ACCESS = [
   // The rooms by number and floor: never their status.
   { table: "rooms", methods: ["GET"], select: ["id", "number", "floor", "room_type_id"] },
   EXTRAS_READ,
-  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT },
+  // Open on every customer surface, a closed one and one for invited guests too: the house's name and address its
+  // gate, its legal pages and its footer say.
+  { table: "settings", methods: ["GET"], select: SETTINGS_SELECT, pictures: ["logo"], everySurface: true },
   { table: "house_notes", methods: ["GET"], select: ["id", "icon", "text", "position"] },
   // Rooms of a type left each night, and parking spaces: a number only when few are.
   { table: "stays", kind: "availability", methods: ["GET"], showLeft: { below: 5 } },

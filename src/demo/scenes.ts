@@ -18,6 +18,7 @@ import { DEMO_SIGN_IN } from "./guest.ts";
 import { DEMO_ZONE } from "./world.ts";
 import { blankNb, openCheckin, openFolio, openLinen, openRoom, openSettle, saveNb, walkIn } from "../app/desk.ts";
 import { DEMO_CODE } from "./offers.ts";
+import { SAMPLE_TEXTS } from "./legal.ts";
 
 const PRIYA = "priya.raman@example.com";
 const SAMPLE_GUEST = { first: "Elin", last: "Marsh", email: "elin.marsh@example.com", mobile: "(207) 555-0150" };
@@ -153,6 +154,13 @@ export class Scenes {
       this.demo.guest.fault = "offline";
       this.fillGuest();
       this.app.toast(tr("The house is not answering — try booking again."), "info");
+    },
+    // New legal texts, published while the guest's page still shows the ones before (a tab left open over two hours):
+    // the next press is refused, the texts are read again, and the press after sends the new version.
+    "terms-moved": () => {
+      this.demo.engine.legal.publish({ terms: `${SAMPLE_TEXTS.terms}\n\n## Pets\nWell-behaved dogs are welcome in the garden rooms.` }, this.demo.world.now - 3 * 60 * 60_000);
+      this.fillGuest();
+      this.whenReady(() => this.app.tryReserve());
     },
     "price-moves": () => {
       this.demo.guest.fault = "price-moved";

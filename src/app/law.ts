@@ -27,7 +27,7 @@
  * adds tax on top reads a marked price as holding its VAT: cheaper, never
  * dearer.
  */
-import type { DeskHouse, PriceTable } from "../data/ports.ts";
+import type { DeskHouse, LegalNeed, PriceTable } from "../data/ports.ts";
 import type { Id, Row } from "../data/wire.ts";
 import { tr } from "../i18n/tr.ts";
 import { EU_COUNTRIES } from "../legal/texts.ts";
@@ -126,10 +126,36 @@ export function lawAsks(app: HouseApp, w: WorldV): { country: boolean; vat: LawA
   return { country, vat: "fresh" };
 }
 
+/** Today's lines for what the house's legal texts still need, in the order Studio lists them. */
+export function needLine(need: LegalNeed): string {
+  switch (need) {
+    case "legalNotice":
+      return tr("Your guest site has no legal notice yet.");
+    case "privacy":
+      return tr("Your guest site has no privacy notice yet.");
+    case "terms":
+      return tr("Your guest site has no terms yet.");
+    case "identity":
+      return tr("No business is named on your legal texts yet.");
+  }
+}
+
+/**
+ * What this install's legal texts still need, as Adminium tells the person who may write them: none for anyone it
+ * tells nothing, a door that cannot ask (the website's demo), an install that reads no texts of it, and until it
+ * answers. The house's own empty-text warnings are these: the app keeps none of its own.
+ */
+export function legalNeeds(app: HouseApp): LegalNeed[] {
+  const desk = app.ports.desk;
+  if (desk === undefined || desk === null || desk.legalNeeds === undefined) return [];
+  return app.get("desk:legal-needs", () => desk.legalNeeds!().catch(() => null)) ?? [];
+}
+
 /** The card's values. */
 export function lawCard(app: HouseApp, w: WorldV): V {
   const s = app.state;
   const ask = lawAsks(app, w);
+  const needs = legalNeeds(app);
   const house = app.deskHouse();
   const rate = w.H.taxRate;
   const rows = house === undefined ? [] : priceRows(house, rate);
@@ -137,7 +163,11 @@ export function lawCard(app: HouseApp, w: WorldV): V {
   const tax = taxWords(w.H.taxLabel || tr("Tax"), rate);
   const busy = s.lawBusy;
   return {
-    lawOn: ask.country || ask.vat !== "none",
+    lawOn: ask.country || ask.vat !== "none" || needs.length > 0,
+    // The legal texts the guest site still lacks (Adminium's needs for this install), and where they are written.
+    needsOn: needs.length > 0,
+    needs: needs.map((need) => ({ key: need, text: needLine(need) })),
+    needsWhere: tr("Write them in Adminium: Studio › Legal texts."),
     countryOn: ask.country,
     countryText: tr("Where is the house? Until you say, the guest site shows the EU's consumer parts: the line that a stay on set dates carries no right of withdrawal, and prices marked with VAT."),
     country: s.lawCountry,

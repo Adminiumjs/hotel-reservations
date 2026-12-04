@@ -19,6 +19,7 @@ const EN = {
   "chrome.nav.rack": "Room rack",
   "chrome.nav.calendar": "Calendar",
   "chrome.nav.reservations": "Reservations",
+  "chrome.nav.skin": "Skin",
 };
 type Words = Record<keyof typeof EN, string>;
 
@@ -33,6 +34,7 @@ const DE: Words = {
   "chrome.nav.rack": "Zimmerspiegel",
   "chrome.nav.calendar": "Kalender",
   "chrome.nav.reservations": "Reservierungen",
+  "chrome.nav.skin": "Skin",
 };
 const FR: Words = {
   "chrome.brand": "Hôtel",
@@ -45,6 +47,7 @@ const FR: Words = {
   "chrome.nav.rack": "Tableau des chambres",
   "chrome.nav.calendar": "Calendrier",
   "chrome.nav.reservations": "Réservations",
+  "chrome.nav.skin": "Habillage",
 };
 const CS: Words = {
   "chrome.brand": "Hotel",
@@ -57,6 +60,7 @@ const CS: Words = {
   "chrome.nav.rack": "Přehled pokojů",
   "chrome.nav.calendar": "Kalendář",
   "chrome.nav.reservations": "Rezervace",
+  "chrome.nav.skin": "Vzhled",
 };
 const DA: Words = {
   "chrome.brand": "Hotel",
@@ -69,6 +73,7 @@ const DA: Words = {
   "chrome.nav.rack": "Værelsesoversigt",
   "chrome.nav.calendar": "Kalender",
   "chrome.nav.reservations": "Reservationer",
+  "chrome.nav.skin": "Skin",
 };
 const ZH_CN: Words = {
   "chrome.brand": "酒店",
@@ -81,6 +86,7 @@ const ZH_CN: Words = {
   "chrome.nav.rack": "房态表",
   "chrome.nav.calendar": "日历",
   "chrome.nav.reservations": "预订",
+  "chrome.nav.skin": "外观",
 };
 const ZH_TW: Words = {
   "chrome.brand": "飯店",
@@ -93,6 +99,7 @@ const ZH_TW: Words = {
   "chrome.nav.rack": "房態表",
   "chrome.nav.calendar": "行事曆",
   "chrome.nav.reservations": "訂房",
+  "chrome.nav.skin": "外觀",
 };
 const AR: Words = {
   "chrome.brand": "الفندق",
@@ -105,6 +112,7 @@ const AR: Words = {
   "chrome.nav.rack": "لوحة الغرف",
   "chrome.nav.calendar": "التقويم",
   "chrome.nav.reservations": "الحجوزات",
+  "chrome.nav.skin": "المظهر",
 };
 
 export const nav = {

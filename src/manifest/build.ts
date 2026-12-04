@@ -22,14 +22,14 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the law in force for a stay booked online. The button that
- * books says "Book and pay" in every language, the total above it; in the EU,
- * the line that a stay on set dates carries no right of withdrawal, before
- * the button and in the confirmation; and prices that include VAT — on for a
- * house set up in the EU from now, unchanged for a house updated, which
- * answers (or converts its prices) on the desk's Today.
+ * This release: the house's legal texts kept in Adminium, a version on each
+ * reservation and printed in its confirmation, "How your contract is made"
+ * before the button, and the change of dates pressed on it; and a guest site
+ * the house dresses: three built-in skins, its own skin package, the owner's
+ * theme over either, the home page's sections, an announcement, its Landing
+ * pages at /pages/ and its customer surfaces.
  */
-export const VERSION = "0.3.5";
+export const VERSION = "0.3.6";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
@@ -47,10 +47,36 @@ export const VERSION = "0.3.5";
  * the emails that follow whether the house takes payments online right now;
  * and (0.3.76) texts: text templates, text kinds of the outbox and their
  * number, the reservation's box for texts, a guest's mobile in `people`, and
- * the manager's reading of the texts guests send back.
+ * the manager's reading of the texts guests send back; and (0.3.88) the
+ * guest side's skin contract (`frontends[].skin`, read from 0.3.82; an
+ * install's own skin package served beside it, a second one attaching while
+ * the first is worn from 0.3.83), the skin and legal kits this build bundles
+ * at their 0.3.88, and the stricter skin fallback of 0.3.86.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.76";
+export const MIN_ADMINIUM = "0.3.88";
+
+/**
+ * The skin contract the guest side speaks (`public/skin-contract.json`, served
+ * beside its `index.html`): a house's own skin package written for it is
+ * served to this install's guest site. Adminium reads it from 0.3.82. 1.1
+ * adds the house's legal pages as routes and guards its legal band; a skin
+ * written for 1.0 fits it as it is.
+ */
+export const SKIN_CONTRACT = "1.2";
+
+/**
+ * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed
+ * wherever the house is (a stay on set dates carries no right of withdrawal, so there is no withdrawal information to
+ * write and no "Cancel a contract"). The business is the house's own settings while the owner has named none in
+ * Studio, never another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated
+ * house starts with no version, and Studio says what it still needs.
+ */
+export const LEGAL = {
+  kinds: ["legal_notice", "privacy", "terms"],
+  // The house's address as its e-mails and site always printed it (its own line holds the town).
+  identity: { table: "settings", name: "name", address: ["address"], email: "email", phone: "phone" },
+};
 
 const ENV = {
   VITE_ADMINIUM_API_BASE_URL: { required: false, example: "https://admin.example.com" },
@@ -101,7 +127,7 @@ export function buildManifest(): Record<string, unknown> {
     capabilities: ["realtime", "email-delivery"],
     frontends: [
       { side: "staff", kind: "spa", entry: "index.html", env: ENV, placement: "external", instances: true, routes: STAFF_ROUTES },
-      { side: "customer", kind: "spa", entry: "index.html", env: ENV, instances: true, routes: CUSTOMER_ROUTES },
+      { side: "customer", kind: "spa", entry: "index.html", env: ENV, instances: true, routes: CUSTOMER_ROUTES, skin: { contract: SKIN_CONTRACT } },
     ],
     addOns: ADD_ONS,
     documents: DOCUMENTS,
@@ -120,6 +146,9 @@ export function buildManifest(): Record<string, unknown> {
     textReplies: "on",
     // A stay paid online: one night or the whole stay as it is reserved, and what is left on its folio. Switched on in Adminium's Payments.
     payments: PAYMENTS,
+    // The house's legal texts, kept by Adminium per install (0.3.86+): written in Studio, numbered, shown on the guest
+    // site's band and pages, and the version a guest was shown kept on their reservation (`tables.ts`).
+    legal: LEGAL,
     // The house's own sample; and, while Inventory's sample is in, each room type linked to its "Room turnover" kit.
     sampleData: { file: "seeds/hotel.sample.json", addOns: { inventory: { file: "seeds/hotel.inventory.sample.json" } } },
   };

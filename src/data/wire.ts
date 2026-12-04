@@ -145,7 +145,37 @@ export interface StayBody {
   expect?: { total: string };
   /** The desk's retry key for this save: sent again after a reply that never came, it answers the stay the first save made. */
   clientKey?: string;
+  /**
+   * The version of the house's legal texts the guest was shown (`LegalTexts.version`). The door sends it only where
+   * the install's own config names the column for the door it writes through: an install still on 0.3.5 takes none.
+   */
+  legalVersion?: number;
 }
+
+/** The kinds of legal text the guest site shows (a stay on set dates carries no withdrawal information). */
+export const LEGAL_KINDS = ["legal_notice", "privacy", "terms"] as const;
+export type LegalKind = (typeof LEGAL_KINDS)[number];
+
+/** The business the house's legal texts name, as Adminium keeps it for this install. */
+export interface LegalBusiness {
+  name?: string;
+  address?: string;
+  email?: string;
+  phone?: string;
+}
+
+/**
+ * The house's legal texts as its guests read them: the newest version Adminium keeps for this install, its texts by
+ * kind (the house's own small Markdown) and the business. `version` null and no texts while nothing is published, on
+ * an Adminium from before 0.3.86 and for an install still on 0.3.5.
+ */
+export interface LegalTexts {
+  version: number | null;
+  texts: Partial<Record<LegalKind, string>>;
+  business: LegalBusiness | null;
+}
+
+export const NO_LEGAL: LegalTexts = { version: null, texts: {}, business: null };
 
 /** A written child row. */
 export interface TreeReplyRow {

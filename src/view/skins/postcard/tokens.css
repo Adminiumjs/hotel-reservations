@@ -1,0 +1,147 @@
+/*
+ * POSTCARD: THE SKIN'S TOKENS, Hotel's own skin (no other app wears it): a
+ * warm card, a sea-green accent with a postbox red second one, 4 px corners,
+ * one soft shadow under a postcard, Young Serif for the house's name and its
+ * headings, Karla for text, Noto Naskh Arabic for Arabic letters. The values
+ * are the comp's (`Wren House Looks`, its `[data-skin="postcard"]` block and
+ * the Tokens screen), measured there and again here.
+ *
+ * The same shape as the family's skins (`../editorial/tokens.css`): the accent
+ * as the house names it (`--wh-accent`, `--wh-accent-fg`), so `--accent`, its
+ * tint and the contract button follow it and an owner's held accent still
+ * wins; scoped to the skin, light on `:root[data-skin="postcard"]`, dark twice,
+ * each dark block one step more specific than the light one. The figures stay
+ * in the house's mono face: nothing here touches `--app-font-mono` or
+ * `--app-font-text`. `tokens.test.ts` beside this file measures every pair a
+ * skin is held to, in both themes.
+ *
+ * Departures from the comp: the accent's tint is 8% (see below); `--shadow` is a hairline on the shadow colour (the
+ * comp's `none`: every shadow is drawn in `--shadow-color`), and `--shadow-lg`
+ * (a dialog, a sheet, a menu) is its own drop, not the postcards' (comp check
+ * BN 20); the photo and dialog scrims are the ink's, which the comp leaves out.
+ */
+:root[data-skin="postcard"] {
+  color-scheme: light;
+  /* The accent, as the house names it (`--wh-accent`): an owner's held accent (`src/app/brand.ts`) still wins. */
+  --wh-accent: #13695b;
+
+  --bg: #f3ecdf;
+  --surface: #fcf8f0;
+  --surface-2: #f8f2e7;
+  --surface-3: #ebe2d1;
+  --border: #ddd1bc;
+  --border-strong: #c4b598;
+  --border-control: #7f705a;
+  --fg: #1c2420;
+  --fg-muted: #434c46;
+  --fg-subtle: #525a53;
+
+  --wh-accent-fg: #ffffff;
+  /* The accent's tint at 8%, not the family's 10%: the sea green on it over the darkest card ground reads 4.46 at 10%. */
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, transparent);
+  /* Postbox red: the stamp, the postmark's ring, the airmail edge. */
+  --accent-2: #b42a1f;
+  --accent-2-fg: #ffffff;
+
+  --pos: #2c6a1e;
+  --pos-soft: color-mix(in srgb, var(--pos) 12%, var(--surface));
+  --warn: #8a4600;
+  --warn-soft: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  --danger: #a3211a;
+  --danger-soft: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --info: #1d4f8c;
+  --info-soft: color-mix(in srgb, var(--info) 12%, var(--surface));
+
+  /* The ink's shadow: a hairline under a card, one soft drop under a postcard, a deeper one under a dialog. */
+  --shadow-color: rgba(28, 36, 32, 0.22);
+  --shadow: 0 1px 0 color-mix(in srgb, var(--shadow-color) 60%, transparent);
+  --shadow-md: 0 6px 18px -8px var(--shadow-color);
+  --shadow-lg: 0 18px 40px -20px var(--shadow-color);
+
+  /* Words over a picture sit on the ink: white on it, over a white picture, reads at AA. */
+  --scrim-photo: rgba(20, 26, 23, 0.62);
+  --scrim-fg: #ffffff;
+  /* Behind a sheet or a dialog. */
+  --wh-scrim: rgba(20, 26, 23, 0.5);
+
+  --radius-card: 4px;
+  --radius-control: 4px;
+  --radius-chip: 4px;
+  --radius-pill: 4px;
+
+  /* Latin in the skin's own faces; an Arabic letter falls through to Noto Naskh Arabic, served for Arabic only. */
+  --font-display: "Young Serif", "Noto Naskh Arabic", Georgia, serif;
+  --font-heading: "Young Serif", "Noto Naskh Arabic", Georgia, serif;
+  --font-text: "Karla", "Noto Naskh Arabic", system-ui, sans-serif;
+  /* The home page's heading on its postcard: 40 px on a phone to 76 px wide, as the comp draws it. */
+  --wh-hero-min: 40px;
+  --wh-hero-max: 76px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="postcard"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --wh-accent: #6fcfba;
+    --bg: #141715;
+    --surface: #1c201d;
+    --surface-2: #222723;
+    --surface-3: #2b312c;
+    --border: #363d38;
+    --border-strong: #4f5850;
+    --border-control: #8f9a90;
+    --fg: #f2ecdf;
+    --fg-muted: #cdc5b5;
+    --fg-subtle: #b2ab9c;
+    --wh-accent-fg: #0f1d19;
+    --accent-soft: color-mix(in srgb, var(--accent) 20%, transparent);
+    --accent-2: #ff8b7c;
+    --accent-2-fg: #1d0d0a;
+    --pos: #86d36f;
+    --pos-soft: color-mix(in srgb, var(--pos) 14%, var(--surface));
+    --warn: #e8ad5f;
+    --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--surface));
+    --danger: #ff8a7e;
+    --danger-soft: color-mix(in srgb, var(--danger) 14%, var(--surface));
+    --info: #8db9f2;
+    --info-soft: color-mix(in srgb, var(--info) 14%, var(--surface));
+    --shadow-color: rgba(0, 0, 0, 0.6);
+    --shadow: 0 1px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
+    --shadow-md: 0 6px 18px -8px var(--shadow-color);
+    --shadow-lg: 0 18px 40px -20px var(--shadow-color);
+    --scrim-photo: rgba(8, 10, 9, 0.62);
+    --wh-scrim: rgba(4, 5, 4, 0.6);
+  }
+}
+
+:root[data-skin="postcard"][data-theme="dark"] {
+  color-scheme: dark;
+  --wh-accent: #6fcfba;
+  --bg: #141715;
+  --surface: #1c201d;
+  --surface-2: #222723;
+  --surface-3: #2b312c;
+  --border: #363d38;
+  --border-strong: #4f5850;
+  --border-control: #8f9a90;
+  --fg: #f2ecdf;
+  --fg-muted: #cdc5b5;
+  --fg-subtle: #b2ab9c;
+  --wh-accent-fg: #0f1d19;
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, transparent);
+  --accent-2: #ff8b7c;
+  --accent-2-fg: #1d0d0a;
+  --pos: #86d36f;
+  --pos-soft: color-mix(in srgb, var(--pos) 14%, var(--surface));
+  --warn: #e8ad5f;
+  --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--surface));
+  --danger: #ff8a7e;
+  --danger-soft: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  --info: #8db9f2;
+  --info-soft: color-mix(in srgb, var(--info) 14%, var(--surface));
+  --shadow-color: rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 0 color-mix(in srgb, var(--shadow-color) 50%, transparent);
+  --shadow-md: 0 6px 18px -8px var(--shadow-color);
+  --shadow-lg: 0 18px 40px -20px var(--shadow-color);
+  --scrim-photo: rgba(8, 10, 9, 0.62);
+  --wh-scrim: rgba(4, 5, 4, 0.6);
+}

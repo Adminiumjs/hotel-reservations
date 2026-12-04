@@ -40,6 +40,7 @@ import { RULES, pricedNights, type PerNight } from "../data/sampleRows.ts";
 import { ApiError, type ExtraAvailability, type Id, type Night, type NightAnswer, type NightCount, type Row, type TypeAvailability } from "../data/wire.ts";
 import { addDays, daysBetween, instantOf, toMs, venueDay, type Day } from "../lib/venueTime.ts";
 import { MANIFEST_RULES } from "./rules.ts";
+import { DemoLegal } from "./legal.ts";
 import { DemoAddOns } from "./offers.ts";
 import type { Table, World } from "./world.ts";
 
@@ -125,8 +126,11 @@ export class Engine {
   staleNext = false;
   /** The demo's own code, gift cards and linen: stand-ins, never an add-on. */
   readonly addOns = new DemoAddOns();
+  /** The house's legal texts, as Adminium keeps them: Wren House's samples as version 1. */
+  readonly legal: DemoLegal;
   constructor(world: World) {
     this.world = world;
+    this.legal = new DemoLegal(world);
   }
 
   get now(): number {
@@ -415,6 +419,10 @@ export class Engine {
    * its own link. `extras` are the extras' ids.
    */
   createStay(values: Json, extras: Id[], writer: Writer): { stay: Row; lines: Row[] } {
+    // The version of the legal texts the guest's page showed, as Adminium keeps it: checked and stamped, or refused
+    // before anything is written. A desk booking takes the newest, never accepted.
+    const { legal_version: sent, ...given } = values;
+    const legal = writer.origin === "public" ? this.legal.stamp(sent) : this.legal.staffStamp();
     const stay = this.world.insert("stays", {
       status: "booked",
       room_id: null,
@@ -432,7 +440,8 @@ export class Engine {
       vat_in_prices: this.setting("vat_in_prices") ?? 0,
       // What the house asks a guest to pay as they reserve, kept with the stay as it was made.
       pay_part: this.setting("pay_how_much") ?? "one_night",
-      ...values,
+      ...given,
+      ...legal,
       ...this.nextRef(),
       link_token: randomCode(16),
     });

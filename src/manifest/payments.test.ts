@@ -153,7 +153,16 @@ describe("the emails say online money only beside it", () => {
       ["paid-full", "stay.online_full"],
       ["paying", "stay.pay_pending"],
       ["settle", "stay.settle_desk"],
-      // The law's line, while the house's EU parts show.
+      // The version of the legal texts the stay was made under, and when the guest accepted it, while it holds them.
+      ["legal-version", "stay.legal.version"],
+      ["legal-accepted", "stay.legal.accepted_at"],
+    ]);
+    // The law's line (legal-kit's), and the "keep this e-mail" line, while the house's EU parts show; the terms while
+    // the stay's version holds some.
+    expect(blocks.filter((b) => (b.data as { onlyWith?: string }).onlyWith !== undefined).map((b) => [b.id, (b.data as { onlyWith?: string }).onlyWith])).toEqual([
+      ["keep-it", "practice.eu_on"],
+      ["terms-title", "stay.legal.terms"],
+      ["terms", "stay.legal.terms"],
       ["no-withdrawal", "practice.eu_on"],
     ]);
   });

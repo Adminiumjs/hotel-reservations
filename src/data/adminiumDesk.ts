@@ -18,7 +18,7 @@
  * by Adminium's own change quote, never here; a booking's save carries the
  * price the desk showed and a retry key, and a change the price it showed.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, PriceTable, StayWithLines } from "./ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, StayWithLines } from "./ports.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
@@ -116,6 +116,9 @@ export interface EventSourceLike {
   close(): void;
 }
 
+/** Where the desk is served: `/apps/<key>[/<slug>]/staff/`. */
+const STAFF_MOUNT = /^(\/apps\/[^/]+\/(?:[^/]+\/)?)staff\//;
+
 export class AdminiumDesk implements DeskPort {
   private readonly t: SessionTransport;
   private readonly cfg: StaffConfig;
@@ -212,6 +215,28 @@ export class AdminiumDesk implements DeskPort {
   }
 
   /** Whether the house's texts are set up (`GET /texts/ready`): the desk's box for texts is drawn only while they are. */
+  /**
+   * What this install's legal texts still need, as Adminium tells whoever may write them (0.3.86+, Studio › Legal
+   * texts): the texts, and the business named on them. Null where Adminium says this install reads no texts of it (one
+   * still on 0.3.5, served this build), tells this person nothing, or does not answer: Today then warns of nothing.
+   */
+  async legalNeeds(): Promise<LegalNeed[] | null> {
+    try {
+      type Needs = { missing?: string[]; identityMissing?: boolean };
+      const conn = this.cfg.connectionId ?? (await this.t.connection());
+      const reply = await this.t.get<{ data?: { reads?: boolean; needs?: Needs | null } }>(`/api/v1/legal/apps/${APP_KEY}?connectionId=${encodeURIComponent(conn)}`);
+      const needs = reply.data?.needs;
+      if (reply.data?.reads !== true || needs === undefined || needs === null) return null;
+      const KIND: Record<string, LegalNeed> = { legal_notice: "legalNotice", privacy: "privacy", terms: "terms" };
+      const found = new Set<LegalNeed>();
+      for (const kind of needs.missing ?? []) if (KIND[kind] !== undefined) found.add(KIND[kind]!);
+      if (needs.identityMissing === true) found.add("identity");
+      return (["legalNotice", "privacy", "terms", "identity"] as const).filter((need) => found.has(need));
+    } catch {
+      return null;
+    }
+  }
+
   async textsReady(): Promise<boolean> {
     return (await this.t.get<{ data: { ready: boolean } }>("/api/v1/texts/ready")).data.ready === true;
   }
@@ -794,6 +819,32 @@ export class AdminiumDesk implements DeskPort {
 
   saveSettings(id: Id, values: Record<string, unknown>): Promise<Row> {
     return answer(() => this.change("settings", id, values));
+  }
+
+  saveLook(id: Id, values: Record<string, string | boolean | null>): Promise<Row> {
+    return answer(() => this.change("settings", id, values));
+  }
+
+  /** The guest site beside the desk: Adminium serves an app's two sides as `/apps/<key>[/<slug>]/staff/` and `…/customer/`. */
+  customerAddress(): string | null {
+    if (typeof window === "undefined") return null;
+    const m = STAFF_MOUNT.exec(window.location.pathname);
+    return m === null ? null : `${window.location.origin}${m[1]!}customer/`;
+  }
+
+  /** The install's own skin package the guest site wears, by its name: what a guest's page reads (`surface-config.json`). */
+  async skinPackage(): Promise<string | null> {
+    const at = this.customerAddress();
+    if (at === null) return null;
+    try {
+      const res = await fetch(`${at}surface-config.json`, { credentials: "same-origin", cache: "no-store" });
+      if (!res.ok) return null;
+      const skin = ((await res.json()) as { skin?: { key?: unknown; name?: unknown } | null }).skin;
+      const name = typeof skin?.name === "string" && skin.name !== "" ? skin.name : skin?.key;
+      return typeof name === "string" && name !== "" ? name : null;
+    } catch {
+      return null;
+    }
   }
 
   savePrice(table: PriceTable, id: Id, values: Record<string, unknown>): Promise<Row> {
