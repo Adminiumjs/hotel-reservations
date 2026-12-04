@@ -667,9 +667,6 @@ const ALLOWED: Allowed[] = [
   { rule: "aria-allowed-role", target: /^aside$/, states: ["change-dates", "change-dates-closed"], why: "the change-of-dates sheet is an <aside> with role=dialog (OverlaysView); not a look" },
   // Not a look: Find us goes from its h1 to the cards' h3 ("Getting here", …) with no h2 between.
   // (The card's class is the hover class `fx()` numbers in the order the page first draws one.)
-  // Not the pane's: the desk's own top bar (its search and the person's menu) sits outside a landmark. The desk is shot
-  // only for its Skin pane; the shell around it is the desk's as it always was.
-  { rule: "region", target: /input/, states: ["skin-pane", "skin-pane-invalid", "skin-pane-changed"], why: "the desk's top bar has no landmark (DeskView's shell); not the Skin pane" },
   { rule: "heading-order", target: /^\.fx\d+:nth-child\(1\) > h3$/, states: ["find"], why: "Find us: the first card's h3 follows the page's h1 with no h2; not a look" },
 ];
 

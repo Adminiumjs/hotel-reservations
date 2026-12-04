@@ -212,6 +212,7 @@ chosen, the rooms moved up, the announcement written; the bar names the three pa
 
 Axe with contrast and target size on: green, with one `ALLOWED` entry for the pane's three states only: `region` on
 the desk's own top bar (its search field sits outside a landmark: the desk's shell as it always was, not the pane).
+Section 15 makes the top bar a landmark and drops that entry.
 
 ## 13. The house's Landing pages at /pages/<address>: no move, 8 added
 
@@ -239,3 +240,10 @@ a rules screen (no slot in its main). Axe green with contrast and target size on
 
 Runs for sections 12 to 14: Mac 254/254 (the 232 old compared); PC (`offload-runner:pw1.62.1`, slot 4) `=missing` matched the
 232 old Linux baselines and wrote the 22 new, then a compare 254/254 (2.7 min). Linux: 244 PNGs, 24 MB.
+
+## 15. The desk's top bar as a landmark: no move
+
+The desk's top bar (its search, the theme switch and the person's menu) is a `<header>` now, not a `<div>`: a
+banner landmark, so axe's `region` rule passes on the Skin pane's three states and their `ALLOWED` entry is gone. A
+`<header>` draws as the `<div>` did: no state moved. PC (`offload-runner:pw1.62.1`, slot 1) compare 254/254 (2.6 min)
+against the committed Linux baselines, axe green with contrast and target size on everywhere.

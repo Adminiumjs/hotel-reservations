@@ -63,7 +63,7 @@ export function DeskView({ v }: { v: any }) {
           ) : null}
           {" "}
           <div style={st("flex:1;min-inline-size:0;display:flex;flex-direction:column")}>
-            <div style={st("position:sticky;inset-block-start:0;z-index:25;background:var(--surface);border-block-end:1px solid var(--border);padding:11px 20px;display:flex;align-items:center;gap:12px")}>
+            <header style={st("position:sticky;inset-block-start:0;z-index:25;background:var(--surface);border-block-end:1px solid var(--border);padding:11px 20px;display:flex;align-items:center;gap:12px")}>
               {v.isNarrow ? (
                 <>
                   <button onClick={v.openNav} aria-label={tr("Open the desk menu")} style={st("inline-size:34px;block-size:34px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface-2);cursor:pointer;flex:0 0 auto")}>
@@ -164,7 +164,7 @@ export function DeskView({ v }: { v: any }) {
                   </>
                 ) : null}
               </div>
-            </div>
+            </header>
             {" "}
             <main style={st(`flex:1;padding:${v.deskPad}`)}>
               {v.reconnecting ? (
