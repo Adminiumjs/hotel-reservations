@@ -22,7 +22,7 @@ because $1,099.03 is still on the folio.
 
 ## What it needs
 
-- Adminium **0.3.88** or later, on SQLite, Postgres or MySQL.
+- Adminium **0.3.89** or later, on SQLite, Postgres or MySQL.
 - Nothing else. Three add-ons are offered at install, and the house is whole
   with none of them (a fourth, **Landing pages**, puts your own pages inside
   the guest site: see below):
@@ -179,7 +179,9 @@ Adminium; with none set, only a number with its country can be texted.
 The house writes its legal notice, privacy notice and terms in Adminium,
 **Studio → Legal texts** (the manager may), and publishes each as a numbered
 version. This is product research, not legal advice: the texts are the
-house's own, and the app writes none of them.
+house's own, and the app writes none of them. The legal notice and the
+privacy notice are needed wherever the house is; the terms only while the
+guest site shows the EU's consumer parts.
 
 - The guest site shows the published texts on their own pages (`legal/terms`,
   `legal/privacy`, `legal/legal-notice`), linked from the "Legal" band under
@@ -190,7 +192,9 @@ house's own, and the app writes none of them.
   and pay", and its confirmation e-mail prints that version's terms, its
   number and when it was accepted. Texts published while a guest reserves
   are taken for two hours; after that the guest is shown the new ones and
-  presses again, and nothing is reserved meanwhile.
+  presses again, and nothing is reserved meanwhile. New dates are a new duty
+  to pay: the guest accepts them under the texts the page shows, and the stay
+  keeps that version from then on (never an older one).
 - A stay on set dates carries no right of withdrawal: in the EU the line
   "No right of withdrawal: a stay on set dates" stands above the button and
   in the confirmation. There is no withdrawal information and no "Cancel a
@@ -199,7 +203,8 @@ house's own, and the app writes none of them.
 
 ## Skins, the home page and your pages
 
-- **Skins.** Settings › Skin, or the desk's **Skin** pane (a manager's):
+- **Skins.** Settings › Skin, or the desk's **Skin** pane (a manager's;
+  Adminium's sidebar offers its row to a manager alone):
   **House** (the site's own), **Editorial**, **Soft** or **Postcard**. The
   pane also sets your colours (held so text stays readable), faces, corners,
   the home page's sections in your order, an announcement above the header and
@@ -229,6 +234,14 @@ Tuesday, or add it later from the app's settings.
 Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
+
+**Moving from 0.3.6.** 0.3.7 updates a 0.3.6 install in place — update
+Adminium to 0.3.89 first, then the app, and every copy of it on the same
+server back to back. Nothing in the database changes: the terms count as
+needed only while the guest site shows the EU's consumer parts, the date
+change may now send the legal version the page shows (Adminium asks you to
+allow it), and the Skin row in Adminium's sidebar is a manager's. See
+`CHANGELOG.md`.
 
 **Moving from 0.3.5.** 0.3.6 updates a 0.3.5 install in place — update
 Adminium to 0.3.88 first, then the app, and every copy of it on the same

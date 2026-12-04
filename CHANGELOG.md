@@ -3,6 +3,43 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.7
+
+A small release after 0.3.6, on **Adminium 0.3.89 or later** (0.3.6 needed 0.3.88): update Adminium first. It updates
+a house on 0.3.6 in place. This is product research, not legal advice.
+
+### Updating
+
+1. **Update Adminium to 0.3.89 or later first**, then the app, and every copy of it on one server back to back. The
+   add-ons stay where they were.
+2. **Adminium asks before it updates**: a guest moving their dates may now send the version of the legal texts their
+   page showed. Allow it, or the update stops.
+3. **Nothing in the database changes**, and the guest site looks as it did.
+
+### Legal texts
+
+- **The terms are needed only while the guest site shows the EU's consumer parts.** The legal notice and the privacy
+  notice are still needed wherever the house is. A house outside the EU is no longer told by Studio and Today that
+  its terms are missing.
+- **New dates are accepted under the texts the page shows.** Moving a stay's dates is a new duty to pay, pressed on
+  "Book and pay" as in 0.3.6; now the stay also records the version of the legal texts the guest saw when they
+  pressed it, with the moment again (Adminium 0.3.89). A stay never goes back to an older version. If the house
+  publishes new texts while the guest is moving their dates, nothing is changed: the sheet says "Our legal texts
+  changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “Book
+  and pay” again."
+
+### The Skin pane
+
+- **Adminium's sidebar offers the Skin row to a manager alone.** Before, every desk role saw it and was told "The
+  skin is a manager's to set." when they opened it; that line stays for anyone who opens the pane by its address.
+- The House skin now names its own second accent (its words' colour), so the pane's thumbnail shows it as the
+  skin's own rather than borrowing the text colour.
+
+### For developers
+
+- The contract button's lock icon keeps its own corners through the skin kit (0.3.89) rather than a reset of the
+  app's own.
+
 ## 0.3.6
 
 Your legal texts kept **in Adminium**, for this house, as numbered versions, and a guest site you can dress: three
