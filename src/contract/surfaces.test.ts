@@ -43,7 +43,8 @@ const built = existsSync(join(REPO, "dist-surface", "hotel", "customer", "index.
 const why = missing() ?? (built ? null : "no built guest surface (npm run build:surface)");
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the surfaces contract must run here, and cannot: ${why}`);
 vi.setConfig({ testTimeout: 240_000 });
-const PORT_BASE = Number(process.env["CONTRACT_PORT_BASE"] ?? 8470) + 190;
+// +200, not +190: from the usual base that would put SQLite on 5060, a port fetch refuses to dial (SIP, the spec's "bad ports").
+const PORT_BASE = Number(process.env["CONTRACT_PORT_BASE"] ?? 8470) + 200;
 
 /** The surfaces' own domains: made up, never resolved (the request names each as its `Host`). */
 const MEMBERS = "members.wren-house-guests.dev";
