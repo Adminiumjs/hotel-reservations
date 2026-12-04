@@ -66,14 +66,17 @@ export const MIN_ADMINIUM = "0.3.88";
 export const SKIN_CONTRACT = "1.2";
 
 /**
- * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed
- * wherever the house is (a stay on set dates carries no right of withdrawal, so there is no withdrawal information to
- * write and no "Cancel a contract"). The business is the house's own settings while the owner has named none in
- * Studio, never another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated
- * house starts with no version, and Studio says what it still needs.
+ * The legal texts the guest site shows: a legal notice and a privacy notice, needed wherever the house is, and the
+ * house's terms, needed only while the guest site shows the EU's consumer parts (`eu_on`, as Print Shop's; owner
+ * 2026-12-04). A stay on set dates carries no right of withdrawal, so there is no withdrawal information to write and
+ * no "Cancel a contract". The business is the house's own settings while the owner has named none in Studio, never
+ * another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated house starts with
+ * no version, and Studio says what it still needs.
  */
 export const LEGAL = {
   kinds: ["legal_notice", "privacy", "terms"],
+  whenEu: ["terms"],
+  eu: { table: "settings", column: "eu_on" },
   // The house's address as its e-mails and site always printed it (its own line holds the town).
   identity: { table: "settings", name: "name", address: ["address"], email: "email", phone: "phone" },
 };
