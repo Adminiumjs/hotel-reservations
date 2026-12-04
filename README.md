@@ -240,7 +240,8 @@ Adminium to 0.3.89 first, then the app, and every copy of it on the same
 server back to back. Nothing in the database changes: the terms count as
 needed only while the guest site shows the EU's consumer parts, the date
 change may now send the legal version the page shows (Adminium asks you to
-allow it), and the Skin row in Adminium's sidebar is a manager's. See
+allow it), and the Skin row in Adminium's sidebar is offered only to who may
+change the house's settings. See
 `CHANGELOG.md`.
 
 **Moving from 0.3.5.** 0.3.6 updates a 0.3.5 install in place — update

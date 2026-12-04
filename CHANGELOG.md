@@ -30,8 +30,10 @@ a house on 0.3.6 in place. This is product research, not legal advice.
 
 ### The Skin pane
 
-- **Adminium's sidebar offers the Skin row to a manager alone.** Before, every desk role saw it and was told "The
-  skin is a manager's to set." when they opened it; that line stays for anyone who opens the pane by its address.
+- **Adminium's sidebar offers the Skin row only to who may change the house's settings** (the manager). Before, a
+  dashboard role that may open the desk but not change the settings saw it too, and was told "The skin is a manager's
+  to set." when they opened it; that line stays for anyone who opens the pane by its address. The front desk and
+  housekeeping open the desk's own screens, whose sidebar always showed Skin to the manager alone.
 - The House skin now names its own second accent (its words' colour), so the pane's thumbnail shows it as the
   skin's own rather than borrowing the text colour.
 

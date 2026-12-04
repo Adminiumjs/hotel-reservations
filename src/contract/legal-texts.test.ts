@@ -336,10 +336,11 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect([reply.body.from, reply.body.to]).toEqual([RELEASED, bundle.version]);
         await H.learnTables();
-        // 0.3.5 kept no legal text: no version is made, and Studio says all three are missing; the business is the house's own.
+        // 0.3.5 kept no legal text: no version is made, and Studio says what is missing; the business is the house's own.
+        // Wren House's sample stands in the US, so its terms are not needed (they are only while the EU parts show).
         expect(await H.versions()).toEqual([]);
         const said = await H.needs();
-        expect([said.reads, [...(said.needs?.missing ?? [])].sort(), said.needs?.identityMissing ?? false, said.needs?.importFailed ?? false]).toEqual([true, ["legal_notice", "privacy", "terms"], false, false]);
+        expect([said.reads, [...(said.needs?.missing ?? [])].sort(), said.needs?.identityMissing ?? false, said.needs?.importFailed ?? false]).toEqual([true, ["legal_notice", "privacy"], false, false]);
         expect((await H.publicConfig()).legal).toMatchObject({ version: null });
         const after = await H.rows("stays");
         expect(after.map((s) => s.id)).toEqual(before.map((s) => s.id));
