@@ -24,7 +24,8 @@ because $1,099.03 is still on the folio.
 
 - Adminium **0.3.88** or later, on SQLite, Postgres or MySQL.
 - Nothing else. Three add-ons are offered at install, and the house is whole
-  with none of them:
+  with none of them (a fourth, **Landing pages**, puts your own pages inside
+  the guest site: see below):
 
 | Add-on | Offered | What it adds | Without it |
 |---|---|---|---|
@@ -54,6 +55,9 @@ of those tables reads all of it.
   to find the house.
 - "Text me about my stay": a box of its own beside the email tick, unticked
   and never needed to book (see Texts, below).
+- The house's legal notice, privacy notice and terms, on their own pages and
+  linked from the band under the footer once written; "How your contract is
+  made" above the button that books ("Book and pay").
 - Their stay, by that link or by signing in with a link emailed to them:
   change the arrival time, add or drop an extra, move the dates (re-priced by
   Adminium) or cancel — no charge for cancelling; after the house's notice it
@@ -147,9 +151,8 @@ skipped, saying texts are not set up, and every email goes as it always did.
   still lets the desk ring them. The desk's booking has the same box, with
   "Ask the guest first. Tick only if they said yes."; the desk's tick is
   kept in the same log as the staff member's yes, in the box's words, and
-  unticking it as their no. On a stay with no guest account behind it, a
-  change made after the booking is recorded from Adminium 0.3.77; on 0.3.76
-  only the tick given as the booking is made is.
+  unticking it as their no, on a stay with or without a guest account
+  behind it.
 - **Offers.** A second box, "Text me offers from Wren House", also unticked
   and optional, is a yes to offers by text, kept on its own. It is not shown
   for a number in mainland China, the UAE, Egypt, Saudi Arabia or Taiwan.
@@ -171,6 +174,50 @@ Adminium's text consent log holds a yes for that number. A number typed
 without its country code is read in the business's own country, as set in
 Adminium; with none set, only a number with its country can be texted.
 
+## Legal texts
+
+The house writes its legal notice, privacy notice and terms in Adminium,
+**Studio → Legal texts** (the manager may), and publishes each as a numbered
+version. This is product research, not legal advice: the texts are the
+house's own, and the app writes none of them.
+
+- The guest site shows the published texts on their own pages (`legal/terms`,
+  `legal/privacy`, `legal/legal-notice`), linked from the "Legal" band under
+  the footer once written, and from "Read our Terms and Privacy before you
+  book." on the Reserve page. "How your contract is made" is folded above the
+  total there and open on the terms page.
+- Each reservation keeps the version the guest saw when they pressed "Book
+  and pay", and its confirmation e-mail prints that version's terms, its
+  number and when it was accepted. Texts published while a guest reserves
+  are taken for two hours; after that the guest is shown the new ones and
+  presses again, and nothing is reserved meanwhile.
+- A stay on set dates carries no right of withdrawal: in the EU the line
+  "No right of withdrawal: a stay on set dates" stands above the button and
+  in the confirmation. There is no withdrawal information and no "Cancel a
+  contract".
+- The desk's Today tells a manager which texts are still missing.
+
+## Skins, the home page and your pages
+
+- **Skins.** Settings › Skin, or the desk's **Skin** pane (a manager's):
+  **House** (the site's own), **Editorial**, **Soft** or **Postcard**. The
+  pane also sets your colours (held so text stays readable), faces, corners,
+  the home page's sections in your order, an announcement above the header and
+  the footer's contact lines and links. **Preview** opens the site with your
+  unsaved changes in a new tab; nothing changes for guests until **Make it
+  live**.
+- **Your own skin package**, attached to the app in Studio › Apps, is worn in
+  place of the built-in skin for that copy of the app, if it fits the site's
+  skin contract (`public/skin-contract.json`, now 1.2; `skins/fernlight/` is
+  an example). On every page that prices or reserves it draws only the header
+  and footer: the button that books, the total and the legal band stay the
+  site's own. `?skin=off` shows the site without it.
+- **Landing pages.** With the Landing pages add-on attached and on, each live
+  page shows at `/pages/<its address>` inside the site's header and footer.
+- **Customer surfaces.** The guest site on a domain of its own can be open to
+  everyone, to guests who sign in, to the guests you invite, or switched off;
+  the legal pages open behind every gate.
+
 ## Installing it
 
 Install Hotel Reservations from Adminium's app catalog and pick the database it
@@ -182,6 +229,17 @@ Tuesday, or add it later from the app's settings.
 Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
+
+**Moving from 0.3.5.** 0.3.6 updates a 0.3.5 install in place — update
+Adminium to 0.3.88 first, then the app, and every copy of it on the same
+server back to back (Adminium hands every copy the newest guest site). There
+are no legal texts to carry over: Studio → Legal texts lists the legal
+notice, privacy and terms as missing, and Today says so. The site keeps its
+own look (skin House, every new setting empty). The update adds empty
+columns (the look on the settings; a stay's legal version, when it was
+accepted and whether it was assumed) and asks you to allow the manager to
+write the legal texts and the guest site to show the look and send the
+version. See `CHANGELOG.md`.
 
 **Moving from 0.3.4.** 0.3.5 updates a 0.3.4 install in place, on the same
 Adminium (0.3.76 or later). It brings the law for a room booked online: the
@@ -297,6 +355,7 @@ the house's guest site and desk on a browser-only Adminium of their own.
 | `npm run strings` | Collect the screens' sentences and sort each language's words by side. |
 | `npm test` | Run the suite. |
 | `npm run e2e` | Walk the demo in a browser: every screen in light, dark, Arabic and on a phone, swept by axe. |
+| `npm run visual` | Screenshot every guest state, each skin and the Skin pane against the Linux baselines (`e2e/visual/`), swept by axe. |
 
 `manifest.json` and the sample are written from the typed modules in
 `src/manifest/` and `src/sample/`; edit those and run the script. A test fails
@@ -331,11 +390,14 @@ src/
   view/        the guest site, the desk, and the sheets over them
   data/        the doors into Adminium: the guest's (public API) and the desk's
   demo/        the browser-only Adminium the demo runs on, and its moments
+  legal/       the law's fixed lines, from Adminium's legal kit
   i18n/        the 8-language words, sorted by the side that draws them
   contract/    the three-engine contract
   testing/     the product's manifest validator, vendored for the tests
-e2e/           the browser walk (Playwright + axe)
-public/fonts/  self-hosted fonts (woff2)
+e2e/           the browser walk (Playwright + axe); visual/ the screenshots
+skin-contracts/ every released skin contract (1.0, 1.1, 1.2)
+skins/         fernlight, an example skin package
+public/fonts/  self-hosted fonts (woff2) and their OFL texts
 ```
 
 ## License

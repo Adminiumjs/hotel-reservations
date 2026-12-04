@@ -19,7 +19,6 @@
  *     0.3.5 kept no legal text of its own, so nothing is imported, and Studio says what is missing; every stay made
  *     before keeps no version; the next reservation is taken as before, and once texts are published, keeps them.
  */
-import { readFileSync } from "node:fs";
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -41,14 +40,8 @@ const HOURS = 3_600_000;
 /** The last release, packed from the commit its tag names. */
 const RELEASED = "0.3.5";
 const RELEASE_COMMIT = "51b4c8a";
-const MANIFEST_TEXT = readFileSync(new URL("../../manifest.json", import.meta.url), "utf8");
-/** This build, as the release that ships it: the manifest still says the last release until the release moves it. */
-const thisBuild = (): ReturnType<typeof appBundle> => {
-  const doc = JSON.parse(MANIFEST_TEXT) as { version: string };
-  if (doc.version !== RELEASED) return appBundle();
-  const [a, b, c] = RELEASED.split(".").map(Number);
-  return appBundle({ manifest: `${JSON.stringify({ ...doc, version: `${String(a)}.${String(b)}.${String(c! + 1)}` }, null, 2)}\n` });
-};
+/** This build, at the version its manifest names (the release that ships it). */
+const thisBuild = (): ReturnType<typeof appBundle> => appBundle();
 
 const TERMS_1 = "## Your stay\nA reservation is made when we confirm it by e-mail. Version one of the house terms.";
 const TERMS_2 = "## Your stay\nVersion two of the house terms.";

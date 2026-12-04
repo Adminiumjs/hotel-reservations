@@ -3,6 +3,175 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.6
+
+Your legal texts kept **in Adminium**, for this house, as numbered versions, and a guest site you can dress: three
+built-in skins, your own colours and faces, the home page's sections in your order, an announcement, your Landing
+pages and customer surfaces. It needs **Adminium 0.3.88 or later** (0.3.5 needed 0.3.76): update Adminium first. It
+updates a house on 0.3.5 in place. This is product research, not legal advice: the legal texts are your own, and the
+app writes none of them.
+
+### Updating
+
+1. **Update Adminium to 0.3.88 or later first**, then the app. The add-ons stay where they were (Invoices & Receipts
+   1.0.6, Inventory 1.0.9, Offers & gift cards 1.0.10 or later).
+2. **Update every copy of the app on one server back to back.** Adminium hands every copy the newest guest site it
+   holds, so a copy still on 0.3.5 is already shown this one. It keeps reserving as it did (the house's own look, no
+   legal band, nothing new sent with a reservation), and it looks and reads as this release only once it is updated
+   too.
+3. **Adminium asks before it updates.** The manager role may now write this house's legal texts in Studio (and no
+   other house's), the guest site may show your logo, your skin and its settings (on every customer surface, so a
+   closed one can still name the house), and a reservation may carry the version of the legal texts the guest saw.
+   Allow them, or the update stops.
+4. **There are no legal texts to import.** 0.3.5 kept none of its own, so the update copies nothing: **Studio › Legal
+   texts** lists the legal notice, the privacy notice and the terms as missing, and the desk's **Today** tells a
+   manager so ("Your guest site has no terms yet.", "Write them in Adminium: Studio › Legal texts."). Until you
+   publish them, the guest site links none of them, and a page reached by its address says "Wren House has not
+   written this page yet." (your house's name). Reservations go through meanwhile. The business named on the texts is
+   your house's name, address, e-mail and phone from Settings until you name it in Studio.
+5. **The guest site looks as it did.** The skin stays **House**, the site's own; the home page shows its sections in
+   their usual order; there is no announcement; every new setting is added empty. Two things are new on the Reserve
+   page whatever you choose: the folded "How your contract is made" above the total, and "Read our Terms and Privacy
+   before you book." once those texts exist.
+6. **Check your own texts.** If you edited a confirmation e-mail (*Reservation made*, *made at the desk*, *paying
+   online*) in Adminium and it lacks one of the new legal blocks (the terms and their version, the no-withdrawal line,
+   "keep this e-mail"), Adminium adds the app's own block at the end of the mail it sends; your edited copy stays as
+   you wrote it. Every e-mail's foot now names the business as Adminium keeps it for this house.
+
+**What the update adds.** Columns only; nothing is dropped, renamed or rewritten, and no figure moves:
+
+- Settings: the logo, a tagline, the accent (light and dark), the skin, and your theme over it (a second accent, the
+  page and surface colours, each light and dark; the heading and text faces; the corners; the home page's sections;
+  the announcement, its link and its link's words; the footer's contact lines and links). All empty.
+- Reservations: the version of the legal texts a stay was made under, when the guest accepted them, and whether the
+  version was assumed. Empty on every stay already there: a stay made before the update keeps no version.
+
+### Your legal texts live in Adminium
+
+- **You write and publish them in Studio › Legal texts**: a legal notice, a privacy notice and terms, each needed
+  wherever the house is. A published version is locked. A stay on set dates carries no right of withdrawal, so there
+  is no withdrawal information and no "Cancel a contract" in this app.
+- **Each reservation keeps the version** of the texts the guest saw when they pressed "Book and pay", and its
+  confirmation prints that version's terms with "The legal texts that apply are version N." and when the guest
+  accepted them, never a text published since. A stay made at the desk takes the newest version.
+- **If you publish new texts while a guest is reserving**, the press within two hours still reserves under the texts
+  the page showed; after that nothing is reserved, the page reads the new texts and says "Our legal texts changed
+  while you were reserving. Nothing is reserved yet: read them as they are now, then press “Book and pay” again."
+- **The legal band** ("Legal", under the footer on every page of the guest site) links each text once it is written,
+  and each opens on its own page (`legal/terms`, `legal/privacy`, `legal/legal-notice`) with its headings, lists and
+  links; "Back to reserving" when it was opened from the Reserve page.
+- **"How your contract is made"**: the steps from looking to a confirmed stay, in every language the site speaks,
+  folded above the total on the Reserve page and open on the terms page. It says the confirmation e-mail carries the
+  contract only while the house e-mails its guests.
+- **The fixed legal lines come from Adminium's legal kit**, one source for every app: "Book and pay" ("Zahlungspflichtig
+  buchen" in German) and "No right of withdrawal: a stay on set dates", in the same words as 0.3.5.
+- **The confirmation e-mails** (*Reservation made*, *made at the desk*, *paying online*) carry the terms of the
+  stay's own version, the version and when it was accepted; in the EU also the line to keep the e-mail and the
+  no-withdrawal line.
+
+### The button that books
+
+- **Changing the dates is a "Book and pay" press now.** New dates price the stay again, and the guest owes the new
+  total, so both presses of the change-the-dates sheet are the same locked button as on the Reserve page, with the new
+  total beside it, never on it, and the no-withdrawal line under it in the EU. The stay keeps the legal version it was
+  reserved under.
+- The button stays reachable with Tab while it can't be pressed yet, and says why; while a reservation is sent it
+  keeps the focus and a screen reader hears that it is working. Its face, shape and words never change; its colour
+  follows the skin's accent, or yours.
+
+### Skins
+
+- **Settings › Skin** chooses the guest site's skin: **House** (the site's own, as before), **Editorial** (a
+  magazine's ruled pages), **Soft** (rounded, on a sage ground) or **Postcard** (the house's own: stamps, a postcard
+  beside the hero, the rooms as postcards, a guest-book footer, and a postmark beside the stay on the Reserve page, the
+  confirmation and a guest's reservation). Each reads in light and dark, on a phone and in Arabic.
+- **Your name, logo and accent.** Settings take a logo (shown in the bird's place), a tagline under the name and an
+  accent colour, light and dark. Left empty, the site shows its own bird and navy.
+
+### The Skin pane
+
+On the desk, **Skin** in the sidebar (a manager's; anyone else is told "The skin is a manager's to set."): what guests
+see of the site, set without a build of your own. Nothing changes for guests until you press **Make it live** ("Live.
+Guests see it now."); **Preview** opens the guest site in a new tab with your unsaved changes, marked "Preview: not
+live", with Make it live there too.
+
+- **The skin**: House, Editorial, Soft or Postcard, each thumbnail drawn in your colours, faces and corners.
+- **Colours**: the accent, a second accent, the page background and the surface, each a light value and an optional
+  dark one. A colour that would make text hard to read is shown as a nearby one that keeps it readable, and the pane
+  says so ("Shown as #… so text stays readable.").
+- **Faces and corners**: headings and text from the chosen skin's own faces, Manrope or the device's own; square,
+  slightly rounded or round corners.
+- **Home page sections**: the hero, the house, the morning, finding us and the rooms, in your order, each shown or
+  hidden. The search stays right under the hero, or comes first when the hero is hidden. The house's own look draws
+  no rooms section on the home page; the built-in skins do.
+- **Announcement**: one line above the header on every page, with an optional link to the rooms, Find us, a guest's
+  reservation, the gift card balance, or an https: or mailto: address.
+- **Footer**: your own contact lines (shown in place of the "© year · address" line) and links to your pages on
+  Instagram, Facebook, Pinterest, LinkedIn or Mastodon (https: only).
+
+A field that can't be saved keeps **Make it live** off, and the bar names it. Preview opens the site at its own
+address with a one-time number after `#`, never in the address a server sees; the values stay in that tab. A copy of
+the app not yet updated says "Update Hotel Reservations to choose a skin and its colours here".
+
+### Your own skin package
+
+Attached to Hotel Reservations in Studio › Apps, a package is worn in place of the built-in skin, for that copy of
+the app only. One that does not fit the site or breaks a rule (a remote picture, a script, hidden controls, text that
+can't be read) is not worn: the site keeps its own look, and Studio says why. `?skin=off` on the site's address shows
+it without the package. Your colours and corners still apply over a package, held to its own colours; its faces
+stay. On every page that prices or reserves (a room type's page, the results, Reserve, the confirmation, a guest's
+reservations, sign-in, the gift card balance, the legal pages) a package draws only the header and footer; the
+button that books, the total, the legal band and the reserving lines are always the site's own. `skins/fernlight/` is
+an example package.
+
+### Landing pages and customer surfaces
+
+- **Your Landing pages inside the site.** With the Landing pages add-on attached to Hotel Reservations and switched
+  on, each live page shows at `/pages/<its address>` inside the site's header and footer, in the skin it wears, and the
+  nav and the footer list them (in the order Adminium lists them). A draft, a page switched off and an address nobody
+  made show the site's own "That page is not here". Without the add-on nothing changes.
+- **Customer surfaces** (set on the app's page in Studio): the guest site on its own domain, for everyone, for guests
+  who sign in, for the guests you invite, or switched off. Switched off: "This site is closed", with the legal pages
+  still open. For guests who sign in: "Wren House keeps this site for its guests. Sign in with your e-mail address to
+  see it." above the site's own sign-in. Someone signed in whom you have not invited reads "This site is for invited
+  guests", who is signed in, "Write to Wren House" and "Sign in with another address". Behind any of these the nav,
+  the announcement and your Landing pages are gone, and the legal band stays. A sign-in link for another of your
+  surfaces, opened here, goes to that surface. A surface whose key was taken back shows only that the site is
+  closed.
+
+### Easier to read and to use
+
+- Every field, select, code box, choice and switch has an edge that reads at 3:1, in light and dark.
+- Words on pictures read at 4.5:1: the hero's line and the Find us label sit on a darkened foot of their picture, and
+  a room type that is full keeps its chip readable on its faded tile. The hero and the Find us map are a little darker
+  at the bottom.
+- The desk's top bar (its search and your name) is a landmark for screen readers.
+
+### Fixed
+
+- **Two copies of the app on the dashboard's host no longer share a guest's sign-in.** At
+  `/apps/hotel/<name>/customer/` each copy keeps its own signed-in guest, reservation link and payment under way. The
+  site at its bare address or on its own domain keeps what guests had.
+- The desk unticking "Text me about my stay" on a stay with no guest account behind it is kept in the consent log
+  (Adminium 0.3.77 and later; on 0.3.76 only the tick given as the booking was made was).
+
+### For skin authors
+
+The site's skin contract is **1.2** (`public/skin-contract.json`; packages written for 1.0 and 1.1 keep working).
+Slots: `header`, `footer`, `home.hero`, `home.story`, `home.morning`, `home.visit`, `home.rooms`, `room.card` (a room
+type: its name, code, sleeps, how many there are, their floors and numbers, the from price and what it has) and
+`announcement` (1.2: `text`, and `link` with `label` and a checked `to`), drawn above the header on every page but a
+rules page. The footer carries the legal links read-only (1.1) and gains the optional `lines` and `social` (1.2).
+Free pages: home, rooms, Find us, not found and your pages (`page`, links to them are `page:<address>` routes); every
+other page, the legal pages (1.1) and the gate (1.2) included, is a rules page, where a package draws only the header
+and footer. A room type's own colour is not given to a skin.
+
+### Known limits
+
+- Changing a stay's dates keeps the legal version the stay was reserved under: Adminium records the version once, as
+  the stay is made.
+- The demo's sample legal texts are English in every language, and say they are samples.
+
 ## 0.3.5
 
 The law for a room booked online, in force. This is product research, not legal advice: have the wording checked

@@ -56,14 +56,8 @@ const SUFFIX = process.env["CONTRACT_DB_SUFFIX"] ?? "";
 const RELEASED = "0.3.5";
 const RELEASE_COMMIT = "51b4c8a";
 const MANIFEST_TEXT = readFileSync(join(REPO, "manifest.json"), "utf8");
-/** This build, as the release that ships it: the manifest still says the last release until the release moves it. */
-const thisBuild = (): { text: string; version: string } => {
-  const doc = JSON.parse(MANIFEST_TEXT) as { version: string };
-  if (doc.version !== RELEASED) return { text: MANIFEST_TEXT, version: doc.version };
-  const [a, b, c] = RELEASED.split(".").map(Number);
-  const version = `${String(a)}.${String(b)}.${String(c! + 1)}`;
-  return { text: `${JSON.stringify({ ...doc, version }, null, 2)}\n`, version };
-};
+/** This build, at the version its manifest names (the release that ships it). */
+const thisBuild = (): { text: string; version: string } => ({ text: MANIFEST_TEXT, version: (JSON.parse(MANIFEST_TEXT) as { version: string }).version });
 const NEXT = thisBuild().version;
 /** The settings' columns this build adds (the house's own look and the built-in skin it wears): the release behind has none of them. */
 const BRAND_COLUMNS = ["logo", "tagline", "accent", "accent_dark", "skin", "accent_2", "accent_2_dark", "page_bg", "page_bg_dark", "surface_bg", "surface_bg_dark", "heading_face", "text_face", "shape", "home_sections", "announcement_on", "announcement_text", "announcement_link", "announcement_link_label", "footer_contact", "footer_links"];

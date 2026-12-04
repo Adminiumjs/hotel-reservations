@@ -22,14 +22,14 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the law in force for a stay booked online. The button that
- * books says "Book and pay" in every language, the total above it; in the EU,
- * the line that a stay on set dates carries no right of withdrawal, before
- * the button and in the confirmation; and prices that include VAT — on for a
- * house set up in the EU from now, unchanged for a house updated, which
- * answers (or converts its prices) on the desk's Today.
+ * This release: the house's legal texts kept in Adminium, a version on each
+ * reservation and printed in its confirmation, "How your contract is made"
+ * before the button, and the change of dates pressed on it; and a guest site
+ * the house dresses: three built-in skins, its own skin package, the owner's
+ * theme over either, the home page's sections, an announcement, its Landing
+ * pages at /pages/ and its customer surfaces.
  */
-export const VERSION = "0.3.5";
+export const VERSION = "0.3.6";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
