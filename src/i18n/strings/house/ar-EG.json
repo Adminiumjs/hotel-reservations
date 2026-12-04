@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "ليس لموقع ضيوفك بيانات قانونية بعد.",
   "Your guest site has no privacy notice yet.": "ليس لموقع ضيوفك إشعار خصوصية بعد.",
   "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد.",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "السعر الآن {total}. اضغط «{button}» لتغيير التواريخ إلى هذه بهذا السعر."
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "السعر الآن {total}. اضغط «{button}» لتغيير التواريخ إلى هذه بهذا السعر.",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "تغيّرت نصوصنا القانونية أثناء تغيير تواريخك. لم يتغيّر شيء بعد: اقرأها كما هي الآن، ثم اضغط «{button}» مرة أخرى."
 }

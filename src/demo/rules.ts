@@ -1086,7 +1086,8 @@ export const MANIFEST_RULES = {
       ],
       "writable": [
         "arrive",
-        "depart"
+        "depart",
+        "legal_version"
       ],
       "writableWhen": {
         "status": [

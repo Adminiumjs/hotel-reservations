@@ -308,13 +308,15 @@ export const PUBLIC_ACCESS = [
     ...OWN_CHANGES,
     newLink: { column: "link_token", kind: "stay-new-link" },
   },
-  // Moving the dates: while the stay may still be cancelled at no charge, priced again by Adminium.
+  // Moving the dates: while the stay may still be cancelled at no charge, priced again by Adminium. New dates are a
+  // new duty to pay, so the guest accepts them under the legal texts the page showed (Adminium 0.3.89 records a newer
+  // version on the guest's own change; the page sends it only where this door's config names the column).
   {
     table: "stays",
     methods: ["PATCH"],
     ...SIGNED_IN,
     select: STAY_SELECT,
-    writable: ["arrive", "depart"],
+    writable: ["arrive", "depart", "legal_version"],
     writableWhen: { status: ["booked"], cancel_by: { before: {} } },
     dryRun: true,
     expect: "total",

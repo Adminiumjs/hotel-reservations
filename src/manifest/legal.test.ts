@@ -18,11 +18,13 @@ const settings = TABLES.find((t) => t.ref === "settings")!;
 const column = (ref: string) => stays.columns.find((c) => c.ref === ref) as Record<string, any> | undefined; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 describe("the legal texts in the manifest", () => {
-  it("shows a legal notice, a privacy notice and the terms, each needed wherever the house is, and never a withdrawal text", () => {
+  it("shows a legal notice and a privacy notice needed wherever the house is, the terms only in the EU, and never a withdrawal text", () => {
     expect(manifest["legal"]).toEqual(LEGAL);
     expect(LEGAL.kinds).toEqual(["legal_notice", "privacy", "terms"]);
-    expect(manifest["legal"]).not.toHaveProperty("whenEu");
-    expect(manifest["legal"]).not.toHaveProperty("eu");
+    // Owner 2026-12-04: the terms are needed while the guest site shows the EU's consumer parts, as Print Shop's.
+    expect(manifest["legal"]["whenEu"]).toEqual(["terms"]);
+    expect(manifest["legal"]["eu"]).toEqual({ table: "settings", column: "eu_on" });
+    expect(settings.columns.map((c) => c.ref)).toContain("eu_on");
   });
 
   it("names the business from the house's own settings, every column one the settings have", () => {
@@ -52,9 +54,15 @@ describe("the legal texts in the manifest", () => {
       expect(door["writable"]).not.toContain("terms_accepted_at");
       expect(door["writable"]).not.toContain("legal_assumed");
     }
-    // A guest's change of their own stay never names it: the column is written once.
+    // A guest's change of their own stay names it only where the change is a new duty to pay: the new dates, accepted
+    // under the texts the page showed (Adminium 0.3.89 records a newer version on the guest's own change).
     const changes = (manifest["publicAccess"] as Record<string, any>[]).filter((e) => e["table"] === "stays" && (e["methods"] as string[]).includes("PATCH")); // eslint-disable-line @typescript-eslint/no-explicit-any
-    for (const door of changes) expect(door["writable"] ?? []).not.toContain("legal_version");
+    const naming = changes.filter((door) => ((door["writable"] ?? []) as string[]).includes("legal_version"));
+    expect(naming.map((door) => door["writable"])).toEqual([["arrive", "depart", "legal_version"]]);
+    for (const door of changes) {
+      expect(door["writable"] ?? []).not.toContain("terms_accepted_at");
+      expect(door["writable"] ?? []).not.toContain("legal_assumed");
+    }
   });
 
   it("lets no role type the three, and gives the house's own texts to its manager alone", () => {

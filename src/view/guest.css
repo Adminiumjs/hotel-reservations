@@ -17,10 +17,9 @@
 .wh-contract--full:active:not([aria-disabled="true"]) { transform: scale(0.97); }
 /* While a press runs: a spinner before the words, drawn here so the words stay one string. */
 .wh-contract[aria-busy="true"]::before { content: ""; flex: 0 0 auto; inline-size: 14px; block-size: 14px; border-radius: var(--radius-pill); border: 2px solid currentColor; border-inline-end-color: transparent; animation: wh-spin 0.7s linear infinite; }
-/* The lock before the words lays out as the button's own item, as it always did. The kit gives everything inside the
-   button the button's corner; on the icon's own picture that would clip the lock's corners, so the picture keeps none. */
+/* The lock before the words lays out as the button's own item, as it always did. Its corners are the kit's to keep
+   (skin kit 0.3.89 gives nothing inside the button a corner or a fill of its own). */
 .wh-contract .kit-contract-icon { display: contents; }
-.wh-contract .kit-contract-icon svg { border-radius: 0; }
 
 /* ── The slot point: draws no box, marks where a slot's DOM begins and ends (`data-slot`). ─────────────────────── */
 .wh-slot { display: contents; }

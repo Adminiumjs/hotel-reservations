@@ -39,8 +39,9 @@ export const SURFACE_NAV = [
   { id: "rack", path: "rack", view: "rack", side: "staff", icon: "layout-grid", labelKey: "chrome.nav.rack" },
   { id: "calendar", path: "calendar", view: "calendar", side: "staff", icon: "calendar-days", labelKey: "chrome.nav.calendar" },
   { id: "reservations", path: "reservations", view: "reservations", side: "staff", icon: "clipboard-list", labelKey: "chrome.nav.reservations" },
-  // What guests see of the site: its skin and the owner's theme over it (a manager's; the desk says so to anyone else).
-  { id: "skin", path: "skin", view: "skin", side: "staff", icon: "palette", labelKey: "chrome.nav.skin" },
+  // What guests see of the site: its skin and the owner's theme over it. A manager's (owner 2026-12-04): Adminium
+  // 0.3.89 offers the row only to who may write the settings; the desk says so to anyone who opens it by its address.
+  { id: "skin", path: "skin", view: "skin", side: "staff", icon: "palette", labelKey: "chrome.nav.skin", requires: "table:@settings:update" },
   /*
    * The guest side's entry screen takes the EMPTY path: a mapped domain serves
    * this app at `/`, and searching for a room is what someone arriving there

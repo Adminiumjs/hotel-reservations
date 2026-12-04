@@ -61,8 +61,8 @@ describe("the house's guests", () => {
         ],
       },
     ]);
-    // 0.3.38 first read the house's guests; the floor has since moved on (0.3.88, the guest side's skin contract).
-    expect(manifest.compatibility["minAdminiumVersion"]).toBe("0.3.88");
+    // 0.3.38 first read the house's guests; the floor has since moved on (0.3.89, the date door's legal version).
+    expect(manifest.compatibility["minAdminiumVersion"]).toBe("0.3.89");
   });
 
   it("have one address: the outbox's and the one they sign in with", () => {

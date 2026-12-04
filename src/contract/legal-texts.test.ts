@@ -40,6 +40,9 @@ const HOURS = 3_600_000;
 /** The last release, packed from the commit its tag names. */
 const RELEASED = "0.3.5";
 const RELEASE_COMMIT = "51b4c8a";
+/** The last release (0.3.6, its ledger commit): a house a release behind this build. */
+const LAST = "0.3.6";
+const LAST_COMMIT = "a95bf0e";
 /** This build, at the version its manifest names (the release that ships it). */
 const thisBuild = (): ReturnType<typeof appBundle> => appBundle();
 
@@ -254,6 +257,48 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         expect(text).not.toContain("Version three");
         expect(text).toContain("The legal texts that apply are version 2.");
       }, 300_000);
+
+      it("accepts a guest's new dates under the texts their page shows, never older ones, and never from the desk", async () => {
+        const email = `dates.${engine}@legal.dev`;
+        const { stay } = await H.reserve(3, email);
+        const three = String(stay["legal_version"]);
+        expect(three).toMatch(LGV);
+        // The date door takes the version on this build (Adminium 0.3.89): the install's config names its column.
+        const config = await H.publicConfig();
+        const dateDoor = Object.entries(config.refs).find(([ref, e]) => ref.startsWith("hotel_stays") && (e.writable ?? []).includes("arrive") && !(e.writable ?? []).includes("room_type_id"));
+        expect(dateDoor, "the date door").toBeDefined();
+        expect(config.legal?.legalVersion?.[dateDoor![0]]).toBe("legal_version");
+        expect(await H.publish({ terms: "## Stays\n\nVersion four of the house terms." })).toBe(4);
+        // The guest signs in with the code their e-mail carries.
+        const page = await H.guest();
+        const sinkBefore = ((await (await fetch(`${H.h.server.sink}/messages`)).json()) as unknown[]).length;
+        await page.requestSignIn(email, "en-US");
+        const signIn = await until(async () => {
+          const all = (await (await fetch(`${H.h.server.sink}/messages`)).json()) as { to: string[]; text: string }[];
+          return all.slice(sinkBefore).find((m) => m.to.includes(email));
+        }, `the sign-in code to ${email}`, 150_000);
+        await page.verifyCode(email, /\b(\d{6})\b/.exec(signIn.text)?.[1] ?? "");
+        const day = (iso: unknown, plus: number) => new Date(Date.parse(`${String(iso).slice(0, 10)}T00:00:00Z`) + plus * 86_400_000).toISOString().slice(0, 10);
+        const arrive = day(stay["arrive"], 1);
+        const depart = day(stay["depart"], 1);
+        const total = Number((await page.quoteDates(stay.id, arrive, depart)).data["total"]).toFixed(2);
+        // Under version 4, the version the page now shows: kept on the stay, accepted again, never assumed.
+        await page.moveDates(stay.id, arrive, depart, total, 4);
+        const moved = await H.row("stays", stay.id);
+        expect(String(moved["arrive"]).slice(0, 10)).toBe(arrive);
+        expect(String(moved["legal_version"])).toMatch(LGV);
+        expect(String(moved["legal_version"])).not.toBe(three);
+        expect(moved["terms_accepted_at"]).toBeTruthy();
+        expect(no(moved["legal_assumed"])).toBe(true);
+        // Back to version 3, though still taken for a new stay for two hours: refused, the dates stay as they are.
+        const back = await page.moveDates(stay.id, day(arrive, 1), day(depart, 1), total, 3).then(() => null, (e: { code?: string }) => e.code ?? "?");
+        expect(back).toBe("LEGAL_VERSION_FIXED");
+        expect(String((await H.row("stays", stay.id))["arrive"]).slice(0, 10)).toBe(arrive);
+        // The desk never accepts for the guest.
+        const desk = await H.h.staff.patch(`${H.data("stays")}/${String(stay.id)}`, { values: { legal_version: three } });
+        expect(desk.status).toBe(409);
+        expect(String((await H.row("stays", stay.id))["legal_version"])).toBe(String(moved["legal_version"]));
+      }, 300_000);
     });
 
     describe.skipIf(!available)(`the update from 0.3.5, on ${engine}`, () => {
@@ -291,14 +336,23 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect([reply.body.from, reply.body.to]).toEqual([RELEASED, bundle.version]);
         await H.learnTables();
-        // 0.3.5 kept no legal text: no version is made, and Studio says all three are missing; the business is the house's own.
+        // 0.3.5 kept no legal text: no version is made, and Studio says what is missing; the business is the house's own.
+        // Wren House's sample stands in the US, so its terms are not needed (they are only while the EU parts show).
         expect(await H.versions()).toEqual([]);
         const said = await H.needs();
-        expect([said.reads, [...(said.needs?.missing ?? [])].sort(), said.needs?.identityMissing ?? false, said.needs?.importFailed ?? false]).toEqual([true, ["legal_notice", "privacy", "terms"], false, false]);
+        expect([said.reads, [...(said.needs?.missing ?? [])].sort(), said.needs?.identityMissing ?? false, said.needs?.importFailed ?? false]).toEqual([true, ["legal_notice", "privacy"], false, false]);
         expect((await H.publicConfig()).legal).toMatchObject({ version: null });
         const after = await H.rows("stays");
         expect(after.map((s) => s.id)).toEqual(before.map((s) => s.id));
         for (const stay of after) expect([stay["ref"], stay["legal_version"] ?? null, stay["terms_accepted_at"] ?? null]).toEqual([stay["ref"], null, null]);
+      }, 300_000);
+
+      it("needs the terms only while the guest site shows the EU's parts: a house outside the EU is told of two texts", async () => {
+        const settings = (await H.rows("settings"))[0]!;
+        ok(await H.h.staff.patch(`${H.data("settings")}/${String(settings.id)}`, { values: { home_country: "US" } }));
+        expect([...((await H.needs()).needs?.missing ?? [])].sort()).toEqual(["legal_notice", "privacy"]);
+        ok(await H.h.staff.patch(`${H.data("settings")}/${String(settings.id)}`, { values: { home_country: "DE" } }));
+        expect([...((await H.needs()).needs?.missing ?? [])].sort()).toEqual(["legal_notice", "privacy", "terms"]);
       }, 300_000);
 
       it("takes the next stay as before, and once texts are published keeps their version on it", async () => {
@@ -311,6 +365,39 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         expect(String(kept.stay["legal_version"])).toMatch(LGV);
         expect(kept.stay["terms_accepted_at"]).toBeTruthy();
         expect(kept.text).toContain("The legal texts that apply are version 1.");
+      }, 300_000);
+    });
+    describe.skipIf(!available)(`a house a release behind (0.3.6), served this build's site, on ${engine}`, () => {
+      // Ports of its own past every other file's (`+150` holds this file's first two legs, `+170` the next file).
+      const H = house(engine as Engine, Number(process.env["CONTRACT_PORT_BASE"] ?? 8470) + 230 + index * PORTS_PER_ENGINE, `hotel_legal_036_${engine}${SUFFIX}`);
+      const dateDoorOf = (refs: Record<string, { writable?: string[] }>) =>
+        Object.entries(refs).find(([ref, e]) => ref.startsWith("hotel_stays") && (e.writable ?? []).includes("arrive") && !(e.writable ?? []).includes("room_type_id"))?.[0];
+
+      beforeAll(async () => {
+        await H.up();
+        const released = commitBundle(LAST_COMMIT);
+        expect(released.version).toBe(LAST);
+        await H.install(released);
+      }, 600_000);
+      afterAll(async () => {
+        await H.h.server?.stop();
+      });
+
+      it("names the version's column for reserving only, never for the date door, until it is updated to this build", async () => {
+        const before = await H.publicConfig();
+        const door = dateDoorOf(before.refs);
+        expect(door, "the date door").toBeDefined();
+        expect(Object.values(before.legal?.legalVersion ?? {})).toContain("legal_version");
+        expect(before.legal?.legalVersion?.[door!]).toBeUndefined();
+        const bundle = thisBuild();
+        ok(await H.h.staff.post(`/api/v1/apps/upload?expectedSha512=${encodeURIComponent(bundle.integrity)}`, bundle.buffer));
+        const plan = ok(await H.h.staff.post<{ plan: { installable: boolean; checksum: string; problems: unknown[] } }>("/api/v1/apps/plan", { key: bundle.key, version: bundle.version, connectionId: H.h.connectionId })).plan;
+        expect([plan.installable, plan.problems]).toEqual([true, []]);
+        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true });
+        expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
+        expect([reply.body.from, reply.body.to]).toEqual([LAST, bundle.version]);
+        const after = await H.publicConfig();
+        expect(after.legal?.legalVersion?.[dateDoorOf(after.refs)!]).toBe("legal_version");
       }, 300_000);
     });
   });

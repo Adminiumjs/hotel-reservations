@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "Váš web pro hosty zatím nemá právní informace.",
   "Your guest site has no privacy notice yet.": "Váš web pro hosty zatím nemá zásady ochrany soukromí.",
   "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky.",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Cena je nyní {total}. Stiskněte „{button}“ a termín se za tuto cenu změní."
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Cena je nyní {total}. Stiskněte „{button}“ a termín se za tuto cenu změní.",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "Naše právní texty se změnily, zatímco jste měnili termín pobytu. Zatím se nic nezměnilo: přečtěte si je v nynějším znění a pak znovu stiskněte „{button}“."
 }

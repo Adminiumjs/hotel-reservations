@@ -115,4 +115,20 @@ export class DemoLegal {
     if (!taken) throw new ApiError(409, "LEGAL_VERSION_MOVED", "The legal texts changed: read them again.", { latest: newest.number });
     return { legal_version: found.id, terms_accepted_at: new Date(now).toISOString(), legal_assumed: null };
   }
+
+  /**
+   * A guest's own change that names the version its page showed (Adminium 0.3.89): the same version is no change, a
+   * newer one is taken as on a reservation and stamped again, an older one than the stay keeps is refused.
+   */
+  restamp(sent: unknown, kept: unknown): Record<string, unknown> {
+    if (sent === undefined || sent === null || sent === "") return {};
+    const held = typeof kept === "string" ? this.versions.find((v) => v.id === kept) : undefined;
+    if (held !== undefined && held.number === Number(sent)) return {};
+    const taken = this.stamp(sent);
+    const next = this.versions.find((v) => v.id === taken["legal_version"]);
+    if (held !== undefined && next !== undefined && next.number < held.number) {
+      throw new ApiError(409, "LEGAL_VERSION_FIXED", "The legal texts a stay was made under are kept as they were.", { column: "legal_version" });
+    }
+    return taken;
+  }
 }

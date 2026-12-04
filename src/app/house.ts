@@ -13,7 +13,8 @@ import type { PreviewValues } from "@adminiumjs/skin-kit/preview";
 import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
 import { isApiError, NO_LEGAL, yes, type CardCheck, type Id, type LegalTexts, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
-import { tr, setLocale } from "../i18n/tr.ts";
+import { locale, tr, setLocale } from "../i18n/tr.ts";
+import { BOOK_AND_PAY } from "../legal/texts.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { fDW, money, nightsOf, plus, setCurrency, strip } from "./fmt.ts";
 import { offersOkFor, textsOkFor } from "./textBox.ts";
@@ -1412,19 +1413,27 @@ export class HouseApp {
   }
   /**
    * New dates, at the total the guest was shown: priced again, a new duty to pay, so it is pressed on the contract
-   * button. The legal texts' version stays the stay's own: Adminium writes it once, when the stay is made.
+   * button, and accepted under the legal texts this page shows (Adminium 0.3.89 records that version on the stay;
+   * an install whose door takes none keeps the stay's own). Texts published meanwhile: nothing is changed, the texts
+   * are read again and the sheet says so; the next press sends the version now shown.
    */
   async confirmChg(total: string): Promise<void> {
     const c = this.state.chg;
     if (c === null || c.busy) return;
     this.setState({ chg: { ...c, busy: true } });
+    const version = this.legalTexts().version;
     await this.write(
-      () => this.ports.guest!.moveDates(c.id, c.arrive, c.depart, total),
+      () => this.ports.guest!.moveDates(c.id, c.arrive, c.depart, total, version),
       () => {
         this.setState({ chg: null });
         this.toast(tr("Your dates are changed — {from} → {to}.", { from: strip(fDW(c.arrive)), to: strip(fDW(c.depart)) }));
       },
-      (error) => {
+      async (error) => {
+        if (isApiError(error) && error.code === "LEGAL_VERSION_MOVED") {
+          await this.rereadLegal();
+          this.setState({ chg: { ...c, busy: false, moved: false, err: tr("Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.", { button: BOOK_AND_PAY[locale()] }) } });
+          return;
+        }
         const moved = isApiError(error) && error.code === "PUBLIC_PRICE_CHANGED";
         this.forget("quote-dates");
         this.setState({ chg: { ...c, busy: false, moved, err: moved ? "" : this.refused(error) } });

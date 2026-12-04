@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "Jeres gæsteside har endnu ingen virksomhedsoplysninger.",
   "Your guest site has no privacy notice yet.": "Jeres gæsteside har endnu ingen privatlivspolitik.",
   "Your guest site has no terms yet.": "Jeres gæsteside har endnu ingen betingelser.",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Prisen er nu {total}. Tryk på “{button}” for at skifte til disse datoer til denne pris."
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Prisen er nu {total}. Tryk på “{button}” for at skifte til disse datoer til denne pris.",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "Vores juridiske tekster blev ændret, mens du ændrede dine datoer. Intet er ændret endnu: læs dem, som de er nu, og tryk så på “{button}” igen."
 }

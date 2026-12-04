@@ -22,14 +22,12 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the house's legal texts kept in Adminium, a version on each
- * reservation and printed in its confirmation, "How your contract is made"
- * before the button, and the change of dates pressed on it; and a guest site
- * the house dresses: three built-in skins, its own skin package, the owner's
- * theme over either, the home page's sections, an announcement, its Landing
- * pages at /pages/ and its customer surfaces.
+ * This release: the house's terms needed only while the guest site shows the
+ * EU's consumer parts; new dates accepted under the legal texts the page
+ * shows; the Skin row in Adminium's sidebar offered to a manager alone; the
+ * house's own second accent named for the Skin pane. Needs Adminium 0.3.89.
  */
-export const VERSION = "0.3.6";
+export const VERSION = "0.3.7";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
@@ -51,10 +49,13 @@ export const VERSION = "0.3.6";
  * guest side's skin contract (`frontends[].skin`, read from 0.3.82; an
  * install's own skin package served beside it, a second one attaching while
  * the first is worn from 0.3.83), the skin and legal kits this build bundles
- * at their 0.3.88, and the stricter skin fallback of 0.3.86.
+ * at their 0.3.88, and the stricter skin fallback of 0.3.86; and (0.3.89) the
+ * date door's legal version, recorded again on a guest's own change, and the
+ * staff row a manager alone is offered (`requires`, the Skin screen); the
+ * skin kit that keeps the contract button's icon whole.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.88";
+export const MIN_ADMINIUM = "0.3.89";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
@@ -66,14 +67,17 @@ export const MIN_ADMINIUM = "0.3.88";
 export const SKIN_CONTRACT = "1.2";
 
 /**
- * The legal texts the guest site shows: a legal notice, a privacy notice and the house's terms, each needed
- * wherever the house is (a stay on set dates carries no right of withdrawal, so there is no withdrawal information to
- * write and no "Cancel a contract"). The business is the house's own settings while the owner has named none in
- * Studio, never another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated
- * house starts with no version, and Studio says what it still needs.
+ * The legal texts the guest site shows: a legal notice and a privacy notice, needed wherever the house is, and the
+ * house's terms, needed only while the guest site shows the EU's consumer parts (`eu_on`, as Print Shop's; owner
+ * 2026-12-04). A stay on set dates carries no right of withdrawal, so there is no withdrawal information to write and
+ * no "Cancel a contract". The business is the house's own settings while the owner has named none in Studio, never
+ * another install's. 0.3.5 kept no legal text of its own, so there is nothing to import: an updated house starts with
+ * no version, and Studio says what it still needs.
  */
 export const LEGAL = {
   kinds: ["legal_notice", "privacy", "terms"],
+  whenEu: ["terms"],
+  eu: { table: "settings", column: "eu_on" },
   // The house's address as its e-mails and site always printed it (its own line holds the town).
   identity: { table: "settings", name: "name", address: ["address"], email: "email", phone: "phone" },
 };

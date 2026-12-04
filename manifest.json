@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "key": "hotel",
   "name": "Hotel Reservations",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "publisher": {
     "id": "adminium",
     "name": "Adminium",
@@ -18,7 +18,7 @@
     "hospitality"
   ],
   "compatibility": {
-    "minAdminiumVersion": "0.3.88",
+    "minAdminiumVersion": "0.3.89",
     "engines": [
       "sqlite",
       "postgres",
@@ -13954,7 +13954,8 @@
       ],
       "writable": [
         "arrive",
-        "depart"
+        "depart",
+        "legal_version"
       ],
       "writableWhen": {
         "status": [
@@ -29310,6 +29311,13 @@
       "privacy",
       "terms"
     ],
+    "whenEu": [
+      "terms"
+    ],
+    "eu": {
+      "table": "settings",
+      "column": "eu_on"
+    },
     "identity": {
       "table": "settings",
       "name": "name",

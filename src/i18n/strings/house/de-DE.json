@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "Ihre Gästeseite hat noch kein Impressum.",
   "Your guest site has no privacy notice yet.": "Ihre Gästeseite hat noch keine Datenschutzerklärung.",
   "Your guest site has no terms yet.": "Ihre Gästeseite hat noch keine AGB.",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Der Preis beträgt jetzt {total}. Klicken Sie auf „{button}“, um zu diesem Preis auf diese Daten zu ändern."
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Der Preis beträgt jetzt {total}. Klicken Sie auf „{button}“, um zu diesem Preis auf diese Daten zu ändern.",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "Unsere Rechtstexte haben sich geändert, während Sie Ihre Reisedaten geändert haben. Noch ist nichts geändert: Lesen Sie sie in der jetzigen Fassung und klicken Sie dann erneut auf „{button}“."
 }

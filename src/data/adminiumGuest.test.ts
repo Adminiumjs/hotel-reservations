@@ -221,6 +221,27 @@ describe("the real guest door", () => {
     expect(s.calls.filter((c) => c.path.startsWith(R)).every((c) => c.session === "guest-session")).toBe(true);
   });
 
+  it("moves a stay's dates under the version the page showed, only where the date door's config names the column", async () => {
+    const moved = (c: { body: unknown }) => json({ data: { id: 41, ...((c.body as { values: object }).values) } });
+    const signIn = () => json({ data: { session: "guest-session", expiresAt: 1, level: "verified" } });
+    const config = (legal: unknown) => () => json({ data: { version: 1, side: "customer", timezone: "UTC", currency: "USD", refs: {}, ...(legal === null ? {} : { legal }) } });
+    const run = async (legal: unknown, version: number | null) => {
+      const s = server({ "POST /api/v1/public/claim/link/verify": signIn, "GET /api/v1/public/config": config(legal), [`PATCH ${R}/hotel_stays_verified_2/41`]: moved });
+      const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });
+      await guest.verifyCode("ines@example.com", "482913");
+      await guest.moveDates(41, "2026-08-04", "2026-08-06", "612.00", version);
+      return s.calls.find((c) => c.method === "PATCH")!;
+    };
+    // Hotel 0.3.7 on Adminium 0.3.89: the date door takes the version, and the change is accepted under it.
+    const taken = await run({ scope: "inst_1", version: 4, legalVersion: { hotel_stays_verified_2: "legal_version" } }, 4);
+    expect(taken.body).toEqual({ values: { arrive: "2026-08-04", depart: "2026-08-06", legal_version: "4" }, expect: { total: "612.00" } });
+    // An install still on 0.3.6 (its config names the column for reserving only) or none: the dates alone.
+    expect((await run({ scope: "inst_1", version: 4, legalVersion: { hotel_stays_verified_3: "legal_version" } }, 4)).body).toEqual({ values: { arrive: "2026-08-04", depart: "2026-08-06" }, expect: { total: "612.00" } });
+    expect((await run(null, 4)).body).toEqual({ values: { arrive: "2026-08-04", depart: "2026-08-06" }, expect: { total: "612.00" } });
+    // Nothing published, so no version shown: the dates alone.
+    expect((await run({ scope: "inst_1", version: null, legalVersion: { hotel_stays_verified_2: "legal_version" } }, null)).body).toEqual({ values: { arrive: "2026-08-04", depart: "2026-08-06" }, expect: { total: "612.00" } });
+  });
+
   it("says a wrong code with the tries left, as the screens read it", async () => {
     const s = server({ "POST /api/v1/public/claim/link/verify": () => json({ error: { code: "PUBLIC_CODE_WRONG", message: "wrong", params: { triesLeft: 3 } } }, 403) });
     const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });

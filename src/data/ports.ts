@@ -141,7 +141,11 @@ export interface GuestPort {
   onSessionEnded?(listener: (reason: "elsewhere" | "forgotten") => void): void;
   /** The stay's new dates priced (a signed-in guest, while they may still cancel at no charge). */
   quoteDates(id: Id, arrive: string, depart: string): Promise<QuoteReply>;
-  moveDates(id: Id, arrive: string, depart: string, expectTotal: string): Promise<Row>;
+  /**
+   * New dates at the total the guest was shown; with the version of the legal texts the page showed, the change is
+   * accepted under them (Adminium 0.3.89, sent only where the install's config names the column for this door).
+   */
+  moveDates(id: Id, arrive: string, depart: string, expectTotal: string, legalVersion?: number | null): Promise<Row>;
   /** A new link for one of the signed-in guest's stays: the old one stops. */
   newLink(id: Id): Promise<{ sentTo: string }>;
 
