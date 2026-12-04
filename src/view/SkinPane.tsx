@@ -114,7 +114,7 @@ function Thumb({ skin, draft, name, onPick }: { skin: SkinId; draft: SkinDraft; 
       {/* A picture laid out left to right in any language: its words sit where its boxes are. */}
       <svg className="wh-sk-pic" viewBox="0 0 160 96" direction="ltr" aria-hidden="true" focusable="false">
         <rect width="160" height="96" fill={tk["--bg"]} />
-        <rect width="160" height="8" fill={tk["--accent-2"] ?? tk["--fg"]} />
+        <rect width="160" height="8" fill={tk["--accent-2"]} />
         <text x="8" y="22" fill={tk["--fg"]} fontFamily={heading} fontSize="10">
           {name}
         </text>
@@ -173,8 +173,8 @@ function ColourField({ colour, theme, value, held, skin, onChange }: { colour: C
   const invalid = typed !== "" && hex === null;
   const [token, on] = COLOUR_TOKEN[colour];
   const tokens = held.tokens[theme] as Record<string, string>;
-  // The house's own second accent is its words' colour (`tokens.css`): its look names no `--accent-2` of its own.
-  const shown = tokens[token] ?? LOOKS[skin].tokens[theme][token] ?? (token === "--accent-2" ? (tokens["--fg"] ?? LOOKS[skin].tokens[theme]["--fg"]) : undefined) ?? "#000000";
+  // Every look names its own second accent (the house's is its words' colour, `houseLook.ts`; skin kit 0.3.89 asks it).
+  const shown = tokens[token] ?? LOOKS[skin].tokens[theme][token] ?? "#000000";
   const own = (colour === "accent" ? LOOKS[skin].accent[theme] : LOOKS[skin].tokens[theme][token]) ?? shown;
   const msg: { tone: "danger" | "warn" | "plain"; body: ReactNode } | null = invalid
     ? { tone: "danger", body: tr("Not a hex colour, so it can't be saved. Use 6 digits like #f4efe6.") }
