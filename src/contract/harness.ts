@@ -118,7 +118,7 @@ export function addOnVersions(key = "invoices"): { floor: string | null; checkou
   return { floor, checkout };
 }
 
-const newer = (a: string, b: string) => {
+export const newer = (a: string, b: string) => {
   const [x, y] = [a, b].map((v) => v.split(".").map(Number));
   for (let i = 0; i < 3; i += 1) if (x![i] !== y![i]) return x![i]! > y![i]!;
   return false;

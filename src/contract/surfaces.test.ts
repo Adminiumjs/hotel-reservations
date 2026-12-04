@@ -35,7 +35,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { surfaceOf, type Gate } from "../app/gate.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
-import { Caller, ENGINES, missing, ok, PORTS_PER_ENGINE, type Engine } from "./harness.ts";
+import { Caller, ENGINES, missing, newer, ok, PORTS_PER_ENGINE, serverVersion, type Engine } from "./harness.ts";
 import { standUp, type Stand } from "./stand.ts";
 
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
@@ -106,6 +106,27 @@ describe.skipIf(why !== null)(`several customer surfaces, on a built Adminium${w
       afterAll(async () => {
         await stand?.server.stop();
       });
+
+      // Adminium 0.3.89 reads a staff row's `requires`: the Skin screen writes the settings, so only a manager is offered it.
+      it.skipIf(newer("0.3.89", serverVersion()))("offers the Skin row in Adminium's sidebar to a manager only, every other desk row to both", async () => {
+        const roles = ok(await stand.staff.get<{ roles?: { id: string; slug: string }[] }>("/api/v1/roles")).roles ?? [];
+        const rowsOf = async (slug: string): Promise<string[]> => {
+          const email = `${slug}.${engine}@sidebar.test`;
+          const password = `contract-${slug}-sidebar`;
+          const invited = ok(await stand.staff.post<{ invite: { token: string } }>("/api/v1/users", { email, name: slug, roleIds: [roles.find((r) => r.slug === slug)!.id] }), 201);
+          ok(await new Caller(stand.server.base, { origin: stand.server.base }).post("/api/v1/auth/password/reset", { token: invited.invite.token, newPassword: password }));
+          const caller = new Caller(stand.server.base, { origin: stand.server.base });
+          await caller.signIn(email, password);
+          const boot = ok(await caller.get<{ data: { appSections?: { appKey: string; staff?: { items?: { id: string }[] } | null }[] } }>("/api/v1/bootstrap")).data;
+          return (boot.appSections ?? []).find((section) => section.appKey === "hotel")?.staff?.items?.map((item) => item.id) ?? [];
+        };
+        const manager = await rowsOf("hotel-manager");
+        const desk = await rowsOf("hotel-front-desk");
+        expect(manager).toContain("skin");
+        expect(desk).not.toContain("skin");
+        expect(desk.length).toBeGreaterThan(0);
+        expect(manager.filter((id) => id !== "skin")).toEqual(desk);
+      }, 300_000);
 
       it("installs the manifest that keeps the settings read open on every surface, and nothing else", () => {
         const manifest = JSON.parse(readFileSync(join(REPO, "manifest.json"), "utf8")) as { publicAccess: { table: string; methods: string[]; everySurface?: true }[] };
