@@ -488,11 +488,13 @@ export class DemoGuest implements GuestPort {
     });
   }
 
-  async moveDates(id: Id, arrive: string, depart: string, expectTotal: string): Promise<Row> {
+  async moveDates(id: Id, arrive: string, depart: string, expectTotal: string, legalVersion?: number | null): Promise<Row> {
     await this.wait(this.latency.write);
     this.judgeDateChange(id);
+    // The version the page showed, judged before anything is written, as Adminium 0.3.89 does on a guest's change.
+    const legal = legalVersion === undefined || legalVersion === null ? {} : this.engine.legal.restamp(String(legalVersion), this.world.get("stays", id)?.["legal_version"]);
     const row = this.engine.write(() => {
-      const updated = this.engine.updateStay(id, { arrive, depart }, GUEST);
+      const updated = this.engine.updateStay(id, { arrive, depart, ...legal }, GUEST);
       this.engine.addOns.price(this.world, id);
       this.world.settle();
       if (Math.round(Number(updated["total"]) * 100) !== Math.round(Number(expectTotal) * 100)) {

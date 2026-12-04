@@ -588,8 +588,13 @@ export class AdminiumGuest implements GuestPort {
     });
   }
 
-  moveDates(id: Id, arrive: string, depart: string, expectTotal: string): Promise<Row> {
-    return answer(() => this.customer.update<Row>(this.refs.myDates, String(id), { arrive, depart }, { expect: { total: expectTotal } }));
+  moveDates(id: Id, arrive: string, depart: string, expectTotal: string, legalVersion?: number | null): Promise<Row> {
+    return answer(async () => {
+      // The version the page showed, only where this install's door takes it (0.3.7 on Adminium 0.3.89; none before).
+      const column = legalVersion === undefined || legalVersion === null ? null : await this.legalColumn(this.refs.myDates);
+      const values = { arrive, depart, ...(column === null ? {} : { [column]: String(legalVersion) }) };
+      return this.customer.update<Row>(this.refs.myDates, String(id), values, { expect: { total: expectTotal } });
+    });
   }
 
   /**

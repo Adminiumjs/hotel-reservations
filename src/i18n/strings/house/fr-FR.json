@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "Votre site pour les clients n’a pas encore de mentions légales.",
   "Your guest site has no privacy notice yet.": "Votre site pour les clients n’a pas encore de politique de confidentialité.",
   "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions.",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Le prix est maintenant de {total}. Appuyez sur « {button} » pour passer à ces dates à ce prix."
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "Le prix est maintenant de {total}. Appuyez sur « {button} » pour passer à ces dates à ce prix.",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "Nos textes juridiques ont changé pendant que vous modifiiez vos dates. Rien n’est encore modifié : lisez-les tels qu’ils sont maintenant, puis appuyez de nouveau sur « {button} »."
 }

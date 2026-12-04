@@ -13954,7 +13954,8 @@
       ],
       "writable": [
         "arrive",
-        "depart"
+        "depart",
+        "legal_version"
       ],
       "writableWhen": {
         "status": [
@@ -29310,6 +29311,13 @@
       "privacy",
       "terms"
     ],
+    "whenEu": [
+      "terms"
+    ],
+    "eu": {
+      "table": "settings",
+      "column": "eu_on"
+    },
     "identity": {
       "table": "settings",
       "name": "name",

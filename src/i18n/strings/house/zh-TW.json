@@ -1025,5 +1025,6 @@
   "Your guest site has no legal notice yet.": "您的客人網站還沒有法律聲明。",
   "Your guest site has no privacy notice yet.": "您的客人網站還沒有隱私聲明。",
   "Your guest site has no terms yet.": "您的客人網站還沒有條款。",
-  "The price is now {total}. Press “{button}” to change to these dates at this price.": "價格現在是 {total}。點擊「{button}」，以此價格改為這些日期。"
+  "The price is now {total}. Press “{button}” to change to these dates at this price.": "價格現在是 {total}。點擊「{button}」，以此價格改為這些日期。",
+  "Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.": "在您變更日期期間，我們的法律文本已更新。尚未變更任何內容：請閱讀現行版本，然後再次點擊「{button}」。"
 }

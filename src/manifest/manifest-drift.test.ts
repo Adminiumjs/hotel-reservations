@@ -185,7 +185,8 @@ describe("the guest's writes are the few the site needs", () => {
     expect(moving.length).toBe(1);
     expect(moving[0]!.key).toBeUndefined();
     expect(moving[0]!["claimedBy"]).toBeDefined();
-    expect(moving[0]!["writable"]).toEqual(["arrive", "depart"]);
+    // With the version of the legal texts the page showed: new dates are a new duty to pay (Adminium 0.3.89).
+    expect(moving[0]!["writable"]).toEqual(["arrive", "depart", "legal_version"]);
     expect(moving[0]!["writableWhen"]).toEqual({ status: ["booked"], cancel_by: { before: {} } });
     expect(moving[0]!["expect"]).toBe("total");
   });
