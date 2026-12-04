@@ -84,6 +84,12 @@
       "version": "0.3.6",
       "integrity": "sha512-DPNTpZbNDu81Q1mgf2FQb9ARE9IPQ4CdpUkT+siEV4Sxm5y69P6Pi6vfTc2eYs+Rzswo3xUSDFYvcKt6gLZoZQ==",
       "publishedAt": "2026-12-04T02:29:17.000Z"
+    },
+    {
+      "name": "@adminiumjs/app-hotel",
+      "version": "0.3.7",
+      "integrity": "sha512-gFlbg0bQQdhyKwUwiX7lg2l0qA1EMvOkelVpD5AP5hzr0njaU5QfILT3lC1gLAaMWWsDdKQf9Dj0OuChnotcZQ==",
+      "publishedAt": "2026-12-04T22:40:44.000Z"
     }
   ]
 }
