@@ -52,19 +52,23 @@ export const VERSION = "0.3.7";
  * at their 0.3.88, and the stricter skin fallback of 0.3.86; and (0.3.89) the
  * date door's legal version, recorded again on a guest's own change, and the
  * staff row a manager alone is offered (`requires`, the Skin screen); the
- * skin kit that keeps the contract button's icon whole.
+ * skin kit that keeps the contract button's icon whole; and (0.3.93) the skin
+ * kit 1.2 the skin contract 1.3 asks for (the dark theme's own tint share, the
+ * contract button's pinned corner), and a skin chosen by the server's admin
+ * for every install, said in the Skin pane.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.89";
+export const MIN_ADMINIUM = "0.3.93";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
  * beside its `index.html`): a house's own skin package written for it is
  * served to this install's guest site. Adminium reads it from 0.3.82. 1.1
  * adds the house's legal pages as routes and guards its legal band; a skin
- * written for 1.0 fits it as it is.
+ * written for 1.0 fits it as it is. 1.3 (skin kit 1.2, Adminium 0.3.93) pins
+ * the contract button's corner and derives the accent's tint per theme.
  */
-export const SKIN_CONTRACT = "1.2";
+export const SKIN_CONTRACT = "1.3";
 
 /**
  * The legal texts the guest site shows: a legal notice and a privacy notice, needed wherever the house is, and the

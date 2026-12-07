@@ -51,7 +51,7 @@ describe("the guest site's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.2", "1.1"]);
+    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.3", "1.2"]);
   });
 
   it("names what the site's own code draws (the kit's conformance check)", () => {
@@ -172,7 +172,10 @@ describe("the guest site's skin contract", () => {
     const tokens = readFileSync(join(root, "src", "app", "tokens.css"), "utf8");
     const named = [...tokens.matchAll(/--app-font-(?:text|mono):\s*([^;]+);/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)].map((f) => f[1]!));
     expect([...new Set(named)].sort()).toEqual([...contract.reservedFaces].sort());
-    expect(contract.derived).toEqual({ "--accent-soft": ["--accent", "--surface", 10] });
+    // The tint's share per theme, as the house's own tokens draw it (10% light, 20% dark).
+    const shares = ["light", "dark"].map((theme) => Number(/--accent-soft: color-mix\(in srgb, var\(--wh-accent\) (\d+)%/.exec(tokens.split(/\[data-theme="dark"\]|prefers-color-scheme: dark/)[theme === "light" ? 0 : 1]!)?.[1]));
+    expect(shares).toEqual([10, 20]);
+    expect(contract.derived).toEqual({ "--accent-soft": ["--accent", "--surface", { light: shares[0], dark: shares[1] }] });
     expect(contract.aaPairs).toEqual([{ fg: "--accent", on: "--accent-soft", need: 4.5 }]);
   });
 
@@ -227,7 +230,7 @@ describe("the guest site's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.2" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.3" });
   });
 
   it("1.2: adds the owner's announcement and the footer's own lines, each additive, the announcement no rules slot", () => {
@@ -247,5 +250,25 @@ describe("the guest site's skin contract", () => {
     withLine["of"] = { app: "hotel", contract: "1.2" };
     expect(checkSkin(contract, withLine, files).ok).toBe(true);
     expect(checkSkin(one, withLine, files).ok).toBe(false);
+  });
+
+  it("1.3: pins the contract button's corner at the house's own and derives the tint per theme, Fernlight fitting as it is", () => {
+    const two = read("skin-contracts/1.2.json") as SkinContract;
+    const tokens = readFileSync(join(root, "src", "app", "tokens.css"), "utf8");
+    // The house's corner: its control corner and a pixel (`--app-contract-radius`), as drawn with no skin on.
+    expect(tokens).toContain("--app-contract-radius: calc(var(--radius-control) + 1px);");
+    const control = Number(/--radius-control: (\d+)px;/.exec(tokens)?.[1]);
+    expect(contract.contractRadius).toBe(`${String(control + 1)}px`);
+    expect(two.contractRadius).toBeUndefined();
+    // Everything else is 1.2's: no slot, prop, host or word moved.
+    const rest = (c: SkinContract) => ({ ...c, $comment: undefined, contract: undefined, kit: undefined, derived: undefined, contractRadius: undefined });
+    expect(rest(contract)).toEqual(rest(two));
+    // Fernlight (a 1.0 skin, standing in for every installed one) fits as it is, its dark accent on the stronger tint too.
+    const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
+    const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
+    expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });
+    // Not held yet: Fernlight names its hero by the title and shows a card's price without its note.
+    expect(contract.slots["home.hero"]!.props["title"]!.heading).toBeUndefined();
+    expect(contract.slots["room.card"]!.together).toBeUndefined();
   });
 });
