@@ -110,7 +110,8 @@ describe("the owner's theme over the house's own look and every built-in skin, i
     const css = brandCss(TYPED.at(-1)![1], LOOKS.editorial)!;
     const declared = [...css.matchAll(/\{([^{}]*)\}/g)].flatMap((b) => [...b[1]!.matchAll(/([\w-]+)\s*:/g)].map((d) => d[1]!));
     expect(declared.length).toBeGreaterThan(0);
-    for (const name of declared) expect(name).toMatch(/^--(wh-accent(-fg)?|accent-(2|2-fg|soft)|bg|surface(-2|-3)?|font-(display|heading|text)|radius-(card|control|chip|pill))$/);
+    // `--radius-block` is the kit's own corner for a block (skin kit 0.3.93), set with the others by a shape.
+    for (const name of declared) expect(name).toMatch(/^--(wh-accent(-fg)?|accent-(2|2-fg|soft)|bg|surface(-2|-3)?|font-(display|heading|text)|radius-(card|control|chip|pill|block))$/);
     expect(css).not.toMatch(/url\(|expression|javascript|@import|--app-/i);
     expect(brandCss({ ...NO_THEME, accent: "#0f5132; } body { display: none" }, LOOKS.house)).toBeNull();
   });
