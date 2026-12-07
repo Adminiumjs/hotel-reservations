@@ -969,7 +969,7 @@
   "One more {item}": "Un de plus : {item}",
   "Online": "En ligne",
   "Online · {service}": "En ligne · {service}",
-  "Open Studio › Skins": "Ouvrir Studio › Skins",
+  "Open Studio › Skins": "Ouvrir Studio › Habillages",
   "Open the desk menu": "Ouvrir le menu de la réception",
   "Open the room rack": "Ouvrir le tableau des chambres",
   "optional": "facultatif",
@@ -1234,7 +1234,7 @@
   "Your guest site has no privacy notice yet.": "Votre site pour les clients n’a pas encore de politique de confidentialité.",
   "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Vos propres lignes, affichées à la place de la ligne © de la maison, et vos pages ailleurs. Les pages légales sont toujours dans le bandeau légal sous le pied de page.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Votre propre paquet d’habillage est porté par-dessus {skin} : {name}. La mise en page est celle du paquet ; vos couleurs et vos coins s’appliquent toujours, ses propres polices restent. Il se choisit dans Studio › Skins.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Votre propre paquet d’habillage est porté par-dessus {skin} : {name}. La mise en page est celle du paquet ; vos couleurs et vos coins s’appliquent toujours, ses propres polices restent. Il se choisit dans Studio › Habillages.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Vos prix sont affichés taxes en sus ({tax}). Les clients de l'UE doivent voir des prix TVA comprise : indiquez que vos prix l'incluent déjà, ou convertissez-les."
  },
  "cs-CZ": {
@@ -1588,7 +1588,7 @@
   "One more {item}": "O jeden více: {item}",
   "Online": "Online",
   "Online · {service}": "Online · {service}",
-  "Open Studio › Skins": "Otevřít Studio › Skins",
+  "Open Studio › Skins": "Otevřít Studio › Vzhledy",
   "Open the desk menu": "Otevřít nabídku recepce",
   "Open the room rack": "Otevřít přehled pokojů",
   "optional": "nepovinné",
@@ -1853,7 +1853,7 @@
   "Your guest site has no privacy notice yet.": "Váš web pro hosty zatím nemá zásady ochrany soukromí.",
   "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Vaše vlastní řádky, zobrazené místo řádku © domu, a Vaše stránky jinde. Právní stránky jsou vždy v právním pruhu pod zápatím.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Přes vzhled {skin} je nasazen Váš vlastní balíček vzhledu: {name}. Rozvržení je z balíčku; Vaše barvy a rohy platí dál a jeho vlastní písma zůstávají. Vybírá se ve Studio › Skins.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Přes vzhled {skin} je nasazen Váš vlastní balíček vzhledu: {name}. Rozvržení je z balíčku; Vaše barvy a rohy platí dál a jeho vlastní písma zůstávají. Vybírá se ve Studio › Vzhledy.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "K vašim cenám se připočítává daň ({tax}). Hostům v EU je třeba ukazovat ceny včetně DPH: uveďte, že je vaše ceny už zahrnují, nebo je převeďte."
  },
  "da-DK": {
@@ -2826,7 +2826,7 @@
   "One more {item}": "{item}加一",
   "Online": "网上",
   "Online · {service}": "网上 · {service}",
-  "Open Studio › Skins": "打开 Studio › Skins",
+  "Open Studio › Skins": "打开 Studio › 皮肤",
   "Open the desk menu": "打开前台菜单",
   "Open the room rack": "打开房态表",
   "optional": "选填",
@@ -3091,7 +3091,7 @@
   "Your guest site has no privacy notice yet.": "您的客人网站还没有隐私声明。",
   "Your guest site has no terms yet.": "您的客人网站还没有条款。",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "您自己的文字行（替代本馆的 © 行），以及您在其他地方的页面。法律页面始终位于页脚下方的法律栏中。",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外观包：{name}。布局来自外观包；您的颜色和圆角仍然生效，外观包自己的字体保留。外观包在 Studio › Skins 中选择。",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外观包：{name}。布局来自外观包；您的颜色和圆角仍然生效，外观包自己的字体保留。外观包在 Studio › 皮肤 中选择。",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "您的价格另加税费（{tax}）。须向欧盟客人显示含增值税的价格：请说明您的价格已含增值税，或进行转换。"
  },
  "zh-TW": {
@@ -3445,7 +3445,7 @@
   "One more {item}": "{item}加一",
   "Online": "線上",
   "Online · {service}": "線上 · {service}",
-  "Open Studio › Skins": "開啟 Studio › Skins",
+  "Open Studio › Skins": "開啟 Studio › 外觀",
   "Open the desk menu": "開啟櫃檯選單",
   "Open the room rack": "開啟房態表",
   "optional": "選填",
@@ -3710,7 +3710,7 @@
   "Your guest site has no privacy notice yet.": "您的客人網站還沒有隱私聲明。",
   "Your guest site has no terms yet.": "您的客人網站還沒有條款。",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "您自己的文字行（取代本館的 © 行），以及您在其他地方的頁面。法律頁面始終位於頁尾下方的法律欄中。",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外觀包：{name}。版面來自外觀包；您的顏色和圓角仍然生效，外觀包自己的字型保留。外觀包在 Studio › Skins 中選擇。",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外觀包：{name}。版面來自外觀包；您的顏色和圓角仍然生效，外觀包自己的字型保留。外觀包在 Studio › 外觀 中選擇。",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "您的價格另加稅費（{tax}）。須向歐盟房客顯示含增值稅的價格：請說明您的價格已含增值稅，或進行轉換。"
  },
  "ar-EG": {
@@ -4064,7 +4064,7 @@
   "One more {item}": "واحد أكثر: {item}",
   "Online": "عبر الإنترنت",
   "Online · {service}": "عبر الإنترنت · {service}",
-  "Open Studio › Skins": "افتح Studio › Skins",
+  "Open Studio › Skins": "افتح Studio › المظاهر",
   "Open the desk menu": "افتح قائمة الاستقبال",
   "Open the room rack": "افتح لوحة الغرف",
   "optional": "اختياري",
@@ -4329,7 +4329,7 @@
   "Your guest site has no privacy notice yet.": "ليس لموقع ضيوفك إشعار خصوصية بعد.",
   "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "أسطرك الخاصة، تظهر مكان سطر © الخاص بالبيت، وصفحاتك في أماكن أخرى. الصفحات القانونية دائمًا في الشريط القانوني أسفل التذييل.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "يُرتدى فوق {skin} حزمة المظهر الخاصة بك: {name}. التخطيط تخطيط الحزمة؛ تظل ألوانك وزواياك سارية، وتبقى خطوطها. تُختار في Studio › Skins.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "يُرتدى فوق {skin} حزمة المظهر الخاصة بك: {name}. التخطيط تخطيط الحزمة؛ تظل ألوانك وزواياك سارية، وتبقى خطوطها. تُختار في Studio › المظاهر.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "تُضاف الضريبة فوق أسعارك ({tax}). يجب أن تُعرض على الضيوف في الاتحاد الأوروبي أسعار شاملة ضريبة القيمة المضافة: أشر إلى أن أسعارك تشملها بالفعل، أو حوّلها."
  }
 }
