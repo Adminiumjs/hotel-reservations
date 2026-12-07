@@ -417,6 +417,7 @@ public/fonts/  self-hosted fonts (woff2) and their OFL texts
 ## License
 
 [AGPL-3.0](LICENSE) © 2026 Hotel Reservations. A demo shipped with Adminium.
+Skins that use only the published skin contract may be under any licence (an additional permission under AGPL § 7, in [LICENSE](LICENSE)); each built-in skin's token, face-list and word files are MIT.
 
 ## Building on this app with a coding agent
 
