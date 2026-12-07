@@ -186,6 +186,12 @@ export interface Folio extends StayWithLines {
   nights: Night[];
 }
 
+/** The install's own skin package the guest site wears: its name, and whether the server's admin chose it for every hotel. */
+export interface SkinWorn {
+  name: string;
+  server: boolean;
+}
+
 export interface DeskPort {
   me(): Promise<DeskPerson>;
   /** `folio`: Invoices & Receipts is attached, so the folio can be printed and emailed. */
@@ -297,8 +303,10 @@ export interface DeskPort {
   saveLook?(id: Id, values: Record<string, string | boolean | null>): Promise<Row>;
   /** The guest site beside the desk (`/apps/hotel[/<slug>]/customer/`), where the Skin pane's Preview opens; null where it can't be told. */
   customerAddress?(): string | null;
-  /** The install's own skin package the guest site wears, by its name, read as a guest's page reads it; null for none. */
-  skinPackage?(): Promise<string | null>;
+  /** The install's own skin package the guest site wears, read as a guest's page reads it; null for none. */
+  skinPackage?(): Promise<SkinWorn | null>;
+  /** Whether this person may open Studio's Skins (bootstrap's `manifests.manage`); discovery only. */
+  mayOpenStudioSkins?(): Promise<boolean>;
 
   /** Ends the desk session (Adminium's own sign-out); the demo has none. */
   signOut?(): Promise<void>;

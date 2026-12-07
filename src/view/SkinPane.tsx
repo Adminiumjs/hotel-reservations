@@ -4,7 +4,9 @@
  *
  *   - The skin (House, Editorial, Soft, Postcard), each thumbnail drawn in the
  *     owner's own colours and corners, and the skin package worn over it, when
- *     one is (it is attached in Studio › Apps).
+ *     one is: chosen in Studio › Skins, or by the server's admin for every
+ *     hotel, which only someone who manages Studio can change. A person who
+ *     may open Studio's Skins is given the link there.
  *   - The colours: the accent, a second accent, the page background and the
  *     surface, each a light value and an optional dark one. Hex values only:
  *     one that is not can't be saved. A colour that would make text hard to read
@@ -42,6 +44,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { holdTheme } from "../app/brand.ts";
 import { changedParts, draftOf, hasProblems, ownerOf, previewOf, problemsOf, saveOf, takes, withSkin, type Part, type SkinDraft } from "../app/skinDraft.ts";
 import { ANNOUNCEMENT_ROUTES, COLOUR_COLUMNS, COLOURS, hexOf, MAX, NETWORKS, PREVIEW_SHAPE, type Colour, type HomeSection, type Theme } from "../app/theme.ts";
+import type { SkinWorn } from "../data/ports.ts";
 import { tr } from "../i18n/tr.ts";
 import { FACE_CATALOGUE, FACES, LOOKS, SKIN_IDS, type FaceId, type SkinId } from "./skins/looks.ts";
 
@@ -57,8 +60,10 @@ export interface SkinPaneProps {
   save: (values: Record<string, string | boolean | null>) => Promise<boolean>;
   /** The guest site beside the desk, where Preview opens; null where it can't be told. */
   customerAt: string | null;
-  /** The install's own skin package, by its name; null for none. */
-  skinPackage: () => Promise<string | null>;
+  /** The install's own skin package, by its name, and whether the server's admin chose it; null for none. */
+  skinPackage: () => Promise<SkinWorn | null>;
+  /** Whether this person may open Studio's Skins (discovery only); asked only while a package is worn. */
+  mayOpenStudioSkins: () => Promise<boolean>;
   /** The demo only: its own guest side shows the unsaved skin, with "Make it live" saving it here. */
   previewHere?: (values: PreviewValues, makeLive: () => Promise<boolean>) => void;
 }
@@ -263,7 +268,10 @@ export function SkinPane(props: SkinPaneProps) {
   );
 }
 
-function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: SkinPaneProps & { settings: Readonly<Record<string, unknown>> }) {
+/** Where Studio lists the skins: a dashboard page on the same origin. */
+export const STUDIO_SKINS = "/studio/add-ons#skins";
+
+function SkinForm({ settings, save, customerAt, skinPackage, mayOpenStudioSkins, previewHere }: SkinPaneProps & { settings: Readonly<Record<string, unknown>> }) {
   const focusAfter = useFocusAfterMove();
   const columns = useMemo(() => takes(settings), [settings]);
   const saved = useMemo(() => draftOf(settings), [settings]);
@@ -279,14 +287,19 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
   live.current = { draft, base };
   const [busy, setBusy] = useState(false);
 
-  const [pkg, setPkg] = useState<string | null>(null);
+  const [pkg, setPkg] = useState<SkinWorn | null>(null);
+  const [studio, setStudio] = useState(false);
   useEffect(() => {
     let on = true;
-    void skinPackage().then((name) => on && setPkg(name));
+    void skinPackage().then((worn) => {
+      if (!on) return;
+      setPkg(worn);
+      if (worn !== null) void mayOpenStudioSkins().then((may) => on && setStudio(may));
+    });
     return () => {
       on = false;
     };
-  }, [skinPackage]);
+  }, [skinPackage, mayOpenStudioSkins]);
 
   const makeLive = async (): Promise<boolean> => {
     const { draft: d, base: b } = live.current;
@@ -397,9 +410,21 @@ function SkinForm({ settings, save, customerAt, skinPackage, previewHere }: Skin
           ))}
         </div>
         {pkg === null ? null : (
-          <p className="wh-sk-note">
+          <p className="wh-sk-note" data-set={pkg.server ? "server" : "own"}>
             <Package size={16} aria-hidden="true" />
-            <span>{tr("Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.", { skin: NAME[draft.skin](), name: pkg })}</span>
+            <span>
+              {pkg.server
+                ? tr("{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.", { skin: NAME[draft.skin](), name: pkg.name })
+                : tr("Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.", { skin: NAME[draft.skin](), name: pkg.name })}
+              {studio ? (
+                <>
+                  {" "}
+                  <a className="wh-sk-note-link" href={STUDIO_SKINS} target="_blank" rel="noopener">
+                    {tr("Open Studio › Skins")}
+                  </a>
+                </>
+              ) : null}
+            </span>
           </p>
         )}
       </div>

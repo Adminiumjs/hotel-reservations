@@ -40,6 +40,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name} ({ref}) ist in diesen Nächten in diesem Zimmer — zuerst verlegen.",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} ist schon Gast bei uns ({n} Reservierung)|{name} ist schon Gast bei uns ({n} Reservierungen)",
   "{name} checked out. Room {room} is being cleaned.": "{name} ist ausgecheckt. Zimmer {room} wird gereinigt.",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} wurde von der Administration des Servers für jedes Hotel gewählt, über {skin}. Das Layout ist das des Pakets; Ihre Farben und Ecken gelten weiter. Ändern kann es nur, wer Studio verwaltet.",
   "{name}, {theme}": "{name}, {theme}",
   "{names} now need a room.": "{names} brauchen jetzt ein Zimmer.",
   "{nights} as booked": "{nights} wie gebucht",
@@ -349,6 +350,7 @@
   "One more {item}": "{item}: eins mehr",
   "Online": "Online",
   "Online · {service}": "Online · {service}",
+  "Open Studio › Skins": "Studio › Skins öffnen",
   "Open the desk menu": "Menü der Rezeption öffnen",
   "Open the room rack": "Zimmerspiegel öffnen",
   "optional": "optional",
@@ -613,7 +615,7 @@
   "Your guest site has no privacy notice yet.": "Ihre Gästeseite hat noch keine Datenschutzerklärung.",
   "Your guest site has no terms yet.": "Ihre Gästeseite hat noch keine AGB.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Ihre eigenen Zeilen, angezeigt statt der ©-Zeile des Hauses, und Ihre Seiten anderswo. Die Rechtstexte stehen immer im Rechtsband unter der Fußzeile.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "Über {skin} liegt Ihr eigenes Skin-Paket: {name}. Das Layout ist das des Pakets; Ihre Farben und Ecken gelten weiter, seine eigenen Schriften bleiben. Angehängt wird es in Studio › Apps.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Über {skin} liegt Ihr eigenes Skin-Paket: {name}. Das Layout ist das des Pakets; Ihre Farben und Ecken gelten weiter, seine eigenen Schriften bleiben. Gewählt wird es in Studio › Skins.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Auf Ihre Preise wird die Steuer aufgeschlagen ({tax}). Gästen in der EU sind Preise inklusive MwSt. zu zeigen: Geben Sie an, dass Ihre Preise sie schon enthalten, oder stellen Sie sie um."
  },
  "fr-FR": {
@@ -657,6 +659,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name} ({ref}) occupe cette chambre ces nuits-là — déplacez ce séjour d'abord.",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} a déjà séjourné chez nous ({n} réservation)|{name} a déjà séjourné chez nous ({n} réservations)",
   "{name} checked out. Room {room} is being cleaned.": "{name} est parti. La chambre {room} est en cours de nettoyage.",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} a été choisi par l’administrateur du serveur pour chaque hôtel, par-dessus {skin}. La mise en page est celle du paquet ; vos couleurs et vos coins s’appliquent toujours. Seule une personne qui gère Studio peut le changer.",
   "{name}, {theme}": "{name}, {theme}",
   "{names} now need a room.": "{names} ont maintenant besoin d'une chambre.",
   "{nights} as booked": "{nights} comme réservé",
@@ -966,6 +969,7 @@
   "One more {item}": "Un de plus : {item}",
   "Online": "En ligne",
   "Online · {service}": "En ligne · {service}",
+  "Open Studio › Skins": "Ouvrir Studio › Skins",
   "Open the desk menu": "Ouvrir le menu de la réception",
   "Open the room rack": "Ouvrir le tableau des chambres",
   "optional": "facultatif",
@@ -1230,7 +1234,7 @@
   "Your guest site has no privacy notice yet.": "Votre site pour les clients n’a pas encore de politique de confidentialité.",
   "Your guest site has no terms yet.": "Votre site pour les clients n’a pas encore de conditions.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Vos propres lignes, affichées à la place de la ligne © de la maison, et vos pages ailleurs. Les pages légales sont toujours dans le bandeau légal sous le pied de page.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "Votre propre paquet d’habillage est porté par-dessus {skin} : {name}. La mise en page est celle du paquet ; vos couleurs et vos coins s’appliquent toujours, ses propres polices restent. Il se joint dans Studio › Apps.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Votre propre paquet d’habillage est porté par-dessus {skin} : {name}. La mise en page est celle du paquet ; vos couleurs et vos coins s’appliquent toujours, ses propres polices restent. Il se choisit dans Studio › Skins.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Vos prix sont affichés taxes en sus ({tax}). Les clients de l'UE doivent voir des prix TVA comprise : indiquez que vos prix l'incluent déjà, ou convertissez-les."
  },
  "cs-CZ": {
@@ -1274,6 +1278,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name} ({ref}) je v těch nocích na tomto pokoji — nejdřív je přestěhujte.",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} už je náš host ({n} rezervace)|{name} už je náš host ({n} rezervace)|{name} už je náš host ({n} rezervací)",
   "{name} checked out. Room {room} is being cleaned.": "{name}: odhlášeno. Pokoj {room} se uklízí.",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} vybral správce serveru pro každý hotel, přes vzhled {skin}. Rozvržení je z balíčku; Vaše barvy a rohy platí dál. Změnit ho může jen ten, kdo spravuje Studio.",
   "{name}, {theme}": "{name}, {theme}",
   "{names} now need a room.": "Pokoj teď potřebují: {names}.",
   "{nights} as booked": "{nights} podle rezervace",
@@ -1583,6 +1588,7 @@
   "One more {item}": "O jeden více: {item}",
   "Online": "Online",
   "Online · {service}": "Online · {service}",
+  "Open Studio › Skins": "Otevřít Studio › Skins",
   "Open the desk menu": "Otevřít nabídku recepce",
   "Open the room rack": "Otevřít přehled pokojů",
   "optional": "nepovinné",
@@ -1847,7 +1853,7 @@
   "Your guest site has no privacy notice yet.": "Váš web pro hosty zatím nemá zásady ochrany soukromí.",
   "Your guest site has no terms yet.": "Váš web pro hosty zatím nemá podmínky.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Vaše vlastní řádky, zobrazené místo řádku © domu, a Vaše stránky jinde. Právní stránky jsou vždy v právním pruhu pod zápatím.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "Přes vzhled {skin} je nasazen Váš vlastní balíček vzhledu: {name}. Rozvržení je z balíčku; Vaše barvy a rohy platí dál a jeho vlastní písma zůstávají. Připojuje se ve Studio › Apps.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Přes vzhled {skin} je nasazen Váš vlastní balíček vzhledu: {name}. Rozvržení je z balíčku; Vaše barvy a rohy platí dál a jeho vlastní písma zůstávají. Vybírá se ve Studio › Skins.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "K vašim cenám se připočítává daň ({tax}). Hostům v EU je třeba ukazovat ceny včetně DPH: uveďte, že je vaše ceny už zahrnují, nebo je převeďte."
  },
  "da-DK": {
@@ -1891,6 +1897,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name} ({ref}) bor på dette værelse de nætter — flyt dem først.",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} har allerede booket hos os ({n} reservation)|{name} har allerede booket hos os ({n} reservationer)",
   "{name} checked out. Room {room} is being cleaned.": "{name} er tjekket ud. Værelse {room} bliver gjort rent.",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} er valgt af serverens administrator til alle hoteller, over {skin}. Layoutet er pakkens; dine farver og hjørner gælder stadig. Kun en, der administrerer Studio, kan ændre det.",
   "{name}, {theme}": "{name}, {theme}",
   "{names} now need a room.": "{names} skal nu have et værelse.",
   "{nights} as booked": "{nights} som booket",
@@ -2200,6 +2207,7 @@
   "One more {item}": "En mere: {item}",
   "Online": "Online",
   "Online · {service}": "Online · {service}",
+  "Open Studio › Skins": "Åbn Studio › Skins",
   "Open the desk menu": "Åbn receptionsmenuen",
   "Open the room rack": "Åbn værelsesoversigten",
   "optional": "valgfrit",
@@ -2464,7 +2472,7 @@
   "Your guest site has no privacy notice yet.": "Jeres gæsteside har endnu ingen privatlivspolitik.",
   "Your guest site has no terms yet.": "Jeres gæsteside har endnu ingen betingelser.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "Dine egne linjer, vist i stedet for husets ©-linje, og dine sider andre steder. De juridiske sider er altid i det juridiske bånd under sidefoden.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "Din egen skinpakke ligger over {skin}: {name}. Layoutet er pakkens; dine farver og hjørner gælder stadig, og dens egne skrifter bliver. Den tilknyttes i Studio › Apps.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "Din egen skinpakke ligger over {skin}: {name}. Layoutet er pakkens; dine farver og hjørner gælder stadig, og dens egne skrifter bliver. Den vælges i Studio › Skins.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "Dine priser har skat lagt oveni ({tax}). Gæster i EU skal se priser inkl. moms: sig, at dine priser allerede er inkl. moms, eller omregn dem."
  },
  "zh-CN": {
@@ -2508,6 +2516,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "那几晚 {name}（{ref}）住在这间房 — 请先为其换房。",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} 已是本店客人（{n} 个预订）",
   "{name} checked out. Room {room} is being cleaned.": "{name} 已退房。{room} 号房清洁中。",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} 由服务器管理员为每家酒店选定，覆盖在 {skin} 之上。布局来自外观包；您的颜色和圆角仍然生效。只有管理 Studio 的人才能更改。",
   "{name}, {theme}": "{name}，{theme}",
   "{names} now need a room.": "{names} 现在需要安排房间。",
   "{nights} as booked": "按预订 {nights}",
@@ -2817,6 +2826,7 @@
   "One more {item}": "{item}加一",
   "Online": "网上",
   "Online · {service}": "网上 · {service}",
+  "Open Studio › Skins": "打开 Studio › Skins",
   "Open the desk menu": "打开前台菜单",
   "Open the room rack": "打开房态表",
   "optional": "选填",
@@ -3081,7 +3091,7 @@
   "Your guest site has no privacy notice yet.": "您的客人网站还没有隐私声明。",
   "Your guest site has no terms yet.": "您的客人网站还没有条款。",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "您自己的文字行（替代本馆的 © 行），以及您在其他地方的页面。法律页面始终位于页脚下方的法律栏中。",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "{skin} 之上使用您自己的外观包：{name}。布局来自外观包；您的颜色和圆角仍然生效，外观包自己的字体保留。外观包在 Studio › Apps 中添加。",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外观包：{name}。布局来自外观包；您的颜色和圆角仍然生效，外观包自己的字体保留。外观包在 Studio › Skins 中选择。",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "您的价格另加税费（{tax}）。须向欧盟客人显示含增值税的价格：请说明您的价格已含增值税，或进行转换。"
  },
  "zh-TW": {
@@ -3125,6 +3135,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name}（{ref}）那幾晚住在這間房 — 請先為他們換房。",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} 已在本館有 {n} 筆訂房",
   "{name} checked out. Room {room} is being cleaned.": "{name} 已退房。{room} 號房清潔中。",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "{name} 由伺服器管理員為每家飯店選定，覆蓋在 {skin} 之上。版面來自外觀包；您的顏色和圓角仍然生效。只有管理 Studio 的人才能變更。",
   "{name}, {theme}": "{name}，{theme}",
   "{names} now need a room.": "{names} 現在需要安排房間。",
   "{nights} as booked": "依原訂 {nights}",
@@ -3434,6 +3445,7 @@
   "One more {item}": "{item}加一",
   "Online": "線上",
   "Online · {service}": "線上 · {service}",
+  "Open Studio › Skins": "開啟 Studio › Skins",
   "Open the desk menu": "開啟櫃檯選單",
   "Open the room rack": "開啟房態表",
   "optional": "選填",
@@ -3698,7 +3710,7 @@
   "Your guest site has no privacy notice yet.": "您的客人網站還沒有隱私聲明。",
   "Your guest site has no terms yet.": "您的客人網站還沒有條款。",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "您自己的文字行（取代本館的 © 行），以及您在其他地方的頁面。法律頁面始終位於頁尾下方的法律欄中。",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "{skin} 之上使用您自己的外觀包：{name}。版面來自外觀包；您的顏色和圓角仍然生效，外觀包自己的字型保留。外觀包在 Studio › Apps 中加入。",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "{skin} 之上使用您自己的外觀包：{name}。版面來自外觀包；您的顏色和圓角仍然生效，外觀包自己的字型保留。外觀包在 Studio › Skins 中選擇。",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "您的價格另加稅費（{tax}）。須向歐盟房客顯示含增值稅的價格：請說明您的價格已含增值稅，或進行轉換。"
  },
  "ar-EG": {
@@ -3742,6 +3754,7 @@
   "{name} ({ref}) is in this room on those nights — move them first.": "{name} ({ref}) في هذه الغرفة في تلك الليالي — انقله أولًا.",
   "{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)": "{name} ضيف لدينا بالفعل (لا حجوزات)|{name} ضيف لدينا بالفعل (حجز واحد)|{name} ضيف لدينا بالفعل (حجزان)|{name} ضيف لدينا بالفعل ({n} حجوزات)|{name} ضيف لدينا بالفعل ({n} حجزًا)|{name} ضيف لدينا بالفعل ({n} حجز)",
   "{name} checked out. Room {room} is being cleaned.": "سُجّلت مغادرة {name}. الغرفة {room} قيد التنظيف.",
+  "{name} was chosen by the server's admin for every hotel, over {skin}. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.": "اختار مسؤول الخادم {name} لكل فندق، فوق {skin}. التخطيط تخطيط الحزمة؛ تظل ألوانك وزواياك سارية. لا يغيّره إلا من يدير Studio.",
   "{name}, {theme}": "{name}، {theme}",
   "{names} now need a room.": "{names} بحاجة الآن إلى غرفة.",
   "{nights} as booked": "{nights} كما في الحجز",
@@ -4051,6 +4064,7 @@
   "One more {item}": "واحد أكثر: {item}",
   "Online": "عبر الإنترنت",
   "Online · {service}": "عبر الإنترنت · {service}",
+  "Open Studio › Skins": "افتح Studio › Skins",
   "Open the desk menu": "افتح قائمة الاستقبال",
   "Open the room rack": "افتح لوحة الغرف",
   "optional": "اختياري",
@@ -4315,7 +4329,7 @@
   "Your guest site has no privacy notice yet.": "ليس لموقع ضيوفك إشعار خصوصية بعد.",
   "Your guest site has no terms yet.": "ليس لموقع ضيوفك شروط بعد.",
   "Your own lines, shown in place of the house's © line, and your pages elsewhere. The legal pages are always in the legal band under the footer.": "أسطرك الخاصة، تظهر مكان سطر © الخاص بالبيت، وصفحاتك في أماكن أخرى. الصفحات القانونية دائمًا في الشريط القانوني أسفل التذييل.",
-  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is attached in Studio › Apps.": "يُرتدى فوق {skin} حزمة المظهر الخاصة بك: {name}. التخطيط تخطيط الحزمة؛ تظل ألوانك وزواياك سارية، وتبقى خطوطها. تُرفق في Studio › Apps.",
+  "Your own skin package is worn over {skin}: {name}. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.": "يُرتدى فوق {skin} حزمة المظهر الخاصة بك: {name}. التخطيط تخطيط الحزمة؛ تظل ألوانك وزواياك سارية، وتبقى خطوطها. تُختار في Studio › Skins.",
   "Your prices have tax added on top ({tax}). Guests in the EU are to be shown prices with VAT inside: say your prices already include it, or convert them.": "تُضاف الضريبة فوق أسعارك ({tax}). يجب أن تُعرض على الضيوف في الاتحاد الأوروبي أسعار شاملة ضريبة القيمة المضافة: أشر إلى أن أسعارك تشملها بالفعل، أو حوّلها."
  }
 }

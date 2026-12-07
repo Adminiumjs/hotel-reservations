@@ -18,7 +18,7 @@
  * by Adminium's own change quote, never here; a booking's save carries the
  * price the desk showed and a retry key, and a change the price it showed.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, StayWithLines } from "./ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, SkinWorn, StayWithLines } from "./ports.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
@@ -832,18 +832,36 @@ export class AdminiumDesk implements DeskPort {
     return m === null ? null : `${window.location.origin}${m[1]!}customer/`;
   }
 
-  /** The install's own skin package the guest site wears, by its name: what a guest's page reads (`surface-config.json`). */
-  async skinPackage(): Promise<string | null> {
+  /**
+   * The install's own skin package the guest site wears, by its name, and whether the server's admin chose it for
+   * every install (the skin entry's `set: "server"`, Adminium 0.3.93): what a guest's page reads (`surface-config.json`).
+   */
+  async skinPackage(): Promise<SkinWorn | null> {
     const at = this.customerAddress();
     if (at === null) return null;
     try {
       const res = await fetch(`${at}surface-config.json`, { credentials: "same-origin", cache: "no-store" });
       if (!res.ok) return null;
-      const skin = ((await res.json()) as { skin?: { key?: unknown; name?: unknown } | null }).skin;
+      const skin = ((await res.json()) as { skin?: { key?: unknown; name?: unknown; set?: unknown } | null }).skin;
       const name = typeof skin?.name === "string" && skin.name !== "" ? skin.name : skin?.key;
-      return typeof name === "string" && name !== "" ? name : null;
+      return typeof name === "string" && name !== "" ? { name, server: skin?.set === "server" } : null;
     } catch {
       return null;
+    }
+  }
+
+  /**
+   * Whether this person may open Studio's Skins: `manifests.manage` among the system actions Adminium's bootstrap
+   * says they hold. Discovery only (Studio checks the grant itself); no where it can't be read (a screens-only
+   * session may not read the bootstrap).
+   */
+  async mayOpenStudioSkins(): Promise<boolean> {
+    try {
+      const boot = await this.t.get<{ data?: { systemActions?: unknown } }>("/api/v1/bootstrap");
+      const actions = boot.data?.systemActions;
+      return Array.isArray(actions) && actions.includes("manifests.manage");
+    } catch {
+      return false;
     }
   }
 

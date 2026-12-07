@@ -4,7 +4,10 @@
  * it changed, a field that can't be saved keeps "Make it live" off and the bar
  * names it, the save writes only what changed and only the columns the row
  * has, a row a release behind is told to update, someone who is no manager is
- * told whose it is, and a section's move keeps the focus on its button. Also
+ * told whose it is, and a section's move keeps the focus on its button. A
+ * skin package worn over the skin is named: the house's own (chosen in Studio ›
+ * Skins), or the server admin's for every hotel, with the link to Studio's
+ * Skins only for someone who may open them. Also
  * the desk's own screen: the demo's manager reaches it, the front desk does
  * not see it in the sidebar.
  */
@@ -46,6 +49,7 @@ async function draw(props: Partial<SkinPaneProps> = {}): Promise<{ saved: Record
     },
     customerAt: null,
     skinPackage: () => Promise.resolve(null),
+    mayOpenStudioSkins: () => Promise.resolve(false),
     ...props,
   };
   await act(async () => root!.render(<SkinPane {...all} />));
@@ -116,10 +120,45 @@ describe("the skin pane", () => {
     expect(bar()).toBe("Not live yet: home page. Guests still see the live site.");
   });
 
-  it("names a skin package worn over the skin", async () => {
-    await draw({ skinPackage: () => Promise.resolve("Fernlight") });
-    await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-    expect(q(".wh-sk-note").textContent).toContain("Your own skin package is worn over House: Fernlight.");
+  describe("the skin package banner", () => {
+    const settle = () => act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
+
+    it("is not there while no package is worn, and Studio is not asked", async () => {
+      let asked = 0;
+      await draw({ mayOpenStudioSkins: () => (asked++, Promise.resolve(true)) });
+      await settle();
+      expect(host.querySelector(".wh-sk-note")).toBeNull();
+      expect(asked).toBe(0);
+    });
+
+    it("names the house's own package, chosen in Studio › Skins, with no link for someone who can't open it", async () => {
+      await draw({ skinPackage: () => Promise.resolve({ name: "Fernlight", server: false }) });
+      await settle();
+      expect(q(".wh-sk-note").dataset["set"]).toBe("own");
+      expect(q(".wh-sk-note").textContent).toBe("Your own skin package is worn over House: Fernlight. Its layout is the package's; your colours and corners still apply, and its own faces stay. It is chosen in Studio › Skins.");
+      expect(host.querySelector(".wh-sk-note a")).toBeNull();
+    });
+
+    it("links to Studio's Skins, in a new tab, for someone who may open them", async () => {
+      await draw({ skinPackage: () => Promise.resolve({ name: "Fernlight", server: false }), mayOpenStudioSkins: () => Promise.resolve(true) });
+      await settle();
+      const link = q<HTMLAnchorElement>(".wh-sk-note a");
+      expect(link.textContent).toBe("Open Studio › Skins");
+      expect(link.getAttribute("href")).toBe("/studio/add-ons#skins");
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener");
+    });
+
+    it("says the server's admin chose it for every hotel, and only someone who manages Studio can change it", async () => {
+      await draw({ skinPackage: () => Promise.resolve({ name: "Fernlight", server: true }) });
+      await settle();
+      expect(q(".wh-sk-note").dataset["set"]).toBe("server");
+      expect(q(".wh-sk-note").textContent).toBe("Fernlight was chosen by the server's admin for every hotel, over House. Its layout is the package's; your colours and corners still apply. Only someone who manages Studio can change it.");
+      expect(host.querySelector(".wh-sk-note a")).toBeNull();
+      await draw({ skinPackage: () => Promise.resolve({ name: "Fernlight", server: true }), mayOpenStudioSkins: () => Promise.resolve(true) });
+      await settle();
+      expect(host.querySelectorAll(".wh-sk-note a")).toHaveLength(1);
+    });
   });
 
   it("tells an install a release behind to update, and draws only the fields its row has", async () => {

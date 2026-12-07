@@ -2,7 +2,7 @@
  * The real desk door over a stand-in session transport: which route each call
  * reads and writes, with what, and how a refusal reaches the screens.
  */
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminiumDesk, type EventSourceLike } from "./adminiumDesk.ts";
 import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
@@ -301,6 +301,38 @@ describe("the real desk door", () => {
     expect((await desk.folio(41)).nights).toEqual([{ date: "2026-07-27", rate: 185, base: 170, tags: [] }]);
     stale = true;
     expect((await desk.folio(41)).nights).toEqual([]);
+  });
+
+  describe("the skin package the guest site wears, and Studio's Skins", () => {
+    afterEach(() => vi.unstubAllGlobals());
+    const served = (skin: unknown) => {
+      vi.stubGlobal("window", { location: { pathname: "/apps/hotel/wren/staff/skin", origin: "https://hotels.test" } });
+      const asked: string[] = [];
+      vi.stubGlobal("fetch", async (url: string) => (asked.push(url), new Response(JSON.stringify({ skin }), { status: 200 })));
+      return asked;
+    };
+
+    it("reads the customer config's skin entry: its name, and whether the server's admin chose it", async () => {
+      const desk = new AdminiumDesk(transport({}).t, config());
+      const asked = served({ key: "local-fernlight-skin", name: "Fernlight" });
+      expect(await desk.skinPackage()).toEqual({ name: "Fernlight", server: false });
+      expect(asked).toEqual(["https://hotels.test/apps/hotel/wren/customer/surface-config.json"]);
+      served({ key: "local-fernlight-skin", name: "Fernlight", set: "server" });
+      expect(await desk.skinPackage()).toEqual({ name: "Fernlight", server: true });
+      served({ key: "local-fernlight-skin", set: "everyone" });
+      expect(await desk.skinPackage()).toEqual({ name: "local-fernlight-skin", server: false });
+      served(null);
+      expect(await desk.skinPackage()).toBeNull();
+    });
+
+    it("may open Studio's Skins only with manifests.manage among bootstrap's system actions, and not where it can't be read", async () => {
+      const boot = (systemActions: unknown) => new AdminiumDesk(transport({ "GET /api/v1/bootstrap": () => ({ data: { csrfToken: "x", systemActions } }) }).t, config());
+      expect(await boot(["manifests.manage", "texts.read"]).mayOpenStudioSkins()).toBe(true);
+      expect(await boot(["texts.read"]).mayOpenStudioSkins()).toBe(false);
+      expect(await boot(undefined).mayOpenStudioSkins()).toBe(false);
+      // A screens-only session: the bootstrap is refused.
+      expect(await new AdminiumDesk(transport({}).t, config()).mayOpenStudioSkins()).toBe(false);
+    });
   });
 
   it("hears the tables this person may read on one stream, and says when it was away", async () => {

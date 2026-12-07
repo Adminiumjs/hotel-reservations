@@ -211,10 +211,12 @@ guest site shows the EU's consumer parts.
   the footer's contact lines and links. **Preview** opens the site with your
   unsaved changes in a new tab; nothing changes for guests until **Make it
   live**.
-- **Your own skin package**, attached to the app in Studio › Apps, is worn in
-  place of the built-in skin for that copy of the app, if it fits the site's
-  skin contract (`public/skin-contract.json`, now 1.2; `skins/fernlight/` is
-  an example). On every page that prices or reserves it draws only the header
+- **Your own skin package**, chosen in Studio › Skins, is worn in place of
+  the built-in skin for that copy of the app, if it fits the site's skin
+  contract (`public/skin-contract.json`, now 1.3; `skins/fernlight/` is an
+  example). A package the server's admin chose for every hotel is said so in
+  the Skin pane: only someone who manages Studio can change it. On every page
+  that prices or reserves it draws only the header
   and footer: the button that books, the total and the legal band stay the
   site's own. `?skin=off` shows the site without it.
 - **Landing pages.** With the Landing pages add-on attached and on, each live
@@ -409,7 +411,7 @@ src/
   contract/    the three-engine contract
   testing/     the product's manifest validator, vendored for the tests
 e2e/           the browser walk (Playwright + axe); visual/ the screenshots
-skin-contracts/ every released skin contract (1.0, 1.1, 1.2)
+skin-contracts/ every released skin contract (1.0, 1.1, 1.2, 1.3)
 skins/         fernlight, an example skin package
 public/fonts/  self-hosted fonts (woff2) and their OFL texts
 ```
@@ -417,7 +419,7 @@ public/fonts/  self-hosted fonts (woff2) and their OFL texts
 ## License
 
 [AGPL-3.0](LICENSE) © 2026 Hotel Reservations. A demo shipped with Adminium.
-Skins that use only the published skin contract may be under any licence (an additional permission under AGPL § 7, in [LICENSE](LICENSE)); each built-in skin's token, face-list and word files are MIT.
+Skins that use only the published skin contract may be under any licence (an additional permission under AGPL section 7, in [LICENSE](LICENSE)); each built-in skin's token, face-list and word files are MIT.
 
 ## Building on this app with a coding agent
 

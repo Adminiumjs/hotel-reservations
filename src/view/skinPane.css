@@ -37,6 +37,7 @@
 .wh-sk-radio { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
 .wh-sk-note { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--radius-control); background: var(--info-soft); color: var(--fg); font-size: var(--text-sm); line-height: 1.5; }
 .wh-sk-note svg { flex: 0 0 auto; margin-block-start: 2px; color: var(--info); }
+.wh-sk-note-link { color: inherit; font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Fields. */
 .wh-sk-field { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; }
