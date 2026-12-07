@@ -102,6 +102,9 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       const { startSkinPreview } = await import("./preview.ts");
       startSkinPreview([window.location.origin, originOf(served.baseUrl)]);
     }
+    // A preview or throwaway server's built-in skin, worn for this page load only (stored nowhere); a package draws over it.
+    const { takeServedLook } = await import("./preview.ts");
+    takeServedLook(served.look);
     // The install's own skin, when it has one: loaded within the kit's budget or not at all, before the first paint.
     // An open tab asks the config again when it is shown: a skin taken away drops at once.
     if (served.skin !== undefined) {
@@ -121,9 +124,10 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
   // The address bar's screen first, then where the guest's link or kept session takes them: the link wins.
   if (HOSTED) await attachToHost(app);
   if (app.persona === "guest") {
-    // The built-in skin the house chose (Settings › Skin), on before the first paint; an install's own package draws over it.
-    const { skinOf, wearSkin } = await import("../view/skins/index.ts");
-    await wearSkin(skinOf(app.world()?.H?.skin));
+    // The built-in skin the house chose (Settings › Skin), or the served config's for this load, on before the first
+    // paint; an install's own package draws over it.
+    const [{ skinOf, wearSkin }, { servedLook }] = await Promise.all([import("../view/skins/index.ts"), import("./preview.ts")]);
+    await wearSkin(skinOf(servedLook() ?? app.world()?.H?.skin));
     await app.arrive(entry.place, entry.token);
     // Signed in behind the sign-in gate: the site is read again as the guest may see it (a guest the house did not
     // invite is then told so: the next refusal puts the site behind that gate).

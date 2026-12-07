@@ -21,6 +21,7 @@
 import { startPreview, type PreviewTab, type PreviewWindow } from "@adminiumjs/skin-kit/preview";
 import { useSyncExternalStore } from "react";
 
+import { isSkinId, type SkinId } from "../view/skins/looks.ts";
 import { PREVIEW_SHAPE } from "./theme.ts";
 
 export interface Preview {
@@ -120,5 +121,23 @@ export function previewed(look: Readonly<Record<string, unknown>>, preview: Prev
   return preview === null ? { ...look } : { ...look, ...preview.settings };
 }
 
-/** The look the guest site draws now: the saved row's, or a preview's over it. */
-export const lookNow = (look: Readonly<Record<string, unknown>> | undefined): Record<string, unknown> => previewed(look ?? {}, current);
+/**
+ * The built-in skin a preview or throwaway server names in the served config (`look`), for this page load
+ * only: held here and nowhere else (no setting, no storage), so the next load wears the house's choice again.
+ */
+let served: SkinId | null = null;
+
+/** Take the served config's `look`: one of the site's own skin ids, or nothing (an unknown id, a non-string or "" is ignored). */
+export function takeServedLook(value: unknown): void {
+  served = isSkinId(value) ? value : null;
+}
+
+/** The served config's skin for this page load, or null: it stands in for the house's saved choice. */
+export const servedLook = (): SkinId | null => served;
+
+/**
+ * The look the guest site draws now: the saved row's, or a preview's over it. A served config's skin stands in for
+ * the saved one; a preview tab's unsaved skin still wins over it.
+ */
+export const lookNow = (look: Readonly<Record<string, unknown>> | undefined): Record<string, unknown> =>
+  previewed(served === null ? (look ?? {}) : { ...look, skin: served }, current);

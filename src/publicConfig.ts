@@ -32,6 +32,7 @@ import { surfaceOf, type ServedSurface } from "./app/gate.ts";
 import { pagesOf, type PagesAt } from "./app/pages.ts";
 import { setAppName } from "./i18n/ambient.ts";
 import { HOSTED, SURFACE_SIDE } from "./surface.ts";
+import { isSkinId, type SkinId } from "./view/skins/looks.ts";
 // The mount-path math lives with the staff resolver because that is the one
 // module every app in the fleet has; it is not staff-specific.
 import { configBase } from "./staffConnection.ts";
@@ -65,6 +66,12 @@ export interface SurfaceConfig {
    * the install wears none.
    */
   skin?: unknown;
+  /**
+   * One of the site's built-in skins, by id, as a preview or throwaway server names it in the config (`look`):
+   * worn for this page load over the house's choice, stored nowhere (`app/preview.ts`). An unknown id, a
+   * non-string or "" is none. An install's own skin package still draws over it.
+   */
+  look?: SkinId;
   /**
    * Where this install's live Landing pages are read (`_pages/`), while Adminium serves any to it (the config's
    * `pages`, the Landing pages add-on attached): two paths on this site. Absent: the site shows no pages.
@@ -144,6 +151,7 @@ export async function resolveSurfaceConfig(
     const rehearsal = (doc as { rehearsal?: { csrfToken?: unknown } | null }).rehearsal;
     const rehearsalToken = typeof rehearsal?.csrfToken === "string" && rehearsal.csrfToken !== "" ? rehearsal.csrfToken : null;
     const skin = (doc as { skin?: unknown }).skin;
+    const look = (doc as { look?: unknown }).look;
     const pages = pagesOf((doc as { pages?: unknown }).pages);
     const surface = surfaceOf((doc as { surface?: unknown }).surface);
     return {
@@ -153,6 +161,7 @@ export async function resolveSurfaceConfig(
       ...(publicKeys === null ? {} : { publicKeys }),
       ...(rehearsalToken === null ? {} : { rehearsal: { csrfToken: rehearsalToken } }),
       ...(skin === undefined || skin === null ? {} : { skin }),
+      ...(isSkinId(look) ? { look } : {}),
       ...(pages === null ? {} : { pages }),
       ...(surface === null ? {} : { surface }),
     };
