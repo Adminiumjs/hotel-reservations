@@ -237,6 +237,9 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Moving from 0.3.7.** 0.3.8 needs Adminium 0.3.93: update Adminium first, then the app. It updates a 0.3.7 install
+in place, changes no table and asks nothing new; stays, legal texts and the skin stay as they were.
+
 **Moving from 0.3.6.** 0.3.7 updates a 0.3.6 install in place — update
 Adminium to 0.3.89 first, then the app, and every copy of it on the same
 server back to back. Nothing in the database changes: the terms count as

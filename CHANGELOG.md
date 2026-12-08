@@ -3,6 +3,19 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.8
+
+On **Adminium 0.3.93 or later** (0.3.7 needed 0.3.89): update Adminium first. It updates a house on 0.3.7 in place,
+changes no table and asks nothing new: stays, the legal texts, the skin and your words stay as they were.
+
+- **Skins that use only the published contract may be under any licence.** The licence says so now in plain words
+  (AGPL section 7 permission). The files of the skins built into Hotel Reservations are MIT, so a copy may reuse them.
+- **The Skin pane says who chose the skin.** When a skin package is worn, or was chosen by the server's admin for
+  every hotel, the pane names it and, for people who may manage add-ons, links to Studio, Skins.
+- **The skin contract is 1.3.** The contract's button follows the guest site's corner radius.
+- **The built-in looks are listed in the skin contract** (House, Editorial, Soft, Postcard), so a copy of Hotel
+  Reservations can be asked to wear one by name for a single visit. Nothing is stored by that.
+
 ## 0.3.7
 
 A small release after 0.3.6, on **Adminium 0.3.89 or later** (0.3.6 needed 0.3.88): update Adminium first. It updates

@@ -27,7 +27,7 @@ import { textTemplates } from "./texts.ts";
  * shows; the Skin row in Adminium's sidebar offered to a manager alone; the
  * house's own second accent named for the Skin pane. Needs Adminium 0.3.89.
  */
-export const VERSION = "0.3.7";
+export const VERSION = "0.3.8";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
