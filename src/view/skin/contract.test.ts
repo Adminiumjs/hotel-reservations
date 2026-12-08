@@ -261,7 +261,7 @@ describe("the guest site's skin contract", () => {
     expect(contract.contractRadius).toBe(`${String(control + 1)}px`);
     expect(two.contractRadius).toBeUndefined();
     // Everything else is 1.2's: no slot, prop, host or word moved.
-    const rest = (c: SkinContract) => ({ ...c, $comment: undefined, contract: undefined, kit: undefined, derived: undefined, contractRadius: undefined });
+    const rest = (c: SkinContract) => ({ ...c, $comment: undefined, contract: undefined, kit: undefined, derived: undefined, contractRadius: undefined, looks: undefined });
     expect(rest(contract)).toEqual(rest(two));
     // Fernlight (a 1.0 skin, standing in for every installed one) fits as it is, its dark accent on the stronger tint too.
     const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;

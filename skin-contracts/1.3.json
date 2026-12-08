@@ -8,6 +8,28 @@
     "Manrope",
     "JetBrains Mono"
   ],
+  "looks": [
+    {
+      "id": "house",
+      "name": "House",
+      "author": "the Hotel Reservations authors"
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "author": "the Hotel Reservations authors"
+    },
+    {
+      "id": "soft",
+      "name": "Soft",
+      "author": "the Hotel Reservations authors"
+    },
+    {
+      "id": "postcard",
+      "name": "Postcard",
+      "author": "the Hotel Reservations authors"
+    }
+  ],
   "derived": {
     "--accent-soft": [
       "--accent",
