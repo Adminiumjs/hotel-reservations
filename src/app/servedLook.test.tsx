@@ -32,7 +32,7 @@ let demo: DemoAdminium;
 /** The customer config as a preview server serves it, with `look` as given. */
 async function served(look: unknown) {
   const fetchImpl = (async (url: string) => {
-    if (String(url) !== "/apps/hotel/customer/surface-config.json") return new Response(null, { status: 404 });
+    if (String(url) !== "/apps/hotel/customer/surface-config.json?pages=2") return new Response(null, { status: 404 });
     return Response.json({ publishableKey: "pk_test", baseUrl: "https://hotel.example.test", look });
   }) as typeof fetch;
   const read = await resolveSurfaceConfig({ baked: {}, hostedCustomer: true, base: "/apps/hotel/customer/", origin: "https://hotel.example.test", fetchImpl });
