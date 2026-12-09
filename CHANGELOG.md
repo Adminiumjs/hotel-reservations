@@ -3,6 +3,19 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.9
+
+On **Adminium 0.3.96 or later** (0.3.8 needed 0.3.93): update Adminium first. It updates a house on 0.3.8 in place,
+changes no table and asks nothing new: stays, your Landing pages, the legal texts and the skin stay as they were.
+
+- **Landing pages in the site page format.** The guest site asks Adminium for the pages you make with Landing pages in
+  the new site page format, and draws them with the renderer Adminium draws its own pages with. A server that still
+  sends the older page format is drawn as before, so your pages keep showing whichever one Adminium serves.
+- **The skin contract is 1.4.** It only says the guest site takes its pages in the site format (kit 1.3). A skin
+  written for 1.0 to 1.3 works unchanged, and a skin's own pages may now be written in the site format too.
+- A page may show any of the site format's icons, the arrows, menu, search, bag, cutlery, coffee, scissors, camera,
+  music, gift, home and info among them.
+
 ## 0.3.8
 
 On **Adminium 0.3.93 or later** (0.3.7 needed 0.3.89): update Adminium first. It updates a house on 0.3.7 in place,

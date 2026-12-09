@@ -22,12 +22,11 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the house's terms needed only while the guest site shows the
- * EU's consumer parts; new dates accepted under the legal texts the page
- * shows; the Skin row in Adminium's sidebar offered to a manager alone; the
- * house's own second accent named for the Skin pane. Needs Adminium 0.3.89.
+ * This release: the house's Landing pages read in the site page format, the
+ * older version 1 still drawn, and the skin contract 1.4 (kit 1.3) that says
+ * so. Needs Adminium 0.3.96.
  */
-export const VERSION = "0.3.8";
+export const VERSION = "0.3.9";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
