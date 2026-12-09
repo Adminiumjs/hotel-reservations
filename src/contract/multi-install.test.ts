@@ -105,7 +105,8 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
       /** What each create sent, by the door's ref: what this build's site offered the install. */
       const sent: { which: Which; ref: string; values: Row }[] = [];
 
-      const served = async (which: Which) => ok(await new Caller(server.base).get<{ publishableKey: string; publicKeys?: Record<string, string>; tables?: Record<string, string>; skin?: { key: string } }>(`${mount[which]}surface-config.json`));
+      /** An install's config as this build's site asks for it (`?pages=2`: its Landing pages in the site format). */
+      const served = async (which: Which) => ok(await new Caller(server.base).get<{ publishableKey: string; publicKeys?: Record<string, string>; tables?: Record<string, string>; skin?: { key: string } }>(`${mount[which]}surface-config.json?pages=2`));
       /** This build's guest door on an install, as a fresh tab boots it from that install's own config. */
       const doorOn = async (which: Which) => {
         const doc = await served(which);
@@ -360,8 +361,7 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
           expect(doc.pages, which).toBeUndefined();
           // An install on this Adminium is served its one surface, open to all; the site draws no gate.
           expect(surfaceOf(doc.surface) ?? { open: true, audience: "open" }, which).toMatchObject({ open: true, audience: "open" });
-          const page = await fetch(`${server.base}${mount[which]}_pages/our-story`);
-          expect(page.status, which).toBe(404);
+          for (const ask of ["", "?v=2"]) expect((await fetch(`${server.base}${mount[which]}_pages/our-story${ask}`)).status, `${which}${ask}`).toBe(404);
         }
       });
 

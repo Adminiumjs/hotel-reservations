@@ -64,10 +64,12 @@ export interface StandOptions {
   built?: boolean;
   /** Leave the app's sample out. */
   noSample?: boolean;
+  /** More of the server's environment: a switch its e2e boot reads (`E2E_EXPERIMENTAL_SITES`). */
+  env?: NodeJS.ProcessEnv;
 }
 
 export async function standUp(engine: Engine, port: number, database: string, options: StandOptions = {}): Promise<Stand> {
-  const server = await boot(engine, port, DEMO_START, { database });
+  const server = await boot(engine, port, DEMO_START, { database, ...(options.env === undefined ? {} : { env: options.env }) });
   const staff = new Caller(server.base, { origin: server.base });
   await staff.signIn(ADMIN.email, ADMIN.password);
   const connectionId = ok(await staff.get<{ connections: { id: string; name: string }[] }>("/api/v1/connections")).connections.find((c) => c.name === "northwind")!.id;
