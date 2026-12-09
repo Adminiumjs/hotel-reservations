@@ -66,9 +66,11 @@ export const MIN_ADMINIUM = "0.3.93";
  * served to this install's guest site. Adminium reads it from 0.3.82. 1.1
  * adds the house's legal pages as routes and guards its legal band; a skin
  * written for 1.0 fits it as it is. 1.3 (skin kit 1.2, Adminium 0.3.93) pins
- * the contract button's corner and derives the accent's tint per theme.
+ * the contract button's corner and derives the accent's tint per theme; 1.4
+ * (skin kit 1.3) takes the owner's Landing pages in the site page format. A
+ * skin written for 1.0 to 1.3 fits 1.4 as it is.
  */
-export const SKIN_CONTRACT = "1.3";
+export const SKIN_CONTRACT = "1.4";
 
 /**
  * The legal texts the guest site shows: a legal notice and a privacy notice, needed wherever the house is, and the

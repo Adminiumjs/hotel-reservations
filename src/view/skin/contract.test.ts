@@ -19,7 +19,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { contractProblems, PAGE_ADDRESS_RE, parseContract, screenKindOf, type PropSpec, type SkinContract } from "@adminiumjs/skin-kit";
-import { assertAdditive, checkSkin, contractConformance } from "@adminiumjs/skin-kit/testing";
+import { assertAdditive, checkSkin, contractConformance, diffContracts } from "@adminiumjs/skin-kit/testing";
 import { describe, expect, it } from "vitest";
 
 import { HouseApp } from "../../app/house.ts";
@@ -51,7 +51,7 @@ describe("the guest site's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.3", "1.2"]);
+    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.4", "1.3"]);
   });
 
   it("names what the site's own code draws (the kit's conformance check)", () => {
@@ -179,8 +179,8 @@ describe("the guest site's skin contract", () => {
     expect(contract.aaPairs).toEqual([{ fg: "--accent", on: "--accent-soft", need: 4.5 }]);
   });
 
-  it("shows pages at /pages/, the guest router's one parameter path, held to the kit's address rule", () => {
-    expect(parseContract(contract).pages).toEqual({ prefix: `/${PAGES_PREFIX}/` });
+  it("shows pages at /pages/ in the site format kit 1.3 reads, the guest router's one parameter path, held to the kit's address rule", () => {
+    expect(parseContract(contract).pages).toEqual({ prefix: `/${PAGES_PREFIX}/`, format: 2 });
     expect(PAGE_ADDRESS.source).toBe(PAGE_ADDRESS_RE.source);
     // The prefix is no screen's path: a page's address never shadows one.
     expect(SURFACE_NAV.map((e) => e.path)).not.toContain(PAGES_PREFIX);
@@ -192,7 +192,7 @@ describe("the guest site's skin contract", () => {
     const manifest = read("skins/fernlight/manifest.json") as { key: string; addOn: { attaches: { app: string }[]; skin: { of: unknown; data: string; assets: string[] } } };
     expect(manifest.key).toMatch(/^local-/);
     expect(manifest.addOn.attaches).toEqual([{ app: "hotel" }]);
-    // Written for 1.0, it fits 1.2 as it is: a minor only adds.
+    // Written for 1.0, it fits 1.4 as it is: a minor only adds.
     expect(manifest.addOn.skin.of).toEqual({ app: "hotel", contract: "1.0" });
     const files = manifest.addOn.skin.assets;
     expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });
@@ -230,7 +230,7 @@ describe("the guest site's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.3" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.4" });
   });
 
   it("1.2: adds the owner's announcement and the footer's own lines, each additive, the announcement no rules slot", () => {
@@ -254,15 +254,17 @@ describe("the guest site's skin contract", () => {
 
   it("1.3: pins the contract button's corner at the house's own and derives the tint per theme, Fernlight fitting as it is", () => {
     const two = read("skin-contracts/1.2.json") as SkinContract;
+    const three = read("skin-contracts/1.3.json") as SkinContract;
     const tokens = readFileSync(join(root, "src", "app", "tokens.css"), "utf8");
     // The house's corner: its control corner and a pixel (`--app-contract-radius`), as drawn with no skin on.
     expect(tokens).toContain("--app-contract-radius: calc(var(--radius-control) + 1px);");
     const control = Number(/--radius-control: (\d+)px;/.exec(tokens)?.[1]);
-    expect(contract.contractRadius).toBe(`${String(control + 1)}px`);
+    expect(three.contractRadius).toBe(`${String(control + 1)}px`);
+    expect(contract.contractRadius).toBe(three.contractRadius);
     expect(two.contractRadius).toBeUndefined();
     // Everything else is 1.2's: no slot, prop, host or word moved.
     const rest = (c: SkinContract) => ({ ...c, $comment: undefined, contract: undefined, kit: undefined, derived: undefined, contractRadius: undefined, looks: undefined });
-    expect(rest(contract)).toEqual(rest(two));
+    expect(rest(three)).toEqual(rest(two));
     // Fernlight (a 1.0 skin, standing in for every installed one) fits as it is, its dark accent on the stronger tint too.
     const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
     const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
@@ -270,5 +272,13 @@ describe("the guest site's skin contract", () => {
     // Not held yet: Fernlight names its hero by the title and shows a card's price without its note.
     expect(contract.slots["home.hero"]!.props["title"]!.heading).toBeUndefined();
     expect(contract.slots["room.card"]!.together).toBeUndefined();
+  });
+
+  it("1.4: takes its pages in the site format and changes nothing else (kit 1.3), a 1.3 skin fitting as it is", () => {
+    const changes = diffContracts(read("skin-contracts/1.3.json") as SkinContract, contract);
+    expect(changes.map((c) => `${c.kind} ${c.path} ${c.what}`)).toEqual(["additive pages.format takes its pages in the site format"]);
+    const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
+    const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
+    expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });
   });
 });

@@ -213,7 +213,7 @@ guest site shows the EU's consumer parts.
   live**.
 - **Your own skin package**, chosen in Studio › Skins, is worn in place of
   the built-in skin for that copy of the app, if it fits the site's skin
-  contract (`public/skin-contract.json`, now 1.3; `skins/fernlight/` is an
+  contract (`public/skin-contract.json`, now 1.4; `skins/fernlight/` is an
   example). A package the server's admin chose for every hotel is said so in
   the Skin pane: only someone who manages Studio can change it. On every page
   that prices or reserves it draws only the header
@@ -414,7 +414,7 @@ src/
   contract/    the three-engine contract
   testing/     the product's manifest validator, vendored for the tests
 e2e/           the browser walk (Playwright + axe); visual/ the screenshots
-skin-contracts/ every released skin contract (1.0, 1.1, 1.2, 1.3)
+skin-contracts/ every released skin contract (1.0, 1.1, 1.2, 1.3, 1.4)
 skins/         fernlight, an example skin package
 public/fonts/  self-hosted fonts (woff2) and their OFL texts
 ```
