@@ -55,10 +55,13 @@ export const VERSION = "0.3.8";
  * skin kit that keeps the contract button's icon whole; and (0.3.93) the skin
  * kit 1.2 the skin contract 1.3 asks for (the dark theme's own tint share, the
  * contract button's pinned corner), and a skin chosen by the server's admin
- * for every install, said in the Skin pane.
+ * for every install, said in the Skin pane; and (0.3.96) the skin kit 1.3 the
+ * skin contract 1.4 asks for, which on a server with sites serves the owner's
+ * Landing pages in the site page format to a site that asks for it
+ * (`?pages=2`; an older one refuses a kit 1.3 contract).
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.93";
+export const MIN_ADMINIUM = "0.3.96";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served

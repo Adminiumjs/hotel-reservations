@@ -22,7 +22,7 @@ because $1,099.03 is still on the folio.
 
 ## What it needs
 
-- Adminium **0.3.89** or later, on SQLite, Postgres or MySQL.
+- Adminium **0.3.96** or later, on SQLite, Postgres or MySQL.
 - Nothing else. Three add-ons are offered at install, and the house is whole
   with none of them (a fourth, **Landing pages**, puts your own pages inside
   the guest site: see below):
