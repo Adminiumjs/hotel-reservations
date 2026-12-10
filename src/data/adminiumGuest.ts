@@ -609,6 +609,22 @@ export class AdminiumGuest implements GuestPort {
     });
   }
 
+  // ── visit counting (Adminium 0.3.97) ──────────────────────────────────────
+
+  seen(screen: string): void {
+    this.customer.pageSeen(screen);
+  }
+
+  looked(roomTypeId: string): void {
+    // The room type's one row, read by its key: Adminium counts that as a look at it. What it answers is not needed.
+    void this.customer.get(this.refs.types, roomTypeId).catch(() => undefined);
+  }
+
+  /** The site's own public client: the visit banner asks and answers through it. */
+  get visits(): PublicClient {
+    return this.customer;
+  }
+
   signOut(): Promise<void> {
     return answer(async () => {
       await Promise.all([

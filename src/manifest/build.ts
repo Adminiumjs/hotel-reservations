@@ -115,6 +115,13 @@ export const CUSTOMER_ROUTES = {
   reservations: "/reservations",
   // A gift card's balance: the key Offers & gift cards' own email looks for.
   giftCard: "/gift-card",
+  // The screens the site counts for the owner's Visitors tab by these names (Adminium 0.3.97), beside those above: a
+  // room type's page (opened from the rooms), the confirmation (after reserving), a legal page (`/legal/<page>`) and
+  // one of the house's pages (`/pages/<address>`).
+  roomType: "/rooms",
+  confirmation: "/reserve",
+  legal: "/legal",
+  page: "/pages",
 };
 
 export function buildManifest(): Record<string, unknown> {

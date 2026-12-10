@@ -3,7 +3,7 @@
  * and writes, with which key and session, and how a refusal reaches the
  * screens.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AdminiumGuest } from "./adminiumGuest.ts";
 import { isApiError } from "./wire.ts";
@@ -293,5 +293,30 @@ describe("the real guest door", () => {
     await second.signOutEverywhere();
     expect(s.calls.at(-1)).toMatchObject({ method: "POST", path: "/api/v1/public/session/revoke-all", session: "again" });
     expect(storage.getItem("wh.session.customer")).toBeNull();
+  });
+});
+
+describe("visit counting (Adminium 0.3.97)", () => {
+  it("passes a screen's name to the public client, and reads a room type's one row through the room types entry", async () => {
+    const s = server({ [`GET ${R}/hotel_room_types/3`]: () => json({ data: { id: 3 } }) });
+    const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });
+    const pageSeen = vi.spyOn(guest.visits as unknown as { pageSeen: (name: string) => void }, "pageSeen").mockImplementation(() => undefined);
+    guest.seen("roomType");
+    expect(pageSeen).toHaveBeenCalledWith("roomType");
+    guest.looked("3");
+    await vi.waitFor(() => expect(s.calls.map((c) => `${c.method} ${c.path} ${String(c.key)}`)).toEqual([`GET ${R}/hotel_room_types/3 Bearer adm_pub_customer`]));
+  });
+
+  it("throws nothing when the room type is not there", async () => {
+    const s = server({});
+    const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });
+    expect(() => guest.looked("99")).not.toThrow();
+    await vi.waitFor(() => expect(s.calls.length).toBe(1));
+  });
+
+  it("hands the visit banner the site's own public client", () => {
+    const guest = new AdminiumGuest(CONFIG, { fetch: server({}).fetch, storage: new Memory() });
+    expect(typeof guest.visits.visitChoice).toBe("function");
+    expect(guest.visits).toBe(guest.visits);
   });
 });

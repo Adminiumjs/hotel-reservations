@@ -79,7 +79,11 @@
         "paid": "/paid",
         "signIn": "/sign-in",
         "reservations": "/reservations",
-        "giftCard": "/gift-card"
+        "giftCard": "/gift-card",
+        "roomType": "/rooms",
+        "confirmation": "/reserve",
+        "legal": "/legal",
+        "page": "/pages"
       },
       "skin": {
         "contract": "1.4"

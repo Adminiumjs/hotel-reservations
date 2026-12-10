@@ -20,6 +20,7 @@ import { useGate } from "./gate.ts";
 import { usePreview } from "./preview.ts";
 import { DESK, GUEST } from "./sides.ts";
 import { renderVals } from "./vals/base.ts";
+import { useCountedVisits } from "./visits.ts";
 
 import "./tokens.css";
 import "./house.css";
@@ -132,6 +133,8 @@ function House({ app }: { app: HouseApp }) {
     };
   }, [app]);
   const v = renderVals(app);
+  // Each screen the guest is shown, and each room type they look at, told to Adminium once a change (Visitors).
+  useCountedVisits(app.persona === "guest" ? app.ports.guest : undefined, v, app.state.pickedType);
   // The built-in skin the house wears on its guest site (Settings › Skin; the demo's `?skin=`), never on the desk.
   const brand = v["brand"] as { skin: string | null; theme: OwnerTheme };
   const guest = v["isGuest"] === true;

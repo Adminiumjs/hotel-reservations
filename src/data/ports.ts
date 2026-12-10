@@ -13,6 +13,8 @@
  * carrying Adminium's code, so a screen has one path whoever answers: the
  * real server, or the demo's stand-in, which plays the same rules.
  */
+import type { VisitChoiceClient } from "@adminiumjs/skin-kit/visits";
+
 import type { PageEntry, ServedPage } from "../app/pages.ts";
 import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
@@ -160,6 +162,20 @@ export interface GuestPort {
   signOutEverywhere(): Promise<void>;
   /** Empties the guest's account; a sign-in older than ten minutes is asked to sign in again first. */
   forget(): Promise<void>;
+
+  /**
+   * The guest is shown one of the site's screens, by the name the manifest's customer `routes` give it, for the
+   * owner's Visitors tab (Adminium 0.3.97). Adminium decides whether it is counted; nothing waits for it, nothing
+   * throws. Absent (the demo): nothing is sent.
+   */
+  seen?(screen: string): void;
+  /**
+   * The guest opened a room type's page: its one row is read, which is what Adminium counts as a look at it (a list
+   * never is). Its answer is not needed; nothing throws. Absent (the demo): nothing is read.
+   */
+  looked?(roomTypeId: string): void;
+  /** The public client the visit banner asks and answers through. Absent (the demo): the banner draws nothing. */
+  readonly visits?: VisitChoiceClient;
 }
 
 /** One thing the install's legal texts still need: a text, or the business named on them. */
