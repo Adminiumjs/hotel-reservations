@@ -2391,7 +2391,7 @@ export function GuestView({ v }: { v: any }) {
         {" "}
         <Footer v={v} />
         {/* The house's legal pages, after the footer and outside every slot: only the pages it has written. */}
-        {v.bandOn ? <LegalBand links={v.band} /> : null}
+        {v.bandOn ? <LegalBand links={v.band} visits={v.visits} language={v.langCode} /> : null}
       </HouseSkin>
     ) : null}
     </ValuesContext.Provider>

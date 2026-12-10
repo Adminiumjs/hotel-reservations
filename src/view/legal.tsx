@@ -7,6 +7,7 @@
  * markup. Styles are the house's classes (`guest.css`), on tokens.
  */
 import type { Block, ContractSteps, Inline } from "@adminiumjs/legal-kit";
+import { VisitCountingLink, type VisitChoiceClient } from "@adminiumjs/skin-kit/visits";
 import { Fragment, type MouseEvent, type ReactNode } from "react";
 
 import { tr } from "../i18n/tr.ts";
@@ -120,14 +121,19 @@ export function LegalLink({ page, label, go, current = false, className = "wh-le
   );
 }
 
-/** After the footer on every guest screen, outside every slot: the house's legal pages, only those written. */
-export function LegalBand({ links }: { links: { page: string; label: string; current: boolean; go: () => void }[] }) {
+/**
+ * After the footer on every guest screen, outside every slot: the house's legal pages, only those written, and "Visit
+ * counting" beside them where Adminium counts more than page views or holds an answer (0.3.97). With no page written
+ * there is no band, and the visit banner draws "Visit counting" under the page itself.
+ */
+export function LegalBand({ links, visits = null, language }: { links: { page: string; label: string; current: boolean; go: () => void }[]; visits?: VisitChoiceClient | null; language?: string }) {
   return (
     <nav className="wh-band" data-kit-band="" data-legal-band="" aria-label={tr("Legal")}>
       <div className="wh-band-in">
         {links.map((link) => (
           <LegalLink key={link.page} page={link.page} label={link.label} go={link.go} current={link.current} className="wh-band-link" />
         ))}
+        <VisitCountingLink client={visits} className="wh-band-link" {...(language === undefined ? {} : { language })} />
       </div>
     </nav>
   );

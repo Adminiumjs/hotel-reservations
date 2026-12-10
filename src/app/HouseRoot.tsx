@@ -14,6 +14,7 @@ import { skinFor, skinOf, useWornSkin, WornSkin } from "../view/skins/index.ts";
 import { tr } from "../i18n/tr.ts";
 import type { HouseApp } from "./house.ts";
 import type { OwnerTheme } from "@adminiumjs/skin-kit";
+import { VisitBanner } from "@adminiumjs/skin-kit/visits";
 
 import { applyBrand, packageLook } from "./brand.ts";
 import { useGate } from "./gate.ts";
@@ -168,6 +169,8 @@ function House({ app }: { app: HouseApp }) {
             </WornSkin.Provider>
           ) : null}
           {DESK ? <DeskView v={v} /> : null}
+          {/* The visit banner, once, outside every slot: what Adminium asks this guest, in its words (0.3.97). */}
+          {GUEST && guest ? <VisitBanner client={app.ports.guest?.visits ?? null} language={String(v["langCode"])} /> : null}
           {guest && isRulesScreen(String(v["view"])) ? <div className="wh-rules-layer" data-kit-rules-main="">{overlays}</div> : overlays}
           <ToastsView v={v} />
           <div id="wh-said" className="wh-sr" role="status" aria-live="polite" />
