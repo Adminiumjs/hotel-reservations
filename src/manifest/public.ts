@@ -41,6 +41,13 @@
 import { NEWS_TICK, OFFERS_BOX, TEXT_BOX } from "./people.ts";
 import { ARRIVAL_TIMES } from "./tables.ts";
 
+/**
+ * What a look at one of the house's room types is counted under on the owner's Visitors tab ("Room types: views",
+ * "Top: Room types", Adminium 0.3.97): a read of one room type's row, by its page, and never a list. Nothing else the
+ * site reads is a look at something for sale: a stay, an extra on a stay, a payment or a guest's details never is.
+ */
+export const COUNTED_ROOM_TYPES = "Room types";
+
 /** What a guest sees of their reservation: the stay, their details, what it costs. */
 export const STAY_SELECT = [
   "id",
@@ -324,11 +331,13 @@ export const PUBLIC_ACCESS = [
   ...linesOf(),
 
   // ── the house ───────────────────────────────────────────────────────────────
+  // A look at one room type's page is counted for the owner's Visitors tab (Adminium 0.3.97).
   {
     table: "room_types",
     methods: ["GET"],
     select: ["id", "code", "name", "blurb", "description", "sleeps", "base_rate", "color", "icon", "position"],
     filters: [{ column: "active", op: "eq", value: true }],
+    counted: COUNTED_ROOM_TYPES,
   },
   { table: "room_type_features", methods: ["GET"], select: ["id", "room_type_id", "feature", "icon", "position"] },
   // The rooms by number and floor: never their status.

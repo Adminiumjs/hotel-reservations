@@ -17,6 +17,8 @@ import { describe, expect, it } from "vitest";
 import { buildManifest, manifestText } from "./build.ts";
 import { emailWords } from "./emails.ts";
 import { LOCALES, untranslated } from "./labels.ts";
+import { COUNTED_ROOM_TYPES } from "./public.ts";
+import { validateManifest } from "../testing/manifest/index.ts";
 import { ARRIVAL_TIMES, DESK_CANCEL_CODES } from "./tables.ts";
 
 const FILE = join(__dirname, "..", "..", "manifest.json");
@@ -88,6 +90,22 @@ describe("a guest reads nothing of anyone else's, and nothing the desk keeps", (
     for (const entry of manifest.publicAccess) {
       for (const name of NEVER) expect(selects(entry), `${entry.table} ${entry.methods.join(",")}`).not.toContain(name);
     }
+  });
+
+  it("counts a look at one room type for the Visitors tab, and nothing else", () => {
+    const counted = manifest.publicAccess.filter((e) => e["counted"] !== undefined);
+    expect(counted.map((e) => [e.key ?? "customer", e.table, e["counted"]])).toEqual([["customer", "room_types", COUNTED_ROOM_TYPES]]);
+    expect(COUNTED_ROOM_TYPES).toBe("Room types");
+    // Only an entry anyone reads, that only reads: never a guest's own stay, extra or payment.
+    expect(counted[0]!.methods).toEqual(["GET"]);
+    for (const word of ["claim", "claimedBy", "visibleWith", "level", "kind"]) expect(counted[0]![word], word).toBeUndefined();
+  });
+
+  it("counts from Adminium 0.3.97: the validator refuses the word at an older floor", () => {
+    const shipped = JSON.parse(manifestText()) as Json & { compatibility: Json };
+    expect(validateManifest(shipped).ok).toBe(true);
+    const older = validateManifest({ ...shipped, compatibility: { ...shipped.compatibility, minAdminiumVersion: "0.3.96" } });
+    expect(older.ok ? [] : older.issues.map((i) => JSON.stringify(i.path))).toEqual([expect.stringContaining("counted")]);
   });
 
   it("shows the rooms by number and floor, never their status; and never the rate rules", () => {
