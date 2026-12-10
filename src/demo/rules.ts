@@ -1269,7 +1269,8 @@ export const MANIFEST_RULES = {
           "op": "eq",
           "value": true
         }
-      ]
+      ],
+      "counted": "Room types"
     },
     {
       "table": "room_type_features",
