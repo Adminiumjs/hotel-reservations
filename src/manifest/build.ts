@@ -57,10 +57,14 @@ export const VERSION = "0.3.9";
  * for every install, said in the Skin pane; and (0.3.96) the skin kit 1.3 the
  * skin contract 1.4 asks for, which on a server with sites serves the owner's
  * Landing pages in the site page format to a site that asks for it
- * (`?pages=2`; an older one refuses a kit 1.3 contract).
+ * (`?pages=2`; an older one refuses a kit 1.3 contract); and (0.3.97)
+ * visit counting where the owner turns it on: a look at one room type
+ * (`counted`, which an older one refuses), each guest screen the manifest's
+ * routes name (`pageSeen`), and the visit banner and "Visit counting" link
+ * its skin kit draws.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.96";
+export const MIN_ADMINIUM = "0.3.97";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
