@@ -325,6 +325,9 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
           await page.goto(`${server.base}${mount.next}`);
           await page.waitForSelector('[data-kit-slot="header"]', { timeout: 30_000 });
           expect(await page.getAttribute("html", "data-kit-skin")).toBe("local-next-skin");
+          // The header slot draws its nav at once and the house's name and tagline when its settings arrive (a few ms
+          // to a few hundred on a slow runner): wait for them rather than read the slot the moment it exists.
+          await page.locator('[data-kit-slot="header"]', { hasText: "Rooms above the harbour" }).waitFor({ timeout: 30_000 });
           expect(await page.locator('[data-kit-slot="header"]').textContent()).toContain("Rooms above the harbour");
           expect(errors).toEqual([]);
         } finally {
