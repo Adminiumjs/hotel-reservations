@@ -57,14 +57,14 @@ export const VERSION = "0.3.9";
  * for every install, said in the Skin pane; and (0.3.96) the skin kit 1.3 the
  * skin contract 1.4 asks for, which on a server with sites serves the owner's
  * Landing pages in the site page format to a site that asks for it
- * (`?pages=2`; an older one refuses a kit 1.3 contract); and (0.3.97)
+ * (`?pages=2`; an older one refuses a kit 1.3 contract); and (0.3.98)
  * visit counting where the owner turns it on: a look at one room type
  * (`counted`, which an older one refuses), each guest screen the manifest's
  * routes name (`pageSeen`), and the visit banner and "Visit counting" link
  * its skin kit draws.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.97";
+export const MIN_ADMINIUM = "0.3.98";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
@@ -115,7 +115,7 @@ export const CUSTOMER_ROUTES = {
   reservations: "/reservations",
   // A gift card's balance: the key Offers & gift cards' own email looks for.
   giftCard: "/gift-card",
-  // The screens the site counts for the owner's Visitors tab by these names (Adminium 0.3.97), beside those above: a
+  // The screens the site counts for the owner's Visitors tab by these names (Adminium 0.3.98), beside those above: a
   // room type's page (opened from the rooms), the confirmation (after reserving), a legal page (`/legal/<page>`) and
   // one of the house's pages (`/pages/<address>`).
   roomType: "/rooms",

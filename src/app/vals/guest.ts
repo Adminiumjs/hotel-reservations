@@ -1276,7 +1276,7 @@ export function legalVals(app: HouseApp, w: WorldV): V {
   return {
     bandOn: links.length > 0,
     band: links.map((link) => ({ page: link.page, label: link.label, current: link.page === here, go: () => app.openLegal(link.page) })),
-    // The public client "Visit counting" and the visit banner ask through (Adminium 0.3.97); none in the demo.
+    // The public client "Visit counting" and the visit banner ask through (Adminium 0.3.98); none in the demo.
     visits: app.ports.guest?.visits ?? null,
     // For a skin's footer: the same links, read-only, by their route ids.
     footLegal: links.map((link) => ({ label: link.label, to: link.page })),

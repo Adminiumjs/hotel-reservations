@@ -101,7 +101,7 @@ describe("a guest reads nothing of anyone else's, and nothing the desk keeps", (
     for (const word of ["claim", "claimedBy", "visibleWith", "level", "kind"]) expect(counted[0]![word], word).toBeUndefined();
   });
 
-  it("counts from Adminium 0.3.97: the validator refuses the word at an older floor", () => {
+  it("counts from Adminium 0.3.98: the validator refuses the word at an older floor", () => {
     const shipped = JSON.parse(manifestText()) as Json & { compatibility: Json };
     expect(validateManifest(shipped).ok).toBe(true);
     const older = validateManifest({ ...shipped, compatibility: { ...shipped.compatibility, minAdminiumVersion: "0.3.96" } });

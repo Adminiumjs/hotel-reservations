@@ -169,7 +169,7 @@ function House({ app }: { app: HouseApp }) {
             </WornSkin.Provider>
           ) : null}
           {DESK ? <DeskView v={v} /> : null}
-          {/* The visit banner, once, outside every slot: what Adminium asks this guest, in its words (0.3.97). */}
+          {/* The visit banner, once, outside every slot: what Adminium asks this guest, in its words (0.3.98). */}
           {GUEST && guest ? <VisitBanner client={app.ports.guest?.visits ?? null} language={String(v["langCode"])} /> : null}
           {guest && isRulesScreen(String(v["view"])) ? <div className="wh-rules-layer" data-kit-rules-main="">{overlays}</div> : overlays}
           <ToastsView v={v} />

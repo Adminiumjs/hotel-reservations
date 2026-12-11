@@ -296,7 +296,7 @@ describe("the real guest door", () => {
   });
 });
 
-describe("visit counting (Adminium 0.3.97)", () => {
+describe("visit counting (Adminium 0.3.98)", () => {
   it("passes a screen's name to the public client, and reads a room type's one row through the room types entry", async () => {
     const s = server({ [`GET ${R}/hotel_room_types/3`]: () => json({ data: { id: 3 } }) });
     const guest = new AdminiumGuest(CONFIG, { fetch: s.fetch, storage: new Memory() });

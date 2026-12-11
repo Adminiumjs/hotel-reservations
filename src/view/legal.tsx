@@ -123,7 +123,7 @@ export function LegalLink({ page, label, go, current = false, className = "wh-le
 
 /**
  * After the footer on every guest screen, outside every slot: the house's legal pages, only those written, and "Visit
- * counting" beside them where Adminium counts more than page views or holds an answer (0.3.97). With no page written
+ * counting" beside them where Adminium counts more than page views or holds an answer (0.3.98). With no page written
  * there is no band, and the visit banner draws "Visit counting" under the page itself.
  */
 export function LegalBand({ links, visits = null, language }: { links: { page: string; label: string; current: boolean; go: () => void }[]; visits?: VisitChoiceClient | null; language?: string }) {
