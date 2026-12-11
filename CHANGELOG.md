@@ -3,6 +3,21 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.10 (December 2026)
+
+On **Adminium 0.3.98 or later** (0.3.9 needed 0.3.96): update Adminium first. It updates a house on 0.3.9 in place,
+changes no table and asks nothing new: stays, your Landing pages, the legal texts and the skin stay as they were.
+
+- **Visit counting.** The guest site tells Adminium which screen a guest is shown (home, rooms, a room type, the
+  booking form and the rest, by the names the app gives them), and Adminium counts it on the Visitors tab where you
+  turn visit counting on. Nothing is sent while the site loads, behind the gate, on a page that is not there, or from
+  the desk.
+- **Room types are counted as looks.** Opening one room type's page counts as a view of that room type ("Room types"
+  on the Visitors tab). Lists, stays, payments and a guest's details are never counted.
+- **The visit banner and a "Visit counting" link.** Where Adminium asks guests first, the guest site shows its banner
+  once. Where Adminium counts more than page views, or holds a guest's answer, a "Visit counting" link sits in the
+  legal band beside your legal pages (under the page when none is written).
+
 ## 0.3.9
 
 On **Adminium 0.3.96 or later** (0.3.8 needed 0.3.93): update Adminium first. It updates a house on 0.3.8 in place,

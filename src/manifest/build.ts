@@ -22,11 +22,11 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the house's Landing pages read in the site page format, the
- * older version 1 still drawn, and the skin contract 1.4 (kit 1.3) that says
- * so. Needs Adminium 0.3.96.
+ * This release: visit counting for the owner's Visitors tab, each guest
+ * screen by its route's name, a look at one room type, and the visit banner
+ * and "Visit counting" link the skin kit draws. Needs Adminium 0.3.98.
  */
-export const VERSION = "0.3.9";
+export const VERSION = "0.3.10";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
