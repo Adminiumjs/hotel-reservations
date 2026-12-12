@@ -3,6 +3,25 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.11 (December 2026)
+
+On **Adminium 0.3.99 or later** (0.3.10 needed 0.3.98): update Adminium first. It updates a house on 0.3.10 in place,
+changes no table and asks nothing new: stays, your Landing pages, the legal texts and the skin stay as they were, and
+every screen says what it said before.
+
+- **Change the app's words on your server.** In Studio › Translations you can change any word the desk, the guest site
+  or the dashboard shows for Hotel Reservations, for this install or for every install, and the change stays across
+  updates.
+- **Your server's languages on the app's screens.** A language your server adds is offered in the guest site's
+  language menu and followed on the desk. Until its words are written there, they read in English.
+- **The words beside the boxes a guest ticks stay as shipped.** "Email me news and offers", "Text me about my stay",
+  "Text me offers" and the lines under them cannot be changed in the app's eight languages: Adminium keeps them with
+  each tick as what the guest agreed to.
+- **"Book and pay" and "No right of withdrawal"** stay the legal kit's own words in its languages. In a language your
+  server adds they read the words written there for the kit, else English.
+- **Counted words in French and Czech** are written with every form the language has (French three, Czech four). Each
+  number reads as it did.
+
 ## 0.3.10 (December 2026)
 
 On **Adminium 0.3.98 or later** (0.3.9 needed 0.3.96): update Adminium first. It updates a house on 0.3.9 in place,

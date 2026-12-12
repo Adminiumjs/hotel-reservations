@@ -22,11 +22,12 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: visit counting for the owner's Visitors tab, each guest
- * screen by its route's name, a look at one room type, and the visit banner
- * and "Visit counting" link the skin kit draws. Needs Adminium 0.3.98.
+ * This release: the app's words in its `translations/` folder, the words
+ * people changed on the server laid over them, the server's languages
+ * offered on both sides, and the consent boxes' sentences locked. Needs
+ * Adminium 0.3.99.
  */
-export const VERSION = "0.3.10";
+export const VERSION = "0.3.11";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
