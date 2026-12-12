@@ -191,14 +191,17 @@ async function still(page: Page, place: "top" | "here" | string): Promise<void> 
 /** The contract button: the skin kit's locked one (`kit-contract`, `data-kit-contract`). */
 const BOOK = "[data-kit-contract]";
 
-/** The house's own words for a key in the page's language (`src/i18n/strings/house/`), to press a button by its name. */
+/** The house's own words for an English sentence in the page's language (`translations/`), to press a button by its name. */
 async function say(page: Page, key: string): Promise<string> {
   const lang = (await page.locator("html").getAttribute("lang")) ?? "en-US";
   if (lang === "en-US") return key;
-  const words = JSON.parse(readFileSync(join(import.meta.dirname, `../../src/i18n/strings/house/${lang}.json`), "utf8")) as Record<string, string>;
-  const said = words[key];
-  if (said === undefined) throw new Error(`no ${lang} words for "${key}"`);
-  return said;
+  const part = (name: string, tag: string) => JSON.parse(readFileSync(join(import.meta.dirname, `../../translations/${name}/${tag}.json`), "utf8")) as Record<string, string>;
+  for (const name of ["customer", "shared"]) {
+    const found = Object.entries(part(name, "en-US")).find(([, english]) => english === key)?.[0];
+    const said = found === undefined ? undefined : part(name, lang)[found];
+    if (said !== undefined) return said;
+  }
+  throw new Error(`no ${lang} words for "${key}"`);
 }
 
 /** A button pressed by its name, as a guest finds it. */

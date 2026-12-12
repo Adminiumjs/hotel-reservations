@@ -1,29 +1,28 @@
 /**
- * The message registry: the keyed words the build hands Adminium
- * (`surface.json`'s sidebar labels). The screens' sentences are the house
- * catalog (`../strings/house.ts`, English as the key); this registry keeps only
- * what is looked up by a key.
+ * The message registry: the keyed words a build hands on, read from the
+ * folder's `shared` part (`../shipped.ts`).
+ *
+ *   - `MESSAGES`: the words Adminium's sidebar shows for this app
+ *     (`surface.json`): the section heading, the guest site's front page, and
+ *     each screen a path leads to (`chrome.*`). The heading is the kind of app,
+ *     never a house's name: every hotel that installs it gets the same sidebar.
+ *   - `DEMO_CARD_MESSAGES`: the website demo card's labels (`demo.json`): its
+ *     sides, screens, shortcuts and clock row (`demo.*`). The app never draws
+ *     them.
+ *
+ * The screens' own sentences are looked up by their English (`../tr.ts`).
  */
-import type { Translated } from "../untranslated.ts";
-import { LOCALE_TAGS, type LocaleTag } from "../locales.ts";
-import { nav } from "../strings/nav.ts";
+import type sharedEnglish from "../../../translations/shared/en-US.json";
+import { LOCALE_TAGS, type ShippedTag } from "../locales.ts";
+import { SHARED } from "../shipped.ts";
 
-/**
- * Parity guard. `en-US` defines the keys; the other seven must each carry a
- * string for every one of them. A translation module that is missing an English
- * key is a COMPILE error here rather than a silent per-key fallback to English
- * at runtime — which is the failure mode this whole layer exists to prevent.
- */
-type Area<EN extends Record<string, string>> = { "en-US": EN } & Record<
-  Exclude<LocaleTag, "en-US">,
-  Translated<EN>
->;
+/** The words under one start of key, in all eight languages. */
+function under(start: string): Record<ShippedTag, Record<string, string>> {
+  return Object.fromEntries(LOCALE_TAGS.map((tag) => [tag, Object.fromEntries(Object.entries(SHARED[tag]).filter(([key]) => key.startsWith(start)))])) as Record<ShippedTag, Record<string, string>>;
+}
 
-const AREAS: [Area<(typeof nav)["en-US"]>] = [nav];
+export const MESSAGES = under("chrome.");
+export const DEMO_CARD_MESSAGES = under("demo.");
 
-export const MESSAGES = Object.fromEntries(
-  LOCALE_TAGS.map((t) => [t, Object.assign({}, ...AREAS.map((a) => a[t] ?? {}))]),
-) as Record<LocaleTag, Record<string, string>>;
-
-/** Keys are typed off English — the source of truth — so a typo is a compile error. */
-export type MessageKey = keyof (typeof nav)["en-US"];
+/** Keys are typed off the English file, so a typo is a compile error. */
+export type MessageKey = Extract<keyof typeof sharedEnglish, `chrome.${string}`>;

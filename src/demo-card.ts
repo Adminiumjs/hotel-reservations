@@ -8,8 +8,8 @@
  * The clock row moves the demo's Tuesday on — to check-out time, or a whole
  * day — and puts it back.
  *
- * Labels are message keys (`i18n/strings/demo-card.ts`), written out in all
- * eight languages. Icons are lucide names.
+ * Labels are message keys (the folder's `shared` part, `translations/`),
+ * written out in all eight languages. Icons are lucide names.
  */
 import type { DemoFrame } from "./demo-types.ts";
 

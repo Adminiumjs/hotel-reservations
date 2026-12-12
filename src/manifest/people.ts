@@ -25,13 +25,7 @@
  * and its money are the house's register and its bills, which the law keeps
  * (`keep` on their tables), so an erasure leaves those as they are.
  */
-import ar from "../i18n/strings/house/ar-EG.json" with { type: "json" };
-import cs from "../i18n/strings/house/cs-CZ.json" with { type: "json" };
-import da from "../i18n/strings/house/da-DK.json" with { type: "json" };
-import de from "../i18n/strings/house/de-DE.json" with { type: "json" };
-import fr from "../i18n/strings/house/fr-FR.json" with { type: "json" };
-import zhCN from "../i18n/strings/house/zh-CN.json" with { type: "json" };
-import zhTW from "../i18n/strings/house/zh-TW.json" with { type: "json" };
+import { CUSTOMER, keysBySentence, SHARED, STAFF, together } from "../i18n/shipped.ts";
 import { LOCALES, type Tag } from "./labels.ts";
 
 /** The tick, and the line under it: what a guest is shown on the reservation, as the screens say it. */
@@ -45,21 +39,22 @@ export const TEXT_SENTENCES = [
 /** The second box, for offers by text, and the line under it. `{hotel}` is the house's name, as the box shows it. */
 export const OFFERS_SENTENCES = ["Text me offers from {hotel}", "Optional. You can stop at any time; each text tells you how."] as const;
 
-const SCREENS: Record<Exclude<Tag, "en-US">, Record<string, string>> = {
-  "de-DE": de,
-  "fr-FR": fr,
-  "da-DK": da,
-  "cs-CZ": cs,
-  "ar-EG": ar,
-  "zh-CN": zhCN,
-  "zh-TW": zhTW,
-};
+/** The screens' own words, every part (`translations/`), and each English sentence's key in them. */
+const SCREENS = together(SHARED, CUSTOMER, STAFF);
+const KEYS = keysBySentence(SCREENS["en-US"]);
+
+/** The key of a sentence beside a box: the folder locks it (`index.json`), so what the log keeps is what was shown. */
+export function boxKey(sentence: string): string {
+  const key = KEYS.get(sentence);
+  if (key === undefined) throw new Error(`the reservation's box says "${sentence}", which translations/ does not have`);
+  return key;
+}
 
 /** The sentences in one language, one a line, from the screens' own words. */
 function shown(tag: Tag, sentences: readonly string[] = TICK_SENTENCES): string {
   return sentences.map((sentence) => {
     if (tag === "en-US") return sentence;
-    const said = SCREENS[tag][sentence];
+    const said = SCREENS[tag][boxKey(sentence)];
     if (said === undefined) throw new Error(`the reservation's box has no ${tag} words for "${sentence}"`);
     return said;
   }).join("\n");

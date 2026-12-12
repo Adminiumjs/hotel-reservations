@@ -10,18 +10,13 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import ar from "../i18n/strings/house/ar-EG.json" with { type: "json" };
-import cs from "../i18n/strings/house/cs-CZ.json" with { type: "json" };
-import da from "../i18n/strings/house/da-DK.json" with { type: "json" };
-import de from "../i18n/strings/house/de-DE.json" with { type: "json" };
-import fr from "../i18n/strings/house/fr-FR.json" with { type: "json" };
-import zhCN from "../i18n/strings/house/zh-CN.json" with { type: "json" };
-import zhTW from "../i18n/strings/house/zh-TW.json" with { type: "json" };
+import index from "../../translations/index.json" with { type: "json" };
+import { CUSTOMER, keysBySentence, SHARED, STAFF, together } from "../i18n/shipped.ts";
 import { mailClassOf } from "../testing/manifest/mail-class.ts";
 import { buildManifest } from "./build.ts";
 import { LOCALES } from "./labels.ts";
 import { KINDS, TEXT_KINDS } from "./outbox.ts";
-import { OFFERS_SENTENCES, TEXT_SENTENCES, TICK_SENTENCES } from "./people.ts";
+import { boxKey, OFFERS_SENTENCES, TEXT_SENTENCES, TICK_SENTENCES } from "./people.ts";
 
 type Json = Record<string, unknown>;
 type Entry = Json & { table: string; key?: string; methods: string[]; writable?: string[]; consent?: Json; identity?: Json; claim?: Json; claimedBy?: Json };
@@ -37,8 +32,29 @@ const manifest = buildManifest() as Json & {
 };
 const table = (ref: string) => manifest.requiredSchema.tables.find((t) => t.ref === ref)!;
 const column = (t: string, ref: string) => table(t).columns.find((c) => c.ref === ref);
-const SCREENS: Record<string, Record<string, string>> = { "de-DE": de, "fr-FR": fr, "da-DK": da, "cs-CZ": cs, "ar-EG": ar, "zh-CN": zhCN, "zh-TW": zhTW };
+/** The screens' words by their English sentence, in each language (from the folder, `translations/`). */
+const ALL = together(SHARED, CUSTOMER, STAFF);
+const SCREENS: Record<string, Record<string, string>> = Object.fromEntries(
+  Object.entries(ALL).map(([tag, words]) => [tag, Object.fromEntries([...keysBySentence(ALL["en-US"])].map(([sentence, key]) => [sentence, words[key]!]))]),
+);
 const booking = () => manifest.publicAccess.find((e) => e.table === "stays" && e.methods.includes("POST"))!;
+
+describe("the words beside the boxes a guest ticks", () => {
+  // The consent logs keep these sentences with each tick as the wording agreed to: a server may never change them in
+  // a language the app ships, or the page would say one thing and the log another.
+  it("are locked in translations/index.json, every one of them", () => {
+    const sentences = [...new Set([...TICK_SENTENCES, ...TEXT_SENTENCES, ...OFFERS_SENTENCES])];
+    expect(sentences.map(boxKey).sort()).toEqual([...index.locked].sort());
+    expect(index.locked).toEqual([
+      "house.email-me-news-and-offers-from-hotel",
+      "house.every-email-has-a-link-to-stop-them",
+      "house.text-me-about-my-stay",
+      "house.your-arrival-details-and-if-your-dates-change",
+      "house.optional-you-can-stop-at-any-time-each-text-tells-you-how",
+      "house.text-me-offers-from-hotel",
+    ]);
+  });
+});
 
 describe("the house's guests", () => {
   it("are the guest accounts: their address, whole name, first name, language and the newsletter's consent, and every copy of them", () => {

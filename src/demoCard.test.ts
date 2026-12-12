@@ -11,7 +11,7 @@ import { DEMO_APP_KEY, DEMO_CLOCK, DEMO_DIR, DEMO_FRAMES, DEMO_PERSONAS, DEMO_SC
 import { demoJsonIssues } from "./demo-types.ts";
 import { DemoAdminium } from "./demo/adminium.ts";
 import { Scenes } from "./demo/scenes.ts";
-import { DEMO_CARD_MESSAGES } from "./i18n/strings/demo-card.ts";
+import { DEMO_CARD_MESSAGES } from "./i18n/messages/index.ts";
 import { offences } from "./testing/lexicon.ts";
 
 const VIEWS = ["home", "rooms", "find", "results", "type", "reserve", "conf", "signin", "list", "one", "giftcard", "404", "today", "newbooking", "rack", "calendar", "reservations", "folio"];

@@ -1,0 +1,32 @@
+{
+  "format": "adminium-translations/1",
+  "english": "en-US",
+  "languages": [
+    "en-US",
+    "de-DE",
+    "fr-FR",
+    "da-DK",
+    "cs-CZ",
+    "ar-EG",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "partial": [],
+  "parts": [
+    "staff",
+    "customer",
+    "shared",
+    "manifest"
+  ],
+  "plural": "pipe",
+  "locked": [
+    "house.email-me-news-and-offers-from-hotel",
+    "house.every-email-has-a-link-to-stop-them",
+    "house.text-me-about-my-stay",
+    "house.your-arrival-details-and-if-your-dates-change",
+    "house.optional-you-can-stop-at-any-time-each-text-tells-you-how",
+    "house.text-me-offers-from-hotel"
+  ],
+  "sensitive": [],
+  "accessibleNames": []
+}
