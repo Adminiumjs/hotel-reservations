@@ -17,7 +17,8 @@
  *     a language the server added (Adminium 0.3.99), they read the words a
  *     person wrote there for the kit (`written`, by the kit's ids, from the
  *     server's `legal` words), laid over the kit's English: a word nobody wrote
- *     stays English. `BOOK_AND_PAY` and `NO_WITHDRAWAL` are the same words in
+ *     stays English. `kitSetIn` is handed the two sets, so the bundle carries
+ *     those and not the kit's every word set. `BOOK_AND_PAY` and `NO_WITHDRAWAL` are the same words in
  *     the eight languages the e-mails are written in.
  *   - `EU_COUNTRIES`, `euOnFormula`, `euOn`: whether the EU parts show, as the
  *     kit decides it: the owner's yes or no; unsaid, the house's country; no
@@ -26,7 +27,7 @@
  * Hotel 0.3.5 kept its own copy of these lines; they were the kit's word for
  * word (`law.test.tsx` holds them still), so nothing a guest reads moved.
  */
-import { EU_COUNTRIES, euOn as kitEuOn, euOnFormula, kitWordsIn } from "@adminiumjs/legal-kit";
+import { BUTTON_WORDS, EU_COUNTRIES, euOn as kitEuOn, euOnFormula, kitSetIn, NO_WITHDRAWAL as KIT_NO_WITHDRAWAL } from "@adminiumjs/legal-kit";
 
 import { LOCALE_TAGS, type ShippedTag } from "../i18n/locales.ts";
 
@@ -36,12 +37,12 @@ const every = (pick: (tag: ShippedTag) => string): InEvery => Object.fromEntries
 
 /** The contract button in one language: "Book and pay" / "Zahlungspflichtig buchen" (legal-kit `buttons.book`). */
 export function bookAndPay(tag: string, written: Readonly<Record<string, string>> = {}): string {
-  return kitWordsIn("buttons", tag, written).book;
+  return kitSetIn(BUTTON_WORDS, "buttons", tag, written).book;
 }
 
 /** No right of withdrawal, in one language: a stay on set dates (legal-kit `noWithdrawal.lodgingSetDates`, section 312g(2) no. 9 BGB). */
 export function noWithdrawal(tag: string, written: Readonly<Record<string, string>> = {}): string {
-  return kitWordsIn("noWithdrawal", tag, written).lodgingSetDates;
+  return kitSetIn(KIT_NO_WITHDRAWAL, "noWithdrawal", tag, written).lodgingSetDates;
 }
 
 /** The contract button in the eight languages the e-mails are written in. */

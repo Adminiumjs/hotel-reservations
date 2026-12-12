@@ -105,7 +105,7 @@ export async function loadChanged(tag: LocaleTag = current): Promise<boolean> {
   return true;
 }
 
-/** The legal kit's words written in Adminium for the reader's language (by the kit's ids): for `kitWordsIn`. */
+/** The legal kit's words written in Adminium for the reader's language (by the kit's ids): for `kitSetIn`. */
 export const legalWords = (): Readonly<Record<string, string>> => changed.legal;
 
 /** The reader's words for an English sentence, its `{placeholders}` filled. */
