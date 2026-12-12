@@ -61,10 +61,12 @@ export const VERSION = "0.3.10";
  * visit counting where the owner turns it on: a look at one room type
  * (`counted`, which an older one refuses), each guest screen the manifest's
  * routes name (`pageSeen`), and the visit banner and "Visit counting" link
- * its skin kit draws.
+ * its skin kit draws; and (0.3.99) the app's words read from its
+ * `translations/` folder, the words people changed there laid over them
+ * (`_words/`), and the languages the server offers (the side's config).
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.98";
+export const MIN_ADMINIUM = "0.3.99";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served

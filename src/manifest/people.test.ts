@@ -77,8 +77,8 @@ describe("the house's guests", () => {
         ],
       },
     ]);
-    // 0.3.38 first read the house's guests; the floor has since moved on (0.3.98, visit counting).
-    expect(manifest.compatibility["minAdminiumVersion"]).toBe("0.3.98");
+    // 0.3.38 first read the house's guests; the floor has since moved on (0.3.99, the app's words in translations/).
+    expect(manifest.compatibility["minAdminiumVersion"]).toBe("0.3.99");
   });
 
   it("have one address: the outbox's and the one they sign in with", () => {
