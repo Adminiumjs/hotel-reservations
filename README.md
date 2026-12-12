@@ -359,6 +359,64 @@ update a 0.1.x install in place. Uninstall 0.1.x first (its tables stay unless
 you choose to drop them), then install 0.2.0. Nothing is carried over from the
 old tables.
 
+## This app's words
+
+Every word the app shows is in `translations/`, the folder Adminium reads from
+0.3.99 (format `adminium-translations/1`), in eight languages: English (US),
+German, French, Danish, Czech, Arabic (Egypt) and Chinese (Simplified and
+Traditional). On a server, the people who run it can change any of these
+words, add a language of their own, and switch one off; the app reads what
+they wrote over its own words, offers the server's languages on the desk and
+on the guest site, and shows English for a word nobody wrote in a language.
+Adminium is updated first: an older one never names a change, and the app's
+own words stand.
+
+- **A screen writes English.** `tr("Take a booking")`: the sentence is what the
+  screen says, and the folder keys it by its words, `house.take-a-booking`
+  (with six characters of its hash when two sentences would share a key). The
+  English file of its part says which sentence each key is, and the app reads
+  it the other way round.
+- **The parts.** A sentence only the desk says is in `translations/staff/`,
+  one only the guest site says in `customer/`, and one both say in `shared/`,
+  beside the sidebar's words (`chrome.*`, written into `surface.json`) and the
+  website demo card's (`demo.*`, written into `demo.json`). `manifest/` holds
+  the dashboard's labels for this app, keyed by their English. A guest's build
+  carries `customer` and `shared` and nothing of `staff`.
+- **A new sentence.** Write it in the screen and run `npm run words`: it is
+  given its key, in the part of the side that says it, and each language lists
+  as partial until its file has the words. A sentence no screen says any more
+  leaves the folder. `npm run words -- --check` says whether the folder is in
+  order, and the tests run it.
+- **Changing a word.** Edit it in its language's file and run `npm test`.
+  Changing an English sentence makes it a new sentence: write it again in each
+  language. The build writes `manifest.json`'s labels from
+  `translations/manifest` (`npm run manifest`), and a test fails when the two
+  differ.
+- **Plurals.** A sentence that counts is written `{n} night|{n} nights`: one
+  form for each of the language's plural categories as `Intl` names them, in
+  the order zero, one, two, few, many, other. English, German and Danish take
+  two forms, French three, Czech four, Arabic six and Chinese one.
+- **Locked words.** The sentences beside the boxes a guest ticks ("Email me
+  news and offers from …", "Text me about my stay", "Text me offers from …"
+  and the lines under them) are listed in `locked` in
+  `translations/index.json`: Adminium's consent logs keep them with each tick
+  as the wording agreed to, so no server may change them in the eight
+  languages the app ships.
+- **The legal words.** "Book and pay" and "No right of withdrawal" are the
+  legal kit's, locked in its eight languages. In a language the server added
+  they read the words written there for the kit, else the English; "How your
+  contract is made" reads English there.
+- **The e-mails' words** stay in `src/manifest/email-words.ts` and
+  `email-pay-words.ts`, written into `manifest.json` with the e-mail templates,
+  in the eight languages.
+- **Checking it.** `adminium words check .` reads the folder as a server does;
+  `src/i18n/translations-folder.test.ts` runs a copy of the server's reader
+  over it.
+
+The scripts in `scripts/words/` are generic: `config.mjs` says where this
+app's words were kept before the folder, which files are which side's, and
+which sentences are locked.
+
 ## Local development
 
 ```bash
@@ -377,7 +435,7 @@ the house's guest site and desk on a browser-only Adminium of their own.
 | `npm run build:surface` | Build the two sides Adminium serves (`dist-surface/`). |
 | `npm run manifest` | Write `manifest.json` from `src/manifest/`. |
 | `npm run sample` | Write the sample (`seeds/hotel.sample.json`) from `src/sample/wren-house.ts`. |
-| `npm run strings` | Collect the screens' sentences and sort each language's words by side. |
+| `npm run words` | Give each new sentence the screens say its key in `translations/`, in its side's part (`-- --check` only checks). |
 | `npm test` | Run the suite. |
 | `npm run e2e` | Walk the demo in a browser: every screen in light, dark, Arabic and on a phone, swept by axe. |
 | `npm run visual` | Screenshot every guest state, each skin and the Skin pane against the Linux baselines (`e2e/visual/`), swept by axe. |
@@ -406,6 +464,7 @@ ADMINIUM_CONTRACT=1 ADMINIUM_REPO=../adminium npx vitest run src/contract
 
 ```
 manifest.json  what Adminium installs (written from src/manifest/)
+translations/  every word the app shows, in eight languages, by part
 seeds/         the sample, written from src/sample/
 src/
   manifest/    the tables and their rules, the pages, the roles, the guests'
@@ -416,7 +475,7 @@ src/
   data/        the doors into Adminium: the guest's (public API) and the desk's
   demo/        the browser-only Adminium the demo runs on, and its moments
   legal/       the law's fixed lines, from Adminium's legal kit
-  i18n/        the 8-language words, sorted by the side that draws them
+  i18n/        the reader of the app's words, and the languages it offers
   contract/    the three-engine contract
   testing/     the product's manifest validator, vendored for the tests
 e2e/           the browser walk (Playwright + axe); visual/ the screenshots
