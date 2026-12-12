@@ -153,7 +153,7 @@
   "house.not-while-money-is-owing": "Pas tant qu'une somme reste due.",
   "house.not-yet-that-can-be-done-later-in-the-day": "Pas encore — cela peut se faire plus tard dans la journée.",
   "house.noted-we-will-look-for-you-about-time": "C'est noté — nous vous attendrons vers {time}.",
-  "house.noted-we-will-look-for-you-after-22-00": "C'est noté — nous vous attendrons après 22:00.",
+  "house.noted-we-will-look-for-you-after_22_00": "C'est noté — nous vous attendrons après 22:00.",
   "house.nothing-is-owing-on-this-stay": "Rien n'est dû pour ce séjour.",
   "house.nothing-left-on-this-card": "Il ne reste rien sur cette carte.",
   "house.nothing-open-for-these-dates": "Rien de disponible à ces dates",

@@ -247,7 +247,10 @@ describe("an app whose screens write the English sentence (`sentences`)", () => 
   };
 
   it("makes a key of a sentence's words, and of its hash when that is taken or there are no words", () => {
-    expect(slugOf("Don’t go — 3 nights, café")).toBe("dont-go-3-nights-cafe");
+    expect(slugOf("Don’t go — 3 nights, café")).toBe("dont-go_3-nights-cafe");
+    // A number after a word joins it by "_": a word, a dash and a number reads as a private citation's id.
+    expect(slugOf("Digit {i} of 6")).toBe("digit-i-of_6");
+    expect(slugOf("3 nights")).toBe("3-nights");
     expect(slugOf("{n} night|{n} nights")).toBe("n-night");
     expect(slugOf("a ".repeat(80)).length).toBeLessThanOrEqual(64);
     const taken = new Set<string>();

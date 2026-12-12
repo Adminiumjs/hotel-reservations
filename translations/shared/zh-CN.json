@@ -153,7 +153,7 @@
   "house.not-while-money-is-owing": "有未结款项时不可操作。",
   "house.not-yet-that-can-be-done-later-in-the-day": "现在还不行 — 这可以留到当天晚些时候再做。",
   "house.noted-we-will-look-for-you-about-time": "已记下 — 我们会在 {time} 左右等您。",
-  "house.noted-we-will-look-for-you-after-22-00": "已记下 — 我们会在 22:00 以后等您。",
+  "house.noted-we-will-look-for-you-after_22_00": "已记下 — 我们会在 22:00 以后等您。",
   "house.nothing-is-owing-on-this-stay": "此次入住没有欠款。",
   "house.nothing-left-on-this-card": "此卡已无余额。",
   "house.nothing-open-for-these-dates": "这些日期没有空房",

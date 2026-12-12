@@ -39,7 +39,11 @@ const TEST = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 /** The longest slug a key is made of, before its prefix and any `-<hash>`: well inside the store's 120. */
 export const SLUG_MAX = 64;
 
-/** `Don't go — 3 nights` → `dont-go-3-nights`: lower-case ASCII words joined by `-`, cut at a word to `SLUG_MAX`. */
+/**
+ * `Don't go — 3 nights` → `dont-go-3-nights`: lower-case ASCII words joined by `-`, cut at a word to `SLUG_MAX`. A
+ * number after a word is joined by `_` (`digit-i-of_6`, `after_22_00`): a word, a dash and a number is how the
+ * fleet's private-citation sweep reads an id, in any case.
+ */
 export function slugOf(sentence) {
   const words = sentence
     .split('|')[0]
@@ -51,7 +55,7 @@ export function slugOf(sentence) {
     .filter((word) => word !== '');
   let slug = '';
   for (const word of words) {
-    const next = slug === '' ? word : `${slug}-${word}`;
+    const next = slug === '' ? word : `${slug}${/^\d+$/.test(word) ? '_' : '-'}${word}`;
     if (next.length > SLUG_MAX) break;
     slug = next;
   }

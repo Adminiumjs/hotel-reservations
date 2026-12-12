@@ -153,7 +153,7 @@
   "house.not-while-money-is-owing": "Ne, dokud se něco dluží.",
   "house.not-yet-that-can-be-done-later-in-the-day": "Zatím ne — to půjde udělat později během dne.",
   "house.noted-we-will-look-for-you-about-time": "Zapsáno — budeme vás čekat kolem {time}.",
-  "house.noted-we-will-look-for-you-after-22-00": "Zapsáno — budeme vás čekat po 22:00.",
+  "house.noted-we-will-look-for-you-after_22_00": "Zapsáno — budeme vás čekat po 22:00.",
   "house.nothing-is-owing-on-this-stay": "Za tento pobyt nic nezbývá doplatit.",
   "house.nothing-left-on-this-card": "Na této kartě nic nezbývá.",
   "house.nothing-open-for-these-dates": "Na tento termín nic volného",
