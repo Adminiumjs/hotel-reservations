@@ -7,11 +7,11 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run manifest && tsc -b && vite build",
     "build:demo": "tsc -b && vite build --base=/demo/hotel-reservations/app/",
     "build:surface:staff": "VITE_ADMINIUM_SURFACE_SIDE=staff tsc -b && VITE_ADMINIUM_SURFACE_SIDE=staff vite build --base=/apps/hotel/staff/ --outDir dist-surface/hotel/staff",
     "build:surface:customer": "VITE_ADMINIUM_SURFACE_SIDE=customer tsc -b && VITE_ADMINIUM_SURFACE_SIDE=customer vite build --base=/apps/hotel/customer/ --outDir dist-surface/hotel/customer",
-    "build:surface": "npm run build:surface:staff && npm run build:surface:customer",
+    "build:surface": "npm run manifest && npm run build:surface:staff && npm run build:surface:customer",
     "preview": "vite preview",
     "test": "vitest run",
     "e2e": "playwright test",
