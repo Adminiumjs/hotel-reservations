@@ -21,11 +21,11 @@
 import { ContractButton as KitContractButton } from "@adminiumjs/skin-kit/react";
 import type { ReactNode } from "react";
 
-import { locale } from "../i18n/tr.ts";
-import { BOOK_AND_PAY } from "../legal/texts.ts";
+import { legalWords, locale } from "../i18n/tr.ts";
+import { bookAndPay as bookAndPayIn } from "../legal/texts.ts";
 
 export function bookAndPay(): string {
-  return BOOK_AND_PAY[locale()];
+  return bookAndPayIn(locale(), legalWords());
 }
 
 export function ContractButton(props: { onClick: () => void; busy?: boolean; busyLabel?: string; size: "full" | "small" | "sheet"; icon?: ReactNode; unavailable?: boolean }) {

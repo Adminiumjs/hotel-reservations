@@ -12,6 +12,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { resolveLocale } from "../i18n/locales.ts";
+import { changedWords } from "../i18n/served.ts";
 import { HOSTED, SURFACE_SIDE } from "../surface.ts";
 import { HouseRoot } from "./HouseRoot.tsx";
 import { HouseApp } from "./house.ts";
@@ -42,8 +43,18 @@ function originOf(url: string): string {
   }
 }
 
-export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Promise<void> {
+/**
+ * The language the page opens in: the browser's best match among the languages the page offers, which the config
+ * just read may have named (a language the server added), with the words people changed in Adminium for it read
+ * before the first frame (none are asked where the config names no folder).
+ */
+async function openingLang(): Promise<string> {
   const lang = resolveLocale(typeof navigator === "undefined" ? [] : navigator.languages);
+  await changedWords(lang);
+  return lang;
+}
+
+export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Promise<void> {
   const theme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   let app: HouseApp;
 
@@ -66,7 +77,7 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
       staff: { csrfToken: staff.csrfToken, timezone: staff.timezone, timezoneSource: staff.timezoneSource, serverTimezone: staff.serverTimezone, currency: staff.currency },
       refreshToken: async () => (await loadStaffConfig())?.csrfToken ?? null,
     });
-    app = new HouseApp({ desk: new AdminiumDesk(transport, staff) }, "desk", { lang, theme });
+    app = new HouseApp({ desk: new AdminiumDesk(transport, staff) }, "desk", { lang: await openingLang(), theme });
   } else {
     const [{ resolveSurfaceConfig }, { AdminiumGuest }] = await Promise.all([import("../publicConfig.ts"), import("../data/adminiumGuest.ts")]);
     const served = await resolveSurfaceConfig();
@@ -81,14 +92,14 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
     // so, in the visitor's language, and draws nothing else.
     if (served === "closed") {
       const { showClosedAlone } = await import("../view/ClosedAlone.tsx");
-      showClosedAlone(mount, lang, theme);
+      showClosedAlone(mount, resolveLocale(typeof navigator === "undefined" ? [] : navigator.languages), theme);
       return;
     }
     // The customer surface the site was served for (`./gate.ts`): one the owner switched off is behind its gate from
     // the start, and only what every surface keeps open is read.
     const { leaveForHome, setGate, whenElsewhere } = await import("./gate.ts");
     if (served.surface?.open === false) setGate("closed");
-    app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang, theme });
+    app = new HouseApp({ guest: new AdminiumGuest(served) }, "guest", { lang: await openingLang(), theme });
     const guestApp = app;
     // A sign-in link (or its code) for another surface, refused here having spent nothing: that surface's own address,
     // where the same link opens (or the same code is typed).

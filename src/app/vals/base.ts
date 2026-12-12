@@ -6,7 +6,7 @@
 import { drawnView, gateNow } from "../gate.ts";
 import { lookNow } from "../preview.ts";
 import { ownerThemeOf } from "../theme.ts";
-import { dirFor, isLocaleTag, LOCALE_TAGS, LOCALES } from "../../i18n/locales.ts";
+import { dirFor, isLocaleTag, nativeName, offeredTags } from "../../i18n/locales.ts";
 import { tr } from "../../i18n/tr.ts";
 import { fDW, fLong, fT, iso, strip, taxWords } from "../fmt.ts";
 import type { HouseApp, State, View } from "../house.ts";
@@ -101,7 +101,8 @@ export function renderVals(app: HouseApp): V {
     clockLong: `${fLong(app.day)}, ${strip(fT(app.time))}`,
     // the guest footer's language switch.
     lang,
-    languages: LOCALE_TAGS.map((tag) => ({ value: tag, label: LOCALES[tag].native })),
+    // The languages the page offers: the server's, with its names, when it names them; else the eight the app ships.
+    languages: offeredTags().map((tag) => ({ value: tag, label: nativeName(tag) })),
     onLang: (e: { target: { value: string } }) => app.setLang(e.target.value),
     langLabel: tr("Language"),
     // Behind a gate the site names none of its places: only what is open past it is drawn.

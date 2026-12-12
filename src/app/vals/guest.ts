@@ -10,13 +10,13 @@ import { lookNow } from "../preview.ts";
 import { PAGE_ADDRESS } from "../../surface-nav.ts";
 import { announcementOf, contactLinesOf, footerLinksOf, shownSections } from "../theme.ts";
 import type { NightAnswer, QuoteReply, TypeAvailability } from "../../data/wire.ts";
-import { key, locale, tr } from "../../i18n/tr.ts";
+import { key, legalWords, locale, tr } from "../../i18n/tr.ts";
 import { days, dow, fD, fDW, fT, guestsW, fsi, iso, money, money0, nights, nightsOf, people, plus, strip, taxWords } from "../fmt.ts";
 import { codeVals } from "../codes.ts";
 import { okEmail, type HouseApp } from "../house.ts";
 import { offersBoxVals, textBoxVals } from "../textBox.ts";
 import { inclWords, priceNote, vatInside } from "../vat.ts";
-import { BOOK_AND_PAY, NO_WITHDRAWAL } from "../../legal/texts.ts";
+import { bookAndPay, noWithdrawal } from "../../legal/texts.ts";
 import { bandLinks, blocksOf, isLegalPage, KIND_OF, pageName, reservationHref, stepsFor, written, type LegalPage, type StayFacts } from "../legal.ts";
 import { HOSTED } from "../../surface.ts";
 import { surfaceBase } from "../../urlSync.ts";
@@ -857,7 +857,7 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     ...reserveLegalVals(app, w),
     // The law's line before the button, while the house's EU parts show: a stay on set dates carries no right of withdrawal.
     noWdOn: w.H.euOn === true,
-    noWithdrawal: NO_WITHDRAWAL[locale()],
+    noWithdrawal: noWithdrawal(locale(), legalWords()),
     priceNote: q === undefined && qa.error ? NO_PRICE() : "",
     busy: s.rvBusy || s.paying,
     idle: !s.rvBusy && !s.paying,
@@ -1237,14 +1237,14 @@ export function chgVals(app: HouseApp, w: WorldV): V {
       lineIcon: stage === "outside" ? "shield-check" : "triangle-alert",
       roomKeptOn: roomRefused,
       movedOn: c.moved,
-      movedMsg: tr("The price is now {total}. Press “{button}” to change to these dates at this price.", { total: strip(money(total)), button: BOOK_AND_PAY[locale()] }),
+      movedMsg: tr("The price is now {total}. Press “{button}” to change to these dates at this price.", { total: strip(money(total)), button: bookAndPay(locale(), legalWords()) }),
       // Confirming new dates prices the stay again: a new duty to pay, so the press is the contract button in the law's
       // words (`ContractButton`), never the amount; the new total stands beside it, and in the EU the law's line.
       busy: c.busy,
       cantGo: !ok,
       busyLabel: tr("Changing…"),
       noWdOn: w.H.euOn === true,
-      noWithdrawal: NO_WITHDRAWAL[locale()],
+      noWithdrawal: noWithdrawal(locale(), legalWords()),
       confirm: () => {
         if (ok) void app.confirmChg(total);
       },
@@ -1311,7 +1311,7 @@ function reserveLegalVals(app: HouseApp, w: WorldV): V {
       ...(privacy ? [{ name: terms ? "privacy" : "page", page: "privacy", label: pageName("privacy"), go: open("privacy") }] : []),
     ],
     termsMovedOn: app.state.rvAnswer?.kind === "terms",
-    termsMoved: tr("Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.", { button: BOOK_AND_PAY[locale()] }),
+    termsMoved: tr("Our legal texts changed while you were reserving. Nothing is reserved yet: read them as they are now, then press “{button}” again.", { button: bookAndPay(locale(), legalWords()) }),
     termsMovedLinks: bandLinks(legal).map((link) => ({ page: link.page, label: link.label, go: open(link.page) })),
   };
 }

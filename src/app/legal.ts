@@ -12,7 +12,7 @@
  *     code of conduct.
  *   - THE VERSION a guest was shown goes with their reservation (`house.ts`), and only where the install takes one.
  */
-import { contractSteps, parse, type Block, type ContractSteps, type Locale } from "@adminiumjs/legal-kit";
+import { contractSteps, parse, shipsKitLanguage, type Block, type ContractSteps, type Locale } from "@adminiumjs/legal-kit";
 
 import { NO_LEGAL, type LegalKind, type LegalTexts } from "../data/wire.ts";
 import { LOCALE_TAGS } from "../i18n/locales.ts";
@@ -54,10 +54,11 @@ export interface StayFacts {
 /**
  * "How your contract is made" for a reservation, in the page's language: the kit's steps for a booking, the press of
  * "Book and pay", and the e-mail confirming it while the house sends one; the house keeps every reservation; the site's
- * languages; no code of conduct.
+ * languages; no code of conduct. The kit words them in its own languages only: in a language the server added, English.
  */
 export function stepsFor(facts: StayFacts): ContractSteps {
-  return contractSteps("book", locale() as Locale, {
+  const tag = locale();
+  return contractSteps("book", shipsKitLanguage(tag) ? (tag as Locale) : "en-US", {
     stored: true,
     email: facts.emailsOn,
     ...(facts.page === null ? {} : { page: facts.page }),

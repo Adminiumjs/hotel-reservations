@@ -13,8 +13,8 @@ import type { PreviewValues } from "@adminiumjs/skin-kit/preview";
 import { browserKey, KEYS } from "../browser-keys.ts";
 import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/ports.ts";
 import { isApiError, NO_LEGAL, yes, type CardCheck, type Id, type LegalTexts, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
-import { locale, tr, setLocale } from "../i18n/tr.ts";
-import { BOOK_AND_PAY } from "../legal/texts.ts";
+import { legalWords, loadChanged, locale, tr, setLocale } from "../i18n/tr.ts";
+import { bookAndPay } from "../legal/texts.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { fDW, money, nightsOf, plus, setCurrency, strip } from "./fmt.ts";
 import { offersOkFor, textsOkFor } from "./textBox.ts";
@@ -325,7 +325,19 @@ export class HouseApp {
       toasts: [],
       loadError: false,
     };
-    setLocale(this.state.lang);
+    this.takeLang(this.state.lang);
+  }
+
+  /**
+   * The screens' words follow the reader's language: the ones people changed for it in Adminium show at once when
+   * they were read already, else the screens are drawn again once they arrive (none are asked where the server names
+   * no folder).
+   */
+  private takeLang(tag: string): void {
+    setLocale(tag);
+    void loadChanged(locale()).then((changed) => {
+      if (changed) this.bump();
+    });
   }
 
   // ── the React side ──────────────────────────────────────────────────────
@@ -342,7 +354,7 @@ export class HouseApp {
   setState(patch: Partial<State> | ((s: State) => Partial<State>)): void {
     const p = typeof patch === "function" ? patch(this.state) : patch;
     this.state = { ...this.state, ...p };
-    if (p.lang !== undefined) setLocale(p.lang);
+    if (p.lang !== undefined) this.takeLang(p.lang);
     this.bump();
   }
 
@@ -1431,7 +1443,7 @@ export class HouseApp {
       async (error) => {
         if (isApiError(error) && error.code === "LEGAL_VERSION_MOVED") {
           await this.rereadLegal();
-          this.setState({ chg: { ...c, busy: false, moved: false, err: tr("Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.", { button: BOOK_AND_PAY[locale()] }) } });
+          this.setState({ chg: { ...c, busy: false, moved: false, err: tr("Our legal texts changed while you were changing your dates. Nothing is changed yet: read them as they are now, then press “{button}” again.", { button: bookAndPay(locale(), legalWords()) }) } });
           return;
         }
         const moved = isApiError(error) && error.code === "PUBLIC_PRICE_CHANGED";
