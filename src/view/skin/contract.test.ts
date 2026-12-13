@@ -13,6 +13,8 @@
  *  - A minor only adds: every released contract in `skin-contracts/` stays
  *    additive to the current one (the kit's `assertAdditive`), and the
  *    current one is released as it is.
+ *  - 1.5 only adds the guests' reviews: two rules screens and the
+ *    `reviews` route.
  *  - The manifest says the contract the guest side speaks.
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -51,7 +53,7 @@ describe("the guest site's skin contract", () => {
   it("is a contract the kit reads", () => {
     expect(contractProblems(contract)).toEqual([]);
     const parsed = parseContract(contract);
-    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.4", "1.3"]);
+    expect([parsed.app, parsed.contract, parsed.kit]).toEqual(["hotel", "1.5", "1.3"]);
   });
 
   it("names what the site's own code draws (the kit's conformance check)", () => {
@@ -230,7 +232,7 @@ describe("the guest site's skin contract", () => {
     expect(SKIN_CONTRACT).toBe(contract.contract);
     expect(manifest.frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: contract.contract });
     expect(manifest.frontends.find((f) => f.side === "staff")?.skin).toBeUndefined();
-    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.4" });
+    expect((read("manifest.json") as typeof manifest).frontends.find((f) => f.side === "customer")?.skin).toEqual({ contract: "1.5" });
   });
 
   it("1.2: adds the owner's announcement and the footer's own lines, each additive, the announcement no rules slot", () => {
@@ -275,8 +277,26 @@ describe("the guest site's skin contract", () => {
   });
 
   it("1.4: takes its pages in the site format and changes nothing else (kit 1.3), a 1.3 skin fitting as it is", () => {
-    const changes = diffContracts(read("skin-contracts/1.3.json") as SkinContract, contract);
+    // 1.4 against 1.3, as released: 1.5 adds more (below).
+    const changes = diffContracts(read("skin-contracts/1.3.json") as SkinContract, read("skin-contracts/1.4.json") as SkinContract);
     expect(changes.map((c) => `${c.kind} ${c.path} ${c.what}`)).toEqual(["additive pages.format takes its pages in the site format"]);
+    const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
+    const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
+    expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });
+  });
+
+  it("1.5: adds the reviews' two rules screens and their route and changes nothing else, a 1.4 skin fitting as it is", () => {
+    const four = read("skin-contracts/1.4.json") as SkinContract;
+    const changes = diffContracts(four, contract);
+    expect(changes.every((c) => c.kind === "additive"), JSON.stringify(changes)).toBe(true);
+    expect(changes.map((c) => c.path).filter((p) => !/route|screen|rules/.test(p))).toEqual([]);
+    expect(contract.routes.filter((r) => !four.routes.includes(r))).toEqual(["reviews"]);
+    expect(contract.screens.rules.filter((r) => !four.screens.rules.includes(r))).toEqual(["reviews", "review"]);
+    for (const view of ["reviews", "review"]) expect(screenKindOf(contract, view, FREE), view).toBe("rules");
+    expect(routeOf("reviews", false)).toEqual({ view: "reviews" });
+    // Everything else is 1.4's: no slot, prop, host or word moved.
+    const rest = (c: SkinContract) => ({ ...c, $comment: undefined, contract: undefined, routes: undefined, screens: undefined });
+    expect(rest(contract)).toEqual(rest(four));
     const fern = read("skins/fernlight/skin.json") as Record<string, unknown>;
     const files = (read("skins/fernlight/manifest.json") as { addOn: { skin: { assets: string[] } } }).addOn.skin.assets;
     expect(checkSkin(contract, fern, files)).toEqual({ ok: true, problems: [] });

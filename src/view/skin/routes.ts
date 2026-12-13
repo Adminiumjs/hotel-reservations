@@ -5,14 +5,14 @@
  * its own navigation (`follow`), so a skin can send a guest to the rooms or a
  * room's page but nowhere the house does not go. The house routes by state
  * (`app.go(view)`); these are the guest screens a link may open (the legal
- * pages from contract 1.1), and two parametrised kinds, a room type's page
+ * pages from contract 1.1, the guests' reviews from 1.5), and two parametrised kinds, a room type's page
  * (`type:<id>`) and one of the house's pages at `/pages/<address>`
  * (`page:<address>`, the kit's own kind).
  */
 import type { View } from "../../app/views.ts";
 import { PAGE_ADDRESS } from "../../surface-nav.ts";
 
-export const ROUTES = ["home", "rooms", "find", "account", "giftcard", "legal-notice", "terms", "privacy"] as const;
+export const ROUTES = ["home", "rooms", "find", "account", "giftcard", "legal-notice", "terms", "privacy", "reviews"] as const;
 export type Route = (typeof ROUTES)[number];
 /** A room type's own page. */
 export const TYPE_PREFIX = "type:";
@@ -37,6 +37,8 @@ export function routeOf(to: string, signedIn: boolean): { view: View; patch?: Re
     case "home":
     case "rooms":
     case "find":
+    // The guests' published reviews (contract 1.5).
+    case "reviews":
       return { view: to };
     case "account":
       return { view: signedIn ? "list" : "signin" };
