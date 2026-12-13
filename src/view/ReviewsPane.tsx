@@ -16,7 +16,7 @@
 import { CircleAlert, Eye, EyeOff, Info, Mail, MessageSquare, Star } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { Id, Row } from "../data/wire.ts";
+import { type Id, type Row, yes } from "../data/wire.ts";
 import { locale, tr } from "../i18n/tr.ts";
 
 import "./skinPane.css";
@@ -55,7 +55,7 @@ const text = (v: unknown): string | null => (v === null || v === undefined || St
  * stamp: on since the install). The safe side: a review from an earlier "on" spell loses Publish too.
  */
 export function mayPublish(settings: Readonly<Record<string, unknown>> | null, review: Row): boolean {
-  if (settings === null || settings["reviews_public"] === false) return false;
+  if (settings === null || no(settings["reviews_public"])) return false;
   const since = text(settings["reviews_public_since"]);
   if (since === null) return true;
   const at = text(review["submitted_at"]);
@@ -64,6 +64,9 @@ export function mayPublish(settings: Readonly<Record<string, unknown>> | null, r
 
 /** Which tab a review is on: Forms' own state. */
 export const tabOf = (review: Row): ReviewTab => (review["state"] === "published" ? "published" : review["state"] === "hidden" ? "hidden" : "waiting");
+
+/** A yes/no read as said "no": false, or 0 as SQLite and MySQL answer it. Empty is not a no. */
+const no = (value: unknown): boolean => value === false || value === 0;
 
 /** A link that may be offered to guests: https, or nothing. */
 export const okReviewLink = (typed: string): boolean => typed.trim() === "" || /^https:\/\/[^\s/?#]+\.[^\s]+$/i.test(typed.trim());
@@ -93,7 +96,7 @@ export function ReviewsPane(vals: ReviewsPaneVals) {
         {tr("Reviews")}
       </h1>
       <div className="wh-sk-stack">
-        {settings !== null && settings["reviews_on"] !== true ? (
+        {settings !== null && !yes(settings["reviews_on"]) ? (
           <p className="wh-sk-note" role="note">
             <Mail size={15} aria-hidden="true" />
             <span>
@@ -102,7 +105,7 @@ export function ReviewsPane(vals: ReviewsPaneVals) {
           </p>
         ) : null}
         <SettingsCard {...vals} />
-        {settings !== null && settings["reviews_public"] === false ? (
+        {settings !== null && no(settings["reviews_public"]) ? (
           <p className="wh-sk-note">
             <Info size={15} aria-hidden="true" />
             <span>{tr("The site shows no reviews, so none can be published. You can still read them and reply.")}</span>
@@ -138,8 +141,8 @@ function SettingsCard({ settings, mayEdit, saveSettings }: ReviewsPaneVals) {
   const [busy, setBusy] = useState(false);
   useEffect(() => setLink(text(settings?.["review_link"]) ?? ""), [settings]);
   if (settings === null) return null;
-  const on = settings["reviews_on"] === true;
-  const shown = settings["reviews_public"] !== false;
+  const on = yes(settings["reviews_on"]);
+  const shown = !no(settings["reviews_public"]);
   const linkOk = okReviewLink(link);
   const save = async (values: Parameters<ReviewsPaneVals["saveSettings"]>[0]) => {
     setBusy(true);
@@ -216,7 +219,7 @@ function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Ro
   const state = tabOf(review);
   const reason = text(review["hide_reason"]);
   const publishable = mayPublish(vals.settings, review);
-  const keptPrivate = vals.settings !== null && vals.settings["reviews_public"] !== false && !publishable;
+  const keptPrivate = vals.settings !== null && !no(vals.settings["reviews_public"]) && !publishable;
   const stay = text(review["subject_key"]);
   const rid = `wh-rvp-reply-${id}`;
   const move = async (values: Parameters<ReviewsPaneVals["saveReview"]>[1]) => {

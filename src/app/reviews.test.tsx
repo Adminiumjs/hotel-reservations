@@ -13,6 +13,9 @@ import { mayPublish, okReviewLink, tabOf } from "../view/ReviewsPane.tsx";
 import { howChecked, RoomTypeReviews, rvWords, type RvVals } from "../view/reviews.tsx";
 import { blankNb, saveNb, toldReviews } from "./desk.ts";
 import { HouseApp } from "./house.ts";
+import { houseOf } from "./world.ts";
+
+const demoSettings = () => ({ ...new DemoAdminium().world.settings() });
 
 const tick = async (times = 8) => {
   for (let i = 0; i < times; i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
@@ -114,6 +117,17 @@ describe("the manager's reviews", () => {
     expect(mayPublish({ reviews_public: true, reviews_public_since: null }, review("2026-07-01T00:00:00Z"))).toBe(true);
     expect(mayPublish({ reviews_public: true, reviews_public_since: "2026-07-10T00:00:00Z" }, review("2026-07-01T00:00:00Z"))).toBe(false);
     expect(mayPublish({ reviews_public: true, reviews_public_since: "2026-07-10T00:00:00Z" }, review("2026-07-11T00:00:00Z"))).toBe(true);
+  });
+
+  it("reads the switches as SQLite and MySQL answer them, 1 and 0", () => {
+    expect(mayPublish({ reviews_public: 0 }, review("2026-07-01T00:00:00Z"))).toBe(false);
+    expect(mayPublish({ reviews_public: 1, reviews_public_since: null }, review("2026-07-01T00:00:00Z"))).toBe(true);
+    const base = demoSettings();
+    expect(houseOf({ ...base, reviews_on: 1, reviews_public: 0 }).reviews).toMatchObject({ asks: true, shown: false });
+    expect(houseOf({ ...base, reviews_on: 0, reviews_public: 1 }).reviews).toMatchObject({ asks: false, shown: true });
+    // A row from before the reviews: asks nobody, shows what Forms serves.
+    const { reviews_on: _on, reviews_public: _public, ...before } = base;
+    expect(houseOf(before).reviews).toMatchObject({ asks: false, shown: true });
   });
 
   it("sorts a review onto Forms' own tab, and offers guests only an https link", () => {

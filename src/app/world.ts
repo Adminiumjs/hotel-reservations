@@ -320,7 +320,8 @@ export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
     taxLabel: str(settings["tax_label"]),
     emailsOn: settings["guest_emails_on"] !== false,
     // A row from before guests' reviews has neither switch: it asks for nothing, and shows what Forms serves.
-    reviews: { asks: settings["reviews_on"] === true, shown: settings["reviews_public"] !== false, elsewhere: given(settings["review_link"]) },
+    // SQLite and MySQL answer a yes/no as 1 or 0.
+    reviews: { asks: yes(settings["reviews_on"]), shown: settings["reviews_public"] === null || settings["reviews_public"] === undefined || yes(settings["reviews_public"]), elsewhere: given(settings["review_link"]) },
     payAtBooking: settings["pay_at_booking"] === "optional" || settings["pay_at_booking"] === "required" ? settings["pay_at_booking"] : "none",
     payHowMuch: settings["pay_how_much"] === "whole_stay" ? "whole_stay" : "one_night",
     autoRefund: settings["auto_refund"] !== false,
