@@ -29,6 +29,9 @@ export const SHOWN_SCREENS: readonly (readonly [flag: string, name: string])[] =
   ["showGiftCard", "giftCard"],
   ["showLegal", "legal"],
   ["showPage", "page"],
+  // The guests' reviews, and the review e-mail's page.
+  ["showReviews", "reviews"],
+  ["showReview", "review"],
 ];
 
 /** Screens that are a new one for each room type, page or legal text they show. */

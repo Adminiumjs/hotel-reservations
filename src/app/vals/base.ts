@@ -23,8 +23,8 @@ const given = (v: unknown): string | null => (v === null || v === undefined || S
 
 const CLOSED_SCREENS: V = {
   showHome: false, showRooms: false, showFind: false, showResults: false, showType: false, showReserve: false, showConf: false,
-  showSignin: false, showList: false, showOne: false, show404: false, showPage: false, showLookup: false,
-  showToday: false, showRack: false, showCal: false, showRes: false, showFolio: false, show404desk: false, showNew: false, showSkin: false,
+  showSignin: false, showList: false, showOne: false, show404: false, showPage: false, showLookup: false, showReviews: false, showReview: false,
+  showToday: false, showRack: false, showCal: false, showRes: false, showFolio: false, show404desk: false, showNew: false, showSkin: false, showDeskReviews: false,
   roomItems: [], offers: [], openTonight: [], typeChips: [], deskNav: [], searchHits: [], kpis: [], columns: [], notes: [],
   rt: { has: [], nights: [] }, rv: { extras: [], lines: [], times: [], alts: [], priceRows: [] }, cf: { nights: [], lines: [] },
   au: { boxes: [] }, ls: { groups: [] }, on: { extras: [], rows: [], times: [] }, rangeSum: {}, noneFits: {},

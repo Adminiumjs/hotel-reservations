@@ -21,6 +21,7 @@ import { EARS, isSurfaceRefusal, listenForSurface, type SurfaceEars } from "../a
 import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
 import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
+import { reviewsSource, type RvOpen, type RvSent, type RvSource } from "../reviews-module/index.ts";
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
 import { keptSession, tabStorage, type KeptSession } from "./keptSession.ts";
 import { publicRefs, type Refs } from "./publicRefs.ts";
@@ -58,6 +59,8 @@ export const REAL_OFFERS: GuestOffers = { newLink: true, signOutEverywhere: true
 const PAGE = 200;
 /** Offers & gift cards' gift cards, as its own public entry names them on the page's key. */
 const OFFERS_CARDS = "offers_gift_cards";
+/** Forms & surveys' published reviews and their totals, as its own public entries name them on the page's key. */
+const FORMS_REVIEWS = { reviews: "forms_reviews", totals: "forms_review_totals" };
 
 /**
  * The public client's refusal as the screens read one. A moved legal texts version carries the newest number as the
@@ -130,6 +133,8 @@ export class AdminiumGuest implements GuestPort {
   /** Offers & gift cards' own link key, when it is in use: a gift card's emailed link opens through it. */
   private readonly offersLinkKey: string | null;
   private readonly plainFetch: typeof fetch;
+  /** A staff member rehearsing the site: the token a raw write carries, as the client's do. */
+  private readonly rehearsalToken: string | null;
   /** The own link the last reservation was answered with, when the server sent one. */
   private lastLink: { key: string; token: string } | null = null;
 
@@ -147,6 +152,7 @@ export class AdminiumGuest implements GuestPort {
     const linkKey = config.publicKeys?.["link"] ?? null;
     this.offersLinkKey = config.publicKeys?.["offers-link"] ?? null;
     this.plainFetch = base;
+    this.rehearsalToken = config.rehearsal?.csrfToken ?? null;
     this.keys = { customer: config.publishableKey, link: linkKey };
     this.customerSession = keptSession("customer", storage, base, options.clock);
     const reserveAt = [this.refs.reserve, this.refs.reservePay, this.refs.reservePayFirst, this.refs.reserveRequiredOff].map((ref) => `/api/v1/public/records/${ref}`);
@@ -180,6 +186,49 @@ export class AdminiumGuest implements GuestPort {
   private endedListeners: ((reason: "elsewhere" | "forgotten") => void)[] = [];
   onSessionEnded(listener: (reason: "elsewhere" | "forgotten") => void): void {
     this.endedListeners.push(listener);
+  }
+
+  /**
+   * A call on the page's key with this tab's session, its JSON answered as it came: never the public client's `list()`,
+   * which hands a counted list back as `{ data: [reply] }`. A refusal is an `ApiError` with the API's code.
+   */
+  private async raw<T>(path: string, init: RequestInit = {}): Promise<T> {
+    const write = init.method !== undefined && init.method !== "GET";
+    const headers: Record<string, string> = {
+      authorization: `Bearer ${this.keys.customer}`,
+      ...(init.body === undefined ? {} : { "content-type": "application/json" }),
+      ...(write && this.rehearsalToken !== null ? { "x-adminium-csrf": this.rehearsalToken } : {}),
+    };
+    let res: Response;
+    try {
+      res = await this.customerSession.fetch(`${this.baseUrl}${path}`, { ...init, headers });
+    } catch (cause) {
+      throw new ApiError(0, "PUBLIC_NETWORK_UNAVAILABLE", `could not reach ${this.baseUrl}: ${String(cause)}`, {});
+    }
+    const body = (await res.json().catch(() => null)) as { error?: { code?: string; message?: string; params?: Row; details?: Row } } | null;
+    if (!res.ok) {
+      const err = body?.error ?? {};
+      throw new ApiError(res.status, err.code ?? "PUBLIC_QUERY_REFUSED", err.message ?? "refused", err.params ?? err.details ?? {});
+    }
+    return body as T;
+  }
+
+  // ── reviews ──────────────────────────────────────────────────────
+
+  private reviewSource: RvSource | null = null;
+
+  /** The published reviews, each about a room type. */
+  reviews(): RvSource {
+    this.reviewSource ??= reviewsSource((path) => this.raw(path), FORMS_REVIEWS, "room_types");
+    return this.reviewSource;
+  }
+
+  readReviewLink(token: string): Promise<RvOpen> {
+    return this.raw<{ data: RvOpen }>("/api/v1/public/review-link", { method: "POST", body: JSON.stringify({ token }) }).then((reply) => reply.data);
+  }
+
+  async sendReviewLink(token: string, review: RvSent): Promise<void> {
+    await this.raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) });
   }
 
   // ── the house ──────────────────────────────────────────────────────────────

@@ -118,5 +118,19 @@ export function tr(en: string, params?: Record<string, string | number>): string
   return raw.replace(/\{(\w+)\}/g, (m, name: string) => (name in params ? String(params[name]) : m));
 }
 
+/**
+ * The reader's words for an English sentence whose plural form is picked by `count`, whatever `params` fills in
+ * (`{n}` may be a number already written in the reader's digits). For a module that says the count apart from its
+ * words (the reviews module's `RvWords`).
+ */
+export function trCount(en: string, count: number, params?: Readonly<Record<string, string | number>>): string {
+  const key = KEYS.get(en);
+  const found = key === undefined ? null : lookUp(key, current, changed.screens);
+  let raw = found?.raw ?? en;
+  if (raw.includes("|")) raw = pluralForm(raw, count, found?.tag ?? DEFAULT_LOCALE);
+  if (params === undefined) return raw;
+  return raw.replace(/\{(\w+)\}/g, (m, name: string) => (name in params ? String(params[name]) : m));
+}
+
 /** A sentence translated where it is drawn (a view's `trx`), marked so the catalog finds it. */
 export const key = (en: string): string => en;

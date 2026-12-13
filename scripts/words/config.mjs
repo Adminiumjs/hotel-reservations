@@ -52,6 +52,7 @@ export default {
         customer: [
           'src/app/vals/guest.ts',
           'src/view/GuestView.tsx',
+          'src/view/reviews.tsx',
           'src/view/skin/house.tsx',
           'src/view/skin/hosts.tsx',
           'src/view/skin/slot.tsx',

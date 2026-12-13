@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { OwnerPage, useOwnerPages } from "./OwnerPage.tsx";
 import { PreviewBand } from "./PreviewBand.tsx";
+import { ReviewLinkScreen, ReviewsScreen, RoomTypeReviews } from "./reviews.tsx";
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { ContractButton } from "./ContractButton.tsx";
@@ -144,6 +145,16 @@ export function GuestView({ v }: { v: any }) {
         {v.announcement == null ? null : <Slot id="announcement" props={{ text: v.announcement.text, link: v.announcement.link }} />}
         <Slot id="header" props={{ brand: { name: v.houseName, logo: v.brand.logo === null ? null : { url: v.brand.logo, alt: v.houseName }, tagline: v.brand.tagline } }} />
         {" "}
+        {v.showReview ? (
+          // the review e-mail's page draws its own `<main id="wh-main">` (the reviews module's), in the house's
+          // frame and as a rules screen, so the skip link and the guards find it as on every other screen.
+          <div data-kit-rules-main="" style={st("flex:1")}>
+            <div style={st(`max-inline-size:720px;margin-inline:auto;padding:${v.guestPad}`)}>
+              <ReviewLinkScreen rv={v.reviews} />
+            </div>
+          </div>
+        ) : null}
+        {v.showReview ? null : (
         <main id="wh-main" {...(isRulesScreen(v.view) ? { "data-kit-rules-main": "" } : {})} style={st("flex:1")}>
           <div style={st(`max-inline-size:1120px;margin-inline:auto;padding:${v.guestPad}`)}>
             {v.loading ? (
@@ -999,6 +1010,8 @@ export function GuestView({ v }: { v: any }) {
                       ) : null}
                     </div>
                   </div>
+                  {/* the room type's published reviews, under its page; nothing until it has one. */}
+                  {v.reviews.blockOn ? <RoomTypeReviews rv={v.reviews} typeId={v.reviews.typeId} /> : null}
                 </section>
               </>
             ) : null}
@@ -1113,6 +1126,23 @@ export function GuestView({ v }: { v: any }) {
                               {v.rv.optNote}
                             </span>
                           </div>
+                          {" "}
+                          {/* the review e-mail, said before the guest reserves (LEG-5), and their no to it. */}
+                          {v.rv.noReviewOn ? (
+                          <div style={st("display:flex;flex-direction:column;gap:4px;padding:11px 13px;border:1px solid var(--border);border-radius:calc(var(--radius-control) + 2px)")}>
+                            <label style={st("display:flex;align-items:center;gap:10px;font-size:calc(var(--text-sm) + 0.5px);font-weight:var(--weight-semibold);cursor:pointer")}>
+                              <input id="rv-no-review" type="checkbox" checked={v.rv.noReview} onChange={v.rv.onNoReview} aria-describedby="rv-no-review-hint" style={st("inline-size:18px;block-size:18px;margin:0;flex-shrink:0;accent-color:var(--accent);cursor:pointer")} />
+                              {" "}
+                              <span data-icon="mail" aria-hidden="true" style={st("display:inline-flex;inline-size:15px;block-size:15px;flex:0 0 auto;color:var(--fg-muted)")}><Icon name={"mail"} /></span>
+                              {" "}
+                              {v.rv.noReviewLabel}
+                            </label>
+                            {" "}
+                            <span id="rv-no-review-hint" style={st("font-size:calc(var(--text-2xs) + 0.5px);color:var(--fg-subtle);padding-inline-start:28px")}>
+                              {v.rv.noReviewLine}
+                            </span>
+                          </div>
+                          ) : null}
                           {" "}
                           {v.rv.textShown ? (
                           <div style={st(`display:flex;flex-direction:column;gap:4px;padding:11px 13px;border:1px solid var(--border);border-radius:calc(var(--radius-control) + 2px)`)}>
@@ -2384,10 +2414,13 @@ export function GuestView({ v }: { v: any }) {
               </section>
             ) : null}
             {v.show404 ? notFound : null}
+            {/* every published review (`/reviews`), while the house shows them. */}
+            {v.showReviews ? <ReviewsScreen rv={v.reviews} /> : null}
             {/* One of the house's pages (`/pages/<address>`): a live Landing page, the skin's own, or the 404. */}
             {v.showPage ? <OwnerPage address={v.pageAddress} read={v.pageRead} houseName={v.houseName} notFound={notFound} /> : null}
           </div>
         </main>
+        )}
         {" "}
         <Footer v={v} />
         {/* The house's legal pages, after the footer and outside every slot: only the pages it has written. */}

@@ -29,6 +29,7 @@ export const SAMPLE_TEXTS: Record<LegalKind, string> = {
     "## What we keep",
     "- Your name, e-mail and mobile, to hold your room and tell you about your stay.",
     "- What you reserved and paid, for as long as tax law asks.",
+    "- After a stay we may e-mail you to ask for a review (our legitimate interest). A review you send shows your first name and initial if we publish it.",
     "",
     "## Your rights",
     "Ask us at [stay@wrenhouse.example](mailto:stay@wrenhouse.example) for a copy of your details, or to delete them.",

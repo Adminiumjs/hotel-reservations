@@ -12,6 +12,8 @@
  */
 import type { PageEntry, ServedPage } from "../app/pages.ts";
 import { demoPage, demoPageList, pagesAsked } from "./pages.ts";
+import { demoReviewSource, readDemoLink, takeDemoLink } from "./reviews.ts";
+import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
 import type { GuestPort, House, NightQuestion, StayWithLines } from "../data/ports.ts";
 import { ApiError, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer } from "../data/wire.ts";
 import { byPosition, Engine, notFound, randomCode, refusedValue, type Writer } from "./engine.ts";
@@ -121,6 +123,25 @@ export class DemoGuest implements GuestPort {
   /** The demo's house plays one whose texts are set up, so its boxes show; no text ever leaves the demo. */
   async textsReady(): Promise<boolean> {
     return true;
+  }
+
+  // ── reviews: the demo's own, beside its world (`reviews.ts`) ──────
+
+  private reviews$: RvSource | null = null;
+
+  reviews(): RvSource {
+    this.reviews$ ??= demoReviewSource(() => this.world, () => this.wait(this.latency.read));
+    return this.reviews$;
+  }
+
+  async readReviewLink(token: string): Promise<RvOpen> {
+    await this.wait(this.latency.read);
+    return readDemoLink(this.world, token);
+  }
+
+  async sendReviewLink(token: string, review: RvSent): Promise<void> {
+    await this.wait(this.latency.write);
+    this.engine.write(() => takeDemoLink(this.world, token, review));
   }
 
   async house(): Promise<House> {

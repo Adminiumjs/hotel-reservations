@@ -21,6 +21,7 @@ import { bandLinks, blocksOf, isLegalPage, KIND_OF, pageName, reservationHref, s
 import { HOSTED } from "../../surface.ts";
 import { surfaceBase } from "../../urlSync.ts";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
+import type { RvVals } from "../../view/reviews.tsx";
 import { iconOf } from "../../view/icons.ts";
 
 type V = Record<string, unknown>;
@@ -133,6 +134,35 @@ export function cancelNote(app: HouseApp, arrive: string, booked: boolean, cance
 /** A page's address after `/pages/`, as the Landing pages write them. */
 const isPageAddress = (page: string | null): page is string => typeof page === "string" && PAGE_ADDRESS.test(page);
 
+/** Whether the site shows reviews: the house's switch, and a door that reads them (Forms & surveys in use). */
+const reviewsShown = (app: HouseApp, w: WorldV): boolean => w.H.reviews.shown && app.ports.guest?.reviews !== undefined;
+
+/** What the reviews' screens are given (`../../view/reviews.tsx`): one source a door, the house's words and links. */
+function reviewsVals(app: HouseApp, w: WorldV, typeId: string | null): RvVals & { blockOn: boolean; typeId: string } {
+  const port = app.ports.guest;
+  const shown = reviewsShown(app, w);
+  const base = typeof window === "undefined" ? "/" : surfaceBase(window.location.pathname, import.meta.env.BASE_URL);
+  return {
+    source: shown ? (port?.reviews?.() ?? null) : null,
+    locale: locale(),
+    business: w.H.name,
+    things: w.types.map((t) => ({ key: t.id, name: t.name })),
+    allHref: `${base}reviews`,
+    goAll: (about) => app.go("reviews", { reviewsAbout: about }),
+    about: app.state.reviewsAbout,
+    homeHref: base,
+    goHome: () => app.go("home"),
+    link: app.state.reviewLink,
+    read: port?.readReviewLink === undefined ? null : (token) => port.readReviewLink!(token),
+    send: port?.sendReviewLink === undefined ? null : (token, review) => port.sendReviewLink!(token, review),
+    shown,
+    email: okEmail(w.H.email) ? w.H.email : null,
+    elsewhere: w.H.reviews.elsewhere,
+    blockOn: shown && typeId !== null,
+    typeId: typeId ?? "",
+  };
+}
+
 export function guestVals(app: HouseApp, w: WorldV): V {
   const s = app.state;
   const H = w.H;
@@ -171,7 +201,12 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     showOne: view === "one" && signedOk,
     // The balance page is Offers & gift cards': without it in use, this house has no such page.
     showGiftCard: view === "giftcard" && app.cardsOn,
-    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)) || (view === "page" && !isPageAddress(s.page)),
+    show404: view === "404" || (view === "giftcard" && !app.cardsOn) || (view === "legal" && !isLegalPage(s.page)) || (view === "page" && !isPageAddress(s.page)) || (view === "reviews" && !reviewsShown(app, w)),
+    // Every published review, while the house shows them; and the review e-mail's page, whatever the switch
+    // says (off, it promises the review stays with the house).
+    showReviews: view === "reviews" && reviewsShown(app, w),
+    showReview: view === "review",
+    reviews: reviewsVals(app, w, view === "type" ? s.pickedType : null),
     // One of the house's pages (`../../view/OwnerPage.tsx`): its address, and the Landing page read there (undefined
     // while it is read, null for none); the live ones the nav and the footer name.
     showPage: view === "page" && isPageAddress(s.page),
@@ -806,6 +841,12 @@ function reserveVals(app: HouseApp, w: WorldV, pt: TypeV, n: number, guests: num
     onOptIn: () => app.setState({ form: { ...app.state.form, optIn: !app.state.form.optIn } }),
     optLabel: tr("Email me news and offers from {hotel}", { hotel: w.H.name }),
     optNote: tr("Every email has a link to stop them."),
+    // While the house asks for reviews, the line saying so (LEG-5) and the guest's no for this stay.
+    noReviewOn: w.H.reviews.asks,
+    noReview: f.noReview,
+    onNoReview: () => app.setState({ form: { ...app.state.form, noReview: !app.state.form.noReview } }),
+    noReviewLabel: tr("Don't ask me to review this stay"),
+    noReviewLine: tr("After your stay we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no charge: use the link in that e-mail or write to {email}.", { email: w.H.email }),
     // The box for texts, beside the email tick and never the same one: ticking one never ticks the other.
     ...text,
     ...offers,

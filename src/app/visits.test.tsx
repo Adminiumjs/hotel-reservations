@@ -75,7 +75,7 @@ describe("the screens' names", () => {
     for (const [, name] of SHOWN_SCREENS) expect(routes, name).toContain(name);
     // Every guest screen but the gate and the not-found page has a name; those two have none.
     const named = new Set(SHOWN_SCREENS.map(([flag]) => flag.replace(/^show/, "").toLowerCase()));
-    const views: Record<string, string> = { home: "home", rooms: "rooms", find: "find", results: "results", type: "type", reserve: "reserve", conf: "conf", signin: "signin", list: "list", one: "one", giftcard: "giftcard", legal: "legal", page: "page" };
+    const views: Record<string, string> = { home: "home", rooms: "rooms", find: "find", results: "results", type: "type", reserve: "reserve", conf: "conf", signin: "signin", list: "list", one: "one", giftcard: "giftcard", legal: "legal", page: "page", reviews: "reviews", review: "review" };
     for (const view of GUEST_VIEWS) {
       if (view === "gate" || view === "404") continue;
       expect(named, view).toContain(views[view]);

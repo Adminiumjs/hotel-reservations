@@ -16,6 +16,7 @@
 import type { VisitChoiceClient } from "@adminiumjs/skin-kit/visits";
 
 import type { PageEntry, ServedPage } from "../app/pages.ts";
+import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
 import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
 /** The house as the guest site reads it. */
@@ -176,6 +177,16 @@ export interface GuestPort {
   looked?(roomTypeId: string): void;
   /** The public client the visit banner asks and answers through. Absent (the demo): the banner draws nothing. */
   readonly visits?: VisitChoiceClient;
+
+  /**
+   * The house's published reviews and their totals, as Forms & surveys serves them on the page's key. Absent:
+   * the site shows no reviews.
+   */
+  reviews?(): RvSource;
+  /** What a review e-mail's link says before its form shows: a throw for one that no longer works. */
+  readReviewLink?(token: string): Promise<RvOpen>;
+  /** Sends the review a review e-mail's link takes. A refusal carries the public API's code. */
+  sendReviewLink?(token: string, review: RvSent): Promise<void>;
 }
 
 /** One thing the install's legal texts still need: a text, or the business named on them. */
@@ -317,6 +328,15 @@ export interface DeskPort {
    * The website's demo keeps it in its own house; the law card's `saveSettings` stays away there.
    */
   saveLook?(id: Id, values: Record<string, string | boolean | null>): Promise<Row>;
+  /**
+   * The house's reviews as Forms & surveys keeps them (newest first) and their totals per room type, through
+   * a manager's grant; null when Forms is not in use here or this person may not read them.
+   */
+  reviews?(): Promise<{ reviews: Row[]; totals: Row[] } | null>;
+  /** A review moved (published, hidden with a reason) or replied to: Forms' own columns only. */
+  saveReview?(id: Id, values: { state?: "published" | "hidden"; hide_reason?: string | null; reply?: string | null }): Promise<Row>;
+  /** The Reviews screen's two switches and the "review us elsewhere" link: the settings row's review columns (a manager's). */
+  saveReviewSettings?(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row>;
   /** The guest site beside the desk (`/apps/hotel[/<slug>]/customer/`), where the Skin pane's Preview opens; null where it can't be told. */
   customerAddress?(): string | null;
   /** The install's own skin package the guest site wears, read as a guest's page reads it; null for none. */

@@ -251,6 +251,11 @@ export interface HouseV {
   vatIn: boolean | null;
   /** What the desk's Today reads and writes: the country, the EU switch, the answer on VAT, a conversion under way. */
   law: { country: string; sellsEu: boolean | null; taxMode: "included" | "added" | null; setUp: boolean; convert: unknown; served: boolean };
+  /**
+   * Whether the house asks guests for a review after their stay (`reviews_on`: the reservation's notice line
+   * and box), whether the guest site shows the published reviews (`reviews_public`), and its page on a review site.
+   */
+  reviews: { asks: boolean; shown: boolean; elsewhere: string | null };
 }
 
 export interface WorldV {
@@ -314,6 +319,8 @@ export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
     taxRate: n(settings["tax_rate"]),
     taxLabel: str(settings["tax_label"]),
     emailsOn: settings["guest_emails_on"] !== false,
+    // A row from before guests' reviews has neither switch: it asks for nothing, and shows what Forms serves.
+    reviews: { asks: settings["reviews_on"] === true, shown: settings["reviews_public"] !== false, elsewhere: given(settings["review_link"]) },
     payAtBooking: settings["pay_at_booking"] === "optional" || settings["pay_at_booking"] === "required" ? settings["pay_at_booking"] : "none",
     payHowMuch: settings["pay_how_much"] === "whole_stay" ? "whole_stay" : "one_night",
     autoRefund: settings["auto_refund"] !== false,

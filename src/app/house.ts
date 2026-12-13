@@ -15,6 +15,7 @@ import type { DeskHouse, DeskPort, GuestPort, StayWithLines } from "../data/port
 import { isApiError, NO_LEGAL, yes, type CardCheck, type Id, type LegalTexts, type LiveFrame, type NightAnswer, type QuoteReply, type Row, type StayBody } from "../data/wire.ts";
 import { legalWords, loadChanged, locale, tr, setLocale } from "../i18n/tr.ts";
 import { bookAndPay } from "../legal/texts.ts";
+import { reviewLinkFromHash } from "../reviews-module/index.ts";
 import { venueDay, venueMinutes } from "../lib/venueTime.ts";
 import { fDW, money, nightsOf, plus, setCurrency, strip } from "./fmt.ts";
 import { offersOkFor, textsOkFor } from "./textBox.ts";
@@ -41,6 +42,8 @@ export interface Form extends Details {
   optIn: boolean;
   /** "Text me offers from …": the guest's own second box for texts, off until they tick it. The desk asks no such thing. */
   offersOk: boolean;
+  /** "Don't ask me to review this stay": the guest's own, for this stay; shown only while the house asks. */
+  noReview: boolean;
 }
 /** A retry key a form mints once: 48 random characters. */
 /** A retry key: 48 hex characters from the browser's own random source (`randomUUID` is not there on a plain-http page). */
@@ -58,6 +61,8 @@ export interface Nb extends Details {
   type: string | null;
   link: "yes" | "no" | null;
   language: string;
+  /** The desk read the guest the review e-mail's sentence and ticked it (LEG-6). Sent only as it is made. */
+  told: boolean;
 }
 export interface Auth {
   stage: "form" | "sent" | "link" | "expired";
@@ -81,7 +86,7 @@ export interface Toast {
 
 const CODE0 = ["", "", "", "", "", ""];
 export const blankDetails = (): Details => ({ first: "", last: "", email: "", mobile: "", arrivalTime: "15:00", note: "", extras: {}, textsOk: false });
-export const blankForm = (): Form => ({ ...blankDetails(), optIn: false, offersOk: false });
+export const blankForm = (): Form => ({ ...blankDetails(), optIn: false, offersOk: false, noReview: false });
 export const blankAuth = (): Auth => ({ stage: "form", email: "", token: null, busy: false, sentAt: 0, code: CODE0.slice(), tries: 5, err: "", emailErr: "", ended: "" });
 
 export function fresh(day: string) {
@@ -201,6 +206,10 @@ export function fresh(day: string) {
     gcCode: "",
     gcBusy: false,
     gcAnswer: null as null | { kind: "card"; balance: string; expiresOn: string | null } | { kind: "none" } | { kind: "wait" } | { kind: "short" } | { kind: "down" },
+    /** The review e-mail's link this page was opened by (`/review#<token>&star=4`): its code and the star chosen in the mail. */
+    reviewLink: null as null | { token: string | null; star: number },
+    /** The room type the full reviews page opens filtered by (its id: the block that led there), or none. */
+    reviewsAbout: null as string | null,
     /** The sheet whose write is on its way: its button waits. */
     sheetBusy: null as string | null,
     /** Today's card on the law: the country typed and its refusal; the price conversion's preview open; a write on its way. */
@@ -1029,6 +1038,8 @@ export class HouseApp {
         texts_ok: textsOkFor(f.textsOk, f.mobile, this.textsReady("guest")),
         // The box for offers, its own: a yes to offers by text, for the same mobile.
         offers_ok: offersOkFor(f.offersOk, f.mobile, this.textsReady("guest")),
+        // "Don't ask me to review this stay": sent only ticked, and only while the house asks for reviews.
+        ...(f.noReview && this.world()?.H.reviews.asks === true ? { no_review_request: true } : {}),
       },
       children: { stay_extras: this.pickedExtras(f).map((extra_id) => ({ values: { extra_id: Number(extra_id) } })), ...this.typedCodes(s.codes) },
       ...(shown ? { expect: { total: shown } } : {}),
@@ -1192,9 +1203,15 @@ export class HouseApp {
    * Where a guest's page was opened from: a sign-in link (`c#<code>`) waits for Continue; a stay's own link
    * (`r#<code>`) opens that stay; otherwise a session this tab kept brings the guest back as they were.
    */
-  async arrive(place: "c" | "r" | "g" | "p" | null, token: string | null): Promise<void> {
+  async arrive(place: "c" | "r" | "g" | "p" | "v" | null, token: string | null): Promise<void> {
     const guest = this.ports.guest;
     if (guest === undefined) return;
+    if (place === "v") {
+      // A review e-mail's link: its page, the star chosen in the mail. Nothing is saved until it is sent.
+      this.setState({ reviewLink: reviewLinkFromHash(token ?? "") });
+      this.go("review");
+      return;
+    }
     // Back from the pay page: the stay this tab was paying for, by the link it opened. Nothing kept: as any arrival.
     if (place === "p" && (await this.backFromPaying())) return;
     if (place === "g") {
