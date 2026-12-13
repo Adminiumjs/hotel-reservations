@@ -69,10 +69,14 @@ describe('buildSurfaceJson', () => {
     expect(home).not.toHaveProperty('requires');
   });
 
-  it("offers Hotel's Skin row only to who may write the settings, as the manager may", async () => {
+  it("offers Hotel's Skin and Reviews rows only to who may write the settings, as the manager may", async () => {
     const { SURFACE_NAV } = await import('./surface-nav.ts');
     const rows = SURFACE_NAV.filter((entry) => entry.side === 'staff' && 'requires' in entry);
-    expect(rows.map((entry) => [entry.id, (entry as { requires?: string }).requires])).toEqual([['skin', 'table:@settings:update']]);
+    expect(rows.map((entry) => [entry.id, (entry as { requires?: string }).requires])).toEqual([
+      ['skin', 'table:@settings:update'],
+      // The guests' reviews, a manager's as the settings are.
+      ['deskreviews', 'table:@settings:update'],
+    ]);
     const { default: manifest } = await import('../manifest.json', { with: { type: 'json' } });
     const grants = Object.fromEntries(manifest.roles.map((role: { key: string; permissions: string[] }) => [role.key, role.permissions.includes('table:@settings:update')]));
     expect(grants).toEqual({ 'front-desk': false, housekeeping: false, manager: true });

@@ -286,13 +286,15 @@ export function openEdit(app: HouseApp, st: StV): void {
       extras,
       language: st.language ?? "en-US",
       textsOk: st.textsOk,
+      // Said only as a booking is taken: an edit never sends it.
+      told: false,
     },
   });
 }
 
 export function blankNb(app: HouseApp): Nb {
   const d = app.day;
-  return { ...blankDetails(), key: mintKey(), arrive: plus(d, 6), depart: plus(d, 8), guests: 2, type: null, link: null, language: "en-US" };
+  return { ...blankDetails(), key: mintKey(), arrive: plus(d, 6), depart: plus(d, 8), guests: 2, type: null, link: null, language: "en-US", told: false };
 }
 
 export function walkIn(app: HouseApp): void {
@@ -359,6 +361,11 @@ export function signOutStaff(app: HouseApp): void {
   else app.toast(tr("Signed out of the desk."), "info");
 }
 
+/** Whether a new booking says the desk told the guest about the review e-mail: ticked, for a linked guest, while the house asks. */
+export function toldReviews(app: HouseApp, nb: Nb, known: { customerId: Id } | null): boolean {
+  return nb.told && known !== null && nb.link === "yes" && app.state.editId === null && app.world()?.H.reviews.asks === true;
+}
+
 export async function saveNb(app: HouseApp, andCheckIn: boolean, known: { customerId: Id } | null, expectTotal: string | undefined): Promise<void> {
   const s = app.state;
   const nb = s.nb;
@@ -404,7 +411,13 @@ export async function saveNb(app: HouseApp, andCheckIn: boolean, known: { custom
   // One key per booking form: a save sent again after a reply that never came lands on the same stay.
   const key = nb.key || mintKey();
   const body: StayBody = {
-    values: { ...values, ...(known !== null && nb.link === "yes" ? { customer_id: known.customerId } : {}) },
+    values: {
+      ...values,
+      ...(known !== null && nb.link === "yes" ? { customer_id: known.customerId } : {}),
+      // The desk read the guest the review e-mail's sentence (LEG-6). Only as the stay is made, only for a
+      // known guest (a stay with no guest account is never asked for a review), and only while the house asks.
+      ...(toldReviews(app, nb, known) ? { told_reviews: true } : {}),
+    },
     children: { stay_extras: app.pickedExtras(nb).map((extra_id) => ({ values: { extra_id: Number(extra_id) } })), ...app.typedCodes(app.state.codes) },
     ...(expectTotal ? { expect: { total: expectTotal } } : {}),
     clientKey: key,

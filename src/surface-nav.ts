@@ -42,6 +42,8 @@ export const SURFACE_NAV = [
   // What guests see of the site: its skin and the owner's theme over it. A manager's (owner 2026-12-04): Adminium
   // 0.3.89 offers the row only to who may write the settings; the desk says so to anyone who opens it by its address.
   { id: "skin", path: "skin", view: "skin", side: "staff", icon: "palette", labelKey: "chrome.nav.skin", requires: "table:@settings:update" },
+  // The guests' reviews, published, hidden with a reason and answered: a manager's, as the house's settings are.
+  { id: "deskreviews", path: "reviews", view: "deskreviews", side: "staff", icon: "star", labelKey: "chrome.nav.reviews", requires: "table:@settings:update" },
   /*
    * The guest side's entry screen takes the EMPTY path: a mapped domain serves
    * this app at `/`, and searching for a room is what someone arriving there
@@ -53,6 +55,8 @@ export const SURFACE_NAV = [
   { id: "findus", path: "find-us", view: "find", side: "customer", labelKey: "chrome.nav.findus" },
   // A gift card's balance: where Offers & gift cards' own email sends its holder. Without it, the page says it is not here.
   { id: "giftcard", path: "gift-card", view: "giftcard", side: "customer", labelKey: "chrome.nav.giftcard" },
+  // Every published review.
+  { id: "reviews", path: "reviews", view: "reviews", side: "customer", labelKey: "chrome.nav.guestreviews" },
 ] as const satisfies readonly Entry[];
 
 /** A page's address after `/pages/`: the Landing pages' slug rule (the skin kit's `PAGE_ADDRESS_RE`). */
@@ -86,7 +90,8 @@ export const SURFACE_PARAMS = [
  */
 export const SURFACE_EXTRAS = {
   staff: ["folio", "newbooking", "404"],
-  customer: ["results", "type", "reserve", "conf", "list", "one", "gate", "404"],
+  // "How was your stay?": only a review e-mail's link opens it (`review#<token>`), never a row of the sidebar.
+  customer: ["results", "type", "reserve", "conf", "list", "one", "gate", "404", "review"],
 } as const satisfies Record<"staff" | "customer", readonly View[]>;
 
 /**
@@ -118,6 +123,8 @@ export const SURFACE_STAFF_ONLY = [
   "src/app/skinDraft.ts",
   "src/app/skinPaneVals.ts",
   "src/view/SkinPane.tsx",
+  "src/view/ReviewsPane.tsx",
+  "src/app/reviewsPaneVals.ts",
   "src/data/adminiumDesk.ts",
   "src/data/sessionSource.ts",
 ] as const;

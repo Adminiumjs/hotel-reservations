@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import { tr } from "../i18n/tr.ts";
 import { CodeField, CodeRows } from "./CodeBox.tsx";
 import { SkinPane } from "./SkinPane.tsx";
+import { ReviewsPane } from "./ReviewsPane.tsx";
 import { fx, Icon, st, trx } from "./dom.tsx";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -807,6 +808,21 @@ export function DeskView({ v }: { v: any }) {
                                 </div>
                               </div>
                             </>
+                          ) : null}
+                          {v.nb.toldOn ? (
+                            <div style={st("display:flex;flex-direction:column;gap:4px;margin-block-start:12px;padding:11px 13px;border:1px solid var(--border);border-radius:12px")}>
+                              <label style={st("display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;cursor:pointer")}>
+                                <input id="nb-told-reviews" type="checkbox" checked={v.nb.told} onChange={v.nb.onTold} aria-describedby="nb-told-reviews-say" style={st("inline-size:18px;block-size:18px;margin:0;flex-shrink:0;accent-color:var(--accent);cursor:pointer")} />
+                                {" "}
+                                <span data-icon="mail" aria-hidden="true" style={st("display:inline-flex;inline-size:15px;block-size:15px;flex:0 0 auto;color:var(--fg-muted)")}><Icon name={"mail"} /></span>
+                                {" "}
+                                {v.nb.toldLabel}
+                              </label>
+                              {" "}
+                              <span id="nb-told-reviews-say" style={st("font-size:11.5px;color:var(--fg-muted);padding-inline-start:28px;line-height:1.5")}>
+                                {v.nb.toldSay}
+                              </span>
+                            </div>
                           ) : null}
                         </div>
                         {" "}
@@ -1771,6 +1787,7 @@ export function DeskView({ v }: { v: any }) {
               ) : null}
               {" "}
               {v.showSkin && v.skinPane !== null ? <SkinPane {...v.skinPane} /> : null}
+              {v.showDeskReviews && v.reviewsPane !== null ? <ReviewsPane {...v.reviewsPane} /> : null}
               {v.show404desk ? (
                 <>
                   <section style={st("animation:wh-fade .22s ease-out;max-inline-size:520px;margin-inline:auto;text-align:center;padding-block:36px")}>

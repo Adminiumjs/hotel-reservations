@@ -15,6 +15,7 @@ import { textBoxVals } from "../textBox.ts";
 import { inclWords, vatInside } from "../vat.ts";
 import { lawCard } from "../law.ts";
 import { skinPaneVals } from "../skinPaneVals.ts";
+import { reviewsPaneVals } from "../reviewsPaneVals.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { creditLabel, extraDetail, pillOf, timeOptions } from "./guest.ts";
 import { backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
@@ -242,6 +243,9 @@ export function deskVals(app: HouseApp, w: WorldV): V {
     // What guests see of the site (`../../view/SkinPane.tsx`): a manager's to set.
     showSkin: view === "skin",
     skinPane: view === "skin" ? skinPaneVals(app) : null,
+    // The house's reviews (`../../view/ReviewsPane.tsx`): a manager's to read, move and answer.
+    showDeskReviews: view === "deskreviews" && app.isManager(),
+    reviewsPane: view === "deskreviews" && app.isManager() ? reviewsPaneVals(app) : null,
     goToday: () => app.go("today"),
     pastCheckout: past && dueNow > 0,
     pastLine: tr("Past {time} — {n} departure is due|Past {time} — {n} departures are due", { time: strip(fT(H.leaveBy)), n: dueNow }),
@@ -268,6 +272,8 @@ export function deskVals(app: HouseApp, w: WorldV): V {
         { id: "newbooking", label: tr("Take a booking"), icon: "square-pen" },
         // The site's skin: a manager's, so only a manager's sidebar offers it.
         ...(app.isManager() ? [{ id: "skin" as View, label: tr("Skin"), icon: "sparkles" }] : []),
+        // The guests' reviews, a manager's too.
+        ...(app.isManager() ? [{ id: "deskreviews" as View, label: tr("Reviews"), icon: "message-square-text" }] : []),
       ];
   v["deskNav"] = NAV.map((n) => {
     const on = view === n.id;
@@ -911,6 +917,13 @@ function nbVals(app: HouseApp, w: WorldV): V {
     },
     extraLines: lines,
     knownOn: known !== null,
+    // "Told about the review e-mail", with the sentence to read out (LEG-6). Only on a new booking linked to a
+    // known guest (a stay with no guest account is never asked), only while the house asks for reviews.
+    toldOn: ed === null && known !== null && nb.link === "yes" && w.H.reviews.asks,
+    told: nb.told,
+    onTold: () => app.setState({ nb: { ...app.state.nb!, told: !app.state.nb!.told } }),
+    toldLabel: tr("Told about the review e-mail"),
+    toldSay: tr("Read it out: “After this we'll e-mail you to ask for a review, with one reminder. You can say no at any time, at no charge: use the link in that e-mail or write to {email}.” Tick only once you have said it.", { email: w.H.email }),
     knownLine: known === null ? "" : tr("{name} already stays with us ({n} reservation)|{name} already stays with us ({n} reservations)", { name: knownName, n: known.stays }),
     linkYesLabel: known === null ? "" : tr("Link to {first}", { first: knownFirst }),
     linkYes: () => app.setState({ nb: { ...app.state.nb!, link: "yes" } }),

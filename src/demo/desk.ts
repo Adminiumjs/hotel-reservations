@@ -10,6 +10,7 @@ import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, StayWithLines }
 import { ApiError, type CardCheck, type CodeFound, type LinenReply, type LinenRow, isApiError, type Id, type LiveFrame, type NightCount, type QuoteReply, type Row, type StayBody, type StayReply } from "../data/wire.ts";
 import { addDays } from "../lib/venueTime.ts";
 import { byPosition, Engine, notFound, refusedValue, type Writer } from "./engine.ts";
+import { demoDeskReviews, moveDemoReview } from "./reviews.ts";
 
 /** The people the demo's desk can be. */
 export const PEOPLE: Record<"desk" | "manager" | "housekeeping", DeskPerson> = {
@@ -489,6 +490,30 @@ export class DemoDesk implements DeskPort {
   }
 
   // ── rooms ──────────────────────────────────────────────────────────────────
+
+  // ── reviews: the demo's own, beside its world (`reviews.ts`) ──────
+
+  async reviews(): Promise<{ reviews: Row[]; totals: Row[] } | null> {
+    if (!this.person.roles.includes("manager")) return null;
+    return demoDeskReviews(this.world);
+  }
+
+  async saveReview(id: Id, values: { state?: "published" | "hidden"; hide_reason?: string | null; reply?: string | null }): Promise<Row> {
+    if (!this.person.roles.includes("manager")) throw new ApiError(403, "FORBIDDEN", "Not for your role.", { table: "forms_reviews", action: "update" });
+    return moveDemoReview(this.world, id, values);
+  }
+
+  /** The Reviews screen's switches and link, in the demo's house: those columns only, as a manager may. */
+  async saveReviewSettings(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row> {
+    return this.engine.write(() => {
+      if (!this.person.roles.includes("manager")) throw new ApiError(403, "FORBIDDEN", "Not for your role.", { table: "settings", action: "update" });
+      const now = this.world.settings();
+      const picked = Object.fromEntries(Object.entries(values).filter(([column]) => ["reviews_on", "reviews_public", "review_link"].includes(column)));
+      // As the manifest's stamp: turned on, the moment it went on.
+      const since = values.reviews_public === true && now["reviews_public"] === false ? { reviews_public_since: new Date(this.world.now).toISOString() } : {};
+      return { ...this.world.update("settings", id, { ...picked, ...since }) };
+    });
+  }
 
   /** The Skin pane's write, in the demo's house: the look columns only, as a manager may (the guest side reads them). */
   async saveLook(id: Id, values: Record<string, string | boolean | null>): Promise<Row> {

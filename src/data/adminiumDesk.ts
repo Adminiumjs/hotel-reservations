@@ -825,6 +825,46 @@ export class AdminiumDesk implements DeskPort {
     return answer(() => this.change("settings", id, values));
   }
 
+  // ── reviews (Forms & surveys keeps them) ──────────────────────────
+
+  /** One of Forms' tables, by its name on this connection. */
+  private async forms(table: "reviews" | "review_totals", rest = ""): Promise<string> {
+    const conn = this.cfg.connectionId ?? (await this.t.connection());
+    return `/api/v1/data/${encodeURIComponent(conn)}/${encodeURIComponent(this.cfg.tables[`forms:${table}`] ?? `forms_${table}`)}${rest}`;
+  }
+
+  reviews(): Promise<{ reviews: Row[]; totals: Row[] } | null> {
+    return answer(async () => {
+      if (this.cfg.addOns["forms"] === undefined) return null;
+      const where = `&where=${encodeURIComponent(JSON.stringify({ column: "app", op: "eq", value: APP_KEY }))}`;
+      const all = async (table: "reviews" | "review_totals", order: string): Promise<Row[]> => {
+        const rows: Row[] = [];
+        for (let offset = 0; offset < MOST_ROWS; offset += PAGE) {
+          const got = await this.t.get<Page>(await this.forms(table, `?limit=${String(PAGE)}&offset=${String(offset)}${where}${order}`));
+          rows.push(...got.data);
+          if (got.data.length < PAGE) break;
+        }
+        return rows;
+      };
+      try {
+        const [reviews, totals] = await Promise.all([all("reviews", `&order=${encodeURIComponent("submitted_at.desc")}`), all("review_totals", "")]);
+        return { reviews, totals };
+      } catch (error) {
+        // Not this person's to read, or Forms disconnected: no reviews to show.
+        if (error instanceof SessionPortError && (error.status === 403 || error.status === 404 || error.status === 412)) return null;
+        throw error;
+      }
+    });
+  }
+
+  saveReview(id: Id, values: { state?: "published" | "hidden"; hide_reason?: string | null; reply?: string | null }): Promise<Row> {
+    return answer(async () => (await this.mutate<{ data: Row }>(await this.forms("reviews", `/${encodeURIComponent(String(id))}`), "PATCH", { values })).data);
+  }
+
+  saveReviewSettings(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row> {
+    return answer(() => this.change("settings", id, values));
+  }
+
   /** The guest site beside the desk: Adminium serves an app's two sides as `/apps/<key>[/<slug>]/staff/` and `…/customer/`. */
   customerAddress(): string | null {
     if (typeof window === "undefined") return null;

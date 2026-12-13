@@ -1,0 +1,21 @@
+/*
+ * The desk's Reviews screen (`ReviewsPane.tsx`): the Skin pane's cards, switches and fields
+ * (`skinPane.css`), with the review's own parts. Logical properties only.
+ */
+.wh-rvp-strong { font-weight: var(--weight-bold); font-size: var(--text-sm); }
+.wh-rvp-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-block-end: 1px solid var(--border); }
+.wh-rvp-tab { display: inline-flex; align-items: center; gap: 8px; min-block-size: 40px; padding: 8px 14px; border: 0; border-block-end: 2px solid transparent; background: none; color: var(--fg-muted); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-bold); cursor: pointer; }
+.wh-rvp-tab[aria-selected="true"] { color: var(--fg); border-block-end-color: var(--accent); }
+.wh-rvp-tab:focus-visible, .wh-rvp-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.wh-rvp-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-subtle); }
+.wh-rvp-card { gap: 10px; }
+.wh-rvp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.wh-rvp-stars { display: inline-flex; gap: 2px; color: var(--border-control); flex: 0 0 auto; }
+.wh-rvp-stars [data-on] { color: var(--accent); fill: currentColor; }
+.wh-rvp-body { margin: 0; font-size: var(--text-sm); line-height: 1.55; white-space: pre-line; }
+.wh-rvp-reply { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-inline-start: 3px solid var(--accent); background: var(--surface-2); border-radius: var(--radius-control); font-size: var(--text-sm); }
+.wh-rvp-moves { display: flex; flex-wrap: wrap; gap: 8px; }
+.wh-rvp-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.wh-rvp-reason { display: flex; align-items: center; gap: 8px; font-size: var(--text-sm); cursor: pointer; }
+.wh-rvp-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.wh-sk-note[data-tone="warn"] { background: var(--warn-soft); }
