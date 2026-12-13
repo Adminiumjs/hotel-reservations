@@ -290,7 +290,7 @@ export async function boot(engine: Engine, port: number, now: number, options: B
     ...(options.keep === undefined ? {} : { STUDIO_ADMINIUM: checkout, STUDIO_DIR: options.keep }),
     // An add-on packed from a checkout has no catalogue to vouch for its bytes:
     // a developer's server runs it by name. Ignored in production.
-    ADMINIUM_ADD_ON_DEV_TRUST: "invoices,inventory,offers,pages",
+    ADMINIUM_ADD_ON_DEV_TRUST: "invoices,inventory,offers,pages,forms",
     E2E_ENGINE: engine,
     E2E_PORT: String(port),
     E2E_SMTP_PORT: String(port + 1),
@@ -540,6 +540,27 @@ export function releasedBundle(): Bundle & { key: string; version: string; files
   if (recorded.integrity !== integrity) throw new Error(`${FROM_TARBALL} is not the published ${pkg.version}: ${integrity} ≠ ${recorded.integrity}`);
   const manifest = JSON.parse(files["manifest.json"]!.toString("utf8")) as Record<string, unknown> & { key: string; version: string };
   return { buffer, integrity, key: manifest.key, version: manifest.version, files, manifest };
+}
+
+/**
+ * AN EARLIER RELEASE, AS A HOUSE HAS IT INSTALLED: the published package's own bytes at `where`, refused unless
+ * RELEASES.json records their integrity, installed on the Adminium this build asks for and updated in place.
+ */
+export function earlierBundle(where: string): Bundle & { key: string; version: string } {
+  const buffer = readFileSync(where);
+  const integrity = `sha512-${createHash("sha512").update(buffer).digest("base64")}`;
+  const releases = JSON.parse(read(join(REPO, "RELEASES.json"))) as { releases: { version: string; integrity: string }[] };
+  const row = releases.releases.find((r) => r.integrity === integrity);
+  if (row === undefined) throw new Error(`${where} is not a package RELEASES.json records (${integrity})`);
+  return { buffer, integrity, key: "hotel", version: row.version };
+}
+
+/** Why the earlier release an environment variable names cannot be used here, or null when it can. */
+export function earlierMissing(name: string): string | null {
+  const where = process.env[name] ?? "";
+  if (where === "") return `${name} is not set (the published package of that release)`;
+  if (!existsSync(where)) return `nothing at ${where} (${name})`;
+  return null;
 }
 
 /** One table read straight from the house's database: its columns as the engine declares them, and every row as exact text. */

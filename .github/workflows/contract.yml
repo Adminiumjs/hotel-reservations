@@ -19,6 +19,12 @@
 #                  installed on the Adminium it was released for (`FROM_REF`,
 #                  a second build), that Adminium upgraded in place, and then
 #                  this build applied: every row that was there, byte for byte.
+#   the reviews    `review-mail.test.ts`: the review request and its reminder
+#                  queued and sent at their hours, the e-mail's link read and
+#                  taken through the guest site's own door, with Forms &
+#                  surveys; `review-update.test.ts`: the last release (0.3.11,
+#                  its published package, held to RELEASES.json) updated in
+#                  place to this build, nothing asked of a stay from before.
 #   the skins      `skins.test.ts`: two houses' own skin packages on one
 #                  server, each served only its own files, the hostile ones
 #                  refused, the guest site drawn in Chromium with a skin on;
@@ -139,6 +145,11 @@ jobs:
       - name: Fetch the released package this version updates
         run: curl -fsSL "https://downloads.adminium.dev/apps/hotel/hotel-${FROM_VERSION}.tgz" -o "$RUNNER_TEMP/hotel-${FROM_VERSION}.tgz"
 
+      # The last release, as a house has it installed: the reviews' update contract installs these bytes, checked
+      # against RELEASES.json, and updates them in place to this build.
+      - name: The last release's package
+        run: curl -fsSL https://downloads.adminium.dev/apps/hotel/hotel-0.3.11.tgz -o "$RUNNER_TEMP/hotel-0.3.11.tgz"
+
       # Every add-on the contract installs: Invoices, Inventory and Offers for the house, and Landing pages, whose
       # live pages the guest site shows at /pages/ (the pages contract attaches it).
       - name: Build the add-ons
@@ -171,6 +182,7 @@ jobs:
           ADMINIUM_REQUIRE_VALIDATOR: "true"
           CONTRACT_FROM_ADMINIUM: ${{ runner.temp }}/adminium-from
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/hotel-${{ env.FROM_VERSION }}.tgz
+          CONTRACT_FROM_0311: ${{ runner.temp }}/hotel-0.3.11.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         # One file at a time: each boots a server on every engine.
