@@ -147,11 +147,12 @@ describe.skipIf(why !== null)(`a house's own skin on a built Adminium${why === n
       });
 
       it("never lets a hostile package reach a guest", async () => {
-        // A catalogue key under Adminium's name, from a file: refused, nothing kept.
+        // A catalogue key under Adminium's name, from a file: refused, nothing kept. (Not Forms & surveys: the stands
+        // run the one packed from a checkout by name, as a developer's server does.)
         const squat = await upload(
           skinBundle("skins/fernlight", (f) =>
             edit(f, "manifest.json", (m) => {
-              m["key"] = "forms";
+              m["key"] = "barcode-labels";
               m["publisher"] = { id: "adminium", name: "Adminium" };
             }),
           ),

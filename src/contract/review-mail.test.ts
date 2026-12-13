@@ -12,7 +12,8 @@
  *     after that, both about its room type;
  *   - a stay whose box said "Don't ask me to review this stay" queues none;
  *   - a stay taken at the desk queues none, unless the desk ticked "Told about the review e-mail" for a known guest;
- *   - at the request's hour the e-mail goes out with its review link; the guest site's own door reads it (the room
+ *   - at the request's hour the e-mail goes out with its review link (and, with no stop link on a loopback stand, the
+ *     house's address to write to instead); the guest site's own door reads it (the room
  *     type's name), takes one review (with a title) into Forms & surveys, waiting, and stamps the stay; a second is
  *     refused; published, the guest site's reviews read it, and the desk's Reviews screen lists it;
  *   - and once the stay is reviewed, the reminder is never sent.
@@ -36,7 +37,12 @@ const TODAY = "2026-07-28";
 const tenAfter = (day: string, days: number) => Date.parse(`${day}T14:00:00Z`) + days * DAY;
 const REQUEST = /How was your stay at/;
 const REMINDER = /One last question about your stay at/;
-const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ");
 
 describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skipped: ${why}`}`, () => {
   ENGINES.forEach(([engine, available], index) => {
@@ -150,6 +156,9 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
         const sent = await until(async () => (await inbox()).find((m) => m.to.includes(mail("bea")) && REQUEST.test(m.subject)), "the review request in the sink", 180_000);
         expect(await stand.mailCount()).toBeGreaterThan(before);
         expect(plain(sent.html)).toContain("Garden double");
+        // A stand on 127.0.0.1 gets no stop link from Adminium: the e-mail says how to say no by the house's address.
+        expect(plain(sent.html)).toContain("Don't want these? Write to stay@wrenhouse.example and we won't ask again.");
+        expect(sent.html).not.toContain("Stop review requests");
         const token = /\/review#([A-Za-z0-9_.-]{40,})/.exec(sent.html)?.[1];
         expect(token, sent.html.slice(0, 2000)).toBeDefined();
         const guest = await stand.guestOf();

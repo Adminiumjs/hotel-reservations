@@ -332,7 +332,7 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         ok(await H.h.staff.post(`/api/v1/apps/upload?expectedSha512=${encodeURIComponent(bundle.integrity)}`, bundle.buffer));
         const plan = ok(await H.h.staff.post<{ plan: { installable: boolean; checksum: string; problems: unknown[] } }>("/api/v1/apps/plan", { key: bundle.key, version: bundle.version, connectionId: H.h.connectionId })).plan;
         expect([plan.installable, plan.problems]).toEqual([true, []]);
-        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true });
+        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true });
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect([reply.body.from, reply.body.to]).toEqual([RELEASED, bundle.version]);
         await H.learnTables();
@@ -393,7 +393,7 @@ describe.skipIf(why !== null)(`the house's legal texts, kept by Adminium${why ==
         ok(await H.h.staff.post(`/api/v1/apps/upload?expectedSha512=${encodeURIComponent(bundle.integrity)}`, bundle.buffer));
         const plan = ok(await H.h.staff.post<{ plan: { installable: boolean; checksum: string; problems: unknown[] } }>("/api/v1/apps/plan", { key: bundle.key, version: bundle.version, connectionId: H.h.connectionId })).plan;
         expect([plan.installable, plan.problems]).toEqual([true, []]);
-        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true });
+        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true });
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect([reply.body.from, reply.body.to]).toEqual([LAST, bundle.version]);
         const after = await H.publicConfig();

@@ -177,7 +177,7 @@ describe.skipIf(why !== null)(`two houses on one server, one a release behind${w
         const plan = ok(await staff.post<{ plan: { checksum: string; installable: boolean } }>("/api/v1/apps/plan", { key: "hotel", version: NEXT, connectionId: db.next })).plan;
         expect(plan.installable, JSON.stringify(plan).slice(0, 2000)).toBe(true);
         const updated = ok(
-          await staff.post<{ from: string; to: string }>(`/api/v1/apps/hotel/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true }),
+          await staff.post<{ from: string; to: string }>(`/api/v1/apps/hotel/update?connectionId=${encodeURIComponent(db.next)}`, { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true }),
         );
         expect([updated.from, updated.to]).toEqual([RELEASED, NEXT]);
       }, 900_000);

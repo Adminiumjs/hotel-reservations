@@ -434,6 +434,8 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} house to ${TO}${why 
             publicWider: true,
             // The manager may now give back what a guest paid online: a right the review shows, allowed here.
             roleGrants: true,
+            // And may read, publish, hide and answer the guests' reviews Forms & surveys keeps: allowed here too.
+            roleTables: true,
             // The house that set the add-ons up first connects them as it updates.
             ...(run.addOns ? { addOns: ["inventory", "offers"].map((key) => ({ key, version: addOnBundle(key).version })) } : {}),
           });

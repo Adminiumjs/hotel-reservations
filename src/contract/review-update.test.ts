@@ -4,7 +4,8 @@
  * On SQLite, Postgres and MySQL, the released package (`CONTRACT_FROM_0311`: the bytes from downloads.adminium.dev,
  * checked against RELEASES.json) installed with its sample at 09:05 on Tuesday 28 July 2026 in Bellhaven. Before
  * the update, a guest in the house checked out by the desk; another still in the house. Then THIS build, as a house
- * updates it, Forms & surveys connected as it updates. After it:
+ * updates it, Forms & surveys connected as it updates: refused until the manager's new rights on Forms' reviews are
+ * allowed. After it:
  *
  *   - nothing is queued for a stay from before: no review e-mail at all;
  *   - the new settings read their defaults: asking nobody, showing reviews, shown since never set;
@@ -71,6 +72,9 @@ describe.skipIf(why !== null)(`0.3.11 updated to the review requests${why === nu
         expect([200, 201], JSON.stringify(staged.body).slice(0, 800)).toContain(staged.status);
         const plan = ok(await stand.staff.post<{ plan: { checksum: string; installable: boolean; problems: unknown[] } }>("/api/v1/apps/plan", { key: app.key, version: app.version, connectionId: stand.connectionId })).plan;
         expect([plan.installable, plan.problems]).toEqual([true, []]);
+        // Not allowed to let the manager read and answer Forms' reviews, the update is refused and changes nothing.
+        const unasked = await stand.staff.post<{ error: { details?: { reason?: string } } }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, addOns: [{ key: forms.key, version: forms.version }] });
+        expect([unasked.status, unasked.body.error.details?.reason], JSON.stringify(unasked.body).slice(0, 800)).toEqual([422, "ROLE_TABLES_WIDER"]);
         const reply = await stand.staff.post<{ from: string; to: string; app: { rules?: { skipped: unknown[] } } }>("/api/v1/apps/hotel/update", {
           planChecksum: plan.checksum,
           publicAccess: true,

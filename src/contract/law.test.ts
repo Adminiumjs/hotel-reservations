@@ -267,7 +267,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         expect([200, 201]).toContain(staged.status);
         const plan = ok(await H.h.staff.post<{ plan: { installable: boolean; checksum: string; problems: unknown[] } }>("/api/v1/apps/plan", { key: app.key, version: app.version, connectionId: H.h.connectionId })).plan;
         expect([plan.installable, plan.problems]).toEqual([true, []]);
-        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true });
+        const reply = await H.h.staff.post<{ from: string; to: string }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, roleTables: true });
         expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
         expect([reply.body.from, reply.body.to]).toEqual(["0.3.4", app.version]);
         await H.learnTables();

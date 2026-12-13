@@ -110,7 +110,7 @@ describe.skipIf(why !== null)(`several customer surfaces, on a built Adminium${w
       // Adminium 0.3.89 reads a staff row's `requires`: the Skin screen writes the settings, so only who may write them is
       // offered its row in Adminium's sidebar. The desk's own roles open the app's screens alone (`screensOnly`), so the
       // dashboard readers compared are the manager and a dashboard role made as a copy of the front desk's rights.
-      it.skipIf(newer("0.3.89", serverVersion()))("offers the Skin row in Adminium's sidebar to who may write the settings, every other desk row to both", async () => {
+      it.skipIf(newer("0.3.89", serverVersion()))("offers the Skin and Reviews rows in Adminium's sidebar to who may write the settings, every other desk row to both", async () => {
         const roles = ok(await stand.staff.get<{ roles?: { id: string; slug: string }[] }>("/api/v1/roles")).roles ?? [];
         const roleId = (slug: string) => roles.find((r) => r.slug === slug)!.id;
         const reception = ok(await stand.staff.post<{ id: string }>("/api/v1/roles", { name: `Reception ${engine}`, cloneFromRoleId: roleId("hotel-front-desk") }), 201);
@@ -126,10 +126,12 @@ describe.skipIf(why !== null)(`several customer surfaces, on a built Adminium${w
         };
         const manager = await rowsOf(roleId("hotel-manager"), "manager");
         const desk = await rowsOf(reception.id, "reception");
-        expect(manager).toContain("skin");
-        expect(desk).not.toContain("skin");
+        // The Skin row and the guests' reviews are the manager's, as the house's settings are.
+        const managers = ["skin", "deskreviews"];
+        expect(manager).toEqual(expect.arrayContaining(managers));
+        for (const id of managers) expect(desk).not.toContain(id);
         expect(desk.length).toBeGreaterThan(0);
-        expect(manager.filter((id) => id !== "skin")).toEqual(desk);
+        expect(manager.filter((id) => !managers.includes(id))).toEqual(desk);
       }, 300_000);
 
       it("installs the manifest that keeps the settings read open on every surface, and nothing else", () => {
