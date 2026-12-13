@@ -298,6 +298,19 @@ async function ownerPage(page: Page, address: string): Promise<void> {
   await expect(page.locator("main h1")).toBeVisible();
 }
 
+/**
+ * "How was your stay?" as a review e-mail's link opens it (`/review#<code>&star=4`): the demo's link for a stay that
+ * has left (`src/demo/reviews.ts`), four stars chosen in the mail, nothing sent.
+ */
+async function reviewLink(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const h = (window as unknown as { __house: { app: { arrive(place: string, token: string): Promise<void> }; demo: { world: { all(t: string): Record<string, unknown>[] } } } }).__house;
+    const left = h.demo.world.all("stays").find((s) => s["status"] === "departed" && s["customer_id"] !== null && s["customer_id"] !== undefined)!;
+    await h.app.arrive("v", `wren-house-demo-review-link-for-the-stay-${String(left["ref"])}&star=4`);
+  });
+  await expect(page.locator('.rv-review [role="radio"][aria-checked="true"]')).toBeVisible();
+}
+
 const shortcut = (id: string, then?: (page: Page) => Promise<void>) => async (page: Page) => {
   await play(page, id);
   if (then !== undefined) await then(page);
@@ -631,6 +644,18 @@ const STATES: State[] = [
   { id: "owner-page", pages: true, drive: (p) => ownerPage(p, "our-story"), proof: "main .kit-page h1", more: [DARK, PHONE_AR] },
   { id: "owner-page-footer", pages: true, drive: (p) => ownerPage(p, "our-story"), proof: "main .kit-page h1", at: "footer" },
   { id: "owner-page-draft", pages: true, drive: (p) => ownerPage(p, "weddings"), proof: "main h1" },
+
+  // The guests' reviews (skin contract 1.5, both rules screens): the full page with its filters and pages, light and
+  // dark, at both widths, in English and Arabic; a room type's block under its page; and "How was your stay?" from a
+  // review e-mail's link, four stars chosen in the mail.
+  {
+    id: "reviews",
+    drive: (p) => go(p, "reviews"),
+    proof: ".rv-page .rv-card",
+    looks: [BASE, DARK, PHONE, PHONE_DARK, look("light", 1280, "ar-EG"), look("dark", 1280, "ar-EG"), PHONE_AR, look("dark", 390, "ar-EG")],
+  },
+  { id: "type-reviews", drive: (p) => go(p, "type"), proof: ".rv-block .rv-card", at: ".rv-block", more: [PHONE_AR] },
+  { id: "review-link", drive: reviewLink, proof: ".rv-review", looks: [BASE, DARK, PHONE, PHONE_DARK, PHONE_AR, look("dark", 390, "ar-EG")] },
 
   // A customer surface's gate (the demo's `?surface=`): switched off, in place of every screen but the legal pages
   // (the terms open behind it); for signed-in guests, the site's own sign-in with a word of why; for invited guests,

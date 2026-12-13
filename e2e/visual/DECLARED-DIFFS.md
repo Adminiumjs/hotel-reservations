@@ -247,3 +247,29 @@ The desk's top bar (its search, the theme switch and the person's menu) is a `<h
 banner landmark, so axe's `region` rule passes on the Skin pane's three states and their `ALLOWED` entry is gone. A
 `<header>` draws as the `<div>` did: no state moved. PC (`offload-runner:pw1.62.1`, slot 1) compare 254/254 (2.6 min)
 against the committed Linux baselines, axe green with contrast and target size on everywhere.
+
+## 16. The guests' reviews (skin contract 1.5): 5 moved, 16 added
+
+What moved, all on purpose:
+
+| State | What moved | Why |
+|---|---|---|
+| `type-priced` (1280 en-US, 390 ar-EG) | under "Which rooms these are", the room type's reviews block ("Reviews", its average and stars) now shows at the foot of the viewport | each room type's page shows its guests' published reviews (the demo has some for every room type) |
+| `editorial-type`, `postcard-type` (1280 en-US) | the same block, drawn within the top of the viewport under the skin's shorter room-type card | as above |
+| `legal-privacy` (1280 en-US) | one line more in the sample privacy text: a review request after a stay, and the name a published review shows | the privacy text names the review e-mail (legitimate interest) and what a review shows |
+
+The block is not drawn in the viewport of `type` at either width or theme, nor in any `soft-type` state: those did not
+move. With "Ask guests for a review" off (the demo's house as installed), the reservation form shows neither the
+notice line nor "Don't ask me to review this stay": no reserve state moved.
+
+Added: `reviews` (light and dark, 1280 and 390, en-US and ar-EG: the full page: the
+average with its bars per star, how reviews are checked and when one is taken down, the reviews newest first with
+the house's reply under one), `type-reviews` (1280 en-US and
+390 ar-EG, scrolled to the room type's block) and `review-link` (light and dark 1280 and 390 en-US, light and dark 390
+ar-EG: "How was your stay?" as a review e-mail's link opens it, four stars chosen in the mail, nothing sent). The
+reviews page and "How was your stay?" are rules screens (no slot in their main). Axe green with contrast and target
+size on; no `ALLOWED` entry added.
+
+Runs: PC (Playwright v1.62.1 container) `--update-snapshots=missing` compared the 254 old states (249 matched, the 5
+above moved) and wrote the 16 new; then `--update-snapshots -g` for the 21 named here, then a full compare 270/270
+(3.4 min). Linux: 260 PNGs.
