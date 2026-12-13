@@ -36,10 +36,14 @@ import { NO_WITHDRAWAL } from "../legal/texts.ts";
 import { PAY_WORDS, type PayWords } from "./email-pay-words.ts";
 import { EMAIL_AR, EMAIL_CS, EMAIL_DA, EMAIL_DE, EMAIL_FR, EMAIL_ZH_CN, EMAIL_ZH_TW } from "./email-words.ts";
 import type { Tag } from "./labels.ts";
-import type { Kind, PAY_KINDS } from "./outbox.ts";
+import { REVIEW_MAIL_WORDS, type ReviewMailWords } from "./email-review-words.ts";
+import type { Kind, PAY_KINDS, REVIEW_KINDS } from "./outbox.ts";
 
 /** The kinds sent only while the house takes payments online: their words are their twins', with their own name and preheader. */
 type PayKind = (typeof PAY_KINDS)[number];
+/** The review e-mails: their words are their own (`email-review-words.ts`). */
+type ReviewKind = (typeof REVIEW_KINDS)[number];
+const isReview = (kind: Kind): kind is ReviewKind => kind === "review-request" || kind === "review-reminder";
 
 /** One email's sentences. */
 export interface Words {
@@ -51,7 +55,7 @@ export interface Words {
   button?: string;
 }
 
-export type EmailWords = Record<Exclude<Kind, PayKind>, Words> & {
+export type EmailWords = Record<Exclude<Kind, PayKind | ReviewKind>, Words> & {
   reference: string;
   theRoom: string;
   total: string;
@@ -301,7 +305,29 @@ const REDUCTIONS: Block = {
 /** The emails that set out the stay and what it costs. */
 const WITH_STAY: ReadonlySet<Kind> = new Set(["stay-made", "stay-made-desk", "stay-made-pay"]);
 
+/**
+ * A review e-mail: the question, five star links (a star opens the page with it chosen and saves nothing:
+ * mail scanners follow links), the button, and the way to say no — Adminium's stop link where it could make one, else
+ * the house's address (LEG-4). "We publish good and bad alike" only while the guest site shows reviews.
+ */
+function reviewLayout(kind: ReviewKind, r: ReviewMailWords) {
+  const request = kind === "review-request";
+  const blocks: Block[] = [
+    { block: "email.heading", id: "heading", data: { text: r.heading } },
+    para("body", request ? r.requestPara : r.reminderPara),
+    { block: "email.social", id: "stars", data: { links: r.stars.map((label, i) => ({ label: `${"★".repeat(i + 1)} ${label}`, url: `{{reviewLink}}&star=${String(i + 1)}` })) } },
+    para("hint", r.starsHint),
+    { block: "email.button", id: "write", data: { label: r.button, url: "{{reviewLink}}" } },
+    { block: "email.text", id: "alike", data: { paras: [r.alike], onlyWith: "practice.reviews_shown" } },
+    { block: "email.social", id: "stop", data: { links: [{ label: r.stop, url: "{{stopLink}}" }], onlyWith: "stopLink" } },
+    { block: "email.text", id: "stop-note", data: { paras: [r.stopNote], onlyWith: "stopLink" } },
+    { block: "email.text", id: "no-stop", data: { paras: [r.noStop], onlyWithout: "stopLink" } },
+  ];
+  return { subject: request ? r.requestSubject : r.reminderSubject, preheader: request ? r.requestPre : r.reminderPara, blocks, footer: r.foot };
+}
+
 function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag: Tag) {
+  if (isReview(kind)) return reviewLayout(kind, REVIEW_MAIL_WORDS[tag]);
   const w = all[kind];
   const blocks: Block[] = [];
   if (w.heading !== undefined) blocks.push({ block: "email.heading", id: "heading", data: { text: w.heading } });
@@ -420,6 +446,9 @@ function withPayKinds(w: EmailWords, pay: PayWords): AllWords {
   };
 }
 
+/** A review e-mail's name in one language. */
+const nameOfReview = (kind: ReviewKind, tag: Tag): string => (kind === "review-request" ? REVIEW_MAIL_WORDS[tag].requestName : REVIEW_MAIL_WORDS[tag].reminderName);
+
 /** The variables each template reads, for the template editor's list. */
 function varsOf(kind: Kind): string[] {
   const text = JSON.stringify(layout(kind, withPayKinds(EMAIL_EN, PAY_WORDS["en-US"]), PAY_WORDS["en-US"], LEGAL_WORDS["en-US"], "en-US"));
@@ -434,7 +463,7 @@ export function emailTemplates(kinds: readonly Kind[]): unknown[] {
   return kinds.map((kind) => ({
     key: `hotel-${kind}`,
     ...(FOLIO.has(kind) ? { attach: { kind: "invoice", link: "stay", optional: true } } : {}),
-    name: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, w[kind].name])),
+    name: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, isReview(kind) ? nameOfReview(kind, tag as Tag) : w[kind].name])),
     vars: varsOf(kind),
     ...(WITH_STAY.has(kind) ? { mustCarry: [...MUST_CARRY] } : {}),
     locales: Object.fromEntries(Object.entries(words).map(([tag, w]) => [tag, layout(kind, w, PAY_WORDS[tag as Tag], LEGAL_WORDS[tag as Tag], tag as Tag)])),

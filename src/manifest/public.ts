@@ -148,6 +148,11 @@ export const SETTINGS_SELECT = [
   "announcement_link_label",
   "footer_contact",
   "footer_links",
+  // Reviews: whether the house asks for them (the reservation's notice line and box), shows them, and its
+  // page on a review site.
+  "reviews_on",
+  "reviews_public",
+  "review_link",
   "tax_rate",
   "tax_label",
   "arrive_from",
@@ -252,6 +257,8 @@ const RESERVE = {
     "opt_in",
     "texts_ok",
     "offers_ok",
+    // "Don't ask me to review this stay": a plain column of this stay, no consent log.
+    "no_review_request",
     // The version of the legal texts the page showed: the page sends it only where the install's config names the
     // column (an install still on 0.3.5 takes none), and Adminium keeps it (`tables.ts`).
     "legal_version",

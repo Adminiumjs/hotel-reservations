@@ -6,6 +6,15 @@
 export const MANIFEST_RULES = {
   "stamps": {
     "settings": {
+      "reviews_public_since": {
+        "set": "now",
+        "on": {
+          "column": "reviews_public",
+          "values": [
+            true
+          ]
+        }
+      },
       "set_up_at": {
         "set": "now",
         "on": "create"
@@ -28,6 +37,16 @@ export const MANIFEST_RULES = {
       }
     },
     "stays": {
+      "channel": {
+        "set": {
+          "byOrigin": {
+            "public": "online",
+            "staff": "desk"
+          }
+        },
+        "on": "create",
+        "strict": true
+      },
       "room_basis": {
         "set": {
           "copy": "room_vat_in"
@@ -150,6 +169,11 @@ export const MANIFEST_RULES = {
           ]
         },
         "clearOnBack": true
+      },
+      "review_ask_from": {
+        "set": "now",
+        "on": "create",
+        "strict": true
       }
     },
     "stay_extras": {
@@ -411,7 +435,9 @@ export const MANIFEST_RULES = {
         "stay-folio-owing-pay",
         "stay-arriving",
         "stay-arriving-text",
-        "stay-dates-changed-text"
+        "stay-dates-changed-text",
+        "review-request",
+        "review-reminder"
       ],
       "status": [
         "queued",
@@ -1363,6 +1389,9 @@ export const MANIFEST_RULES = {
         "announcement_link_label",
         "footer_contact",
         "footer_links",
+        "reviews_on",
+        "reviews_public",
+        "review_link",
         "tax_rate",
         "tax_label",
         "arrive_from",
@@ -1481,6 +1510,7 @@ export const MANIFEST_RULES = {
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -1972,6 +2002,7 @@ export const MANIFEST_RULES = {
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -2193,6 +2224,7 @@ export const MANIFEST_RULES = {
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -2415,6 +2447,7 @@ export const MANIFEST_RULES = {
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -2715,7 +2748,8 @@ export const MANIFEST_RULES = {
             "cancel_code",
             "customer_id",
             "texts_ok",
-            "channel"
+            "channel",
+            "told_reviews"
           ],
           "writableValues": {
             "status": [
@@ -3158,7 +3192,8 @@ export const MANIFEST_RULES = {
             "link_token",
             "link_stopped",
             "client_key",
-            "texts_ok"
+            "texts_ok",
+            "told_reviews"
           ]
         },
         "stay_extras": {
@@ -3676,6 +3711,72 @@ export const MANIFEST_RULES = {
         }
       },
       "repeat": true
+    },
+    {
+      "kind": "review-request",
+      "link": "stay_id",
+      "gate": {
+        "feature": "reviews",
+        "setting": {
+          "table": "settings",
+          "column": "reviews_on"
+        }
+      },
+      "onChange": {
+        "table": "stays",
+        "column": "status",
+        "to": "departed",
+        "where": {
+          "column": "review_ask",
+          "eq": 1
+        }
+      },
+      "due": {
+        "date": "checked_out_at",
+        "days": 1,
+        "at": "10:00"
+      },
+      "supersede": "review",
+      "dropWhen": [
+        {
+          "column": "review_ask",
+          "eq": 0,
+          "reason": "no-longer-needed"
+        }
+      ]
+    },
+    {
+      "kind": "review-reminder",
+      "link": "stay_id",
+      "gate": {
+        "feature": "reviews",
+        "setting": {
+          "table": "settings",
+          "column": "reviews_on"
+        }
+      },
+      "onChange": {
+        "table": "stays",
+        "column": "status",
+        "to": "departed",
+        "where": {
+          "column": "review_ask",
+          "eq": 1
+        }
+      },
+      "due": {
+        "date": "checked_out_at",
+        "days": 5,
+        "at": "10:00"
+      },
+      "supersede": "review",
+      "dropWhen": [
+        {
+          "column": "review_ask",
+          "eq": 0,
+          "reason": "no-longer-needed"
+        }
+      ]
     }
   ],
   "kinds": {
@@ -3694,6 +3795,8 @@ export const MANIFEST_RULES = {
     "stay-made-pay": "hotel-stay-made-pay",
     "stay-folio-owing-pay": "hotel-stay-folio-owing-pay",
     "stay-arriving": "hotel-stay-arriving",
+    "review-request": "hotel-review-request",
+    "review-reminder": "hotel-review-reminder",
     "stay-arriving-text": "hotel-stay-arriving-text",
     "stay-dates-changed-text": "hotel-stay-dates-changed-text"
   },

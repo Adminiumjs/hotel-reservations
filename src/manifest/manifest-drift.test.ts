@@ -405,9 +405,26 @@ describe("the emails wait for the house's switch and name who cancelled", () => 
   it("sends nothing while Email guests is off, and no text while Text guests is", () => {
     const texts = (manifest.outbox as unknown as { channels: Record<string, string> }).channels;
     for (const producer of manifest.outbox.producers) {
+      // The review e-mails wait for their own switch, and for Forms & surveys.
+      if (String(producer["kind"]).startsWith("review-")) continue;
       const column = texts[String(producer["kind"])] === "sms" ? "guest_texts_on" : "guest_emails_on";
       expect(producer["gate"], String(producer["kind"])).toEqual({ setting: { table: "settings", column } });
     }
+  });
+
+  it("asks for a review only while Ask guests for a review is on and Forms keeps reviews", () => {
+    const review = manifest.outbox.producers.filter((p) => String(p["kind"]).startsWith("review-"));
+    expect(review.map((p) => p["kind"])).toEqual(["review-request", "review-reminder"]);
+    for (const producer of review) {
+      expect(producer["gate"]).toEqual({ feature: "reviews", setting: { table: "settings", column: "reviews_on" } });
+      expect(producer["onChange"]).toEqual({ table: "stays", column: "status", to: "departed", where: { column: "review_ask", eq: 1 } });
+      expect(producer["supersede"]).toBe("review");
+      expect(producer["dropWhen"]).toEqual([{ column: "review_ask", eq: 0, reason: "no-longer-needed" }]);
+    }
+    expect(review.map((p) => p["due"])).toEqual([
+      { date: "checked_out_at", days: 1, at: "10:00" },
+      { date: "checked_out_at", days: 5, at: "10:00" },
+    ]);
   });
 
   it("writes to a guest in the language their reservation is kept in, and takes replies at the house's address", () => {

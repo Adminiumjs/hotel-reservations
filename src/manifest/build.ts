@@ -76,10 +76,12 @@ export const MIN_ADMINIUM = "0.3.99";
  * adds the house's legal pages as routes and guards its legal band; a skin
  * written for 1.0 fits it as it is. 1.3 (skin kit 1.2, Adminium 0.3.93) pins
  * the contract button's corner and derives the accent's tint per theme; 1.4
- * (skin kit 1.3) takes the owner's Landing pages in the site page format. A
- * skin written for 1.0 to 1.3 fits 1.4 as it is.
+ * (skin kit 1.3) takes the owner's Landing pages in the site page format; 1.5
+ * adds the guests' reviews: the full page (`/reviews`) and "How was
+ * your stay?" (`/review`), a review link's page. A skin written for 1.0 to 1.4
+ * fits 1.5 as it is.
  */
-export const SKIN_CONTRACT = "1.4";
+export const SKIN_CONTRACT = "1.5";
 
 /**
  * The legal texts the guest site shows: a legal notice and a privacy notice, needed wherever the house is, and the
@@ -125,6 +127,9 @@ export const CUSTOMER_ROUTES = {
   confirmation: "/reserve",
   legal: "/legal",
   page: "/pages",
+  // The guests' reviews, and the page a review e-mail's link opens.
+  reviews: "/reviews",
+  review: "/review",
 };
 
 export function buildManifest(): Record<string, unknown> {

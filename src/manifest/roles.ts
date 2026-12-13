@@ -107,10 +107,23 @@ const OFFERS_AT_THE_DESK = [
   { addOn: "offers", table: "codes", actions: ["read"], limit: { readable: ["offer_id", "active", "valid_until"] } },
 ];
 
+/**
+ * Of Forms & surveys: the guests' reviews, which the manager publishes, hides with a reason and answers, and
+ * their totals. Nothing else of a review is any role's to change.
+ */
+const REVIEWS = [
+  { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"] } },
+  { addOn: "forms", table: "review_totals", actions: ["read"] },
+];
+
+/** Said by staff when they make a stay, and only then: that they told the guest about the review e-mail. */
+export const REVIEW_SAID_AT_BOOKING = ["told_reviews"];
+
 /** What an add-on's answer fills, table by table: no role writes these. */
 export const DECIDED: Readonly<Record<string, readonly string[]>> = {
   // How the guest chose to pay as they booked, and a hold that ended unpaid: the guest's choice and Adminium's mark.
-  stays: ["discount", "room_discount", "customer_proved", "balance", "pay_now", "pay_part", "pay_lapsed"],
+  // And a stay's review: from when it may be asked, and when its review was taken (Adminium's).
+  stays: ["discount", "room_discount", "customer_proved", "balance", "pay_now", "pay_part", "pay_lapsed", "review_ask_from", "reviewed_at"],
   stay_extras: ["discount"],
   payments: ["card_id", "card_last4", "card_balance_after", "payment_ref", "provider", "payment_last4", "refunded_elsewhere", "refund_ref", "refund_state", "automatic"],
 };
@@ -125,8 +138,11 @@ export const KEPT_AS_MADE: Readonly<Record<string, readonly string[]>> = {
   charges: ["vat_in"],
   stay_credits: ["vat_in"],
 };
-/** What only the guest gives, on their own reservation: the tick for the house's news, and the box for offers by text. No role writes them on their behalf. */
-export const GUESTS_OWN: Readonly<Record<string, readonly string[]>> = { stays: ["opt_in", "offers_ok"] };
+/**
+ * What only the guest gives, on their own reservation: the tick for the house's news, the box for offers by text, and
+ * "Don't ask me to review this stay". No role writes them on their behalf.
+ */
+export const GUESTS_OWN: Readonly<Record<string, readonly string[]>> = { stays: ["opt_in", "offers_ok", "no_review_request"] };
 /** The columns of a table a person may type: not its key, not one a rule works out, not one an add-on decides, not the guest's own tick. */
 const typed = (table: string): string[] =>
   TABLES.find((t) => t.ref === table)!
@@ -170,7 +186,8 @@ export const ROLES = [
         writable: DESK_STAY_COLUMNS,
         // A booking is made of the same columns it is changed by, and how it came in. Never a reduction: what a code
         // takes off is Offers & gift cards' to decide — and nobody's to type while it is away.
-        creatable: [...DESK_STAY_COLUMNS, "channel"],
+        // And, only as it is made, that the desk told the guest about the review e-mail.
+        creatable: [...DESK_STAY_COLUMNS, "channel", ...REVIEW_SAID_AT_BOOKING],
         writableValues: {
           status: ["booked", "in_house", "departed", "cancelled", "no_show"],
           cancel_code: DESK_CANCEL_CODES,
@@ -228,12 +245,13 @@ export const ROLES = [
       payments: { readable: PAYMENT_READS, writable: typed("payments"), creatable: typed("payments") },
       // Everything a person writes: never what Adminium works out, or what Offers & gift cards decides — which is
       // nobody's to type, with the add-on connected or away.
-      stays: { writable: typed("stays"), creatable: typed("stays") },
+      // The review tick is said when the stay is made, never changed after.
+      stays: { writable: typed("stays").filter((c) => !REVIEW_SAID_AT_BOOKING.includes(c)), creatable: typed("stays") },
       stay_extras: { writable: typed("stay_extras"), creatable: typed("stay_extras") },
       // How a charge's or a credit's price was typed is Adminium's, from its item or the house's way then.
       charges: { writable: typed("charges"), creatable: typed("charges") },
       stay_credits: { writable: typed("stay_credits"), creatable: typed("stay_credits") },
     },
-    tables: [...LINEN, ...OFFERS_AT_THE_DESK],
+    tables: [...LINEN, ...OFFERS_AT_THE_DESK, ...REVIEWS],
   },
 ];

@@ -39,7 +39,18 @@
  *   stay-arriving              before the arrival: when the room is ready, how
  *                              to find the house, the reference — a day ahead
  *                              by default, at 10:00 (the house's
- *                              `arrival_hours`, or the room type's own).
+ *                              `arrival_hours`, or the room type's own);
+ *   review-request             "How was your stay?", at 10:00 the
+ *                              day after the check-out, about the stay's room
+ *                              type, with its review link;
+ *   review-reminder            four days later, only while the stay has no
+ *                              review. Both go for the `surveys` purpose: each
+ *                              carries Adminium's stop link, and a "no" (the
+ *                              link) stops them. Only for a stay the house may
+ *                              ask (`stays.review_ask`), while "Ask guests for
+ *                              a review" is on and Forms & surveys keeps
+ *                              reviews; that switch, not "Email guests", is
+ *                              what pauses them.
  *
  * And two texts, each a kind of its own (one kind has one channel):
  *
@@ -88,6 +99,8 @@ export const KINDS = [
   "stay-made-pay",
   "stay-folio-owing-pay",
   "stay-arriving",
+  "review-request",
+  "review-reminder",
 ] as const;
 /** The texts, each sent as a text and nothing else. */
 export const TEXT_KINDS = ["stay-arriving-text", "stay-dates-changed-text"] as const;
@@ -134,6 +147,26 @@ const ARRIVING = {
   lead: { via: "room_type_id", table: "room_types", column: "arrival_hours", fallback: { table: "settings", column: "arrival_hours" }, max: 72, at: "10:00" },
   where: { column: "status", eq: "booked" },
 };
+/** The review request's reminder: four days after the request, as Bookings. */
+export const REVIEW_REMINDER_DAYS = 4;
+/** The two review e-mails: a "no" to the `surveys` purpose stops them, and each prints its stay's review link. */
+export const REVIEW_KINDS = ["review-request", "review-reminder"] as const satisfies readonly Kind[];
+
+/**
+ * Both review e-mails hear the check-out, only for a stay the house may ask (`review_ask`), and only while the switch
+ * is on and Forms keeps reviews; dated from the check-out. The reminder overtakes a request still waiting; one due
+ * after the stay was reviewed is skipped as reviewed.
+ */
+const reviewMail = (kind: (typeof REVIEW_KINDS)[number]) => ({
+  kind,
+  link: "stay_id",
+  gate: { feature: "reviews", setting: { table: "settings", column: "reviews_on" } },
+  ...onStay("status", "departed", { column: "review_ask", eq: 1 }),
+  due: { date: "checked_out_at", days: kind === "review-request" ? 1 : 1 + REVIEW_REMINDER_DAYS, at: "10:00" },
+  supersede: "review",
+  dropWhen: [{ column: "review_ask", eq: 0, reason: "no-longer-needed" }],
+});
+
 /** The dates of a stay still to come moved: whatever they became. */
 const DATES_MOVED = { table: "stays", columns: ["arrive", "depart"], changed: true, where: { column: "status", eq: "booked" } };
 
@@ -174,6 +207,10 @@ export const OUTBOX = {
   // Every message is about a guest's own reservation: none is stopped by the do-not-email list, and a text needs the
   // guest's yes to texts about their stay.
   classes: Object.fromEntries([...KINDS, ...TEXT_KINDS].map((kind) => [kind, "service"])),
+  // The review e-mails are the only ones a guest may refuse: Adminium's stop link writes the "no".
+  purposes: Object.fromEntries(REVIEW_KINDS.map((kind) => [kind, "surveys"])),
+  // Each prints `{{reviewLink}}`: a link that reviews its one stay and nothing else, opening the guest site's `/review`.
+  reviewLinks: { kinds: [...REVIEW_KINDS], link: "stay", page: "/review" },
   channels: Object.fromEntries(TEXT_KINDS.map((kind) => [kind, "sms"])),
   producers: [
     // The confirmation: as ever while the house takes no payments online; its twin while it does.
@@ -197,5 +234,7 @@ export const OUTBOX = {
     { kind: "stay-arriving-text", link: "stay_id", ...TEXT_GATE, before: ARRIVING },
     // The dates moved, by text too.
     { kind: "stay-dates-changed-text", link: "stay_id", ...TEXT_GATE, onChange: DATES_MOVED, repeat: true },
+    // "How was your stay?", the day after the check-out, and one reminder.
+    ...REVIEW_KINDS.map(reviewMail),
   ],
 };

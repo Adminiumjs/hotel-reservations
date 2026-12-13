@@ -21,6 +21,8 @@ export const ADD_ONS_RANGE = ">=1.0.6";
  * both away the house runs as it always has.
  */
 export const LEDGER_ADD_ONS_RANGE = ">=1.0.9";
+/** Forms & surveys keeps the guests' reviews, from the release that hides one its author asked to take down. */
+export const FORMS_RANGE = "^1.0.34";
 /** Offers & gift cards from the release that keeps a card whole in either order a payment and its give-back are voided. */
 export const OFFERS_RANGE = ">=1.0.10";
 
@@ -34,11 +36,13 @@ export const ADD_ONS = {
     },
     { key: "inventory", range: LEDGER_ADD_ONS_RANGE, reason: l("Count linen and amenities as guests leave.") },
     { key: "offers", range: OFFERS_RANGE, reason: l("Take codes, vouchers and gift cards.") },
+    { key: "forms", range: FORMS_RANGE, checked: true, reason: l("Ask guests for a review after their stay, and show the reviews on the guest site.") },
   ],
   features: [
     { id: "folio", label: l("Folio and receipts"), requires: ["invoices"] },
     { id: "linen-and-supplies", label: l("Linen and supplies"), requires: ["inventory"] },
     { id: "codes", label: l("Codes and vouchers"), requires: ["offers"] },
     { id: "gift-cards", label: l("Gift cards"), requires: ["offers"] },
+    { id: "reviews", label: l("Guest reviews"), requires: ["forms"] },
   ],
 };

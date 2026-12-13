@@ -71,10 +71,38 @@ export interface Table {
   adjust?: Record<string, unknown>;
   /** What this table hands an add-on's ledger, and when. */
   postings?: Record<string, unknown>[];
+  /** What a review of a row of this table is about, and who may give it (Forms & surveys keeps it). */
+  review?: Record<string, unknown>;
   /** The law makes the house keep these rows (a stay is the guest register and its bill): an erasure leaves them as they are. */
   keep?: { law: "tax" | "health" | "contract" | "safety" };
   columns: Column[];
 }
+
+/**
+ * Whether a stay is asked for a review (`stays.review_ask`): every condition, nested, since a formula has no
+ * "not", and the stay's state inside it, since the review word's `when` reads one path. 1 only for a stay written after
+ * the update, with a guest account, not refused on the reservation, checked out, and made online or at the desk by
+ * staff who told the guest about the review e-mail.
+ */
+const REVIEW_ASK = {
+  if: [
+    { isNull: "review_ask_from" },
+    0,
+    {
+      if: [
+        { isNull: "customer_id" },
+        0,
+        {
+          if: [
+            { eq: ["no_review_request", true] },
+            0,
+            { if: [{ eq: ["status", "departed"] }, { if: [{ or: [{ eq: ["channel", "online"] }, { eq: ["told_reviews", true] }] }, 1, 0] }, 0] },
+          ],
+        },
+      ],
+    },
+  ],
+};
 
 /** The record of a stay and its money, kept for the tax years whoever asks to be forgotten. */
 const KEPT_FOR_TAX = { law: "tax" } as const;
@@ -276,6 +304,8 @@ export const EMAIL_KINDS: Record<string, string> = {
   "stay-arriving": "Before the arrival",
   "stay-arriving-text": "Before the arrival, by text",
   "stay-dates-changed-text": "Dates changed, by text",
+  "review-request": "Review request",
+  "review-reminder": "Review reminder",
 };
 
 // ── the stay's rules ────────────────────────────────────────────────────────
@@ -516,6 +546,19 @@ export const TABLES: Table[] = [
       bool("auto_refund", "Refund cancellations in time automatically", true),
       // How many hours before the free-cancellation time a refund stops starting by itself: none, so up to that moment.
       int("auto_refund_stop_hours", "Automatic refunds stop (hours before the time to cancel at no charge)", { default: 0, rules: { validation: { min: 0, max: 720 } } }),
+      // ── reviews ──
+      // Off until the owner turns it on, on a new house and an updated one alike: the settings row is the owner's own
+      // (a name, an address and a phone nobody may invent), so no seed can turn it on for a new install.
+      bool("reviews_on", "Ask guests for a review", false),
+      // The guest site shows the published reviews.
+      bool("reviews_public", "Show reviews on the guest site", true),
+      // When the switch was last turned on: a review taken before it was taken while the site showed none, and is not
+      // offered for publishing. Empty: on since the install.
+      at("reviews_public_since", "Reviews shown since", { ...opt, rules: { personal: false, ...stamp("now", { column: "reviews_public", values: [true] }) } }),
+      // 1 while the guest site shows reviews, else empty: what the review e-mails' "we publish good and bad alike" reads.
+      { ref: "reviews_shown", type: "int", nullable: true, label: l("Reviews shown on the site"), rules: { personal: false, formula: { if: [{ eq: ["reviews_public", true] }, 1, EMPTY] } } },
+      // The house's own page on a review site, offered to every guest who wrote a review.
+      text("review_link", 400, "Review us elsewhere (link)", { ...opt, rules: { personal: false, validation: { format: "url" } } }),
       // ── the law in force (product research, not legal advice) ──
       // The house's country as a two-letter code, and the owner's yes or no to "Sells to consumers in the EU"; left
       // unsaid, the country decides, and with no country yet the EU parts show (and Today asks for it). `eu_on` is
@@ -761,6 +804,18 @@ export const TABLES: Table[] = [
       frozen: { to: ["departed", "cancelled", "no_show"] },
       expect: "total",
     },
+    // A checked-out stay may be reviewed once, by its guest, about its room type: kept by Forms & surveys.
+    review: {
+      by: { addOn: "forms" },
+      needs: "reviews",
+      about: { link: "room_type_id", name: ["room_type_id", "name"] },
+      when: { path: ["review_ask"], in: [1] },
+      person: ["customer_id"],
+      // A reservation typed in somebody's address proves nothing: its own link reviews only a stay whose guest was known.
+      proved: ["customer_proved"],
+      shownName: { first: "first_name", last: "last_name" },
+      stamp: "reviewed_at",
+    },
     postings: [
       // A code's use is taken when the stay is booked and given back when it is cancelled. A no-show keeps it.
       { id: "uses", into: { addOn: "offers", ledger: "value", action: "redeem" }, needs: "codes", post: { on: { create: true } }, reverse: { on: { to: ["cancelled"] } }, map: {} },
@@ -815,7 +870,9 @@ export const TABLES: Table[] = [
       // The day the desk expects them, when they rang to say they would be late.
       date("expect_by", "Expected", { ...opt, rules: { notBefore: { column: "arrive" } } }),
       language("language"),
-      choice("channel", "Booked via", { online: "Online", desk: "At the desk" }, { default: "online" }),
+      // Where it was made: on the guest site, or by staff (the desk, the dashboard). Adminium's, never typed:
+      // a dashboard row once read "Online" by the default. Kept NOT NULL with its default, which the stamp always beats.
+      choice("channel", "Booked via", { online: "Online", desk: "At the desk" }, { default: "online", rules: { personal: false, stamp: { set: { byOrigin: { public: "online", staff: "desk" } }, on: onCreate, strict: true } } }),
       // The money, all of it worked out here.
       money("room_total", "Room", {
         perNight: {
@@ -955,6 +1012,17 @@ export const TABLES: Table[] = [
       bool("texts_ok", "Texts about the stay", false),
       // "Text me offers from …": a second box of its own, for offers, the guest's alone; never ticked for them, never needed.
       bool("offers_ok", "Offers by text", false),
+      // ── the review request ──
+      // Set when it is written, so a stay from before the update (empty) is never asked for a review.
+      at("review_ask_from", "Review request possible from", { ...opt, rules: { personal: false, stamp: { set: "now", on: onCreate, strict: true } } }),
+      // A stay made by staff is asked only when they told the guest about the review e-mail (the desk's tick).
+      bool("told_reviews", "Told about the review e-mail", false),
+      // The reservation's box "Don't ask me to review this stay": the guest's, for this stay only (no consent log).
+      bool("no_review_request", "No review request", false),
+      // 1 when the stay may be asked for a review (REVIEW_ASK): what both review e-mails and the review word wait on.
+      { ref: "review_ask", type: "int", nullable: true, label: l("Asked for a review"), rules: { personal: false, formula: REVIEW_ASK } },
+      // When the guest's review was taken: Adminium's.
+      at("reviewed_at", "Reviewed", opt),
       // ── the legal texts (Adminium 0.3.86+) ──
       // The version of the house's legal texts the guest was shown when they reserved: the page sends its number, and
       // Adminium keeps that version's own id here (only the newest, or the one before it for two hours after a

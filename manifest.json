@@ -83,10 +83,12 @@
         "roomType": "/rooms",
         "confirmation": "/reserve",
         "legal": "/legal",
-        "page": "/pages"
+        "page": "/pages",
+        "reviews": "/reviews",
+        "review": "/review"
       },
       "skin": {
-        "contract": "1.4"
+        "contract": "1.5"
       }
     }
   ],
@@ -133,6 +135,21 @@
           "ar-EG": "اقبل الرموز والقسائم وبطاقات الهدايا.",
           "zh-CN": "接受代码、代金券和礼品卡。",
           "zh-TW": "接受代碼、票券與禮品卡。"
+        }
+      },
+      {
+        "key": "forms",
+        "range": "^1.0.34",
+        "checked": true,
+        "reason": {
+          "en-US": "Ask guests for a review after their stay, and show the reviews on the guest site.",
+          "de-DE": "Gäste nach ihrem Aufenthalt um eine Bewertung bitten und die Bewertungen auf der Gästeseite zeigen.",
+          "fr-FR": "Demander un avis aux clients après leur séjour et afficher les avis sur le site des clients.",
+          "da-DK": "Bed gæster om en anmeldelse efter opholdet, og vis anmeldelserne på gæstesiden.",
+          "cs-CZ": "Po pobytu požádejte hosty o recenzi a zobrazujte recenze na webu pro hosty.",
+          "ar-EG": "اطلب من الضيوف تقييمًا بعد إقامتهم، واعرض التقييمات على موقع الضيوف.",
+          "zh-CN": "在客人退房后邀请评价，并在客人网站上展示评价。",
+          "zh-TW": "在旅客退房後邀請評價，並在旅客網站上展示評價。"
         }
       }
     ],
@@ -199,6 +216,22 @@
         },
         "requires": [
           "offers"
+        ]
+      },
+      {
+        "id": "reviews",
+        "label": {
+          "en-US": "Guest reviews",
+          "de-DE": "Gästebewertungen",
+          "fr-FR": "Avis des clients",
+          "da-DK": "Gæsteanmeldelser",
+          "cs-CZ": "Recenze hostů",
+          "ar-EG": "تقييمات الضيوف",
+          "zh-CN": "客人评价",
+          "zh-TW": "旅客評價"
+        },
+        "requires": [
+          "forms"
         ]
       }
     ]
@@ -1805,6 +1838,120 @@
               "validation": {
                 "min": 0,
                 "max": 720
+              }
+            }
+          },
+          {
+            "ref": "reviews_on",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Ask guests for a review",
+              "de-DE": "Gäste um eine Bewertung bitten",
+              "fr-FR": "Demander un avis aux clients",
+              "da-DK": "Bed gæster om en anmeldelse",
+              "cs-CZ": "Žádat hosty o recenzi",
+              "ar-EG": "اطلب من الضيوف تقييمًا",
+              "zh-CN": "邀请客人评价",
+              "zh-TW": "邀請旅客評價"
+            }
+          },
+          {
+            "ref": "reviews_public",
+            "type": "bool",
+            "default": true,
+            "label": {
+              "en-US": "Show reviews on the guest site",
+              "de-DE": "Bewertungen auf der Gästeseite zeigen",
+              "fr-FR": "Afficher les avis sur le site des clients",
+              "da-DK": "Vis anmeldelser på gæstesiden",
+              "cs-CZ": "Zobrazovat recenze na webu pro hosty",
+              "ar-EG": "اعرض التقييمات على موقع الضيوف",
+              "zh-CN": "在客人网站上展示评价",
+              "zh-TW": "在旅客網站上展示評價"
+            }
+          },
+          {
+            "ref": "reviews_public_since",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Reviews shown since",
+              "de-DE": "Bewertungen gezeigt seit",
+              "fr-FR": "Avis affichés depuis",
+              "da-DK": "Anmeldelser vist siden",
+              "cs-CZ": "Recenze zobrazeny od",
+              "ar-EG": "التقييمات معروضة منذ",
+              "zh-CN": "评价展示开始时间",
+              "zh-TW": "評價展示開始時間"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": "now",
+                "on": {
+                  "column": "reviews_public",
+                  "values": [
+                    true
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "ref": "reviews_shown",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Reviews shown on the site",
+              "de-DE": "Bewertungen auf der Seite gezeigt",
+              "fr-FR": "Avis affichés sur le site",
+              "da-DK": "Anmeldelser vist på siden",
+              "cs-CZ": "Recenze zobrazené na webu",
+              "ar-EG": "التقييمات معروضة على الموقع",
+              "zh-CN": "网站上展示评价",
+              "zh-TW": "網站上展示評價"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "eq": [
+                      "reviews_public",
+                      true
+                    ]
+                  },
+                  1,
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "review_link",
+            "type": "text",
+            "maxLength": 400,
+            "label": {
+              "en-US": "Review us elsewhere (link)",
+              "de-DE": "Bewerten Sie uns auch anderswo (Link)",
+              "fr-FR": "Donnez-nous votre avis ailleurs (lien)",
+              "da-DK": "Anmeld os andre steder (link)",
+              "cs-CZ": "Ohodnoťte nás i jinde (odkaz)",
+              "ar-EG": "قيّمنا في مكان آخر (رابط)",
+              "zh-CN": "在其他网站评价我们（链接）",
+              "zh-TW": "在其他網站評價我們（連結）"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "validation": {
+                "format": "url"
               }
             }
           },
@@ -4344,6 +4491,38 @@
           },
           "expect": "total"
         },
+        "review": {
+          "by": {
+            "addOn": "forms"
+          },
+          "needs": "reviews",
+          "about": {
+            "link": "room_type_id",
+            "name": [
+              "room_type_id",
+              "name"
+            ]
+          },
+          "when": {
+            "path": [
+              "review_ask"
+            ],
+            "in": [
+              1
+            ]
+          },
+          "person": [
+            "customer_id"
+          ],
+          "proved": [
+            "customer_proved"
+          ],
+          "shownName": {
+            "first": "first_name",
+            "last": "last_name"
+          },
+          "stamp": "reviewed_at"
+        },
         "postings": [
           {
             "id": "uses",
@@ -4918,6 +5097,17 @@
             },
             "default": "online",
             "rules": {
+              "personal": false,
+              "stamp": {
+                "set": {
+                  "byOrigin": {
+                    "public": "online",
+                    "staff": "desk"
+                  }
+                },
+                "on": "create",
+                "strict": true
+              },
               "enumLabels": {
                 "labels": {
                   "online": {
@@ -6437,6 +6627,152 @@
               "zh-CN": "优惠短信",
               "zh-TW": "優惠簡訊"
             }
+          },
+          {
+            "ref": "review_ask_from",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Review request possible from",
+              "de-DE": "Bewertungsanfrage möglich ab",
+              "fr-FR": "Demande d'avis possible à partir du",
+              "da-DK": "Anmodning om anmeldelse mulig fra",
+              "cs-CZ": "Žádost o recenzi možná od",
+              "ar-EG": "طلب التقييم ممكن من",
+              "zh-CN": "可发送评价请求的时间",
+              "zh-TW": "可寄送評價邀請的時間"
+            },
+            "nullable": true,
+            "rules": {
+              "personal": false,
+              "stamp": {
+                "set": "now",
+                "on": "create",
+                "strict": true
+              }
+            }
+          },
+          {
+            "ref": "told_reviews",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "Told about the review e-mail",
+              "de-DE": "Über die Bewertungs-E-Mail informiert",
+              "fr-FR": "Informé de l'e-mail de demande d'avis",
+              "da-DK": "Fortalt om anmeldelses-e-mailen",
+              "cs-CZ": "Informován o e-mailu s žádostí o recenzi",
+              "ar-EG": "أُبلغ برسالة التقييم",
+              "zh-CN": "已告知评价邮件",
+              "zh-TW": "已告知評價郵件"
+            }
+          },
+          {
+            "ref": "no_review_request",
+            "type": "bool",
+            "default": false,
+            "label": {
+              "en-US": "No review request",
+              "de-DE": "Keine Bewertungsanfrage",
+              "fr-FR": "Pas de demande d'avis",
+              "da-DK": "Ingen anmodning om anmeldelse",
+              "cs-CZ": "Bez žádosti o recenzi",
+              "ar-EG": "بدون طلب تقييم",
+              "zh-CN": "不发送评价请求",
+              "zh-TW": "不寄送評價邀請"
+            }
+          },
+          {
+            "ref": "review_ask",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Asked for a review",
+              "de-DE": "Um Bewertung gebeten",
+              "fr-FR": "Avis demandé",
+              "da-DK": "Bedt om anmeldelse",
+              "cs-CZ": "Požádáno o recenzi",
+              "ar-EG": "طُلب تقييم",
+              "zh-CN": "已邀请评价",
+              "zh-TW": "已邀請評價"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "isNull": "review_ask_from"
+                  },
+                  0,
+                  {
+                    "if": [
+                      {
+                        "isNull": "customer_id"
+                      },
+                      0,
+                      {
+                        "if": [
+                          {
+                            "eq": [
+                              "no_review_request",
+                              true
+                            ]
+                          },
+                          0,
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  "status",
+                                  "departed"
+                                ]
+                              },
+                              {
+                                "if": [
+                                  {
+                                    "or": [
+                                      {
+                                        "eq": [
+                                          "channel",
+                                          "online"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          "told_reviews",
+                                          true
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  1,
+                                  0
+                                ]
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "reviewed_at",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Reviewed",
+              "de-DE": "Bewertet",
+              "fr-FR": "Avis donné",
+              "da-DK": "Anmeldt",
+              "cs-CZ": "Ohodnoceno",
+              "ar-EG": "تم التقييم",
+              "zh-CN": "已评价",
+              "zh-TW": "已評價"
+            },
+            "nullable": true
           },
           {
             "ref": "legal_version",
@@ -9705,7 +10041,9 @@
               "stay-folio-owing-pay",
               "stay-arriving",
               "stay-arriving-text",
-              "stay-dates-changed-text"
+              "stay-dates-changed-text",
+              "review-request",
+              "review-reminder"
             ],
             "label": {
               "en-US": "Kind",
@@ -9889,6 +10227,26 @@
                     "ar-EG": "تغيّرت التواريخ، برسالة نصية",
                     "zh-CN": "日期已更改，短信",
                     "zh-TW": "日期已變更，簡訊"
+                  },
+                  "review-request": {
+                    "en-US": "Review request",
+                    "de-DE": "Bewertungsanfrage",
+                    "fr-FR": "Demande d'avis",
+                    "da-DK": "Anmodning om anmeldelse",
+                    "cs-CZ": "Žádost o recenzi",
+                    "ar-EG": "طلب تقييم",
+                    "zh-CN": "评价请求",
+                    "zh-TW": "評價邀請"
+                  },
+                  "review-reminder": {
+                    "en-US": "Review reminder",
+                    "de-DE": "Bewertungserinnerung",
+                    "fr-FR": "Rappel de demande d'avis",
+                    "da-DK": "Påmindelse om anmeldelse",
+                    "cs-CZ": "Připomínka recenze",
+                    "ar-EG": "تذكير بالتقييم",
+                    "zh-CN": "评价提醒",
+                    "zh-TW": "評價提醒"
                   }
                 }
               }
@@ -11429,6 +11787,30 @@
                   "control": "toggle-row"
                 }
               ]
+            },
+            {
+              "id": "s8",
+              "fields": [
+                {
+                  "column": "told_reviews",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "no_review_request",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "review_ask_from",
+                  "control": "datetime"
+                },
+                {
+                  "column": "review_ask"
+                },
+                {
+                  "column": "reviewed_at",
+                  "control": "datetime"
+                }
+              ]
             }
           ]
         }
@@ -12479,6 +12861,26 @@
               "id": "s7",
               "fields": [
                 {
+                  "column": "reviews_on",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "reviews_public",
+                  "control": "toggle-row"
+                },
+                {
+                  "column": "reviews_public_since",
+                  "control": "datetime"
+                },
+                {
+                  "column": "review_link"
+                }
+              ]
+            },
+            {
+              "id": "s8",
+              "fields": [
+                {
                   "column": "pay_at_booking"
                 },
                 {
@@ -12496,7 +12898,7 @@
               ]
             },
             {
-              "id": "s8",
+              "id": "s9",
               "fields": [
                 {
                   "column": "home_country"
@@ -12685,7 +13087,8 @@
             "cancel_code",
             "customer_id",
             "texts_ok",
-            "channel"
+            "channel",
+            "told_reviews"
           ],
           "writableValues": {
             "status": [
@@ -13469,7 +13872,8 @@
             "link_token",
             "link_stopped",
             "client_key",
-            "texts_ok"
+            "texts_ok",
+            "told_reviews"
           ]
         },
         "stay_extras": {
@@ -13764,6 +14168,28 @@
               "valid_until"
             ]
           }
+        },
+        {
+          "addOn": "forms",
+          "table": "reviews",
+          "actions": [
+            "read",
+            "update"
+          ],
+          "limit": {
+            "writable": [
+              "state",
+              "hide_reason",
+              "reply"
+            ]
+          }
+        },
+        {
+          "addOn": "forms",
+          "table": "review_totals",
+          "actions": [
+            "read"
+          ]
         }
       ]
     }
@@ -14235,6 +14661,9 @@
         "announcement_link_label",
         "footer_contact",
         "footer_links",
+        "reviews_on",
+        "reviews_public",
+        "review_link",
         "tax_rate",
         "tax_label",
         "arrive_from",
@@ -14353,6 +14782,7 @@
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -14844,6 +15274,7 @@
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -15065,6 +15496,7 @@
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -15287,6 +15719,7 @@
         "opt_in",
         "texts_ok",
         "offers_ok",
+        "no_review_request",
         "legal_version"
       ],
       "requires": [
@@ -15508,6 +15941,8 @@
       "stay-made-pay": "hotel-stay-made-pay",
       "stay-folio-owing-pay": "hotel-stay-folio-owing-pay",
       "stay-arriving": "hotel-stay-arriving",
+      "review-request": "hotel-review-request",
+      "review-reminder": "hotel-review-reminder",
       "stay-arriving-text": "hotel-stay-arriving-text",
       "stay-dates-changed-text": "hotel-stay-dates-changed-text"
     },
@@ -15527,8 +15962,22 @@
       "stay-made-pay": "service",
       "stay-folio-owing-pay": "service",
       "stay-arriving": "service",
+      "review-request": "service",
+      "review-reminder": "service",
       "stay-arriving-text": "service",
       "stay-dates-changed-text": "service"
+    },
+    "purposes": {
+      "review-request": "surveys",
+      "review-reminder": "surveys"
+    },
+    "reviewLinks": {
+      "kinds": [
+        "review-request",
+        "review-reminder"
+      ],
+      "link": "stay",
+      "page": "/review"
     },
     "channels": {
       "stay-arriving-text": "sms",
@@ -15962,6 +16411,72 @@
           }
         },
         "repeat": true
+      },
+      {
+        "kind": "review-request",
+        "link": "stay_id",
+        "gate": {
+          "feature": "reviews",
+          "setting": {
+            "table": "settings",
+            "column": "reviews_on"
+          }
+        },
+        "onChange": {
+          "table": "stays",
+          "column": "status",
+          "to": "departed",
+          "where": {
+            "column": "review_ask",
+            "eq": 1
+          }
+        },
+        "due": {
+          "date": "checked_out_at",
+          "days": 1,
+          "at": "10:00"
+        },
+        "supersede": "review",
+        "dropWhen": [
+          {
+            "column": "review_ask",
+            "eq": 0,
+            "reason": "no-longer-needed"
+          }
+        ]
+      },
+      {
+        "kind": "review-reminder",
+        "link": "stay_id",
+        "gate": {
+          "feature": "reviews",
+          "setting": {
+            "table": "settings",
+            "column": "reviews_on"
+          }
+        },
+        "onChange": {
+          "table": "stays",
+          "column": "status",
+          "to": "departed",
+          "where": {
+            "column": "review_ask",
+            "eq": 1
+          }
+        },
+        "due": {
+          "date": "checked_out_at",
+          "days": 5,
+          "at": "10:00"
+        },
+        "supersede": "review",
+        "dropWhen": [
+          {
+            "column": "review_ask",
+            "eq": 0,
+            "reason": "no-longer-needed"
+          }
+        ]
       }
     ]
   },
@@ -29110,6 +29625,1823 @@
             }
           ],
           "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡預訂了房間。"
+        }
+      }
+    },
+    {
+      "key": "hotel-review-request",
+      "name": {
+        "en-US": "Review request",
+        "de-DE": "Bewertungsanfrage",
+        "fr-FR": "Demande d'avis",
+        "da-DK": "Anmodning om anmeldelse",
+        "cs-CZ": "Žádost o recenzi",
+        "ar-EG": "طلب تقييم",
+        "zh-CN": "评价请求",
+        "zh-TW": "評價邀請"
+      },
+      "vars": [
+        "practice.email",
+        "recipient.first_name",
+        "room_type.name",
+        "stay.arrive.day_month",
+        "stay.depart.day_month"
+      ],
+      "locales": {
+        "en-US": {
+          "subject": "How was your stay at {{appName}}?",
+          "preheader": "Tap a star and tell us how it went.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "How was your stay, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "You stayed with us in the {{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}. Tell other guests what it was like: it takes a minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 star",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 stars",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 stars",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 stars",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 stars",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tap a star to open the review page."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Write a review",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "We publish good reviews and bad alike."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop review requests",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "One click. You don't need to sign in."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Don't want these? Write to {{practice.email}} and we won't ask again."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you stayed with us. We ask once, with one reminder."
+        },
+        "de-DE": {
+          "subject": "Wie war Ihr Aufenthalt bei {{appName}}?",
+          "preheader": "Tippen Sie auf einen Stern und erzählen Sie uns, wie es war.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Wie war Ihr Aufenthalt, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Sie waren bei uns zu Gast: {{room_type.name}}, {{stay.arrive.day_month}} bis {{stay.depart.day_month}}. Erzählen Sie anderen Gästen, wie es war: Es dauert nur eine Minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 Stern",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 Sterne",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 Sterne",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 Sterne",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 Sterne",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tippen Sie auf einen Stern, um die Bewertungsseite zu öffnen."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Bewertung schreiben",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Wir veröffentlichen gute wie schlechte Bewertungen."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Keine Bewertungsanfragen mehr",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Ein Klick. Sie müssen sich nicht anmelden."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Sie möchten diese E-Mails nicht? Schreiben Sie an {{practice.email}}, dann fragen wir nicht mehr."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns übernachtet haben. Wir fragen einmal und erinnern einmal."
+        },
+        "fr-FR": {
+          "subject": "Comment s'est passé votre séjour chez {{appName}} ?",
+          "preheader": "Touchez une étoile et dites-nous comment cela s'est passé.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Comment s'est passé votre séjour, {{recipient.first_name}} ?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Vous avez séjourné chez nous : {{room_type.name}}, du {{stay.arrive.day_month}} au {{stay.depart.day_month}}. Dites aux autres voyageurs ce que vous en avez pensé : cela prend une minute."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 étoile",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 étoiles",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 étoiles",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 étoiles",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 étoiles",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Touchez une étoile pour ouvrir la page d'avis."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Écrire un avis",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Nous publions les bons avis comme les mauvais."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Ne plus recevoir de demandes d'avis",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Un clic. Inutile de vous connecter."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Vous n'en voulez pas ? Écrivez à {{practice.email}} et nous ne vous demanderons plus rien."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez séjourné chez nous. Nous demandons une fois, avec un seul rappel."
+        },
+        "da-DK": {
+          "subject": "Hvordan var dit ophold hos {{appName}}?",
+          "preheader": "Tryk på en stjerne, og fortæl os, hvordan det var.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Hvordan var dit ophold, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Du boede hos os: {{room_type.name}}, {{stay.arrive.day_month}} til {{stay.depart.day_month}}. Fortæl andre gæster, hvordan det var: Det tager et minut."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 stjerne",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 stjerner",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 stjerner",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 stjerner",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 stjerner",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tryk på en stjerne for at åbne anmeldelsessiden."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Skriv en anmeldelse",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Vi offentliggør både gode og dårlige anmeldelser."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop anmodninger om anmeldelser",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Ét klik. Du behøver ikke logge ind."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Vil du ikke have dem? Skriv til {{practice.email}}, så spørger vi ikke igen."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har boet hos os. Vi spørger én gang og minder dig om det én gang."
+        },
+        "cs-CZ": {
+          "subject": "{{appName}}: jaký byl váš pobyt?",
+          "preheader": "Klepněte na hvězdičku a napište nám, jaké to bylo.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Dobrý den, {{recipient.first_name}}, jaký byl váš pobyt?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Byli jste u nás ubytováni: {{room_type.name}}, {{stay.arrive.day_month}} až {{stay.depart.day_month}}. Napište ostatním hostům, jaké to bylo: zabere to minutu."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 hvězdička",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 hvězdičky",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 hvězdičky",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 hvězdičky",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 hvězdiček",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Klepnutím na hvězdičku otevřete stránku s recenzí."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Napsat recenzi",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Zveřejňujeme dobré i špatné recenze."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Zastavit žádosti o recenze",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Jedno kliknutí. Nemusíte se přihlašovat."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Nechcete je dostávat? Napište na {{practice.email}} a už se ptát nebudeme."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste u nás byli ubytováni. Ptáme se jednou a jednou připomeneme."
+        },
+        "ar-EG": {
+          "subject": "كيف كانت إقامتك في {{appName}}؟",
+          "preheader": "اضغط على نجمة وأخبرنا كيف كانت.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "كيف كانت إقامتك يا {{recipient.first_name}}؟"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "أقمت لدينا في {{room_type.name}} من {{stay.arrive.day_month}} إلى {{stay.depart.day_month}}. أخبر الضيوف الآخرين برأيك: لن يستغرق ذلك سوى دقيقة."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ نجمة واحدة",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ نجمتان",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 نجوم",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 نجوم",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 نجوم",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "اضغط على نجمة لفتح صفحة التقييم."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "اكتب تقييمًا",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "ننشر التقييمات الجيدة والسيئة على حد سواء."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "أوقف طلبات التقييم",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "نقرة واحدة. لا حاجة لتسجيل الدخول."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "لا تريد هذه الرسائل؟ اكتب إلى {{practice.email}} ولن نسألك مرة أخرى."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك أقمت لدينا. نسأل مرة واحدة مع تذكير واحد."
+        },
+        "zh-CN": {
+          "subject": "您在{{appName}}的住宿体验如何？",
+          "preheader": "点一颗星，告诉我们您的感受。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，您这次住得怎么样？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "您入住了我们的{{room_type.name}}，{{stay.arrive.day_month}}至{{stay.depart.day_month}}。告诉其他客人您的感受：只需一分钟。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 星",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 星",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 星",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 星",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 星",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "点一颗星即可打开评价页面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "写评价",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "好评差评，我们一样发布。"
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收评价请求",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "点一下即可，无需登录。"
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "不想收到这类邮件？写信至 {{practice.email}}，我们就不会再问。"
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到这封邮件，是因为您在我们这里入住过。我们只问一次，并提醒一次。"
+        },
+        "zh-TW": {
+          "subject": "您在{{appName}}的住宿體驗如何？",
+          "preheader": "點一顆星，告訴我們您的感受。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，您這次住得怎麼樣？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "您入住了我們的{{room_type.name}}，{{stay.arrive.day_month}}至{{stay.depart.day_month}}。告訴其他旅客您的感受：只需一分鐘。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 顆星",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 顆星",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 顆星",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 顆星",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 顆星",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "點一顆星即可開啟評價頁面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "撰寫評價",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "好評負評，我們一樣刊登。"
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收評價邀請",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "點一下即可，無需登入。"
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "不想收到這類郵件？寫信至 {{practice.email}}，我們就不會再問。"
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡入住過。我們只問一次，並提醒一次。"
+        }
+      }
+    },
+    {
+      "key": "hotel-review-reminder",
+      "name": {
+        "en-US": "Review reminder",
+        "de-DE": "Bewertungserinnerung",
+        "fr-FR": "Rappel de demande d'avis",
+        "da-DK": "Påmindelse om anmeldelse",
+        "cs-CZ": "Připomínka recenze",
+        "ar-EG": "تذكير بالتقييم",
+        "zh-CN": "评价提醒",
+        "zh-TW": "評價提醒"
+      },
+      "vars": [
+        "practice.email",
+        "recipient.first_name"
+      ],
+      "locales": {
+        "en-US": {
+          "subject": "One last question about your stay at {{appName}}",
+          "preheader": "Just this once more, then we won't ask about this stay again.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "How was your stay, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Just this once more, then we won't ask about this stay again."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 star",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 stars",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 stars",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 stars",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 stars",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tap a star to open the review page."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Write a review",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "We publish good reviews and bad alike."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop review requests",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "One click. You don't need to sign in."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Don't want these? Write to {{practice.email}} and we won't ask again."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. You are getting this because you stayed with us. We ask once, with one reminder."
+        },
+        "de-DE": {
+          "subject": "Eine letzte Frage zu Ihrem Aufenthalt bei {{appName}}",
+          "preheader": "Nur noch dieses eine Mal, dann fragen wir zu diesem Aufenthalt nicht mehr.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Wie war Ihr Aufenthalt, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Nur noch dieses eine Mal, dann fragen wir zu diesem Aufenthalt nicht mehr."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 Stern",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 Sterne",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 Sterne",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 Sterne",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 Sterne",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tippen Sie auf einen Stern, um die Bewertungsseite zu öffnen."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Bewertung schreiben",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Wir veröffentlichen gute wie schlechte Bewertungen."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Keine Bewertungsanfragen mehr",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Ein Klick. Sie müssen sich nicht anmelden."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Sie möchten diese E-Mails nicht? Schreiben Sie an {{practice.email}}, dann fragen wir nicht mehr."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Sie erhalten diese E-Mail, weil Sie bei uns übernachtet haben. Wir fragen einmal und erinnern einmal."
+        },
+        "fr-FR": {
+          "subject": "Une dernière question sur votre séjour chez {{appName}}",
+          "preheader": "Une dernière fois, puis nous ne vous demanderons plus rien sur ce séjour.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Comment s'est passé votre séjour, {{recipient.first_name}} ?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Une dernière fois, puis nous ne vous demanderons plus rien sur ce séjour."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 étoile",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 étoiles",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 étoiles",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 étoiles",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 étoiles",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Touchez une étoile pour ouvrir la page d'avis."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Écrire un avis",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Nous publions les bons avis comme les mauvais."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Ne plus recevoir de demandes d'avis",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Un clic. Inutile de vous connecter."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Vous n'en voulez pas ? Écrivez à {{practice.email}} et nous ne vous demanderons plus rien."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Vous recevez cet e-mail parce que vous avez séjourné chez nous. Nous demandons une fois, avec un seul rappel."
+        },
+        "da-DK": {
+          "subject": "Et sidste spørgsmål om dit ophold hos {{appName}}",
+          "preheader": "Kun én gang til, så spørger vi ikke mere om dette ophold.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Hvordan var dit ophold, {{recipient.first_name}}?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Kun én gang til, så spørger vi ikke mere om dette ophold."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 stjerne",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 stjerner",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 stjerner",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 stjerner",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 stjerner",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Tryk på en stjerne for at åbne anmeldelsessiden."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Skriv en anmeldelse",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Vi offentliggør både gode og dårlige anmeldelser."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Stop anmodninger om anmeldelser",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Ét klik. Du behøver ikke logge ind."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Vil du ikke have dem? Skriv til {{practice.email}}, så spørger vi ikke igen."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Du får denne e-mail, fordi du har boet hos os. Vi spørger én gang og minder dig om det én gang."
+        },
+        "cs-CZ": {
+          "subject": "{{appName}}: poslední otázka k vašemu pobytu",
+          "preheader": "Jen ještě jednou a pak už se na tento pobyt ptát nebudeme.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "Dobrý den, {{recipient.first_name}}, jaký byl váš pobyt?"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "Jen ještě jednou a pak už se na tento pobyt ptát nebudeme."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 hvězdička",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 hvězdičky",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 hvězdičky",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 hvězdičky",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 hvězdiček",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "Klepnutím na hvězdičku otevřete stránku s recenzí."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "Napsat recenzi",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "Zveřejňujeme dobré i špatné recenze."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "Zastavit žádosti o recenze",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "Jedno kliknutí. Nemusíte se přihlašovat."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "Nechcete je dostávat? Napište na {{practice.email}} a už se ptát nebudeme."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. Tento e-mail dostáváte, protože jste u nás byli ubytováni. Ptáme se jednou a jednou připomeneme."
+        },
+        "ar-EG": {
+          "subject": "سؤال أخير عن إقامتك في {{appName}}",
+          "preheader": "هذه آخر مرة، ولن نسألك بعدها عن هذه الإقامة.",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "كيف كانت إقامتك يا {{recipient.first_name}}؟"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "هذه آخر مرة، ولن نسألك بعدها عن هذه الإقامة."
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ نجمة واحدة",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ نجمتان",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 نجوم",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 نجوم",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 نجوم",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "اضغط على نجمة لفتح صفحة التقييم."
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "اكتب تقييمًا",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "ننشر التقييمات الجيدة والسيئة على حد سواء."
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "أوقف طلبات التقييم",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "نقرة واحدة. لا حاجة لتسجيل الدخول."
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "لا تريد هذه الرسائل؟ اكتب إلى {{practice.email}} ولن نسألك مرة أخرى."
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}. تصلك هذه الرسالة لأنك أقمت لدينا. نسأل مرة واحدة مع تذكير واحد."
+        },
+        "zh-CN": {
+          "subject": "关于您在{{appName}}住宿的最后一个问题",
+          "preheader": "只再问这一次，之后我们不会再就这次住宿打扰您。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，您这次住得怎么样？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "只再问这一次，之后我们不会再就这次住宿打扰您。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 星",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 星",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 星",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 星",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 星",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "点一颗星即可打开评价页面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "写评价",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "好评差评，我们一样发布。"
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收评价请求",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "点一下即可，无需登录。"
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "不想收到这类邮件？写信至 {{practice.email}}，我们就不会再问。"
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到这封邮件，是因为您在我们这里入住过。我们只问一次，并提醒一次。"
+        },
+        "zh-TW": {
+          "subject": "關於您在{{appName}}住宿的最後一個問題",
+          "preheader": "只再問這一次，之後我們不會再就這次住宿打擾您。",
+          "blocks": [
+            {
+              "block": "email.heading",
+              "id": "heading",
+              "data": {
+                "text": "{{recipient.first_name}}，您這次住得怎麼樣？"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "body",
+              "data": {
+                "paras": [
+                  "只再問這一次，之後我們不會再就這次住宿打擾您。"
+                ]
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stars",
+              "data": {
+                "links": [
+                  {
+                    "label": "★ 1 顆星",
+                    "url": "{{reviewLink}}&star=1"
+                  },
+                  {
+                    "label": "★★ 2 顆星",
+                    "url": "{{reviewLink}}&star=2"
+                  },
+                  {
+                    "label": "★★★ 3 顆星",
+                    "url": "{{reviewLink}}&star=3"
+                  },
+                  {
+                    "label": "★★★★ 4 顆星",
+                    "url": "{{reviewLink}}&star=4"
+                  },
+                  {
+                    "label": "★★★★★ 5 顆星",
+                    "url": "{{reviewLink}}&star=5"
+                  }
+                ]
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "hint",
+              "data": {
+                "paras": [
+                  "點一顆星即可開啟評價頁面。"
+                ]
+              }
+            },
+            {
+              "block": "email.button",
+              "id": "write",
+              "data": {
+                "label": "撰寫評價",
+                "url": "{{reviewLink}}"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "alike",
+              "data": {
+                "paras": [
+                  "好評負評，我們一樣刊登。"
+                ],
+                "onlyWith": "practice.reviews_shown"
+              }
+            },
+            {
+              "block": "email.social",
+              "id": "stop",
+              "data": {
+                "links": [
+                  {
+                    "label": "不再接收評價邀請",
+                    "url": "{{stopLink}}"
+                  }
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "stop-note",
+              "data": {
+                "paras": [
+                  "點一下即可，無需登入。"
+                ],
+                "onlyWith": "stopLink"
+              }
+            },
+            {
+              "block": "email.text",
+              "id": "no-stop",
+              "data": {
+                "paras": [
+                  "不想收到這類郵件？寫信至 {{practice.email}}，我們就不會再問。"
+                ],
+                "onlyWithout": "stopLink"
+              }
+            }
+          ],
+          "footer": "{{appName}} · {{legal.business.address|}} · {{legal.business.phone|}} · {{legal.business.email|}}。您收到這封郵件，是因為您在我們這裡入住過。我們只問一次，並提醒一次。"
         }
       }
     }
