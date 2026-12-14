@@ -234,7 +234,7 @@ export const RULES: Rules = {
     { table: "stay_credits", column: "label", from: "app:settings.credit_label" },
   ],
   formulas: [
-    { table: "settings", column: "reviews_shown", scale: 2, expr: {"if":[{"eq":["reviews_public",true]},1,{"div":[0,0]}]} },
+    { table: "settings", column: "reviews_shown", scale: 2, expr: {"if":[{"and":[{"eq":["reviews_on",true]},{"eq":["reviews_public",true]}]},1,{"div":[0,0]}]} },
     { table: "settings", column: "eu_on", scale: 2, expr: {"if":[{"or":[{"eq":["sells_eu",true]},{"and":[{"isNull":"sells_eu"},{"or":[{"isNull":"home_country"},{"or":[{"or":[{"eq":["home_country","AT"]},{"eq":["home_country","BE"]},{"eq":["home_country","BG"]},{"eq":["home_country","HR"]},{"eq":["home_country","CY"]},{"eq":["home_country","CZ"]},{"eq":["home_country","DK"]},{"eq":["home_country","EE"]}]},{"or":[{"eq":["home_country","FI"]},{"eq":["home_country","FR"]},{"eq":["home_country","DE"]},{"eq":["home_country","GR"]},{"eq":["home_country","HU"]},{"eq":["home_country","IE"]},{"eq":["home_country","IT"]},{"eq":["home_country","LV"]}]},{"or":[{"eq":["home_country","LT"]},{"eq":["home_country","LU"]},{"eq":["home_country","MT"]},{"eq":["home_country","NL"]},{"eq":["home_country","PL"]},{"eq":["home_country","PT"]},{"eq":["home_country","RO"]},{"eq":["home_country","SK"]}]},{"or":[{"eq":["home_country","SI"]},{"eq":["home_country","ES"]},{"eq":["home_country","SE"]}]}]}]}]}]},1,{"div":[0,0]}]} },
     { table: "settings", column: "vat_in_prices", scale: 2, expr: {"if":[{"eq":["tax_mode","included"]},1,{"if":[{"eq":["tax_mode","added"]},0,{"if":[{"isNull":"set_up_at"},0,{"if":[{"isNull":"eu_on"},0,1]}]}]}]} },
     { table: "customers", column: "full_name", scale: 2, expr: {"join":["first_name"," ","last_name"]} },

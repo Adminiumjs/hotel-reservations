@@ -555,8 +555,10 @@ export const TABLES: Table[] = [
       // When the switch was last turned on: a review taken before it was taken while the site showed none, and is not
       // offered for publishing. Empty: on since the install.
       at("reviews_public_since", "Reviews shown since", { ...opt, rules: { personal: false, ...stamp("now", { column: "reviews_public", values: [true] }) } }),
-      // 1 while the guest site shows reviews, else empty: what the review e-mails' "we publish good and bad alike" reads.
-      { ref: "reviews_shown", type: "int", nullable: true, label: l("Reviews shown on the site"), rules: { personal: false, formula: { if: [{ eq: ["reviews_public", true] }, 1, EMPTY] } } },
+      // 1 while the house asks for reviews and the guest site shows them, else empty: what the review e-mails' "we
+      // publish good and bad alike" reads. It reads `reviews_on` too, so the save that turns asking on works it out;
+      // read from `reviews_public` alone, a new house's e-mails went out without the line.
+      { ref: "reviews_shown", type: "int", nullable: true, label: l("Reviews shown on the site"), rules: { personal: false, formula: { if: [{ and: [{ eq: ["reviews_on", true] }, { eq: ["reviews_public", true] }] }, 1, EMPTY] } } },
       // The house's own page on a review site, offered to every guest who wrote a review.
       text("review_link", 400, "Review us elsewhere (link)", { ...opt, rules: { personal: false, validation: { format: "url" } } }),
       // ── the law in force (product research, not legal advice) ──

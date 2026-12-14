@@ -105,6 +105,8 @@ describe("the review request and its reminder", () => {
       expect([by("no-stop").data["onlyWithout"], json(by("no-stop"))]).toEqual(["stopLink", expect.stringContaining("{{practice.email}}")]);
       // "We publish good and bad alike" only while the guest site shows reviews.
       expect(by("alike").data["onlyWith"]).toBe("practice.reviews_shown");
+      // Worked out by the save that turns asking on: it reads that switch as well as the site's.
+      expect(column("settings", "reviews_shown").rules?.["formula"]).toEqual({ if: [{ and: [{ eq: ["reviews_on", true] }, { eq: ["reviews_public", true] }] }, 1, { div: [0, 0] }] });
       // The house's postal address in the footer.
       expect(l.footer).toContain("{{legal.business.address|}}");
       // The request names the stay; the reminder asks once more.

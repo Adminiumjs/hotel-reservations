@@ -12,8 +12,9 @@
  *     after that, both about its room type;
  *   - a stay whose box said "Don't ask me to review this stay" queues none;
  *   - a stay taken at the desk queues none, unless the desk ticked "Told about the review e-mail" for a known guest;
- *   - at the request's hour the e-mail goes out with its review link (and, with no stop link on a loopback stand, the
- *     house's address to write to instead); the guest site's own door reads it (the room
+ *   - at the request's hour the e-mail goes out with its review link, "we publish good reviews and bad alike" (the
+ *     site shows reviews) and, with no stop link on a loopback stand, the house's address to write to instead; the
+ *     guest site's own door reads it (the room
  *     type's name), takes one review (with a title) into Forms & surveys, waiting, and stamps the stay; a second is
  *     refused; published, the guest site's reviews read it, and the desk's Reviews screen lists it;
  *   - and once the stay is reviewed, the reminder is never sent.
@@ -106,6 +107,8 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
       let asked: Row;
       it("asking, queues the request and the reminder about the stay's room type, at the hours they are due", async () => {
         await patch("settings", (await settings())["id"], { reviews_on: true });
+        // The e-mails' "alike" mark, worked out by the save that turned asking on (the site shows reviews).
+        expect(Number((await settings())["reviews_shown"])).toBe(1);
         asked = await stayed(await reserved("bea"));
         expect([asked["status"], asked["channel"], Number(asked["review_ask"]), asked["review_ask_from"] === null]).toEqual(["departed", "online", 1, false]);
         const queued = await until(async () => {
@@ -158,6 +161,8 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
         expect(plain(sent.html)).toContain("Garden double");
         // A stand on 127.0.0.1 gets no stop link from Adminium: the e-mail says how to say no by the house's address.
         expect(plain(sent.html)).toContain("Don't want these? Write to stay@wrenhouse.example and we won't ask again.");
+        // The site shows reviews, so the e-mail says the house publishes good and bad alike.
+        expect(plain(sent.html)).toContain("We publish good reviews and bad alike.");
         expect(sent.html).not.toContain("Stop review requests");
         const token = /\/review#([A-Za-z0-9_.-]{40,})/.exec(sent.html)?.[1];
         expect(token, sent.html.slice(0, 2000)).toBeDefined();
