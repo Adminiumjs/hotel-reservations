@@ -100,6 +100,15 @@ describe("the reviews' words", () => {
     expect(howChecked()).toBe("Every review is from a guest who stayed with us, sent from their own booking's e-mail or account.");
   });
 
+  it("keep a guest's name apart from the sentence around it, so an Arabic one keeps the name's full stop in place", () => {
+    setLocale("ar-EG");
+    const said = rvWords("form.promiseChecked", { name: "Agnes P." });
+    setLocale("en-US");
+    expect(said).toContain("“⁨Agnes P.⁩”");
+    // Nothing else is touched: a count stays as it was given.
+    expect(rvWords("block.count", { n: "3" }, 3)).toBe("3 reviews");
+  });
+
   it("show a room type's block with its totals and the link to all of them", async () => {
     setLocale("en-US");
     const demo = new DemoAdminium();

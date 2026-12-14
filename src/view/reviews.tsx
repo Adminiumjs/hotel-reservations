@@ -54,8 +54,15 @@ export const RV_WORDS: Record<RvKey, string> = {
   loading: key("Loading"),
 };
 
+/**
+ * A guest's name set into a sentence, isolated from the words around it (U+2068 … U+2069): "Agnes P." in an Arabic
+ * sentence keeps its full stop after the initial, not before the quote.
+ */
+const isolated = (vars: Readonly<Record<string, string | number>> | undefined) =>
+  vars === undefined ? undefined : "name" in vars ? { ...vars, name: `⁨${String(vars["name"])}⁩` } : { ...vars };
+
 /** The module's words in the reader's language: a count picks the plural form, whatever fills `{n}`. */
-export const rvWords: RvWords = (k, vars, count) => (count === undefined ? tr(RV_WORDS[k], vars === undefined ? undefined : { ...vars }) : trCount(RV_WORDS[k], count, vars));
+export const rvWords: RvWords = (k, vars, count) => (count === undefined ? tr(RV_WORDS[k], isolated(vars)) : trCount(RV_WORDS[k], count, isolated(vars)));
 
 /** How every review on the site was checked (LEG-8), under each block and on the full page. */
 export const howChecked = (): string => tr("Every review is from a guest who stayed with us, sent from their own booking's e-mail or account.");
