@@ -3,6 +3,41 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.13 (December 2026)
+
+How new reviews go out, why one waits, and Delete. **Needs Adminium 0.4.0-rc.8 or later**: update Adminium first. It
+updates a house on 0.3.12 in place and keeps every row: stays, guests, reviews, your Landing pages, the legal texts
+and the skin stay as they were, and a review waiting before the update stays waiting.
+
+### Updating
+
+1. **Every house checks each new review first**, updated or new, as 0.3.12 did. No starting settings row can be
+   written for a new house (its name, address and phone are the owner's own), so a new house starts as an updated
+   one. The Reviews screen offers "Publish at once, hold flagged ones" once, in a note.
+2. **Adminium asks before it updates** to let the guest site read how new reviews go out, so the review page can say
+   what happens to a review. Allow it in the dashboard, or the update stops.
+3. **Forms & surveys already on this server for another app?** Press **Connect** on this app's page (Studio › Apps ›
+   Hotel Reservations) and allow what it asks, or the desk shows no Reviews screen and the guest site no reviews.
+4. **New columns only.** The settings gain how new reviews go out and when its note was answered; nothing is removed
+   or changed.
+
+### How new reviews go out
+
+- **Three ways, on the desk's Reviews screen** (a manager's): **Check each one first** (every review waits for a
+  manager), **Publish at once, hold flagged ones** (a review goes on the guest site as it is sent; one Adminium's filter
+  flags waits), or **Publish at once, no filter**. Web and e-mail addresses are refused in every way. A change applies
+  to reviews sent after it.
+- **Why a review waits.** A waiting review says what the filter found: abuse, a web address, a phone number, the same
+  words as another guest's review, or shouting. While each is checked first, that is advice for whoever publishes.
+- **"How was your stay?" says what will happen**, from the house's settings: read first, on the site now, or only for
+  the house. After sending, it says whether the review is on the site or will be checked first.
+- **"Show reviews on the guest site" off** now means Adminium serves no review and no stars through the site's key,
+  and publishes none. A review sent while it is off can never be published.
+- **Delete, for good.** Adminium's Super Admin and Admin can delete a review with a reason from the same list as
+  Hide (never for its stars). It can't be undone: the review leaves the stars and the count, and its stay can't be
+  reviewed again. The house's manager can hide a review, not delete it.
+- **On the guest site** the reviews keep the Latin digits the house's other figures use, in Arabic too.
+
 ## 0.3.12 (December 2026)
 
 The house can ask a guest for a review after their stay, by e-mail, with one reminder. On **Adminium 0.3.99 or

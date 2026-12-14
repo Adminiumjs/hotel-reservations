@@ -22,12 +22,12 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: a guest asked for a review after their stay (one e-mail and
- * one reminder, off until a manager turns it on), "How was your stay?", the
- * desk's Reviews screen, and the published reviews on the guest site. Needs
- * Adminium 0.3.99.
+ * This release: how new reviews go out, set by the house (checked first,
+ * published at once with flagged ones held, or published at once), why a
+ * review waits, Delete for Adminium's Super Admin and Admin, and the thanks
+ * saying where a review went. Needs Adminium 0.4.0-rc.8.
  */
-export const VERSION = "0.3.12";
+export const VERSION = "0.3.13";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night

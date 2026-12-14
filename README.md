@@ -237,6 +237,18 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Updating to 0.3.13.** 0.3.13 needs Adminium 0.4.0-rc.8 or later: update Adminium first, then the app. It updates a
+0.3.12 install in place and keeps every row, and every review as it was: a waiting one stays waiting. The desk's Reviews
+screen now sets how new reviews go out: "Check each one first" (where every house starts, updated or new, since no
+starting settings row can be written for a house: its name, address and phone are the owner's own), "Publish at once,
+hold flagged ones", or "Publish at once, no filter". A note on the screen offers the second once. A change applies to
+reviews sent after it. A waiting review says what Adminium's filter found in it (abuse, a web address, a phone
+number, copied words, shouting). Adminium's Super Admin and Admin can delete a review for good, with a reason; it
+can't be undone. With "Show reviews on the guest site" off, Adminium serves no review and no stars through the site's
+key. Adminium asks first to let the guest site read how new reviews go out: allow it, or the update stops. If Forms &
+surveys was already on this server for another app, press Connect on this app's page (Studio › Apps › Hotel
+Reservations), and allow what it asks: the guest site reads the published reviews only then.
+
 **Moving from 0.3.11.** 0.3.12 needs Adminium 0.3.99, as 0.3.11. It can ask a guest for a review after their stay, by
 e-mail, with one reminder. Asking starts off, after the update and on a new install: a manager turns on "Ask guests
 for a review" on the desk's Reviews screen. Forms & surveys keeps the reviews (the update suggests it). Adminium asks
