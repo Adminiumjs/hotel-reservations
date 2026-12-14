@@ -311,3 +311,29 @@ target size on; no `ALLOWED` entry added.
 Runs: PC (Playwright v1.62.1 container) `--update-snapshots=missing` wrote the 24 new; `--update-snapshots -g
 "review-link--"` remade the 390 four (the two at 1280 moved under the run's tolerance and were remade with
 `--update-snapshots=all`); then a full compare 294/294 (3.9 min). Linux: 284 PNGs.
+
+## 18. How new reviews go out, why one waits, and Delete: 30 moved, 11 added
+
+The reviews module's second version and the house's own parts around it. Moved, and remade in the Playwright image:
+
+| State | What moved | Why |
+|---|---|---|
+| `desk-reviews` (all five looks) | "How new reviews go out" (three choices, the line that a change applies to reviews sent after it) under the switches; the one-time note offering "Publish at once, hold flagged ones"; the switch's line says off means no reviews and no stars through the site's key; Delete on every card; a second waiting review (the demo's flagged one) | the house's mode, the note, Delete (the demo's manager is shown it, as Adminium's Admin is) |
+| `desk-reviews-hide`, `desk-reviews-hidden` (1280, Arabic 390) | the same screen above the part shot | as above |
+| `desk-reviews-site-off` (1280, Arabic 390) | the warning that published reviews stay readable through the site's public key is gone; the switch off | Adminium now serves no review and no stars while the switch is off |
+| the desk's Arabic states | the card's average, dates and counts in Latin digits; the guest's name and words set in their own direction | the house's figures are Latin in Arabic everywhere else (`src/app/fmt.ts`); "Ines V." drew its full stop on the wrong side |
+| `review-link` (all six looks) | the fields on the control edge (the two at 1280 still held the old edge); the name choice under "Show it with"; the promise line | the module's second version |
+| `review-link-sent` (light and dark 1280, Arabic 390) | "We'll check it before it goes up." under the thanks | the thanks say where the review went, from Adminium's answer |
+| `reviews` (all eight looks), `type-reviews` (Arabic 390), `type-priced` (Arabic 390) | in Arabic, the stars' average, the counts and dates in Latin digits; the module's layout fixes in every language | the house's numbering passed to the module; the module's second version |
+
+Added:
+
+- `review-link-sent-now` (1280, Arabic 390): the thanks where the house publishes at once: "It's on our site now."
+- `desk-reviews-held` (light and dark 1280, Arabic 390): a waiting review with what the filter found ("The filter found
+  shouting. Check before you publish."), Publish still offered while each is checked first.
+- `desk-reviews-delete` (light and dark 1280, Arabic 390): Delete's reasons, "This can't be undone." and the danger
+  button.
+- `desk-reviews-hold` (light and dark 1280, Arabic 390): the house publishing at once with flagged ones held, the note
+  answered.
+
+Axe green with contrast and target size on; no `ALLOWED` entry added.
