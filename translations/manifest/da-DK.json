@@ -375,5 +375,10 @@
   "Reviews shown on the site": "Anmeldelser vist på siden",
   "Reviews shown since": "Anmeldelser vist siden",
   "Show reviews on the guest site": "Vis anmeldelser på gæstesiden",
-  "Told about the review e-mail": "Fortalt om anmeldelses-e-mailen"
+  "Told about the review e-mail": "Fortalt om anmeldelses-e-mailen",
+  "How new reviews go out": "Sådan går nye anmeldelser ud",
+  "Check each one first": "Tjek hver enkelt først",
+  "Publish at once, hold flagged ones": "Offentliggør med det samme, hold markerede tilbage",
+  "Publish at once, no filter": "Offentliggør med det samme, uden filter",
+  "Review publishing note answered": "Note om offentliggørelse besvaret"
 }

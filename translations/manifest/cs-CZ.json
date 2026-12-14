@@ -375,5 +375,10 @@
   "Reviews shown on the site": "Recenze zobrazené na webu",
   "Reviews shown since": "Recenze zobrazeny od",
   "Show reviews on the guest site": "Zobrazovat recenze na webu pro hosty",
-  "Told about the review e-mail": "Informován o e-mailu s žádostí o recenzi"
+  "Told about the review e-mail": "Informován o e-mailu s žádostí o recenzi",
+  "How new reviews go out": "Jak se zveřejňují nové recenze",
+  "Check each one first": "Každou nejdřív zkontrolovat",
+  "Publish at once, hold flagged ones": "Zveřejnit hned, označené pozdržet",
+  "Publish at once, no filter": "Zveřejnit hned, bez filtru",
+  "Review publishing note answered": "Upozornění ke zveřejňování zodpovězeno"
 }

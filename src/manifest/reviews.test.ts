@@ -66,6 +66,25 @@ describe("which stay the house may ask for a review", () => {
     expect(column("settings", "reviews_public_since").rules?.["stamp"]).toEqual({ set: "now", on: { column: "reviews_public", values: [true] } });
   });
 
+  it("checks each new review first on every install, new and updated, and keeps when the screen's note was answered", () => {
+    // No seed row can be written (the settings row needs the house's own name, address and phone), so a new house
+    // starts as an updated one does; the Reviews screen offers "publish at once" once.
+    expect([column("settings", "reviews_publish")["enum"], column("settings", "reviews_publish")["default"]]).toEqual([["check", "hold", "open"], "check"]);
+    expect(column("settings", "reviews_publish_asked")).toMatchObject({ type: "timestamptz", nullable: true });
+    expect(manifest["seeds"] ?? []).toEqual([]);
+  });
+
+  it("says how a review goes out: the house's mode and its “show reviews” switch, read by Adminium as each is taken", () => {
+    const stays = manifest.requiredSchema.tables.find((t) => t.ref === "stays")! as unknown as { review: Json };
+    expect(stays.review["publish"]).toEqual({ mode: { table: "settings", column: "reviews_publish" }, site: { table: "settings", column: "reviews_public" } });
+  });
+
+  it("lets the guest site read how a new review goes out, for what its review page promises, and never the note's answer", () => {
+    const settings = manifest.publicAccess.find((e) => e.table === "settings" && ((e["select"] ?? []) as string[]).includes("reviews_on"))!;
+    expect(settings["select"]).toEqual(expect.arrayContaining(["reviews_on", "reviews_public", "reviews_publish", "review_link"]));
+    expect(settings["select"]).not.toContain("reviews_publish_asked");
+  });
+
   it("asks for Forms & surveys, ticked, and names the reviews feature after it", () => {
     expect(manifest.addOns.suggests.find((s) => s["key"] === "forms")).toMatchObject({ range: "^1.0.34", checked: true });
     expect(json(manifest.addOns)).toContain('"id":"reviews"');

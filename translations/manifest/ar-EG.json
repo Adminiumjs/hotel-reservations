@@ -375,5 +375,10 @@
   "Reviews shown on the site": "التقييمات معروضة على الموقع",
   "Reviews shown since": "التقييمات معروضة منذ",
   "Show reviews on the guest site": "اعرض التقييمات على موقع الضيوف",
-  "Told about the review e-mail": "أُبلغ برسالة التقييم"
+  "Told about the review e-mail": "أُبلغ برسالة التقييم",
+  "How new reviews go out": "طريقة نشر التقييمات الجديدة",
+  "Check each one first": "مراجعة كل تقييم أولًا",
+  "Publish at once, hold flagged ones": "النشر فورًا مع حجز التقييمات المُعلَّمة",
+  "Publish at once, no filter": "النشر فورًا بلا فلتر",
+  "Review publishing note answered": "تم الرد على ملاحظة نشر التقييمات"
 }

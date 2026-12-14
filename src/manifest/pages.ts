@@ -270,8 +270,9 @@ const SPECS: PageSpec[] = [
         f("ref_start", { control: "number" }),
       ],
       [toggle("guest_emails_on"), toggle("guest_texts_on"), f("arrival_hours", { control: "stepper" })],
-      // Asking guests for a review, showing reviews on the guest site, and the house's page on a review site.
-      [toggle("reviews_on"), toggle("reviews_public"), when("reviews_public_since"), f("review_link")],
+      // Asking guests for a review, showing reviews on the guest site, how new ones go out, and the house's page on a
+      // review site.
+      [toggle("reviews_on"), toggle("reviews_public"), f("reviews_publish", { control: "select" }), when("reviews_public_since"), f("review_link")],
       // Paying online: what a guest pays as they reserve, how long their room is held while they pay, and whether a
       // cancellation in time gives the money back by itself. None of it does anything until the house takes payments.
       [f("pay_at_booking"), f("pay_how_much", { control: "segmented" }), f("pay_hold_minutes", { control: "stepper" }), toggle("auto_refund")],

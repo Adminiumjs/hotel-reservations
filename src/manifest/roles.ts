@@ -109,7 +109,8 @@ const OFFERS_AT_THE_DESK = [
 
 /**
  * Of Forms & surveys: the guests' reviews, which the manager publishes, hides with a reason and answers, and
- * their totals. Nothing else of a review is any role's to change.
+ * their totals. Nothing else of a review is any role's to change. No hotel role deletes one: Adminium's Super Admin
+ * and Admin do, with a reason (its own `reviews.delete`).
  */
 const REVIEWS = [
   { addOn: "forms", table: "reviews", actions: ["read", "update"], limit: { writable: ["state", "hide_reason", "reply"] } },

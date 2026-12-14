@@ -375,5 +375,10 @@
   "Reviews shown on the site": "Avis affichés sur le site",
   "Reviews shown since": "Avis affichés depuis",
   "Show reviews on the guest site": "Afficher les avis sur le site des clients",
-  "Told about the review e-mail": "Informé de l'e-mail de demande d'avis"
+  "Told about the review e-mail": "Informé de l'e-mail de demande d'avis",
+  "How new reviews go out": "Publication des nouveaux avis",
+  "Check each one first": "Vérifier chacun d'abord",
+  "Publish at once, hold flagged ones": "Publier aussitôt, retenir les avis signalés",
+  "Publish at once, no filter": "Publier aussitôt, sans filtre",
+  "Review publishing note answered": "Note sur la publication des avis traitée"
 }

@@ -561,6 +561,14 @@ export const TABLES: Table[] = [
       { ref: "reviews_shown", type: "int", nullable: true, label: l("Reviews shown on the site"), rules: { personal: false, formula: { if: [{ and: [{ eq: ["reviews_on", true] }, { eq: ["reviews_public", true] }] }, 1, EMPTY] } } },
       // The house's own page on a review site, offered to every guest who wrote a review.
       text("review_link", 400, "Review us elsewhere (link)", { ...opt, rules: { personal: false, validation: { format: "url" } } }),
+      // How a new review goes out, read by Adminium as it takes each one (the review word's `publish`): checked by a
+      // manager first, published at once unless the filter finds something, or published at once with no filter. A
+      // mode applies to reviews taken after it is set. "Check each one first" on a new house and an updated one alike:
+      // no seed row can be written for a new house (its name, address and phone are the owner's own), so the
+      // Reviews screen offers the faster mode once instead.
+      choice("reviews_publish", "How new reviews go out", { check: "Check each one first", hold: "Publish at once, hold flagged ones", open: "Publish at once, no filter" }, { default: "check", rules: { personal: false } }),
+      // When a manager answered the Reviews screen's note offering "publish at once": it shows until then.
+      at("reviews_publish_asked", "Review publishing note answered", { ...opt, rules: { personal: false } }),
       // ── the law in force (product research, not legal advice) ──
       // The house's country as a two-letter code, and the owner's yes or no to "Sells to consumers in the EU"; left
       // unsaid, the country decides, and with no country yet the EU parts show (and Today asks for it). `eu_on` is
@@ -817,6 +825,9 @@ export const TABLES: Table[] = [
       proved: ["customer_proved"],
       shownName: { first: "first_name", last: "last_name" },
       stamp: "reviewed_at",
+      // How reviews go out, from the house's settings: its mode, and whether the guest site shows reviews (off: none is
+      // read through the house's keys, none is published, and one taken then never is).
+      publish: { mode: { table: "settings", column: "reviews_publish" }, site: { table: "settings", column: "reviews_public" } },
     },
     postings: [
       // A code's use is taken when the stay is booked and given back when it is cancelled. A no-show keeps it.

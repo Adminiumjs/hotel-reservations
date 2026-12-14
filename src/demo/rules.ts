@@ -329,6 +329,11 @@ export const MANIFEST_RULES = {
         "one_night",
         "whole_stay"
       ],
+      "reviews_publish": [
+        "check",
+        "hold",
+        "open"
+      ],
       "tax_mode": [
         "included",
         "added"
@@ -1392,6 +1397,7 @@ export const MANIFEST_RULES = {
         "reviews_on",
         "reviews_public",
         "review_link",
+        "reviews_publish",
         "tax_rate",
         "tax_label",
         "arrive_from",
