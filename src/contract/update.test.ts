@@ -27,12 +27,15 @@
  *      payment (Adminium's reference, the service, a refund's link and
  *      state), and the new values of three lists (a stay waiting for its
  *      payment, a stay not paid in time, a payment made online) — nothing
- *      dropped, renamed or rewritten — and it applies;
+ *      dropped, renamed or rewritten — and, once refused while the manager
+ *      may not yet read and answer Forms & surveys' reviews (0.3.12), it
+ *      applies with that allowed;
  *   8. every row that was there is unchanged, byte for byte: every stay's
  *      tax, total and balance are the cents 0.3.0 stored; every column
  *      declaration too; the new columns hold what a row that was there
  *      holds: a guest's whole name worked out from the two they have, no
- *      language, and no to the news; nothing written in the consent log;
+ *      language, and no to the news; a stay never asked for a review, asking
+ *      off; nothing written in the consent log;
  *   9. THE APP NEXT: the confirmation still reaches the guest on the
  *      do-not-email list (every kind is service mail);
  *  10. ONE WRITE ON AN OLD ROW: the guest checked in under 0.3.0 pays some
@@ -71,7 +74,7 @@ const PORT_BASE = Number(process.env["CONTRACT_UPDATE_PORT_BASE"] ?? Number(proc
 const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
 const PREFIX = "hotel_";
 
-/** What 0.3.1, 0.3.3 and 0.3.4 add to 0.3.0's tables, from the manifest: the update's plan must be exactly this. */
+/** What 0.3.1 to 0.3.12 add to 0.3.0's tables, from the manifest: the update's plan must be exactly this. */
 const NEW_TABLES: string[] = [];
 /** Paying online (0.3.3): the settings that ask it, what a stay paid and gave back online, and what a payment taken online carries. */
 const PAY_COLUMNS: Record<string, string[]> = {
@@ -112,10 +115,19 @@ const BRAND_COLUMNS: Record<string, string[]> = {
 const LEGAL_COLUMNS: Record<string, string[]> = {
   stays: ["legal_assumed", "legal_version", "terms_accepted_at"],
 };
+/**
+ * Reviews (0.3.12): the house's two switches, when the site began showing them, the flag the e-mails read and its link
+ * on a review site; a stay's moment from which it may be asked, the desk's tick, the guest's no, whether it is asked
+ * and when the review came.
+ */
+const REVIEW_COLUMNS: Record<string, string[]> = {
+  settings: ["review_link", "reviews_on", "reviews_public", "reviews_public_since", "reviews_shown"],
+  stays: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
+};
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
-  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!].sort(),
-  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!].sort(),
+  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!, ...REVIEW_COLUMNS["stays"]!].sort(),
+  settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!, ...REVIEW_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
   room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),
   messages: TEXT_COLUMNS["messages"]!,
@@ -129,8 +141,9 @@ const NEW_COLUMNS: Record<string, string[]> = {
 const NEW_ENUM_VALUES: Record<string, Record<string, string[]>> = {
   stays: { status: ["pending_payment"], cancel_code: ["unpaid"] },
   payments: { method: ["online"] },
-  // The two emails sent only while the house takes payments online; the arrival message, and the two texts.
-  messages: { kind: ["stay-made-pay", "stay-folio-owing-pay", "stay-arriving", "stay-arriving-text", "stay-dates-changed-text"] },
+  // The two emails sent only while the house takes payments online; the arrival message, and the two texts; the
+  // review request and its reminder (0.3.12).
+  messages: { kind: ["stay-made-pay", "stay-folio-owing-pay", "stay-arriving", "stay-arriving-text", "stay-dates-changed-text", "review-request", "review-reminder"] },
 };
 /**
  * What a paying column holds on a row that was there: a setting's own default (nothing asked of a guest who books;
@@ -150,13 +163,17 @@ const PAY_DEFAULTS: Record<string, Record<string, unknown[]>> = {
     arrival_hours: [24, "24"],
     // The law (0.3.5): the owner has said nothing of the EU (empty), and the house reads its prices as it always did.
     sells_eu: [null],
+    // Reviews (0.3.12): asking is off (a no, as every yes/no) and the guest site would show them once published: its
+    // own default, a yes. Nothing is published, and nobody asked, until the owner turns asking on.
+    reviews_public: [true, 1, "1", "true", "t"],
   },
   // Every price, stay and line that was there: 0, typed (and read) with tax added on top, as it always was.
   room_types: { vat_in: [0, "0"] },
   rate_rules: { vat_in: [0, "0"] },
   extras: { vat_in: [0, "0"] },
   charge_items: { vat_in: [0, "0"] },
-  stays: { vat_in_prices: [0, "0"] },
+  // A stay that was there is never asked for a review: it has no moment from which it may be (0.3.12).
+  stays: { vat_in_prices: [0, "0"], review_ask: [0, "0", null] },
   stay_extras: { vat_in: [0, "0"] },
   charges: { vat_in: [0, "0"] },
   stay_credits: { vat_in: [0, "0"] },
@@ -426,6 +443,11 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} house to ${TO}${why 
         }, 120_000);
 
         it(`updates in place to ${TO}, as planned`, async () => {
+          const addOns = run.addOns ? { addOns: ["inventory", "offers"].map((key) => ({ key, version: addOnBundle(key).version })) } : {};
+          // Not allowed to let the manager read and answer the reviews Forms & surveys keeps (0.3.12), the update is
+          // refused and changes nothing.
+          const unasked = await staff.post<{ error: { details?: { reason?: string } } }>("/api/v1/apps/hotel/update", { planChecksum: plan.checksum, publicAccess: true, publicWider: true, roleGrants: true, ...addOns });
+          expect([unasked.status, unasked.body.error.details?.reason], JSON.stringify(unasked.body).slice(0, 800)).toEqual([422, "ROLE_TABLES_WIDER"]);
           const reply = await staff.post<{ from: string; to: string; app: { version: string; schema?: { created: string[] }; rules?: { skipped: unknown[] } } }>("/api/v1/apps/hotel/update", {
             planChecksum: plan.checksum,
             // What the new version lets a guest's page do (a code on a reservation; reading what was paid online on their
@@ -437,7 +459,7 @@ describe.skipIf(why !== null)(`the update of a live ${FROM} house to ${TO}${why 
             // And may read, publish, hide and answer the guests' reviews Forms & surveys keeps: allowed here too.
             roleTables: true,
             // The house that set the add-ons up first connects them as it updates.
-            ...(run.addOns ? { addOns: ["inventory", "offers"].map((key) => ({ key, version: addOnBundle(key).version })) } : {}),
+            ...addOns,
           });
           expect(reply.status, JSON.stringify(reply.body).slice(0, 1500)).toBe(200);
           const updated = reply.body;
