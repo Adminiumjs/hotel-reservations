@@ -191,12 +191,11 @@ jobs:
       - name: The demo in a browser
         run: npm run e2e
 
-      # The validator copy is held to the release this app floors on (`ADMINIUM_REF`, the checkout the contract
-      # above ran on), not to Adminium's moving main: a change to the engine's validator after the floor must not turn
-      # this app's checks red; the copy moves with the floor, in the commit that raises it.
+      # The words guard is held to the release this app floors on (`ADMINIUM_REF`, the checkout the contract above
+      # ran on). The validator needs no step here: it is `@adminiumjs/manifest`, pinned to the floor in package.json,
+      # and `src/manifest.test.ts` fails when the pin and `minAdminiumVersion` differ.
       - name: The copies of other repos' files
         run: |
-          ADMINIUM_REPO="$RUNNER_TEMP/adminium-product" node scripts/sync-manifest-validator.mjs --check
           ADMINIUM_REPO="$RUNNER_TEMP/adminium-product" node scripts/untranslated.mjs --check
 
       - name: Both hosted sides, and the website's demo

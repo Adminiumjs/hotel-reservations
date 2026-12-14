@@ -12,12 +12,11 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
+import { sampleBundleIssues, sampleBundleSchema, type Manifest } from "@adminiumjs/manifest";
 import { describe, expect, it } from "vitest";
 
 import { sampleText } from "../../scripts/write-sample.ts";
 import { withWrittenPart, type ManifestForSample } from "../../scripts/write-sample-columns.ts";
-import { sampleBundleIssues, sampleBundleSchema } from "../testing/manifest/sample.ts";
-import type { Manifest } from "../testing/manifest/schema.ts";
 import { resolveSample, type SampleBundleRows } from "../data/sampleRows.ts";
 import { offences } from "../testing/lexicon.ts";
 import { DEMO_ZONE } from "./wren-house.ts";

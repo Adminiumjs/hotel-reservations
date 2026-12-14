@@ -41,11 +41,11 @@
  * table; money at another scale; a card load an offer could reduce; a
  * voucher sale an offer could reduce; a card that could pay for a card.
  *
- * It lives in `testing/` because it is a check and never ships: an app vendors
- * the four shape files and runs this same call in its own suite.
+ * It lives in `testing/` because it is a check and never ships: an app runs this
+ * same call, from `@adminiumjs/manifest`, in its own suite.
  */
 
-import { shapeConformanceIssues } from '../manifest/index.ts';
+import { shapeConformanceIssues } from '@adminiumjs/manifest';
 
 type Doc = Record<string, unknown>;
 interface Column extends Doc {

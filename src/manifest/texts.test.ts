@@ -9,9 +9,9 @@
  * an escaped GSM character taking two places). Adminium never sends a text
  * over six segments; the house's stay within three.
  */
+import { checkTextTemplate } from "@adminiumjs/manifest";
 import { describe, expect, it } from "vitest";
 
-import { checkTextTemplate } from "../testing/manifest/text-messages.ts";
 import { buildManifest } from "./build.ts";
 import { LOCALES, type Tag } from "./labels.ts";
 import { TEXT_KINDS } from "./outbox.ts";

@@ -12,13 +12,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { validateManifest } from "@adminiumjs/manifest";
 import { describe, expect, it } from "vitest";
 
 import { buildManifest, manifestText } from "./build.ts";
 import { emailWords } from "./emails.ts";
 import { LOCALES, untranslated } from "./labels.ts";
 import { COUNTED_ROOM_TYPES } from "./public.ts";
-import { validateManifest } from "../testing/manifest/index.ts";
 import { ARRIVAL_TIMES, DESK_CANCEL_CODES } from "./tables.ts";
 
 const FILE = join(__dirname, "..", "..", "manifest.json");

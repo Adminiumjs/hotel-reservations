@@ -8,11 +8,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { mailClassOf } from "@adminiumjs/manifest";
 import { describe, expect, it } from "vitest";
 
 import index from "../../translations/index.json" with { type: "json" };
 import { CUSTOMER, keysBySentence, SHARED, STAFF, together } from "../i18n/shipped.ts";
-import { mailClassOf } from "../testing/manifest/mail-class.ts";
 import { buildManifest } from "./build.ts";
 import { LOCALES } from "./labels.ts";
 import { KINDS, TEXT_KINDS } from "./outbox.ts";
