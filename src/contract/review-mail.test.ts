@@ -268,8 +268,9 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
         expect(await manager.desk.mayDeleteReviews()).toBe(false);
         await expect(manager.desk.deleteReview(flagged.id, "looks-fake")).rejects.toMatchObject({ status: 403 });
         expect((await stand.rows("forms_reviews")).some((r) => String(r.id) === String(flagged.id))).toBe(true);
-        const { desk } = await stand.deskOf();
-        expect(await desk.mayDeleteReviews()).toBe(true);
+        expect(await (await stand.deskOf()).desk.mayDeleteReviews()).toBe(true);
+        // A fresh page whose first call is the Delete: the door takes the session's write token itself.
+        const { desk } = await stand.deskOf(undefined, { fresh: true });
         await desk.deleteReview(flagged.id, "looks-fake");
         expect((await stand.rows("forms_reviews")).some((r) => String(r.id) === String(flagged.id))).toBe(false);
         // A published one leaves the totals with it, and its stay can't be reviewed again.

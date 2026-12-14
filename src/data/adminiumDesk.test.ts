@@ -291,6 +291,27 @@ describe("the real desk door", () => {
     await expect(new AdminiumDesk(t, config()).checkOut(41)).rejects.toMatchObject({ name: "ApiError", status: 409, code: "STATE_MOVE_REFUSED", params: { requires: "balance" } });
   });
 
+  it("takes the session's write token before a fresh page's first write: a Delete can come before any read", async () => {
+    const { t, sent } = transport({ "POST /api/v1/reviews/c1/forms_reviews/9/delete": () => ({ ok: true }) });
+    // The session transport holds no token until its first read, and refuses a write until then.
+    let token: string | null = null;
+    const write = t.mutate;
+    const fresh: SessionTransport = {
+      ...t,
+      csrf: () => token,
+      connection: async () => {
+        token = "csrf";
+        return "c1";
+      },
+      mutate: async (path, method, body) => {
+        if (token === null) throw new SessionPortError("call config() before mutate()", 500, "CSRF_TOKEN_MISSING");
+        return write(path, method, body);
+      },
+    };
+    await new AdminiumDesk(fresh, config()).deleteReview(9, "looks-fake");
+    expect(sent).toEqual([{ method: "POST", path: "/api/v1/reviews/c1/forms_reviews/9/delete", body: { reason: "looks-fake" } }]);
+  });
+
   it("reads a folio's nights from Adminium's nightly lines, and none where it keeps one line", async () => {
     let stale = false;
     const { t } = transport({

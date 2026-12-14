@@ -155,9 +155,11 @@ export class AdminiumDesk implements DeskPort {
   /**
    * A write. The CSRF token is the session's: after a sign-in in another tab
    * the one this page holds is refused, and the write never happened — so it
-   * is sent once more with a fresh token.
+   * is sent once more with a fresh token. The token comes with the door's
+   * first read, and a write can come first on a fresh page: then it is read.
    */
   private async mutate<T>(path: string, method: "POST" | "PATCH" | "DELETE", body?: unknown): Promise<T> {
+    if (this.t.csrf() === null) await this.t.connection();
     try {
       return await this.t.mutate<T>(path, method, body);
     } catch (error) {

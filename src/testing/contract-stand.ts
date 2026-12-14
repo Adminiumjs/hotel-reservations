@@ -40,8 +40,11 @@ export interface Stand {
   connectionId: string;
   /** The app's tables by their manifest name, and every other table by its real one, as this server keys them. */
   ids: Record<string, string>;
-  /** The desk's door on a caller's session: the app's own code, through the staff config the server hands its screens. */
-  deskOf(caller?: Caller): Promise<Door>;
+  /**
+   * The desk's door on a caller's session: the app's own code, through the staff config the server hands its screens.
+   * `fresh`: a page that has read nothing yet, so its first call may be a write.
+   */
+  deskOf(caller?: Caller, options?: { fresh?: boolean }): Promise<Door>;
   /** A fresh guest page in a fresh tab, booted from the customer config as the customer build boots it. */
   guestOf(): Promise<AdminiumGuest>;
   /** A person with one of the app's roles, invited and signed in to the desk's screens. */
@@ -133,7 +136,7 @@ export async function standUp(engine: Engine, port: number, database: string, op
   // Where the links in its emails point.
   ok(await staff.put("/api/v1/settings/email", { publicOrigin: server.base }));
 
-  const deskOf = async (caller: Caller = staff): Promise<Door> => {
+  const deskOf = async (caller: Caller = staff, options: { fresh?: boolean } = {}): Promise<Door> => {
     const fetchAs = caller.fetchAs();
     const cfg = (await loadStaffConfig({ hosted: true, base: "/apps/hotel/staff/", pathname: null, fetch: fetchAs, onDocument: onStaffDocument }))!;
     const t = createSessionTransport({
@@ -143,7 +146,7 @@ export async function standUp(engine: Engine, port: number, database: string, op
       fetchImpl: fetchAs,
     });
     // The screens read before they write: that read takes the session's write token.
-    await t.port.config();
+    if (options.fresh !== true) await t.port.config();
     return { desk: new AdminiumDesk(t, cfg), cfg, caller };
   };
   const guestOf = async () => {
