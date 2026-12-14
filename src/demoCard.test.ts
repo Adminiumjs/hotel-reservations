@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { buildDemoJson } from "../demo-emit.ts";
+import { buildDemoJson } from "@adminiumjs/app-kit/vite";
 import { HouseApp } from "./app/house.ts";
 import { DEMO_APP_KEY, DEMO_CLOCK, DEMO_DIR, DEMO_FRAMES, DEMO_PERSONAS, DEMO_SCREENS } from "./demo-card.ts";
 import { demoJsonIssues } from "./demo-types.ts";

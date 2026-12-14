@@ -11,7 +11,7 @@
  * baselines in the same commit and says so in `DECLARED-DIFFS.md`.
  *
  * What it drives. The demo build (`npm run build:demo`), served as the website
- * frames it (`serve.mjs`), with no Adminium anywhere: Wren House lives in the
+ * frames it (`adminium-app serve-demo`), with no Adminium anywhere: Wren House lives in the
  * page (`src/demo/`) and mounts the same `HouseRoot` a real guest site does.
  * The demo reads its language, its theme and (for this run) `?eu=on` from the
  * address as it starts (`src/main.tsx`). A state is then reached through the

@@ -35,8 +35,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { surfaceOf, type Gate } from "../app/gate.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { resolveSurfaceConfig } from "../publicConfig.ts";
-import { Caller, ENGINES, missing, newer, ok, PORTS_PER_ENGINE, serverVersion, type Engine } from "./harness.ts";
-import { standUp, type Stand } from "./stand.ts";
+import { Caller, ENGINES, missing, newer, ok, PORTS_PER_ENGINE, serverVersion, type Engine } from "../testing/contract-harness.ts";
+import { standUp, type Stand } from "../testing/contract-stand.ts";
 
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
 const built = existsSync(join(REPO, "dist-surface", "hotel", "customer", "index.html"));

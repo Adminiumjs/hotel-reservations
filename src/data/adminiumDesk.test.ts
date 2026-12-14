@@ -5,7 +5,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AdminiumDesk, type EventSourceLike } from "./adminiumDesk.ts";
-import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
+import { parseStaffConfig, SessionPortError, type SessionTransport } from "@adminiumjs/app-kit/staff";
 import type { StaffConfig, TableAction } from "../staffConnection.ts";
 import type { LiveFrame } from "./wire.ts";
 
@@ -34,11 +34,15 @@ function transport(routes: Record<string, (sent: Sent) => unknown>) {
     tableId: async (name: string) => `public.${name}`,
     relation: async (child: string, column: string) => `rel:${child}.${column}`,
     refresh: async () => undefined,
+    systemActions: async () => [],
+    onSessionEnded: () => undefined,
+    csrf: () => "csrf",
   };
   return { t, sent };
 }
 
 const config = (over: Partial<StaffConfig> = {}): StaffConfig => ({
+  ...parseStaffConfig({})!,
   connectionId: "c1",
   installId: null,
   appName: "Wren House",
@@ -70,7 +74,7 @@ describe("the real desk door", () => {
       [`POST /api/v1/apps/hotel/documents/render`]: () => ({ printUrl: "/api/v1/documents/doc_1/print" }),
       [`PATCH ${D}/hotel_stays/41`]: (s) => ({ data: { id: 41, ...(s.body as { values: object }).values } }),
     });
-    const desk = new AdminiumDesk(t, config({ now: "2026-07-28T13:05:00.000Z", addOns: { invoices: { version: "1.0.6", settings: {} } } }), { clock: () => Date.parse("2026-07-28T13:05:00.000Z") });
+    const desk = new AdminiumDesk(t, config({ now: "2026-07-28T13:05:00.000Z", addOns: { invoices: { version: "1.0.6", settings: {}, tables: {} } } }), { clock: () => Date.parse("2026-07-28T13:05:00.000Z") });
     expect((await desk.config()).folio).toBe(true);
     expect(await desk.printFolio(41)).toEqual({ url: "/api/v1/documents/doc_1/print" });
     await desk.emailFolio(41, true);

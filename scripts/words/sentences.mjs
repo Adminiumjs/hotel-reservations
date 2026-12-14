@@ -31,7 +31,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
-import { ENGLISH, PARTS } from './folder.mjs';
+import { ENGLISH, PARTS } from '@adminiumjs/app-kit/words';
 
 const SCREEN_PARTS = PARTS.filter((part) => part !== 'manifest');
 const SOURCE = /\.(?:ts|tsx|js|jsx|mjs)$/;

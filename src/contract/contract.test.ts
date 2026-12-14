@@ -34,14 +34,15 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import { createSessionTransport, loadStaffConfig } from "@adminiumjs/app-kit/staff";
+
 import { AdminiumDesk } from "../data/adminiumDesk.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { publicRefs } from "../data/publicRefs.ts";
 import { COLUMNS, resolveSample } from "../data/sampleRows.ts";
-import { createSessionTransport } from "../data/sessionSource.ts";
-import { loadStaffConfig } from "../staffConnection.ts";
 import { DEMO_BUNDLE, DEMO_CURRENCY, DEMO_START, DEMO_ZONE } from "../demo/world.ts";
-import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, PORTS_PER_ENGINE, solve, until, withInvoices, type Engine, type Server } from "./harness.ts";
+import { onStaffDocument } from "../staffConnection.ts";
+import { addOnBundle, appBundle, boot, Caller, ENGINES, missing, ok, PORTS_PER_ENGINE, solve, until, withInvoices, type Engine, type Server } from "../testing/contract-harness.ts";
 
 type Row = Record<string, unknown> & { id: number };
 
@@ -224,7 +225,7 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
       /** A desk on its own session: the app's door, through the staff config the server hands its screens. */
       const deskOf = async (caller: Caller) => {
         const fetchAs = caller.fetchAs();
-        const cfg = (await loadStaffConfig({ hostedStaff: true, base: `${server.base}/apps/hotel/staff/`, fetchImpl: fetchAs }))!;
+        const cfg = (await loadStaffConfig({ hosted: true, base: "/apps/hotel/staff/", pathname: null, fetch: fetchAs, onDocument: onStaffDocument }))!;
         const t = createSessionTransport({
           tableOfRef: cfg.tables,
           connectionId: cfg.connectionId ?? undefined,

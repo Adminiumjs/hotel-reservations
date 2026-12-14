@@ -41,9 +41,8 @@
 #                  (`offers.test.ts`, `linen.test.ts`, `absent.test.ts`), with
 #                  Inventory and Offers & gift cards packed from the add-ons
 #                  release this version asks for (`ADD_ONS_REF`).
-#   drift          the manifest validator this repo keeps a copy of, and the
-#                  untranslated ledger — each fails when it no longer matches
-#                  its source.
+#   drift          the untranslated ledger, which fails when it no longer
+#                  matches the sources (the kit's `adminium-app untranslated`).
 #   the builds     both hosted sides and the website's demo (`demo.json`).
 #
 # Both product checkouts are moved out of the workspace before the suite
@@ -196,7 +195,7 @@ jobs:
       # and `src/manifest.test.ts` fails when the pin and `minAdminiumVersion` differ.
       - name: The copies of other repos' files
         run: |
-          ADMINIUM_REPO="$RUNNER_TEMP/adminium-product" node scripts/untranslated.mjs --check
+          ADMINIUM_REPO="$RUNNER_TEMP/adminium-product" npm exec --no -- adminium-app untranslated --check
 
       - name: Both hosted sides, and the website's demo
         run: |

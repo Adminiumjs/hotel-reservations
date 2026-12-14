@@ -19,7 +19,7 @@ import { inclWords, priceNote, vatInside } from "../vat.ts";
 import { bookAndPay, noWithdrawal } from "../../legal/texts.ts";
 import { bandLinks, blocksOf, isLegalPage, KIND_OF, pageName, reservationHref, stepsFor, written, type LegalPage, type StayFacts } from "../legal.ts";
 import { HOSTED } from "../../surface.ts";
-import { surfaceBase } from "../../urlSync.ts";
+import { surfaceBase } from "@adminiumjs/app-kit/url";
 import type { ExtraV, StV, TypeV, WorldV } from "../world.ts";
 import type { RvVals } from "../../view/reviews.tsx";
 import { iconOf } from "../../view/icons.ts";

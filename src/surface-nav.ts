@@ -6,7 +6,7 @@
  *
  * The screens of each side are read in three places:
  *
- *   `urlSync.ts`      which path selects which screen,
+ *   the kit's URL sync which path selects which screen,
  *   `surface.json`    which sections Adminium's sidebar offers,
  *   the surface gate  which modules only the desk's build may carry.
  *
@@ -17,7 +17,7 @@
 
 import type { View } from "./app/views.ts";
 import type { MessageKey } from "./i18n/messages/index.ts";
-import type { SurfaceNavEntry, SurfaceParamEntry } from "./surface-types.ts";
+import type { SurfaceNavEntry, SurfaceParamEntry } from "@adminiumjs/app-kit/url";
 
 export const APP_KEY = "hotel";
 
@@ -126,7 +126,8 @@ export const SURFACE_STAFF_ONLY = [
   "src/view/ReviewsPane.tsx",
   "src/app/reviewsPaneVals.ts",
   "src/data/adminiumDesk.ts",
-  "src/data/sessionSource.ts",
+  // The desk's door into Adminium: the session transport, the kit's.
+  "node_modules/@adminiumjs/app-kit/dist/staff/session.js",
 ] as const;
 
 /** Where the demo's seeded house is written: the surface gate reads its literals to prove the demo build still carries it. */

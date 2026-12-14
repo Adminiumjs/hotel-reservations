@@ -25,8 +25,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import type { Row } from "../data/wire.ts";
-import { ENGINES, missing, missingAddOn, ok, PORTS_PER_ENGINE, until, type Engine } from "./harness.ts";
-import { ADMIN, standUp, type Mail, type Stand } from "./stand.ts";
+import { ENGINES, missing, missingAddOn, ok, PORTS_PER_ENGINE, until, type Engine } from "../testing/contract-harness.ts";
+import { ADMIN, standUp, type Mail, type Stand } from "../testing/contract-stand.ts";
 
 const why = missing() ?? missingAddOn("forms");
 if (why !== null && process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1") throw new Error(`the review mail contract must run here, and cannot: ${why}`);

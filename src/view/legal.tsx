@@ -12,7 +12,7 @@ import { Fragment, type MouseEvent, type ReactNode } from "react";
 
 import { tr } from "../i18n/tr.ts";
 import { SURFACE_PARAMS } from "../surface-nav.ts";
-import { pathForParam, surfaceBase } from "../urlSync.ts";
+import { pathForParam, surfaceBase } from "@adminiumjs/app-kit/url";
 
 /** A line's words, its links as real links (a web address in a new tab). */
 function Words({ parts }: { parts: Inline[] }) {

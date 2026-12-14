@@ -42,8 +42,8 @@ import { houseOf } from "../app/world.ts";
 import { LOOKS } from "../view/skins/looks.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { DEMO_CURRENCY, DEMO_START, DEMO_ZONE } from "../demo/world.ts";
-import { ADMINIUM_REPO, appBundle, boot, Caller, commitBundle, ENGINES, missing, ok, PORTS_PER_ENGINE, skinBundle, until, type Engine, type Server } from "./harness.ts";
-import { ADMIN } from "./stand.ts";
+import { ADMINIUM_REPO, appBundle, boot, Caller, commitBundle, ENGINES, missing, ok, PORTS_PER_ENGINE, skinBundle, until, type Engine, type Server } from "../testing/contract-harness.ts";
+import { ADMIN } from "../testing/contract-stand.ts";
 
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
 const built = existsSync(join(REPO, "dist-surface", "hotel", "customer", "skin-contract.json"));

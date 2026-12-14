@@ -29,8 +29,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AdminiumDesk } from "../data/adminiumDesk.ts";
 import type { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { ApiError, type Row, type StayBody } from "../data/wire.ts";
-import { ENGINES, missing, missingAddOn, ok, PORTS_PER_ENGINE, type Engine } from "./harness.ts";
-import { standUp, type Stand } from "./stand.ts";
+import { ENGINES, missing, missingAddOn, ok, PORTS_PER_ENGINE, type Engine } from "../testing/contract-harness.ts";
+import { standUp, type Stand } from "../testing/contract-stand.ts";
 
 const why = missing() ?? missingAddOn("offers");
 const REQUIRED = process.env["ADMINIUM_REQUIRE_CONTRACT"] === "1";

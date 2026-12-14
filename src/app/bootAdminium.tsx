@@ -62,7 +62,7 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
 
   // Each side loads only its own door: the branch not taken folds away, and its imports with it.
   if (HOSTED && SURFACE_SIDE === "staff") {
-    const [{ loadStaffConfig }, { createSessionTransport }, { AdminiumDesk }] = await Promise.all([import("../staffConnection.ts"), import("../data/sessionSource.ts"), import("../data/adminiumDesk.ts")]);
+    const [{ loadStaffConfig }, { createSessionTransport }, { AdminiumDesk }] = await Promise.all([import("../staffConnection.ts"), import("@adminiumjs/app-kit/staff"), import("../data/adminiumDesk.ts")]);
     const staff = await loadStaffConfig();
     if (staff === null) {
       fail("This Adminium did not answer the desk's configuration. It may be older than this app, or the app is not installed.", "NO_BACKEND");
@@ -173,12 +173,13 @@ export async function bootAdminium(mount: HTMLElement, fail: StartupFailure): Pr
  * dashboard's frame — its theme, its language, its sidebar — drives the app.
  */
 async function attachToHost(app: HouseApp): Promise<void> {
-  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, SURFACE_PARAMS, APP_KEY }] = await Promise.all([import("../urlSync.ts"), import("../embed.ts"), import("../surface-nav.ts")]);
+  const [{ attachUrlSync }, { connectToHost }, { SURFACE_NAV, SURFACE_PARAMS, APP_KEY }] = await Promise.all([import("@adminiumjs/app-kit/url"), import("@adminiumjs/app-kit/embed"), import("../surface-nav.ts")]);
   let bridge: { navigated: (path: string) => void } | null = null;
   const sync = attachUrlSync({
     nav: SURFACE_NAV,
     params: SURFACE_PARAMS,
     side: SURFACE_SIDE,
+    bakedBase: import.meta.env.BASE_URL,
     // A page's address is the screen's own value (`pages/<address>`): a reload keeps it.
     go: (view, rest) => app.go(view, rest === undefined ? {} : { page: rest }),
     current: () => app.state.view ?? "home",

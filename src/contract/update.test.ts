@@ -63,7 +63,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { DEMO_CURRENCY, DEMO_START, DEMO_ZONE } from "../demo/world.ts";
 import { TABLES } from "../manifest/tables.ts";
-import { addOnBundle, appBundle, boot, Caller, ENGINES, FROM_ADMINIUM, missing, missingAddOn, ok, PORTS_PER_ENGINE, rawTables, releasedBundle, releasedMissing, solve, until, type Engine, type RawTable, type Server } from "./harness.ts";
+import { addOnBundle, appBundle, boot, Caller, ENGINES, FROM_ADMINIUM, missing, missingAddOn, ok, PORTS_PER_ENGINE, rawTables, releasedBundle, releasedMissing, solve, until, type Engine, type RawTable, type Server } from "../testing/contract-harness.ts";
 
 type Row = Record<string, unknown> & { id: number };
 

@@ -2,10 +2,12 @@
 /**
  * THIS APP'S WORDS: WHERE THEY WERE, AND WHICH PART EACH GOES TO.
  *
- * `convert.mjs` reads this. The other scripts here are the same in every app;
- * an app that copies them writes its own of this file.
+ * `adminium-app words` (the kit's) reads this. The screens' sentences are read
+ * by this app's own reader (`sentences.mjs`); the nav, the demo card's words
+ * and the manifest's labels are the folder's own now.
  */
 import { SURFACE_STAFF_ONLY } from '../../src/surface-nav.ts';
+import * as sentences from './sentences.mjs';
 
 export default {
   /** `|` plural forms, one per plural category of the language. */
@@ -13,7 +15,7 @@ export default {
 
   /**
    * The plural categories the app's own runtime wrote each language's `|` forms in before the folder (its
-   * `PLURAL_ORDER`): a word moves with every category given the form that runtime showed (`pipe.mjs`).
+   * `PLURAL_ORDER`): a word moves with every category given the form that runtime showed.
    */
   pluralOrder: {
     'en-US': ['one', 'other'],
@@ -27,17 +29,13 @@ export default {
   },
 
   /**
-   * The screens' words before the folder, in two layouts:
-   *
-   *   - area modules (`areas`): the sidebar's words (`nav`, written into `surface.json`) and the website demo card's
-   *     (`demo-card`, written into `demo.json`), each keyed by dotted words;
-   *   - the screens' own sentences (`sentences`): the English is what a screen writes (`tr("Take a booking")`), and
-   *     each sentence is keyed `house.<its words>` in the folder.
+   * The screens' own sentences (`sentences`): the English is what a screen writes (`tr("Take a booking")`), and each
+   * sentence is keyed `house.<its words>` in the folder.
    */
   screens: [
-    { layout: 'areas', dir: 'src/i18n/strings', areas: ['nav', 'demo-card'] },
     {
       layout: 'sentences',
+      read: sentences.read,
       dir: 'src/i18n/strings/house',
       prefix: 'house',
       /** Where the screens say their sentences: `tr("…")`, `trx("…")` (a view's) and `key("…")` (said where drawn). */
@@ -66,18 +64,9 @@ export default {
     },
   ],
 
-  /** The manifest's labels before the folder: modules keyed by the English label (layout `english-keyed`). */
-  manifest: {
-    layout: 'english-keyed',
-    modules: [
-      { file: 'src/manifest/words.ts', name: 'WORDS' },
-      { file: 'src/manifest/words-theme.ts', name: 'THEME_WORDS' },
-    ],
-  },
-
   /**
-   * The area modules' keys both go to `shared`: the sidebar names screens of both sides, and the demo card's words
-   * are no side's. Once the old modules are gone each key stays in the part the folder has it in.
+   * The sidebar's and the demo card's keys (once area modules) stay in the part the folder has them in: the sidebar
+   * names screens of both sides, and the demo card's words are no side's.
    */
   areaParts: { areas: { nav: 'shared', 'demo-card': 'shared' }, other: 'shared' },
 

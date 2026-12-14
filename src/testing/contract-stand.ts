@@ -8,13 +8,14 @@
  *
  * Tests only; nothing that ships imports it.
  */
+import { createSessionTransport, loadStaffConfig, type StaffConfig } from "@adminiumjs/app-kit/staff";
+
 import { AdminiumDesk } from "../data/adminiumDesk.ts";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
-import { createSessionTransport } from "../data/sessionSource.ts";
 import type { Row } from "../data/wire.ts";
 import { DEMO_CURRENCY, DEMO_START, DEMO_ZONE } from "../demo/world.ts";
-import { loadStaffConfig, type StaffConfig } from "../staffConnection.ts";
-import { addOnBundle, appBundle, boot, Caller, ok, until, type Bundle, type Engine, type Server } from "./harness.ts";
+import { onStaffDocument } from "../staffConnection.ts";
+import { addOnBundle, appBundle, boot, Caller, ok, until, type Bundle, type Engine, type Server } from "./contract-harness.ts";
 
 export const ADMIN = { email: process.env["E2E_ADMIN_EMAIL"] ?? "e2e@adminium.local", password: process.env["E2E_ADMIN_PASSWORD"] ?? "adminium-e2e-password" };
 
@@ -134,7 +135,7 @@ export async function standUp(engine: Engine, port: number, database: string, op
 
   const deskOf = async (caller: Caller = staff): Promise<Door> => {
     const fetchAs = caller.fetchAs();
-    const cfg = (await loadStaffConfig({ hostedStaff: true, base: `${server.base}/apps/hotel/staff/`, fetchImpl: fetchAs }))!;
+    const cfg = (await loadStaffConfig({ hosted: true, base: "/apps/hotel/staff/", pathname: null, fetch: fetchAs, onDocument: onStaffDocument }))!;
     const t = createSessionTransport({
       tableOfRef: cfg.tables,
       connectionId: cfg.connectionId ?? undefined,

@@ -25,8 +25,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { AdminiumGuest } from "../data/adminiumGuest.ts";
 import { DEMO_START } from "../demo/world.ts";
 import { NO_WITHDRAWAL } from "../legal/texts.ts";
-import { appBundle, boot, Caller, commitBundle, ENGINES, missing, ok, PORTS_PER_ENGINE, until, type Engine, type Server } from "./harness.ts";
-import { ADMIN } from "./stand.ts";
+import { appBundle, boot, Caller, commitBundle, ENGINES, missing, ok, PORTS_PER_ENGINE, until, type Engine, type Server } from "../testing/contract-harness.ts";
+import { ADMIN } from "../testing/contract-stand.ts";
 
 type Row = Record<string, unknown> & { id: number };
 

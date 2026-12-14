@@ -36,8 +36,8 @@ import { readShopPage } from "@adminiumjs/skin-kit";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { servedPage } from "../app/pages.ts";
-import { ADD_ONS_REPO, addOnBundle, Caller, ENGINES, missing, missingAddOn, newer, ok, PORTS_PER_ENGINE, serverVersion, type Engine } from "./harness.ts";
-import { standUp, type Stand } from "./stand.ts";
+import { ADD_ONS_REPO, addOnBundle, Caller, ENGINES, missing, missingAddOn, newer, ok, PORTS_PER_ENGINE, serverVersion, type Engine } from "../testing/contract-harness.ts";
+import { standUp, type Stand } from "../testing/contract-stand.ts";
 
 type Row = Record<string, unknown>;
 const REPO = fileURLToPath(new URL("../..", import.meta.url));

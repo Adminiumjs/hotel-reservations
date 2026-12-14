@@ -19,7 +19,7 @@
  * price the desk showed and a retry key, and a change the price it showed.
  */
 import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, SkinWorn, StayWithLines } from "./ports.ts";
-import { SessionPortError, type SessionTransport } from "./sessionSource.ts";
+import { PAYMENTS_OFF, SessionPortError, type SessionTransport } from "@adminiumjs/app-kit/staff";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
 import { ApiError, yes, type Applied, type CardCheck, type CodeFound, type Id, type LinenReply, type LinenRow, type LiveFrame, type Night, type NightCount, type QuoteReply, type Row, type StayBody, appliedOf, type StayReply, type Told } from "./wire.ts";
@@ -210,7 +210,8 @@ export class AdminiumDesk implements DeskPort {
       linen: this.cfg.addOns["inventory"] !== undefined,
       codes: this.cfg.addOns["offers"] !== undefined,
       giftCards: this.cfg.addOns["offers"] !== undefined,
-      payments: this.cfg.payments,
+      // A server that says nothing of payments: none of it, and the desk reads as it always has.
+      payments: this.cfg.payments ?? PAYMENTS_OFF,
     };
   }
 

@@ -31,7 +31,7 @@ import type { MouseEvent, ReactNode } from "react";
 import CONTRACT_JSON from "../../../public/skin-contract.json";
 import { tr } from "../../i18n/tr.ts";
 import { SURFACE_NAV, SURFACE_PARAMS } from "../../surface-nav.ts";
-import { pathForParam, surfaceBase } from "../../urlSync.ts";
+import { pathForParam, surfaceBase } from "@adminiumjs/app-kit/url";
 import { Icon } from "../dom.tsx";
 import { useFollow } from "./context.ts";
 import { HOST_DRAWERS } from "./hosts.tsx";

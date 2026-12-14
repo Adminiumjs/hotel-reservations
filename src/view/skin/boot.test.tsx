@@ -189,8 +189,7 @@ describe("where the start-up is wired", () => {
     expect(start).toMatch(/if \(served\.skin !== undefined\) \{\s+const \{ bootSkin \} = await import\("\.\.\/view\/skin\/kit\.tsx"\);\s+await bootSkin\(served\.skin,/);
     // Before the site is drawn.
     expect(start.indexOf("await bootSkin(")).toBeLessThan(start.lastIndexOf("createRoot(mount).render("));
-    // The config's entry is read for it.
-    expect(source("publicConfig.ts")).toMatch(/\.\.\.\(skin === undefined \|\| skin === null \? \{\} : \{ skin \}\)/);
+    // The config's entry is handed on as it came (the public client reads it; `publicConfig.test.ts` holds it).
   });
 
   it("never boots one in the demo", () => {
