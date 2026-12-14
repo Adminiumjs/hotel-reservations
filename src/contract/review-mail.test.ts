@@ -13,8 +13,8 @@
  *   - a stay whose box said "Don't ask me to review this stay" queues none;
  *   - a stay taken at the desk queues none, unless the desk ticked "Told about the review e-mail" for a known guest;
  *   - at the request's hour the e-mail goes out with its review link, "we publish good reviews and bad alike" (the
- *     site shows reviews) and, with no stop link on a loopback stand, the house's address to write to instead; the
- *     guest site's own door reads it (the room
+ *     site shows reviews) and Adminium's stop link (made only on a public https address, which the house is given
+ *     while the requests go out: with none, Adminium sends no review mail at all); the guest site's own door reads it (the room
  *     type's name), takes one review (with a title) into Forms & surveys, waiting, and stamps the stay; a second is
  *     refused; published, the guest site's reviews read it, and the desk's Reviews screen lists it;
  *   - once the stay is reviewed, the reminder is never sent;
@@ -45,6 +45,8 @@ const TODAY = "2026-07-28";
 const tenAfter = (day: string, days: number) => Date.parse(`${day}T14:00:00Z`) + days * DAY;
 const REQUEST = /How was your stay at/;
 const REMINDER = /One last question about your stay at/;
+/** A live house's public https address: the only kind Adminium makes a review mail's stop link on. */
+const PUBLIC_ORIGIN = "https://wrenhouse.example";
 const plain = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
@@ -171,17 +173,27 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
 
       it("sends the request at its hour; the guest site's door reads its link, takes one review, waiting, with its title", async () => {
         const before = await stand.mailCount();
-        await stand.server.setClock(tenAfter(TODAY, 1) + 60_000);
-        // A day on: the staff session has run out, as a person's would; signed in again.
-        await stand.staff.signIn(ADMIN.email, ADMIN.password);
-        const sent = await until(async () => (await inbox()).find((m) => m.to.includes(mail("bea")) && REQUEST.test(m.subject)), "the review request in the sink", 180_000);
+        // Adminium sends a review mail only with a stop link, and makes one only on a public https address, as a live
+        // house's is: set before the hour comes (the sender may run at once, and skips a mail it can't give one for
+        // good); the stand's own address comes back once the requests are out (fay's, gus's and hal's too).
+        ok(await stand.staff.put("/api/v1/settings/email", { publicOrigin: PUBLIC_ORIGIN }));
+        let sent: Mail;
+        try {
+          await stand.server.setClock(tenAfter(TODAY, 1) + 60_000);
+          // A day on: the staff session has run out, as a person's would; signed in again.
+          await stand.staff.signIn(ADMIN.email, ADMIN.password);
+          sent = await until(async () => (await inbox()).find((m) => m.to.includes(mail("bea")) && REQUEST.test(m.subject)), "the review request in the sink", 180_000);
+          for (const who of ["fay", "gus", "hal"]) await until(async () => (await inbox()).find((m) => m.to.includes(mail(who)) && REQUEST.test(m.subject)), `${who}'s review request`, 180_000);
+        } finally {
+          ok(await stand.staff.put("/api/v1/settings/email", { publicOrigin: stand.server.base }));
+        }
         expect(await stand.mailCount()).toBeGreaterThan(before);
         expect(plain(sent.html)).toContain("Garden double");
-        // A stand on 127.0.0.1 gets no stop link from Adminium: the e-mail says how to say no by the house's address.
-        expect(plain(sent.html)).toContain("Don't want these? Write to stay@wrenhouse.example and we won't ask again.");
+        // The stop link, and never the line to write instead: a mail that could carry none is not sent at all.
+        expect(plain(sent.html)).toContain("Stop review requests");
+        expect(plain(sent.html)).not.toContain("Don't want these?");
         // The site shows reviews, so the e-mail says the house publishes good and bad alike.
         expect(plain(sent.html)).toContain("We publish good reviews and bad alike.");
-        expect(sent.html).not.toContain("Stop review requests");
         const token = /\/review#([A-Za-z0-9_.-]{40,})/.exec(sent.html)?.[1];
         expect(token, sent.html.slice(0, 2000)).toBeDefined();
         const guest = await stand.guestOf();
