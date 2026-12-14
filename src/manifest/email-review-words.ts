@@ -133,7 +133,7 @@ export const REVIEW_MAIL_WORDS: Record<Tag, ReviewMailWords> = {
     reminderName: "تذكير بالتقييم",
     reminderSubject: "سؤال أخير عن إقامتك في {{appName}}",
     reminderPara: "هذه آخر مرة، ولن نسألك بعدها عن هذه الإقامة.",
-    stars: ["نجمة واحدة", "نجمتان", "3 نجوم", "4 نجوم", "5 نجوم"],
+    stars: ["نجمة واحدة", "نجمتان", "٣ نجوم", "٤ نجوم", "٥ نجوم"],
     starsHint: "اضغط على نجمة لفتح صفحة التقييم.",
     button: "اكتب تقييمًا",
     stop: "أوقف طلبات التقييم",
