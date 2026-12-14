@@ -22,9 +22,10 @@
 #   the reviews    `review-mail.test.ts`: the review request and its reminder
 #                  queued and sent at their hours, the e-mail's link read and
 #                  taken through the guest site's own door, with Forms &
-#                  surveys; `review-update.test.ts`: the last release (0.3.11,
+#                  surveys, how new reviews go out, why one waits, and
+#                  Delete; `review-update.test.ts`: the last release (0.3.12,
 #                  its published package, held to RELEASES.json) updated in
-#                  place to this build, nothing asked of a stay from before.
+#                  place to this build, its reviews kept as they were.
 #   the skins      `skins.test.ts`: two houses' own skin packages on one
 #                  server, each served only its own files, the hostile ones
 #                  refused, the guest site drawn in Chromium with a skin on;
@@ -59,8 +60,8 @@ on:
 
 env:
   # The Adminium release this version asks for, the add-ons release it was built against, and the release it updates.
-  ADMINIUM_REF: v0.3.99
-  ADD_ONS_REF: v1.0.44
+  ADMINIUM_REF: v0.4.0-rc.8
+  ADD_ONS_REF: v1.0.45
   FROM_VERSION: 0.3.0
   FROM_REF: v0.3.20
 
@@ -147,7 +148,7 @@ jobs:
       # The last release, as a house has it installed: the reviews' update contract installs these bytes, checked
       # against RELEASES.json, and updates them in place to this build.
       - name: The last release's package
-        run: curl -fsSL https://downloads.adminium.dev/apps/hotel/hotel-0.3.11.tgz -o "$RUNNER_TEMP/hotel-0.3.11.tgz"
+        run: curl -fsSL https://downloads.adminium.dev/apps/hotel/hotel-0.3.12.tgz -o "$RUNNER_TEMP/hotel-0.3.12.tgz"
 
       # Every add-on the contract installs: Invoices, Inventory and Offers for the house, and Landing pages, whose
       # live pages the guest site shows at /pages/ (the pages contract attaches it).
@@ -181,7 +182,7 @@ jobs:
           ADMINIUM_REQUIRE_VALIDATOR: "true"
           CONTRACT_FROM_ADMINIUM: ${{ runner.temp }}/adminium-from
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/hotel-${{ env.FROM_VERSION }}.tgz
-          CONTRACT_FROM_0311: ${{ runner.temp }}/hotel-0.3.11.tgz
+          CONTRACT_FROM_0312: ${{ runner.temp }}/hotel-0.3.12.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         # One file at a time: each boots a server on every engine.

@@ -64,10 +64,16 @@ export const VERSION = "0.3.12";
  * routes name (`pageSeen`), and the visit banner and "Visit counting" link
  * its skin kit draws; and (0.3.99) the app's words read from its
  * `translations/` folder, the words people changed there laid over them
- * (`_words/`), and the languages the server offers (the side's config).
+ * (`_words/`), and the languages the server offers (the side's config);
+ * and (0.4.0-rc.5) how new reviews go out (the review word's `publish`,
+ * which an older one refuses): the house's mode and its "show reviews"
+ * switch bound by the engine, why a review waits, and Delete. The floor
+ * is 0.4.0-rc.8: its Connect asks to let the guest site read the reviews
+ * when Forms & surveys is connected after an update (0.4.0-rc.7), and
+ * its routes for why a review waits and Delete take the table's own name.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.3.99";
+export const MIN_ADMINIUM = "0.4.0-rc.8";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served
