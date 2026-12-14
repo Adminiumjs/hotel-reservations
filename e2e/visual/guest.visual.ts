@@ -311,6 +311,69 @@ async function reviewLink(page: Page): Promise<void> {
   await expect(page.locator('.rv-review [role="radio"][aria-checked="true"]')).toBeVisible();
 }
 
+/** The demo's house with settings written as a manager would (the desk's Reviews screen), every answer read again. */
+async function houseSays(page: Page, values: Record<string, unknown>): Promise<void> {
+  await page.evaluate((v) => {
+    const h = (window as unknown as { __house: { app: { now: number; setClock(n: number): void }; demo: { world: { settings(): { id: unknown }; update(t: string, id: unknown, v: Record<string, unknown>): unknown } } } }).__house;
+    h.demo.world.update("settings", h.demo.world.settings().id, v);
+    h.app.setClock(h.app.now);
+  }, values);
+}
+
+/** The house asks guests for a review ("Ask guests for a review" on): the reservation's notice line and its box. */
+async function reserveAsking(page: Page): Promise<void> {
+  await houseSays(page, { reviews_on: true });
+  await reserveFilled(page);
+  await expect(page.locator("#rv-no-review")).toBeVisible();
+}
+
+/** The desk's Reviews screen, as the demo's manager opens it, on a tab. */
+async function deskReviews(page: Page, tab: "waiting" | "published" | "hidden" = "waiting"): Promise<void> {
+  await page.evaluate(() => {
+    const h = (window as unknown as { __house: { app: { forget(k: string): void; setPersona(p: string): void; go(v: string): void }; demo: { desk: { person: unknown } } } }).__house;
+    h.demo.desk.person = { name: "Owen Tremayne", roles: ["manager"] };
+    h.app.forget("desk:me");
+    h.app.setPersona("desk");
+    h.app.go("deskreviews");
+  });
+  await expect(page.locator("#wh-rvp-set-h")).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator(".wh-rvp-card").first()).toBeVisible({ timeout: 15_000 });
+  if (tab !== "waiting") {
+    await page.locator(`#wh-rvp-tab-${tab}`).click();
+    await expect(page.locator(`#wh-rvp-tab-${tab}`)).toHaveAttribute("aria-selected", "true");
+  }
+}
+
+/**
+ * The desk taking a booking for a guest it knows (Priya, by her e-mail), linked to her, while the house asks for
+ * reviews: "Told about the review e-mail" and the sentence to read out, ticked.
+ */
+async function deskTold(page: Page): Promise<void> {
+  await houseSays(page, { reviews_on: true });
+  await page.evaluate(() => {
+    const h = (window as unknown as { __house: { app: { forget(k: string): void; setPersona(p: string): void; go(v: string): void }; demo: { desk: { person: unknown } } } }).__house;
+    h.demo.desk.person = { name: "Maeve R.", roles: ["front-desk"] };
+    h.app.forget("desk:me");
+    h.app.setPersona("desk");
+  });
+  // The card's "known-guest": Take a booking, Priya's address typed.
+  await play(page, "known-guest");
+  await expect(page.locator("#nb-email")).toBeVisible({ timeout: 15_000 });
+  await page.locator("#nb-first").fill("Priya");
+  await page.locator("#nb-last").fill("Raman");
+  await page.locator("button[aria-pressed]", { hasText: /Priya/ }).first().click();
+  await page.locator("#nb-told-reviews").check();
+  await expect(page.locator("#nb-told-reviews")).toBeChecked();
+}
+
+/** "How was your stay?" sent: the thanks, with the house's "review us elsewhere" link. */
+async function reviewSent(page: Page): Promise<void> {
+  await houseSays(page, { review_link: "https://reviews.example/wren-house" });
+  await reviewLink(page);
+  await page.locator(".rv-review .rv-btn--primary[type='submit'], .rv-review button.rv-btn--primary").first().click();
+  await expect(page.locator(".rv-review .rv-status")).toBeVisible();
+}
+
 const shortcut = (id: string, then?: (page: Page) => Promise<void>) => async (page: Page) => {
   await play(page, id);
   if (then !== undefined) await then(page);
@@ -654,8 +717,40 @@ const STATES: State[] = [
     proof: ".rv-page .rv-card",
     looks: [BASE, DARK, PHONE, PHONE_DARK, look("light", 1280, "ar-EG"), look("dark", 1280, "ar-EG"), PHONE_AR, look("dark", 390, "ar-EG")],
   },
-  { id: "type-reviews", drive: (p) => go(p, "type"), proof: ".rv-block .rv-card", at: ".rv-block", more: [PHONE_AR] },
+  { id: "type-reviews", drive: (p) => go(p, "type"), proof: ".rv-block .rv-card", at: ".rv-block", more: [PHONE_AR, DARK, PHONE_DARK] },
   { id: "review-link", drive: reviewLink, proof: ".rv-review", looks: [BASE, DARK, PHONE, PHONE_DARK, PHONE_AR, look("dark", 390, "ar-EG")] },
+  // Sent: the thanks, and the house's "review us elsewhere" link, whatever the stars.
+  { id: "review-link-sent", drive: reviewSent, proof: ".rv-status", more: [DARK, PHONE_AR] },
+  // While the house asks for reviews: the line saying so above the button, and the guest's "Don't ask me to review this stay".
+  { id: "reserve-no-review", drive: reserveAsking, proof: "#rv-no-review", at: "#rv-no-review", more: [DARK, PHONE, PHONE_AR] },
+  // The desk's Reviews screen (a manager's): asking nobody yet, the switches, the waiting review; Hide's reasons; the
+  // hidden tab ("Show it again"); the site switch off (nothing can be published, and the warning that says why).
+  { id: "desk-reviews", drive: (p) => deskReviews(p), proof: ".wh-rvp-card", more: [DARK, PHONE, PHONE_AR, PHONE_DARK] },
+  {
+    id: "desk-reviews-hide",
+    drive: async (p) => {
+      await deskReviews(p);
+      await p.locator(".wh-rvp-card .wh-rvp-moves button").filter({ has: p.locator("svg.lucide-eye-off") }).first().click();
+      await expect(p.locator(".wh-rvp-card fieldset")).toBeVisible();
+    },
+    proof: ".wh-rvp-card fieldset",
+    at: ".wh-rvp-card fieldset",
+    more: [PHONE_AR],
+  },
+  { id: "desk-reviews-hidden", drive: (p) => deskReviews(p, "hidden"), proof: ".wh-rvp-card", at: ".wh-rvp-card", more: [PHONE_AR] },
+  {
+    id: "desk-reviews-site-off",
+    drive: async (p) => {
+      await houseSays(p, { reviews_on: true, reviews_public: false });
+      await deskReviews(p);
+      await expect(p.locator('.wh-sk-note[data-tone="warn"]')).toBeVisible();
+    },
+    proof: '.wh-sk-note[data-tone="warn"]',
+    at: ".wh-rvp-tabs",
+    more: [PHONE_AR],
+  },
+  // The desk taking a booking for a guest it knows, while the house asks: "Told about the review e-mail", ticked.
+  { id: "newbooking-told", drive: deskTold, proof: "#nb-told-reviews:checked", at: "#nb-told-reviews", more: [DARK, PHONE, PHONE_AR] },
 
   // A customer surface's gate (the demo's `?surface=`): switched off, in place of every screen but the legal pages
   // (the terms open behind it); for signed-in guests, the site's own sign-in with a word of why; for invited guests,
@@ -667,7 +762,7 @@ const STATES: State[] = [
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview", "owner-page", "owner-page-footer", "owner-page-draft"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview", "owner-page", "owner-page-footer", "owner-page-draft", "desk-reviews", "desk-reviews-hide", "desk-reviews-hidden", "desk-reviews-site-off", "newbooking-told"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 

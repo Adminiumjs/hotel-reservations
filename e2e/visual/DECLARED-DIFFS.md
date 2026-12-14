@@ -273,3 +273,41 @@ size on; no `ALLOWED` entry added.
 Runs: PC (Playwright v1.62.1 container) `--update-snapshots=missing` compared the 254 old states (249 matched, the 5
 above moved) and wrote the 16 new; then `--update-snapshots -g` for the 21 named here, then a full compare 270/270
 (3.4 min). Linux: 260 PNGs.
+
+## 17. The reviews looked at as a whole: 6 moved, 24 added
+
+What moved, all on purpose:
+
+| State | What moved | Why |
+|---|---|---|
+| `review-link` (light and dark 1280 and 390 en-US, light and dark 390 ar-EG) | the title and words fields draw their edge on the house's control edge (`--border-control`), not `--border-strong` | the reviews module draws its fields, filters and pages on `--border-strong` (1.2:1 on the card); every other field of the default look is on the control edge since section 2 (`src/view/guest.css`) |
+| `review-link` (light and dark 390 ar-EG) | "…فسيظهر باسم “Agnes P.”." keeps the name's full stop inside the quotes | the guest's name is set into the sentence isolated from the words around it (U+2068 … U+2069, `src/view/reviews.tsx`) |
+
+The full page's filters and pages show only from ten reviews; the demo has nine published, so no `reviews` state moved.
+
+Added, so every new screen is seen at both widths, in both themes and right to left:
+
+- `type-reviews` dark (1280 and 390): a room type's block in the dark theme.
+- `review-link-sent` (light and dark 1280, Arabic 390): the thanks, with the house's "Review us on another site too"
+  (the demo's settings given a `review_link` for the state), whatever the stars.
+- `reserve-no-review` (light and dark 1280, 390, Arabic 390): with "Ask guests for a review" on, the reservation's
+  "Don't ask me to review this stay" and, under it, the line saying the house will ask, with one reminder, and how to
+  say no.
+- `desk-reviews` (light and dark 1280 and 390, Arabic 390): the desk's Reviews screen as a manager opens it on a house
+  that asks nobody yet (as every install starts): the note, the switches, the "Review us on Google" link and the
+  waiting review with Publish, Hide and Reply.
+- `desk-reviews-hide` (1280, Arabic 390): Hide's five reasons (Forms' own, "The author asked" among them).
+- `desk-reviews-hidden` (1280, Arabic 390): the hidden tab, the reason under the review, "Show it again" (Forms moves
+  a hidden review only to published).
+- `desk-reviews-site-off` (1280, Arabic 390): "Show reviews on the guest site" off: the warning that published
+  reviews stay readable through the site's public key until the next Adminium release, the note that none can be
+  published, and no Publish on the waiting review.
+- `newbooking-told` (light and dark 1280, 390, Arabic 390): the desk taking a booking for a guest it knows (Priya,
+  linked), with "Told about the review e-mail" ticked and the sentence to read out.
+
+The desk's states are a manager's or the front desk's own screens (no slot in them). Axe green with contrast and
+target size on; no `ALLOWED` entry added.
+
+Runs: PC (Playwright v1.62.1 container) `--update-snapshots=missing` wrote the 24 new; `--update-snapshots -g
+"review-link--"` remade the 390 four (the two at 1280 moved under the run's tolerance and were remade with
+`--update-snapshots=all`); then a full compare 294/294 (3.9 min). Linux: 284 PNGs.
