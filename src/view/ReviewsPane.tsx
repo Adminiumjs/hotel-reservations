@@ -21,6 +21,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ReviewSettings } from "../data/ports.ts";
 import { type Id, type Row, yes } from "../data/wire.ts";
+import { num, tagOf } from "../app/fmt.ts";
 import { key, locale, tr, trCount } from "../i18n/tr.ts";
 import { keptPrivate, modeOf, RvDeleteButton, RvDeleteForm, RvHeldNote, RvModeChoice, RvModeNote, type RvHold, type RvMode, type RvParts, type RvReason, type RvStaffKey, type RvStaffWords } from "../reviews-module/index.ts";
 
@@ -140,7 +141,7 @@ export const okReviewLink = (typed: string): boolean => typed.trim() === "" || /
 
 const day = (at: unknown): string => {
   const t = Date.parse(String(at ?? ""));
-  return Number.isNaN(t) ? "" : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", year: "numeric" }).format(t);
+  return Number.isNaN(t) ? "" : new Intl.DateTimeFormat(tagOf(), { day: "numeric", month: "short", year: "numeric" }).format(t);
 };
 
 /** Whether the one-time note about publishing at once shows: still checking each first, and never answered. */
@@ -346,7 +347,7 @@ function ReviewCard({ review, totals, hold, mayDelete, vals, onSaved }: { review
           <div id={`wh-rvp-about-${id}`} className="wh-rvp-strong">
             {(about === null ? null : vals.typeName(about)) ?? text(review["about_name"]) ?? ""}
           </div>
-          <div className="wh-sk-hint">{avg === null ? tr("No published reviews yet") : tr("Average {avg} from {n} published review|Average {avg} from {n} published reviews", { avg: new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(avg), n: count })}</div>
+          <div className="wh-sk-hint">{avg === null ? tr("No published reviews yet") : tr("Average {avg} from {n} published review|Average {avg} from {n} published reviews", { avg: num(Math.round(avg * 10) / 10), n: count })}</div>
         </div>
         <span className="wh-rvp-stars" role="img" aria-label={tr("{n} star out of 5|{n} stars out of 5", { n: stars })}>
           {[1, 2, 3, 4, 5].map((n) => (
@@ -354,10 +355,10 @@ function ReviewCard({ review, totals, hold, mayDelete, vals, onSaved }: { review
           ))}
         </span>
       </div>
-      {text(review["title"]) === null ? null : <div className="wh-rvp-strong">{text(review["title"])}</div>}
-      {text(review["body"]) === null ? null : <p className="wh-rvp-body">{text(review["body"])}</p>}
+      {text(review["title"]) === null ? null : <div className="wh-rvp-strong" dir="auto">{text(review["title"])}</div>}
+      {text(review["body"]) === null ? null : <p className="wh-rvp-body" dir="auto">{text(review["body"])}</p>}
       <div className="wh-sk-hint">
-        {text(review["shown_name"]) ?? tr("A guest")} · {day(review["submitted_at"])}
+        <bdi>{text(review["shown_name"]) ?? tr("A guest")}</bdi> · {day(review["submitted_at"])}
         {stay === null ? null : (
           <>
             {" · "}

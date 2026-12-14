@@ -16,7 +16,8 @@ export function setCurrency(code: string | null | undefined): void {
   if (typeof code === "string" && /^[A-Z]{3}$/.test(code)) currency = code;
 }
 
-const tagOf = () => (locale() === "ar-EG" ? "ar-EG-u-nu-latn" : locale());
+/** The locale figures are written in: the house keeps Latin digits in Arabic too. */
+export const tagOf = () => (locale() === "ar-EG" ? "ar-EG-u-nu-latn" : locale());
 const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>();
 function nf(key: string, make: () => Intl.NumberFormat): Intl.NumberFormat {
   const k = `${tagOf()}|${currency}|${key}`;
