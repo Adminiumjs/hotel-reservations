@@ -3,6 +3,53 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.12 (December 2026)
+
+The house can ask a guest for a review after their stay, by e-mail, with one reminder. On **Adminium 0.3.99 or
+later**, as 0.3.11. It updates a house on 0.3.11 in place and keeps every row: stays, guests, your Landing pages, the
+legal texts and the skin stay as they were.
+
+### Updating
+
+1. **Asking starts off**, after the update and on a new install alike. Nobody is asked until a manager turns on
+   **Ask guests for a review** on the desk's **Reviews** screen (or in the house's settings in the dashboard). A stay
+   from before the update is never asked, even when it checks out after.
+2. **Forms & surveys keeps the reviews.** The update suggests it (1.0.34 or later). Without it the house sends no
+   review e-mail, and the guest site shows no reviews.
+3. **Adminium asks before it updates.** The manager role may read the guests' reviews and their totals in Forms &
+   surveys, and publish, hide and answer them. The guest site may read whether the house asks for reviews and shows
+   them, and its link on a review site, and a reservation may carry the guest's "Don't ask me to review this stay".
+   Allow them in the dashboard, or the update stops.
+4. **New columns only.** Stays and the settings gain the review's columns; nothing is removed or changed.
+
+### Asking for a review
+
+- **One e-mail the day after a guest leaves**, at 10:00: "How was your stay?", five stars to tap and a button to write
+  a review. **One reminder four days later**, only while no review came. In the app's eight languages.
+- **Who is asked:** a stay with a guest account, reserved on the guest site, or taken at the desk with **Told about
+  the review e-mail** ticked (the desk reads the guest a sentence first; the tick is offered only for a guest the
+  house knows, and only as the booking is made). Never a stay whose guest said no.
+- **Saying no.** The reservation shows "Don't ask me to review this stay", with a line saying the house will ask.
+  Every review e-mail carries a way to say no: Adminium's stop link, or where it can make none, the house's address
+  to write to.
+- **"How was your stay?"** is the page the e-mail's link opens: the stars, an optional title, the words, the name a
+  published review shows ("Agnes P."), and what happens to it. After sending, every guest is offered the house's
+  page on a review site where the house gives one, whatever the stars.
+
+### Showing reviews
+
+- **Nothing is published by itself.** A review waits on the desk's **Reviews** screen until a manager publishes it,
+  and only while **Show reviews on the guest site** is on. A review sent while it was off stays with the house.
+- **The Reviews screen** (a manager's): waiting, published and hidden; Publish, Hide with a reason (abusive, names
+  another person, not about us, looks fake, the author asked) and Reply; the two switches and the "Review us on
+  Google" link.
+- **On the guest site:** a room type's page shows its published reviews once it has one, and `/reviews` lists them
+  all, newest first, with the house's replies.
+- **The skin contract is 1.5.** It adds the reviews' route and their two screens, which a skin dresses only around
+  (header and footer). A skin written for 1.0 to 1.4 works unchanged.
+- The sample privacy notice says the house may e-mail a guest after a stay to ask for a review, and what a published
+  review shows.
+
 ## 0.3.11 (December 2026)
 
 On **Adminium 0.3.99 or later** (0.3.10 needed 0.3.98): update Adminium first. It updates a house on 0.3.10 in place,

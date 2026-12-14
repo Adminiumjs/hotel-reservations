@@ -237,6 +237,14 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Moving from 0.3.11.** 0.3.12 needs Adminium 0.3.99, as 0.3.11. It can ask a guest for a review after their stay, by
+e-mail, with one reminder. Asking starts off, after the update and on a new install: a manager turns on "Ask guests
+for a review" on the desk's Reviews screen. Forms & surveys keeps the reviews (the update suggests it). Adminium asks
+first to let the manager role read and answer the reviews, and to let the guest site read the review settings and a
+reservation carry "Don't ask me to review this stay": allow them, or the update stops. Nothing is published until a
+manager publishes it, and only while "Show reviews on the guest site" is on. It updates a 0.3.11 install in place and
+keeps every row.
+
 **Moving from 0.3.10.** 0.3.11 needs Adminium 0.3.99: update Adminium first, then the app. It updates a 0.3.10 install
 in place, changes no table and asks nothing new; stays, Landing pages, legal texts and the skin stay as they were.
 

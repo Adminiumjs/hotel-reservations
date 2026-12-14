@@ -22,12 +22,12 @@ import { TABLES } from "./tables.ts";
 import { textTemplates } from "./texts.ts";
 
 /**
- * This release: the app's words in its `translations/` folder, the words
- * people changed on the server laid over them, the server's languages
- * offered on both sides, and the consent boxes' sentences locked. Needs
+ * This release: a guest asked for a review after their stay (one e-mail and
+ * one reminder, off until a manager turns it on), "How was your stay?", the
+ * desk's Reviews screen, and the published reviews on the guest site. Needs
  * Adminium 0.3.99.
  */
-export const VERSION = "0.3.11";
+export const VERSION = "0.3.12";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
