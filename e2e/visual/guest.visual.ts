@@ -719,13 +719,46 @@ const STATES: State[] = [
   },
   { id: "type-reviews", drive: (p) => go(p, "type"), proof: ".rv-block .rv-card", at: ".rv-block", more: [PHONE_AR, DARK, PHONE_DARK] },
   { id: "review-link", drive: reviewLink, proof: ".rv-review", looks: [BASE, DARK, PHONE, PHONE_DARK, PHONE_AR, look("dark", 390, "ar-EG")] },
-  // Sent: the thanks, and the house's "review us elsewhere" link, whatever the stars.
+  // Sent: the thanks, and the house's "review us elsewhere" link, whatever the stars. Checked first (as every house
+  // starts), it says the review will be checked; where the house publishes at once, that it is on the site now.
   { id: "review-link-sent", drive: reviewSent, proof: ".rv-status", more: [DARK, PHONE_AR] },
+  {
+    id: "review-link-sent-now",
+    drive: async (p) => {
+      await houseSays(p, { reviews_publish: "hold" });
+      await reviewSent(p);
+    },
+    proof: ".rv-status",
+    more: [PHONE_AR],
+  },
   // While the house asks for reviews: the line saying so above the button, and the guest's "Don't ask me to review this stay".
   { id: "reserve-no-review", drive: reserveAsking, proof: "#rv-no-review", at: "#rv-no-review", more: [DARK, PHONE, PHONE_AR] },
-  // The desk's Reviews screen (a manager's): asking nobody yet, the switches, the waiting review; Hide's reasons; the
-  // hidden tab ("Show it again"); the site switch off (nothing can be published, and the warning that says why).
+  // The desk's Reviews screen (a manager's): asking nobody yet, the note offering "publish at once", the switches and
+  // how new reviews go out, the waiting reviews; what the filter found on one; Hide's reasons; Delete's; the hidden
+  // tab ("Show it again"); the site switch off (nothing can be published); publishing at once, the note answered.
   { id: "desk-reviews", drive: (p) => deskReviews(p), proof: ".wh-rvp-card", more: [DARK, PHONE, PHONE_AR, PHONE_DARK] },
+  { id: "desk-reviews-held", drive: (p) => deskReviews(p), proof: ".rv-st-held", at: ".wh-rvp-card:has(.rv-st-held)", more: [DARK, PHONE_AR] },
+  {
+    id: "desk-reviews-delete",
+    drive: async (p) => {
+      await deskReviews(p);
+      await p.locator(".wh-rvp-card .wh-rvp-del-open button").first().click();
+      await expect(p.locator(".rv-st-delete")).toBeVisible();
+    },
+    proof: ".rv-st-delete",
+    at: ".wh-rvp-delete",
+    more: [DARK, PHONE_AR],
+  },
+  {
+    id: "desk-reviews-hold",
+    drive: async (p) => {
+      await houseSays(p, { reviews_on: true, reviews_publish: "hold", reviews_publish_asked: "2026-07-27T14:00:00.000Z" });
+      await deskReviews(p);
+    },
+    proof: 'input[name="wh-rvp-mode"][value="hold"]:checked',
+    at: 'section[aria-labelledby="wh-rvp-set-h"]',
+    more: [DARK, PHONE_AR],
+  },
   {
     id: "desk-reviews-hide",
     drive: async (p) => {
@@ -743,9 +776,9 @@ const STATES: State[] = [
     drive: async (p) => {
       await houseSays(p, { reviews_on: true, reviews_public: false });
       await deskReviews(p);
-      await expect(p.locator('.wh-sk-note[data-tone="warn"]')).toBeVisible();
+      await expect(p.locator('.wh-sk-switch[aria-labelledby="wh-rvp-public"]')).toHaveAttribute("aria-checked", "false");
     },
-    proof: '.wh-sk-note[data-tone="warn"]',
+    proof: ".wh-rvp-tabs",
     at: ".wh-rvp-tabs",
     more: [PHONE_AR],
   },
@@ -762,7 +795,7 @@ const STATES: State[] = [
 ];
 
 /** The states on a free screen (the home page, the rooms, Find us, no page): every other is a rules screen. */
-const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview", "owner-page", "owner-page-footer", "owner-page-draft", "desk-reviews", "desk-reviews-hide", "desk-reviews-hidden", "desk-reviews-site-off", "newbooking-told"]);
+const FREE_STATES = new Set(["home", "home-saturday", "rooms", "rooms-eu", "find", "not-found", "legal-band", "owner-theme", "owner-theme-footer", "skin-pane", "skin-pane-invalid", "skin-pane-changed", "skin-preview", "owner-page", "owner-page-footer", "owner-page-draft", "desk-reviews", "desk-reviews-held", "desk-reviews-delete", "desk-reviews-hold", "desk-reviews-hide", "desk-reviews-hidden", "desk-reviews-site-off", "newbooking-told"]);
 
 // ── axe ─────────────────────────────────────────────────────────────────────
 

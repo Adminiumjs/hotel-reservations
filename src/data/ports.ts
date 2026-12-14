@@ -16,7 +16,7 @@
 import type { VisitChoiceClient } from "@adminiumjs/skin-kit/visits";
 
 import type { PageEntry, ServedPage } from "../app/pages.ts";
-import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
+import type { RvHold, RvMode, RvOpen, RvReason, RvSent, RvSource, RvTaken } from "../reviews-module/index.ts";
 import type { Applied, CardCheck, ClaimReply, CodeFound, ExtraAvailability, Id, LegalTexts, LinenReply, LinenRow, LiveFrame, Night, NightAnswer, NightCount, PublicConfig, QuoteReply, Row, StayBody, StayReply } from "./wire.ts";
 
 /** The house as the guest site reads it. */
@@ -185,8 +185,11 @@ export interface GuestPort {
   reviews?(): RvSource;
   /** What a review e-mail's link says before its form shows: a throw for one that no longer works. */
   readReviewLink?(token: string): Promise<RvOpen>;
-  /** Sends the review a review e-mail's link takes. A refusal carries the public API's code. */
-  sendReviewLink?(token: string, review: RvSent): Promise<void>;
+  /**
+   * Sends the review a review e-mail's link takes, answering where it went: on the site now, or waiting (null from an
+   * Adminium that says neither). A refusal carries the public API's code.
+   */
+  sendReviewLink?(token: string, review: RvSent): Promise<RvTaken>;
 }
 
 /** One thing the install's legal texts still need: a text, or the business named on them. */
@@ -217,6 +220,16 @@ export interface Folio extends StayWithLines {
 export interface SkinWorn {
   name: string;
   server: boolean;
+}
+
+/** The settings row's review columns, as the Reviews screen saves them. */
+export interface ReviewSettings {
+  reviews_on?: boolean;
+  reviews_public?: boolean;
+  /** How a new review goes out; and when the screen's one-time note about it was answered (ISO). */
+  reviews_publish?: RvMode;
+  reviews_publish_asked?: string;
+  review_link?: string | null;
 }
 
 export interface DeskPort {
@@ -335,8 +348,17 @@ export interface DeskPort {
   reviews?(): Promise<{ reviews: Row[]; totals: Row[] } | null>;
   /** A review moved (published, hidden with a reason) or replied to: Forms' own columns only. */
   saveReview?(id: Id, values: { state?: "published" | "hidden"; hide_reason?: string | null; reply?: string | null }): Promise<Row>;
-  /** The Reviews screen's two switches and the "review us elsewhere" link: the settings row's review columns (a manager's). */
-  saveReviewSettings?(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row>;
+  /**
+   * The Reviews screen's two switches, how new reviews go out, when its note about that was answered, and the "review
+   * us elsewhere" link: the settings row's review columns (a manager's).
+   */
+  saveReviewSettings?(id: Id, values: ReviewSettings): Promise<Row>;
+  /** Why each of these reviews waits, as Adminium's filter found it (codes only): none known for one it keeps no note of. */
+  reviewHolds?(ids: readonly string[]): Promise<Map<string, RvHold>>;
+  /** Whether this person may delete a review for good (Adminium's `reviews.delete`: its Super Admin and Admin). */
+  mayDeleteReviews?(): Promise<boolean>;
+  /** One review deleted for good, with a reason from the fixed list. No undo. */
+  deleteReview?(id: Id, reason: RvReason): Promise<void>;
   /** The guest site beside the desk (`/apps/hotel[/<slug>]/customer/`), where the Skin pane's Preview opens; null where it can't be told. */
   customerAddress?(): string | null;
   /** The install's own skin package the guest site wears, read as a guest's page reads it; null for none. */

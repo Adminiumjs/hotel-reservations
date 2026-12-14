@@ -156,6 +156,7 @@ function reviewsVals(app: HouseApp, w: WorldV, typeId: string | null): RvVals & 
     read: port?.readReviewLink === undefined ? null : (token) => port.readReviewLink!(token),
     send: port?.sendReviewLink === undefined ? null : (token, review) => port.sendReviewLink!(token, review),
     shown,
+    mode: w.H.reviews.mode,
     email: okEmail(w.H.email) ? w.H.email : null,
     elsewhere: w.H.reviews.elsewhere,
     blockOn: shown && typeId !== null,

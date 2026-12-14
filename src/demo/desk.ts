@@ -6,11 +6,12 @@
  * DEMO BUILD ONLY — nothing in a real build imports it.
  */
 import { LOOK_COLUMNS } from "../app/world.ts";
-import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, StayWithLines } from "../data/ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, ReviewSettings, StayWithLines } from "../data/ports.ts";
+import type { RvHold, RvReason } from "../reviews-module/index.ts";
 import { ApiError, type CardCheck, type CodeFound, type LinenReply, type LinenRow, isApiError, type Id, type LiveFrame, type NightCount, type QuoteReply, type Row, type StayBody, type StayReply } from "../data/wire.ts";
 import { addDays } from "../lib/venueTime.ts";
 import { byPosition, Engine, notFound, refusedValue, type Writer } from "./engine.ts";
-import { demoDeskReviews, moveDemoReview } from "./reviews.ts";
+import { deleteDemoReview, demoDeskReviews, demoReviewHolds, moveDemoReview } from "./reviews.ts";
 
 /** The people the demo's desk can be. */
 export const PEOPLE: Record<"desk" | "manager" | "housekeeping", DeskPerson> = {
@@ -503,16 +504,31 @@ export class DemoDesk implements DeskPort {
     return moveDemoReview(this.world, id, values);
   }
 
-  /** The Reviews screen's switches and link, in the demo's house: those columns only, as a manager may. */
-  async saveReviewSettings(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row> {
+  /** The Reviews screen's switches, mode and link, in the demo's house: those columns only, as a manager may. */
+  async saveReviewSettings(id: Id, values: ReviewSettings): Promise<Row> {
     return this.engine.write(() => {
       if (!this.person.roles.includes("manager")) throw new ApiError(403, "FORBIDDEN", "Not for your role.", { table: "settings", action: "update" });
       const now = this.world.settings();
-      const picked = Object.fromEntries(Object.entries(values).filter(([column]) => ["reviews_on", "reviews_public", "review_link"].includes(column)));
+      const picked = Object.fromEntries(Object.entries(values).filter(([column]) => ["reviews_on", "reviews_public", "reviews_publish", "reviews_publish_asked", "review_link"].includes(column)));
       // As the manifest's stamp: turned on, the moment it went on.
       const since = values.reviews_public === true && now["reviews_public"] === false ? { reviews_public_since: new Date(this.world.now).toISOString() } : {};
       return { ...this.world.update("settings", id, { ...picked, ...since }) };
     });
+  }
+
+  /** Why the demo's waiting reviews wait: the demo's own note of what the filter found. */
+  async reviewHolds(ids: readonly string[]): Promise<Map<string, RvHold>> {
+    return this.person.roles.includes("manager") ? demoReviewHolds(this.world, ids) : new Map();
+  }
+
+  /** The demo's manager stands for the owner who runs the install (Adminium's Admin), so may delete. */
+  async mayDeleteReviews(): Promise<boolean> {
+    return this.person.roles.includes("manager");
+  }
+
+  async deleteReview(id: Id, reason: RvReason): Promise<void> {
+    if (!this.person.roles.includes("manager")) throw new ApiError(403, "FORBIDDEN", "Not for your role.", { table: "forms_reviews", action: "delete" });
+    deleteDemoReview(this.world, id, reason);
   }
 
   /** The Skin pane's write, in the demo's house: the look columns only, as a manager may (the guest side reads them). */

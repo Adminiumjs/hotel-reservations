@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 import { DemoAdminium } from "../demo/adminium.ts";
+import { isolated } from "../reviews-module/index.ts";
 import { DEMO_REVIEW_LINK, demoDeskReviews, readDemoLink, takeDemoLink } from "../demo/reviews.ts";
 import { setLocale, trCount } from "../i18n/tr.ts";
 import { mayPublish, okReviewLink, tabOf } from "../view/ReviewsPane.tsx";
@@ -89,6 +90,24 @@ describe("the demo's review link", () => {
     expect([mine["state"], mine["stars"], mine["about_key"]]).toEqual(["waiting", 4, String(stay["room_type_id"])]);
     expect(() => readDemoLink(demo.world, `${DEMO_REVIEW_LINK}nope`)).toThrow();
   });
+
+  it("takes it as the house's mode says, and says where it went: on the site at once, or waiting", () => {
+    const demo = new DemoAdminium();
+    const stay = demo.world.all("stays").find((s) => s["status"] === "departed" && s["customer_id"] !== null && s["customer_id"] !== undefined)!;
+    const settings = demo.world.settings();
+    // One stay, its stamp cleared before each send, as three stays would be.
+    const send = () => {
+      demo.world.update("stays", stay.id, { reviewed_at: null });
+      return takeDemoLink(demo.world, `${DEMO_REVIEW_LINK}${String(stay["ref"])}`, { stars: 5, title: null, body: "Lovely." });
+    };
+    demo.world.update("settings", settings.id, { reviews_public: true, reviews_publish: "hold" });
+    expect(send()).toEqual({ state: "published" });
+    // Checked first, or while the site shows no reviews: it waits, whatever the mode.
+    demo.world.update("settings", settings.id, { reviews_publish: "check" });
+    expect(send()).toEqual({ state: "waiting" });
+    demo.world.update("settings", settings.id, { reviews_public: false, reviews_publish: "open" });
+    expect(send()).toEqual({ state: "waiting" });
+  });
 });
 
 describe("the reviews' words", () => {
@@ -101,10 +120,12 @@ describe("the reviews' words", () => {
   });
 
   it("keep a guest's name apart from the sentence around it, so an Arabic one keeps the name's full stop in place", () => {
+    // The module isolates the name itself; the house's words set it in once, as given.
     setLocale("ar-EG");
-    const said = rvWords("form.promiseChecked", { name: "Agnes P." });
+    const said = rvWords("form.promiseChecked", { name: isolated("Agnes P.") });
     setLocale("en-US");
     expect(said).toContain("“⁨Agnes P.⁩”");
+    expect(said).not.toContain("⁨⁨");
     // Nothing else is touched: a count stays as it was given.
     expect(rvWords("block.count", { n: "3" }, 3)).toBe("3 reviews");
   });

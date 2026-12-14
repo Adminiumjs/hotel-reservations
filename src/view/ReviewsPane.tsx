@@ -5,19 +5,24 @@
  *
  *   - While the house asks nobody ("Ask guests for a review" off, as every install starts: the settings row is the
  *     owner's own), a card says so, and the switch is right below it.
- *   - While the site shows no reviews ("Show reviews on the guest site" off) nothing is published, and a review sent
- *     before the switch last went on (`reviews_public_since`) was promised to stay with the house: it is never offered
- *     Publish. Turning it off says what it does not do yet: reviews already published can still be read through the
- *     site's public key until the next Adminium release; to take one down now, hide it here.
+ *   - While the site shows no reviews ("Show reviews on the guest site" off) Adminium reads none and no stars through
+ *     the site's keys and publishes none, and a review sent then was promised to stay with the house: it is never
+ *     offered Publish (Adminium marks it; one sent before the switch last went on, `reviews_public_since`, too).
+ *   - How new reviews go out: each checked first (every install starts so: no seed row can be written for a new
+ *     house), published at once with the flagged ones held, or published at once. A one-time note offers the second
+ *     until a manager answers it. Why a review waits is Adminium's (its filter's codes): a hold, or advice.
+ *   - Delete, for good, with a reason from the same list: only for Adminium's Super Admin and Admin (`reviews.delete`).
  *   - The "review us elsewhere" link: an https address, offered to a guest once their review is sent.
  *
  * A room type's average is Forms' own count and sum of its published stars, divided for reading.
  */
-import { CircleAlert, Eye, EyeOff, Info, Mail, MessageSquare, Star } from "lucide-react";
+import { Eye, EyeOff, Info, Mail, MessageSquare, Star } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import type { ReviewSettings } from "../data/ports.ts";
 import { type Id, type Row, yes } from "../data/wire.ts";
-import { locale, tr } from "../i18n/tr.ts";
+import { key, locale, tr, trCount } from "../i18n/tr.ts";
+import { keptPrivate, modeOf, RvDeleteButton, RvDeleteForm, RvHeldNote, RvModeChoice, RvModeNote, type RvHold, type RvMode, type RvParts, type RvReason, type RvStaffKey, type RvStaffWords } from "../reviews-module/index.ts";
 
 import "./skinPane.css";
 import "./reviewsPane.css";
@@ -34,6 +39,63 @@ export const HIDE_REASONS: readonly (readonly [reason: string, words: () => stri
   ["author-asked", () => tr("The author asked")],
 ];
 
+/** The module's staff words, by the house's English sentence for each (`|`: its plural forms). */
+export const RV_STAFF_WORDS: Record<RvStaffKey, string> = {
+  "mode.label": key("How new reviews go out"),
+  "mode.check": key("Check each one first"),
+  "mode.checkHint": key("Every review waits until a manager publishes it."),
+  "mode.hold": key("Publish at once, hold flagged ones"),
+  "mode.holdHint": key("A review goes on the guest site as it is sent. One the filter flags (abuse, a phone number, a web address, copied words, shouting) waits for a manager."),
+  "mode.open": key("Publish at once, no filter"),
+  "mode.openHint": key("Every review goes on the guest site as it is sent. Web and e-mail addresses are still refused."),
+  "mode.applies": key("A change applies to reviews sent after it. Reviews already waiting stay waiting."),
+  "note.title": key("Reviews can now go up at once"),
+  "note.body": key("The house checks every review first. You can publish them as they are sent instead, and hold only the ones the filter flags."),
+  "note.switch": key("Publish at once, hold flagged ones"),
+  "note.keep": key("Keep checking each first"),
+  "held.held": key("Held for a manager: {what}."),
+  "held.advice": key("The filter found {what}. Check before you publish."),
+  "held.siteOff": key("Sent while the site showed no reviews: it stays with you and can't be published."),
+  "held.notAllowed": key("The guest didn't say it may be shown: it stays with you and can't be published."),
+  "held.abuse": key("a swear word or abuse"),
+  "held.webAddress": key("a web address"),
+  "held.phone": key("a phone number"),
+  "held.copied": key("the same words as another guest's review"),
+  "held.shouting": key("shouting"),
+  "held.nameAbuse": key("abuse in the name"),
+  "delete.open": key("Delete"),
+  "delete.title": key("Delete this review for good"),
+  "delete.why": key("Why delete it?"),
+  "delete.cantUndo": key("This can't be undone. The review leaves the stars and the count, and this stay can't be reviewed again."),
+  "delete.err": key("Choose a reason first."),
+  "delete.confirm": key("Delete for good"),
+  "delete.cancel": key("Cancel"),
+  "reason.abusive": key("Abusive or offensive"),
+  "reason.namesSomeone": key("Names another person"),
+  "reason.notAboutUs": key("Not about us"),
+  "reason.looksFake": key("Looks fake"),
+  "reason.authorAsked": key("The author asked"),
+};
+
+/** The module's staff words in the desk's language: a count picks the plural form. */
+export const rvStaffWords: RvStaffWords = (k, vars, count) => (count === undefined ? tr(RV_STAFF_WORDS[k], vars) : trCount(RV_STAFF_WORDS[k], count, vars));
+
+/** The desk's own classes for the module's staff parts. */
+const PARTS: RvParts = {
+  button: "wh-sk-btn",
+  primary: "wh-rvp-primary",
+  danger: "wh-rvp-danger",
+  note: "wh-sk-note",
+  warn: "wh-rvp-warn",
+  hint: "wh-sk-hint",
+  title: "wh-rvp-title",
+  strong: "wh-rvp-strong",
+  fieldset: "wh-sk-fieldset",
+  check: "wh-rvp-reason",
+  error: "wh-sk-err",
+  buttons: "wh-rvp-moves",
+};
+
 export interface ReviewsPaneVals {
   settings: Readonly<Record<string, unknown>> | null;
   /** A manager, on a door that can write them. */
@@ -42,8 +104,13 @@ export interface ReviewsPaneVals {
   /** The room types' names, by id: what a review is about. */
   typeName: (id: string) => string;
   read: () => Promise<{ reviews: Row[]; totals: Row[] } | null>;
+  /** Why each of these reviews waits, as Adminium's filter found it: none for one it keeps no note of. */
+  holds: (ids: readonly string[]) => Promise<Map<string, RvHold>>;
+  /** Whether this person may delete a review for good (Adminium's Super Admin and Admin). */
+  mayDelete: () => Promise<boolean>;
+  deleteReview: (id: Id, reason: RvReason) => Promise<boolean>;
   saveReview: (id: Id, values: { state?: "published" | "hidden"; hide_reason?: string | null; reply?: string | null }) => Promise<boolean>;
-  saveSettings: (values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }) => Promise<boolean>;
+  saveSettings: (values: ReviewSettings) => Promise<boolean>;
   /** The stay a review is of, opened at the desk. */
   openStay: (id: string) => void;
 }
@@ -76,14 +143,37 @@ const day = (at: unknown): string => {
   return Number.isNaN(t) ? "" : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", year: "numeric" }).format(t);
 };
 
+/** Whether the one-time note about publishing at once shows: still checking each first, and never answered. */
+export const noteDue = (settings: Readonly<Record<string, unknown>> | null): boolean => settings !== null && modeOf(settings["reviews_publish"]) === "check" && text(settings["reviews_publish_asked"]) === null;
+
 export function ReviewsPane(vals: ReviewsPaneVals) {
-  const { settings, read } = vals;
+  const { settings, read, holds: readHolds, mayDelete: askDelete } = vals;
   const [rows, setRows] = useState<{ reviews: Row[]; totals: Row[] } | null | undefined>(undefined);
+  const [holds, setHolds] = useState<Map<string, RvHold>>(new Map());
+  const [mayDelete, setMayDelete] = useState(false);
   const [tab, setTab] = useState<ReviewTab>("waiting");
   const load = useCallback(() => {
-    read().then(setRows, () => setRows(null));
-  }, [read]);
+    read().then(
+      (got) => {
+        setRows(got);
+        // Why each waits (and why one never can go up): advice only, so a read that fails leaves none.
+        const ids = (got?.reviews ?? []).filter((r) => tabOf(r) !== "published").map((r) => String(r["id"]));
+        if (ids.length > 0) readHolds(ids).then(setHolds, () => setHolds(new Map()));
+      },
+      () => setRows(null),
+    );
+  }, [read, readHolds]);
   useEffect(load, [load]);
+  useEffect(() => {
+    let live = true;
+    askDelete().then(
+      (may) => live && setMayDelete(may),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [askDelete]);
   const list = (rows?.reviews ?? []).filter((r) => tabOf(r) === tab);
   const tabs: [ReviewTab, string][] = [
     ["waiting", tr("Waiting")],
@@ -104,6 +194,7 @@ export function ReviewsPane(vals: ReviewsPaneVals) {
             </span>
           </p>
         ) : null}
+        {vals.mayEdit && noteDue(settings) ? <ModeNote {...vals} /> : null}
         <SettingsCard {...vals} />
         {settings !== null && no(settings["reviews_public"]) ? (
           <p className="wh-sk-note">
@@ -126,13 +217,29 @@ export function ReviewsPane(vals: ReviewsPaneVals) {
             <div role="tabpanel" id="wh-rvp-panel" aria-labelledby={`wh-rvp-tab-${tab}`} className="wh-sk-stack">
               {rows === undefined ? <p className="wh-sk-hint">{tr("Loading")}</p> : list.length === 0 ? <p className="wh-sk-hint">{tr("Nothing here.")}</p> : null}
               {list.map((r) => (
-                <ReviewCard key={String(r["id"])} review={r} totals={rows?.totals ?? []} vals={vals} onSaved={load} />
+                <ReviewCard key={String(r["id"])} review={r} totals={rows?.totals ?? []} hold={holds.get(String(r["id"]))} mayDelete={mayDelete} vals={vals} onSaved={load} />
               ))}
             </div>
           </>
         )}
       </div>
     </section>
+  );
+}
+
+/** The one-time note: the house checks each review first, and may publish them at once instead. Either answer ends it. */
+function ModeNote({ saveSettings }: ReviewsPaneVals) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <RvModeNote
+      say={rvStaffWords}
+      parts={PARTS}
+      busy={busy}
+      onChoose={(mode) => {
+        setBusy(true);
+        void saveSettings({ reviews_publish: mode, reviews_publish_asked: new Date().toISOString() }).finally(() => setBusy(false));
+      }}
+    />
   );
 }
 
@@ -166,16 +273,11 @@ function SettingsCard({ settings, mayEdit, saveSettings }: ReviewsPaneVals) {
           <span id="wh-rvp-public" className="wh-rvp-strong">
             {tr("Show reviews on the guest site")}
           </span>
-          <span className="wh-sk-hint">{tr("Off: the site shows no reviews and no stars, and a review sent while it is off is never published.")}</span>
+          <span className="wh-sk-hint">{tr("Off: the site shows no reviews and no stars, not even through its public key, and a review sent while it is off is never published.")}</span>
         </span>
         <Switch on={shown} labelledBy="wh-rvp-public" disabled={!mayEdit || busy} onChange={(next) => void save({ reviews_public: next })} />
       </div>
-      {shown ? null : (
-        <p className="wh-sk-note" data-tone="warn" role="note">
-          <CircleAlert size={15} aria-hidden="true" />
-          <span>{tr("Until the next Adminium release, reviews already published can still be read through the site's public key. To take one down now, hide it below.")}</span>
-        </p>
-      )}
+      <RvModeChoice value={modeOf(settings["reviews_publish"])} onChange={(mode: RvMode) => void save({ reviews_publish: mode })} say={rvStaffWords} parts={PARTS} disabled={!mayEdit || busy} name="wh-rvp-mode" />
       <div className="wh-sk-field">
         <label htmlFor="wh-rvp-link" className="wh-rvp-strong">
           {tr("“Review us on Google” link")}
@@ -202,9 +304,11 @@ function Switch({ on, labelledBy, disabled, onChange }: { on: boolean; labelledB
   );
 }
 
-function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Row[]; vals: ReviewsPaneVals; onSaved: () => void }) {
+function ReviewCard({ review, totals, hold, mayDelete, vals, onSaved }: { review: Row; totals: Row[]; hold: RvHold | undefined; mayDelete: boolean; vals: ReviewsPaneVals; onSaved: () => void }) {
   const [replying, setReplying] = useState(false);
   const [hiding, setHiding] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const deleteButton = useRef<HTMLSpanElement>(null);
   const [why, setWhy] = useState<string | null>(null);
   const [draft, setDraft] = useState(text(review["reply"]) ?? "");
   const [error, setError] = useState(false);
@@ -218,8 +322,9 @@ function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Ro
   const avg = count === 0 ? null : Number(sum?.["sum"] ?? 0) / count;
   const state = tabOf(review);
   const reason = text(review["hide_reason"]);
-  const publishable = mayPublish(vals.settings, review);
-  const keptPrivate = vals.settings !== null && !no(vals.settings["reviews_public"]) && !publishable;
+  // Never one Adminium marked as taken private; nor, by the house's own stamp, one sent before the site last showed reviews.
+  const publishable = mayPublish(vals.settings, review) && !keptPrivate(hold);
+  const sentPrivate = hold === undefined && vals.settings !== null && !no(vals.settings["reviews_public"]) && !mayPublish(vals.settings, review);
   const stay = text(review["subject_key"]);
   const rid = `wh-rvp-reply-${id}`;
   const move = async (values: Parameters<ReviewsPaneVals["saveReview"]>[1]) => {
@@ -268,7 +373,8 @@ function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Ro
           <span>{tr("Hidden · {reason}", { reason: HIDE_REASONS.find(([r]) => r === reason)?.[1]() ?? reason })}</span>
         </p>
       ) : null}
-      {keptPrivate && state !== "published" ? (
+      {state === "published" ? null : <RvHeldNote hold={hold} say={rvStaffWords} locale={locale()} parts={PARTS} />}
+      {sentPrivate && state !== "published" ? (
         <p className="wh-sk-note">
           <Info size={15} aria-hidden="true" />
           <span>{tr("Sent while the site showed no reviews: it stays with you and can't be published.")}</span>
@@ -331,6 +437,28 @@ function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Ro
           </div>
         </fieldset>
       ) : null}
+      {deleting ? (
+        <div className="wh-rvp-delete" role="group" aria-labelledby={`wh-rvp-del-${id}`} aria-describedby={`wh-rvp-del-${id}-undo`}>
+          <RvDeleteForm
+            say={rvStaffWords}
+            parts={PARTS}
+            busy={busy}
+            headingId={`wh-rvp-del-${id}`}
+            heading="h3"
+            onCancel={() => {
+              setDeleting(false);
+              // Back on the button that opened it, once it is drawn again.
+              requestAnimationFrame(() => deleteButton.current?.querySelector("button")?.focus());
+            }}
+            onDelete={async (why) => {
+              setBusy(true);
+              const ok = await vals.deleteReview(review["id"] as Id, why);
+              setBusy(false);
+              if (ok) onSaved();
+            }}
+          />
+        </div>
+      ) : null}
       {vals.mayEdit ? (
         <div className="wh-rvp-moves">
           {state !== "published" && publishable ? (
@@ -349,6 +477,11 @@ function ReviewCard({ review, totals, vals, onSaved }: { review: Row; totals: Ro
             <MessageSquare size={15} aria-hidden="true" />
             {tr("Reply")}
           </button>
+          {mayDelete && !deleting ? (
+            <span ref={deleteButton} className="wh-rvp-del-open">
+              <RvDeleteButton say={rvStaffWords} parts={PARTS} busy={busy} onClick={() => setDeleting(true)} />
+            </span>
+          ) : null}
         </div>
       ) : null}
     </article>

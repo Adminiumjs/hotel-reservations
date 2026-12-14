@@ -7,9 +7,10 @@
  *
  * The demo sends no review mail, so one link stands for the e-mail's: `DEMO_REVIEW_LINK` and a stay's reference,
  * which reviews that departed stay's room type as the e-mail's would (any other link no longer works). It takes the
- * review as Forms would: waiting, the stay stamped.
+ * review as Adminium would, by the house's mode: waiting while it checks each first or the site shows none, else on
+ * the site at once (the demo runs no filter), the stay stamped. Why a review waits is the demo's own note of it.
  */
-import type { RvOpen, RvReview, RvSent, RvSource, RvTotals } from "../reviews-module/index.ts";
+import { modeOf, type RvHold, type RvHoldCode, type RvOpen, type RvReason, type RvReview, type RvSent, type RvSource, type RvTaken, type RvTotals } from "../reviews-module/index.ts";
 import { ApiError, type Id, type Row } from "../data/wire.ts";
 import type { World } from "./world.ts";
 
@@ -29,9 +30,11 @@ export interface DemoReview {
   state: "waiting" | "published" | "hidden";
   hideReason: string | null;
   reply: string | null;
+  /** What the filter found when it was taken, as Adminium keeps it beside the review: none for one with no note. */
+  found?: RvHoldCode[];
 }
 
-type Seed = { type: string; stars: number; title: string | null; body: string | null; name: string; days: number; state?: DemoReview["state"]; reply?: string; hidden?: string };
+type Seed = { type: string; stars: number; title: string | null; body: string | null; name: string; days: number; state?: DemoReview["state"]; reply?: string; hidden?: string; found?: RvHoldCode[] };
 
 /** Written as guests write: short, plain, the odd complaint. A room type by its code; days before the demo's day. */
 const SEEDS: readonly Seed[] = [
@@ -46,6 +49,8 @@ const SEEDS: readonly Seed[] = [
   { type: "LFT", stars: 5, title: "Room for all four of us", body: "The loft fitted the whole family with space left over. The kids loved the round window.", name: "Siobhan F.", days: 18 },
   // On the desk only: one still to read, and one taken down.
   { type: "GDN", stars: 4, title: "Good stay", body: "Easy check-in and a warm welcome.", name: "Ines V.", days: 1, state: "waiting" },
+  // Still to read, with what the filter found: the house checks each first, so it is advice to whoever publishes.
+  { type: "LFT", stars: 5, title: "BEST WEEKEND", body: "THE LOFT WAS PERFECT AND THE BREAKFAST EVEN BETTER!!!", name: "Kasia L.", days: 2, state: "waiting", found: ["shouting"] },
   { type: "HBR", stars: 1, title: null, body: "Rude!!! Ask for Mark and see.", name: "Anon Y.", days: 33, state: "hidden", hidden: "names-someone" },
 ];
 
@@ -60,7 +65,7 @@ export function demoReviews(world: World): DemoReview[] {
     list = SEEDS.flatMap((s, i): DemoReview[] => {
       const about = byCode.get(s.type);
       if (about === undefined) return [];
-      return [{ id: i + 1, stay: null, about, stars: s.stars, title: s.title, body: s.body, shownName: s.name, at: new Date(world.now - s.days * DAY).toISOString(), state: s.state ?? "published", hideReason: s.hidden ?? null, reply: s.reply ?? null }];
+      return [{ id: i + 1, stay: null, about, stars: s.stars, title: s.title, body: s.body, shownName: s.name, at: new Date(world.now - s.days * DAY).toISOString(), state: s.state ?? "published", hideReason: s.hidden ?? null, reply: s.reply ?? null, ...(s.found === undefined ? {} : { found: s.found }) }];
     });
     kept.set(world, list);
   }
@@ -122,13 +127,36 @@ export function readDemoLink(world: World, token: string): RvOpen {
   return { open: at === null, reviewedAt: at, shownName: shownNameOf(stay["first_name"], stay["last_name"]), about: String(type?.["name"] ?? ""), detail: null };
 }
 
-export function takeDemoLink(world: World, token: string, review: RvSent): void {
+export function takeDemoLink(world: World, token: string, review: RvSent): RvTaken {
   const stay = stayOfLink(world, token);
   if (stay["reviewed_at"] !== null && stay["reviewed_at"] !== undefined) throw new ApiError(409, "PUBLIC_UNIQUE", "Already reviewed.");
   const list = demoReviews(world);
   const now = new Date(world.now).toISOString();
-  list.push({ id: Math.max(0, ...list.map((r) => r.id)) + 1, stay: String(stay.id), about: String(stay["room_type_id"]), stars: review.stars, title: review.title, body: review.body, shownName: shownNameOf(stay["first_name"], stay["last_name"]) || null, at: now, state: "waiting", hideReason: null, reply: null });
+  const settings = world.settings();
+  const siteOn = settings["reviews_public"] !== false && settings["reviews_public"] !== 0;
+  const state = siteOn && modeOf(settings["reviews_publish"]) !== "check" ? "published" : "waiting";
+  list.push({ id: Math.max(0, ...list.map((r) => r.id)) + 1, stay: String(stay.id), about: String(stay["room_type_id"]), stars: review.stars, title: review.title, body: review.body, shownName: shownNameOf(stay["first_name"], stay["last_name"]) || null, at: now, state, hideReason: null, reply: null });
   world.update("stays", stay.id, { reviewed_at: now });
+  return { state };
+}
+
+/** Why each of these demo reviews waits: only those the demo keeps a note of. */
+export function demoReviewHolds(world: World, ids: readonly string[]): Map<string, RvHold> {
+  const mode = modeOf(world.settings()["reviews_publish"]);
+  const out = new Map<string, RvHold>();
+  for (const r of demoReviews(world)) {
+    if (!ids.includes(String(r.id)) || r.found === undefined) continue;
+    out.set(String(r.id), { id: String(r.id), reasons: r.found, private: null, mode, held: mode === "hold" && r.state === "waiting" });
+  }
+  return out;
+}
+
+/** A review deleted for good at the demo's desk: gone from the list and the totals. */
+export function deleteDemoReview(world: World, id: Id, reason: RvReason): void {
+  const list = demoReviews(world);
+  const at = list.findIndex((one) => one.id === id);
+  if (at < 0 || !reason) throw new ApiError(404, "NOT_FOUND", "Not found.");
+  list.splice(at, 1);
 }
 
 /** The desk's read: Forms' rows (newest first) and its totals per room type, published only. */

@@ -5,12 +5,14 @@
  * The module is the same in every app (`../reviews-module/`); what is the house's is here: the words (written out key
  * by key, so the word files know where each is shown), the room types the page's filter offers, and the house's
  * switch: "Show reviews on the guest site" off, no review shows anywhere on the site, and the review page promises the
- * review stays with the house. What each screen is given is the guest values' (`../app/vals/guest.ts`, `rv`).
+ * review stays with the house; on, it promises what the house's mode does (every review read first, or on the site
+ * now), and once it is sent says where it went, as Adminium answered. What each screen is given is the guest
+ * values' (`../app/vals/guest.ts`, `rv`).
  */
 import { useCallback, useMemo } from "react";
 
 import { trCount, tr, key } from "../i18n/tr.ts";
-import { ReviewForm, ReviewsBlock, ReviewsPage, type RvKey, type RvOpen, type RvSent, type RvSource, type RvThing, type RvWords } from "../reviews-module/index.ts";
+import { promiseOf, ReviewForm, ReviewsBlock, ReviewsPage, type RvKey, type RvOpen, type RvSent, type RvSource, type RvTaken, type RvThing, type RvWords } from "../reviews-module/index.ts";
 import "../reviews-module/reviews.css";
 
 /** Each of the module's words, by the house's English sentence for it (`|`: its plural forms). */
@@ -40,13 +42,20 @@ export const RV_WORDS: Record<RvKey, string> = {
   "form.titleLabel": key("Title (optional)"),
   "form.body": key("Your review (optional)"),
   "form.errAddress": key("Please take out the web or e-mail address. Reviews are plain words."),
-  "form.shownAs": key("Shown as"),
+  "form.sentAs": key("Sent as"),
   "form.promisePrivate": key("Only our team will read this. It won't go on our site."),
   "form.promiseChecked": key("We read every review first. If it goes on our site, it shows as “{name}”."),
+  "form.promiseNow": key("It goes on our site now, as “{name}”."),
+  // Only a page that asks the person's own say shows these (the house's doesn't): every word is the house's still.
+  "form.mayShow": key("You may show my review on {business}'s website"),
+  "form.notTicked": key("Not ticked: only our team reads it."),
+  "form.nameLegend": key("Show it with"),
   "form.send": key("Send review"),
   "form.failed": key("That didn't go through. Try again in a moment."),
   "form.takeDown": key("Want it taken down later? Write to {email}."),
   "thanks.title": key("Thank you for your review"),
+  "thanks.published": key("It's on our site now."),
+  "thanks.waiting": key("We'll check it before it goes up."),
   "thanks.elsewhere": key("Review us on another site too"),
   "thanks.back": key("Back to the front page"),
   "already.title": key("You have already reviewed this stay"),
@@ -55,14 +64,14 @@ export const RV_WORDS: Record<RvKey, string> = {
 };
 
 /**
- * A guest's name set into a sentence, isolated from the words around it (U+2068 … U+2069): "Agnes P." in an Arabic
- * sentence keeps its full stop after the initial, not before the quote.
+ * The module's words in the reader's language: a count picks the plural form, whatever fills `{n}`. A name the module
+ * sets into a sentence comes isolated already (U+2068 … U+2069), so "Agnes P." in an Arabic sentence keeps its full
+ * stop after the initial.
  */
-const isolated = (vars: Readonly<Record<string, string | number>> | undefined) =>
-  vars === undefined ? undefined : "name" in vars ? { ...vars, name: `⁨${String(vars["name"])}⁩` } : { ...vars };
+export const rvWords: RvWords = (k, vars, count) => (count === undefined ? tr(RV_WORDS[k], vars) : trCount(RV_WORDS[k], count, vars));
 
-/** The module's words in the reader's language: a count picks the plural form, whatever fills `{n}`. */
-export const rvWords: RvWords = (k, vars, count) => (count === undefined ? tr(RV_WORDS[k], isolated(vars)) : trCount(RV_WORDS[k], count, isolated(vars)));
+/** The house's figures keep the Latin digits the design draws, in Arabic too (`../app/fmt.ts`): the module's as well. */
+const NUMBERING = "latn";
 
 /** How every review on the site was checked (LEG-8), under each block and on the full page. */
 export const howChecked = (): string => tr("Every review is from a guest who stayed with us, sent from their own booking's e-mail or account.");
@@ -86,9 +95,12 @@ export interface RvVals {
   /** The review e-mail's link: its code (null for one that cannot be one) and the star chosen in the mail. */
   link: { token: string | null; star: number } | null;
   read: ((token: string) => Promise<RvOpen>) | null;
-  send: ((token: string, review: RvSent) => Promise<void>) | null;
-  /** The house shows reviews: the review page promises "checked", else "private". */
+  /** Sends it, answering where it went: on the site now, or waiting (null from an Adminium that says neither). */
+  send: ((token: string, review: RvSent) => Promise<RvTaken>) | null;
+  /** The house shows reviews: the review page promises what its mode does, else "private". */
   shown: boolean;
+  /** How the house's new reviews go out (`reviews_publish`): unread, "check each one first". */
+  mode: string | null;
   email: string | null;
   elsewhere: string | null;
 }
@@ -112,6 +124,7 @@ export function RoomTypeReviews({ rv, typeId }: { rv: RvVals; typeId: string }) 
       about={typeId}
       words={rvWords}
       locale={rv.locale}
+      numbering={NUMBERING}
       howChecked={howChecked()}
       fallbackName={fallbackName()}
       business={rv.business}
@@ -124,7 +137,7 @@ export function RoomTypeReviews({ rv, typeId }: { rv: RvVals; typeId: string }) 
 /** `/reviews`: every published review, the filter offering the house's room types. */
 export function ReviewsScreen({ rv }: { rv: RvVals }) {
   if (rv.source === null) return null;
-  return <ReviewsPage source={rv.source} words={rvWords} locale={rv.locale} things={rv.things} howChecked={howChecked()} fallbackName={fallbackName()} business={rv.business} about={rv.about} />;
+  return <ReviewsPage source={rv.source} words={rvWords} locale={rv.locale} numbering={NUMBERING} things={rv.things} howChecked={howChecked()} fallbackName={fallbackName()} business={rv.business} about={rv.about} />;
 }
 
 /**
@@ -139,7 +152,7 @@ export function ReviewLinkScreen({ rv }: { rv: RvVals }) {
   const send = useCallback(
     async (review: RvSent) => {
       if (token === null || sendTo === null) throw new Error("no link");
-      await sendTo(token, review);
+      return sendTo(token, review);
     },
     [sendTo, token],
   );
@@ -149,7 +162,9 @@ export function ReviewLinkScreen({ rv }: { rv: RvVals }) {
       load={load}
       send={send}
       words={rvWords}
-      promise={rv.shown ? "checked" : "private"}
+      promise={promiseOf(rv.shown, rv.mode)}
+      locale={rv.locale}
+      numbering={NUMBERING}
       fallbackName={fallbackName()}
       contactEmail={rv.email}
       elsewhere={rv.elsewhere}

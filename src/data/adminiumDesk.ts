@@ -18,7 +18,8 @@
  * by Adminium's own change quote, never here; a booking's save carries the
  * price the desk showed and a retry key, and a change the price it showed.
  */
-import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, SkinWorn, StayWithLines } from "./ports.ts";
+import type { DeskHouse, DeskPerson, DeskPort, Folio, LegalNeed, PriceTable, ReviewSettings, SkinWorn, StayWithLines } from "./ports.ts";
+import { deleteReview, readHolds, type RvHold, type RvReason } from "../reviews-module/index.ts";
 import { PAYMENTS_OFF, SessionPortError, type SessionTransport } from "@adminiumjs/app-kit/staff";
 import type { StaffConfig } from "../staffConnection.ts";
 import { addDays, venueDay } from "../lib/venueTime.ts";
@@ -828,10 +829,15 @@ export class AdminiumDesk implements DeskPort {
 
   // ── reviews (Forms & surveys keeps them) ──────────────────────────
 
-  /** One of Forms' tables, by its name on this connection. */
+  /** The data path of one of Forms' tables on this connection, and `rest` after it. */
   private async forms(table: "reviews" | "review_totals", rest = ""): Promise<string> {
     const conn = this.cfg.connectionId ?? (await this.t.connection());
-    return `/api/v1/data/${encodeURIComponent(conn)}/${encodeURIComponent(this.cfg.tables[`forms:${table}`] ?? `forms_${table}`)}${rest}`;
+    return `/api/v1/data/${encodeURIComponent(conn)}/${encodeURIComponent(this.formsTable(table))}${rest}`;
+  }
+
+  /** One of Forms' tables, by its name on this connection. */
+  private formsTable(table: "reviews" | "review_totals"): string {
+    return this.cfg.tables[`forms:${table}`] ?? `forms_${table}`;
   }
 
   reviews(): Promise<{ reviews: Row[]; totals: Row[] } | null> {
@@ -862,8 +868,35 @@ export class AdminiumDesk implements DeskPort {
     return answer(async () => (await this.mutate<{ data: Row }>(await this.forms("reviews", `/${encodeURIComponent(String(id))}`), "PATCH", { values })).data);
   }
 
-  saveReviewSettings(id: Id, values: { reviews_on?: boolean; reviews_public?: boolean; review_link?: string | null }): Promise<Row> {
-    return answer(() => this.change("settings", id, values));
+  saveReviewSettings(id: Id, values: ReviewSettings): Promise<Row> {
+    return answer(() => this.change("settings", id, { ...values }));
+  }
+
+  /** Why each waits (Adminium's `GET /reviews/<connection>/<reviews table>/holds`): advice only, so a read that fails gives none. */
+  async reviewHolds(ids: readonly string[]): Promise<Map<string, RvHold>> {
+    if (this.cfg.addOns["forms"] === undefined || ids.length === 0) return new Map();
+    try {
+      const conn = this.cfg.connectionId ?? (await this.t.connection());
+      return await readHolds((path) => this.t.get(path), conn, this.formsTable("reviews"), ids);
+    } catch {
+      return new Map();
+    }
+  }
+
+  /** The bootstrap's `reviews.delete`: Adminium's Super Admin and Admin, unless the owner gave it to someone else. */
+  async mayDeleteReviews(): Promise<boolean> {
+    try {
+      return (await this.t.systemActions()).includes("reviews.delete");
+    } catch {
+      return false;
+    }
+  }
+
+  deleteReview(id: Id, reason: RvReason): Promise<void> {
+    return answer(async () => {
+      const conn = this.cfg.connectionId ?? (await this.t.connection());
+      await deleteReview((path, body) => this.mutate(path, "POST", body), conn, this.formsTable("reviews"), String(id), reason);
+    });
   }
 
   /** The guest site beside the desk: Adminium serves an app's two sides as `/apps/<key>[/<slug>]/staff/` and `…/customer/`. */

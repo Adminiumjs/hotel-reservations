@@ -255,7 +255,8 @@ export interface HouseV {
    * Whether the house asks guests for a review after their stay (`reviews_on`: the reservation's notice line
    * and box), whether the guest site shows the published reviews (`reviews_public`), and its page on a review site.
    */
-  reviews: { asks: boolean; shown: boolean; elsewhere: string | null };
+  /** Asking, showing, how a new review goes out (`reviews_publish`, empty until read) and the house's page elsewhere. */
+  reviews: { asks: boolean; shown: boolean; mode: string | null; elsewhere: string | null };
 }
 
 export interface WorldV {
@@ -321,7 +322,7 @@ export function houseOf(settings: Row, logoUrl: string | null = null): HouseV {
     emailsOn: settings["guest_emails_on"] !== false,
     // A row from before guests' reviews has neither switch: it asks for nothing, and shows what Forms serves.
     // SQLite and MySQL answer a yes/no as 1 or 0.
-    reviews: { asks: yes(settings["reviews_on"]), shown: settings["reviews_public"] === null || settings["reviews_public"] === undefined || yes(settings["reviews_public"]), elsewhere: given(settings["review_link"]) },
+    reviews: { asks: yes(settings["reviews_on"]), shown: settings["reviews_public"] === null || settings["reviews_public"] === undefined || yes(settings["reviews_public"]), mode: given(settings["reviews_publish"]), elsewhere: given(settings["review_link"]) },
     payAtBooking: settings["pay_at_booking"] === "optional" || settings["pay_at_booking"] === "required" ? settings["pay_at_booking"] : "none",
     payHowMuch: settings["pay_how_much"] === "whole_stay" ? "whole_stay" : "one_night",
     autoRefund: settings["auto_refund"] !== false,

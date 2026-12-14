@@ -21,7 +21,7 @@ import { EARS, isSurfaceRefusal, listenForSurface, type SurfaceEars } from "../a
 import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
 import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
 
-import { reviewsSource, type RvOpen, type RvSent, type RvSource } from "../reviews-module/index.ts";
+import { reviewsSource, takenOf, type RvOpen, type RvSent, type RvSource, type RvTaken } from "../reviews-module/index.ts";
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
 import { keptSession, tabStorage, type KeptSession } from "./keptSession.ts";
 import { publicRefs, type Refs } from "./publicRefs.ts";
@@ -227,8 +227,8 @@ export class AdminiumGuest implements GuestPort {
     return this.raw<{ data: RvOpen }>("/api/v1/public/review-link", { method: "POST", body: JSON.stringify({ token }) }).then((reply) => reply.data);
   }
 
-  async sendReviewLink(token: string, review: RvSent): Promise<void> {
-    await this.raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) });
+  async sendReviewLink(token: string, review: RvSent): Promise<RvTaken> {
+    return takenOf(await this.raw("/api/v1/public/review-link/take", { method: "POST", body: JSON.stringify({ token, stars: review.stars, ...(review.title === null ? {} : { title: review.title }), body: review.body }) }));
   }
 
   // ── the house ──────────────────────────────────────────────────────────────

@@ -19,3 +19,9 @@
 .wh-rvp-reason { display: flex; align-items: center; gap: 8px; font-size: var(--text-sm); cursor: pointer; }
 .wh-rvp-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .wh-sk-note[data-tone="warn"] { background: var(--warn-soft); }
+/* The module's staff parts on the desk's own look: Delete's button and the held note on a warning ground. */
+.wh-rvp-danger { background: var(--danger-solid); border-color: var(--danger-solid); color: #fff; }
+.wh-rvp-warn { padding: 10px 12px; border-radius: var(--radius-control); background: var(--warn-soft); color: var(--fg); font-size: var(--text-sm); line-height: 1.5; }
+.wh-rvp-title { margin: 0; font-size: var(--text-md); font-weight: var(--weight-bold); }
+.wh-rvp-delete { padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface-2); }
+.wh-rvp-del-open { display: contents; }

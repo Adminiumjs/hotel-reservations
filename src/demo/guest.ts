@@ -13,7 +13,7 @@
 import type { PageEntry, ServedPage } from "../app/pages.ts";
 import { demoPage, demoPageList, pagesAsked } from "./pages.ts";
 import { demoReviewSource, readDemoLink, takeDemoLink } from "./reviews.ts";
-import type { RvOpen, RvSent, RvSource } from "../reviews-module/index.ts";
+import type { RvOpen, RvSent, RvSource, RvTaken } from "../reviews-module/index.ts";
 import type { GuestPort, House, NightQuestion, StayWithLines } from "../data/ports.ts";
 import { ApiError, type ClaimReply, type ExtraAvailability, type Id, type LegalTexts, type QuoteReply, type Row, type StayBody, type StayReply, type NightAnswer } from "../data/wire.ts";
 import { byPosition, Engine, notFound, randomCode, refusedValue, type Writer } from "./engine.ts";
@@ -139,9 +139,9 @@ export class DemoGuest implements GuestPort {
     return readDemoLink(this.world, token);
   }
 
-  async sendReviewLink(token: string, review: RvSent): Promise<void> {
+  async sendReviewLink(token: string, review: RvSent): Promise<RvTaken> {
     await this.wait(this.latency.write);
-    this.engine.write(() => takeDemoLink(this.world, token, review));
+    return this.engine.write(() => takeDemoLink(this.world, token, review));
   }
 
   async house(): Promise<House> {

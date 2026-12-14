@@ -201,8 +201,3 @@ html:has([data-wh-closed]) { background: var(--bg); }
 .wh-gate-btn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 11px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); color: var(--fg); font: inherit; font-size: calc(var(--text-sm) + 0.5px); font-weight: var(--weight-bold); text-decoration: none; cursor: pointer; }
 .wh-gate-btn[data-primary] { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
 .wh-gate-why { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 18px; padding: 11px 13px; border-radius: var(--radius-control); background: var(--info-soft); color: var(--fg); font-size: var(--text-sm); line-height: 1.5; }
-
-/* ── The reviews module's fields on the house's control edge (`--border-control`, 3:1 and more, as every other field
-   of the default look): "How was your stay?"'s title and words, the full page's filters and its pages. The module
-   draws them on `--border-strong`, 1.2:1 on the card. ────────────────────────────────────────────────────────── */
-[data-wh-root] .rv-input, [data-wh-root] .rv-select, [data-wh-root] .rv-pager-n:not([aria-current="page"]), [data-wh-root] .rv-pager-step { border-color: var(--border-control); }
