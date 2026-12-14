@@ -17,7 +17,14 @@
  *     guest site's own door reads it (the room
  *     type's name), takes one review (with a title) into Forms & surveys, waiting, and stamps the stay; a second is
  *     refused; published, the guest site's reviews read it, and the desk's Reviews screen lists it;
- *   - and once the stay is reviewed, the reminder is never sent.
+ *   - once the stay is reviewed, the reminder is never sent;
+ *   - how new reviews go out: a new install checks each one first (taken, it waits, and the page is told so); in
+ *     "publish at once, hold flagged ones" a review goes up at once and into the totals, and one the filter flags
+ *     waits with the filter's reason, which the desk's door reads;
+ *   - Delete, with a reason, is Adminium's Admin's: the house's manager is not offered it and is refused; deleted, a
+ *     review leaves the totals, and its stay can't be reviewed again;
+ *   - while the site shows no reviews the guest site's key reads none, a review taken then stays private, and nobody
+ *     can publish it, not even once the site shows reviews again.
  *
  * It runs with `ADMINIUM_CONTRACT=1` where a built Adminium and a built Forms & surveys are, and says why it skipped
  * otherwise. Its ports start at `CONTRACT_PORT_BASE` + 300, three an engine.
@@ -98,6 +105,8 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
       it("starts asking nobody and showing reviews, and queues nothing for a stay checked out while it asks nobody", async () => {
         const row = await settings();
         expect([row["reviews_on"], row["reviews_public"], row["reviews_public_since"] ?? null]).toEqual([false, true, null]);
+        // How new reviews go out: checked first, on every install (no seed can write the settings row), not yet answered.
+        expect([row["reviews_publish"], row["reviews_publish_asked"] ?? null]).toEqual(["check", null]);
         const stay = await stayed(await reserved("ada"));
         expect([stay["status"], stay["channel"]]).toEqual(["departed", "online"]);
         await new Promise((resolve) => setTimeout(resolve, 3_000));
@@ -121,6 +130,15 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
             ["review-request", tenAfter(TODAY, 1), "queued"],
           ].sort(),
         );
+      }, 300_000);
+
+      /** Three more, checked out today: their requests go out with Bea's, and each is answered under another setting. */
+      const later = {} as Record<"fay" | "gus" | "hal", Row>;
+      it("asks three more guests, whose reviews come under the other settings", async () => {
+        for (const who of ["fay", "gus", "hal"] as const) {
+          later[who] = await stayed(await reserved(who));
+          await until(async () => ((await reviewMails(later[who])).length === 2 ? true : undefined), `${who}'s review request and reminder`, 60_000);
+        }
       }, 300_000);
 
       it("queues none for a stay whose box said no", async () => {
@@ -169,7 +187,8 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
         const guest = await stand.guestOf();
         const open = await guest.readReviewLink!(token!);
         expect([open.open, open.reviewedAt, open.about]).toEqual([true, null, "Garden double"]);
-        await guest.sendReviewLink!(token!, { stars: 5, title: "Birdsong all night", body: "Quiet, and the garden door is lovely." });
+        // Checked first: it waits, and the page is told so.
+        expect(await guest.sendReviewLink!(token!, { stars: 5, title: "Birdsong all night", body: "Quiet, and the garden door is lovely." })).toEqual({ state: "waiting" });
         await expect(guest.sendReviewLink!(token!, { stars: 1, title: null, body: null })).rejects.toBeTruthy();
         const review = await until(async () => (await stand.rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(asked.id)), "the review in Forms", 30_000);
         expect([review["state"], Number(review["stars"]), review["title"], review["about_name"], String(review["about_key"])]).toEqual(["waiting", 5, "Birdsong all night", "Garden double", String(asked["room_type_id"])]);
@@ -198,6 +217,70 @@ describe.skipIf(why !== null)(`the review e-mail${why === null ? "" : ` — skip
         }, "the reminder to leave the queue", 180_000);
         expect(reminder["status"], JSON.stringify(reminder)).not.toBe("sent");
         expect((await inbox()).filter((m) => m.to.includes(mail("bea")) && REMINDER.test(m.subject))).toEqual([]);
+      }, 300_000);
+
+      /** The link in the request e-mail one of the three got (it went out with Bea's). */
+      const linkOf = async (who: "fay" | "gus" | "hal"): Promise<string> => {
+        const sent = (await inbox()).find((m) => m.to.includes(mail(who)) && REQUEST.test(m.subject));
+        const link = /\/review#([A-Za-z0-9_.-]{40,})/.exec(sent?.html ?? "")?.[1] ?? "";
+        expect(link, `${who}'s request`).not.toBe("");
+        return link;
+      };
+      const reviewOf = async (stay: Row): Promise<Row> => until(async () => (await stand.rows("forms_reviews")).find((r) => String(r["subject_key"]) === String(stay.id)), `the review of stay ${String(stay.id)}`, 30_000);
+      const setHouse = async (values: Record<string, unknown>) => patch("settings", (await settings())["id"], values);
+      const totals = async (count: number) =>
+        until(async () => {
+          const now = await (await stand.guestOf()).reviews().totals(null);
+          return (now?.count ?? 0) === count ? (now ?? { count: 0, sum: 0 }) : undefined;
+        }, `the house's totals at ${String(count)}`, 30_000);
+
+      let flagged: Row;
+      it("publishes at once where the house says so, into the totals, and holds one the filter flags, saying why", async () => {
+        await setHouse({ reviews_publish: "hold" });
+        const guest = await stand.guestOf();
+        expect(await guest.sendReviewLink(await linkOf("fay"), { stars: 4, title: null, body: "Warm room, and breakfast was early enough for the ferry." })).toEqual({ state: "published" });
+        expect((await reviewOf(later.fay))["state"]).toBe("published");
+        expect([(await totals(2)).count, (await totals(2)).sum]).toEqual([2, 9]);
+        expect(await guest.sendReviewLink(await linkOf("gus"), { stars: 5, title: null, body: "BEST HOTEL ON THE WHOLE HARBOUR, EVERY SINGLE TIME" })).toEqual({ state: "waiting" });
+        flagged = await reviewOf(later.gus);
+        expect(flagged["state"]).toBe("waiting");
+        const { desk } = await stand.deskOf();
+        const fay = String((await reviewOf(later.fay)).id);
+        const holds = await desk.reviewHolds([String(flagged.id), fay]);
+        expect(holds.get(String(flagged.id))).toEqual({ id: String(flagged.id), reasons: ["shouting"], private: null, mode: "hold", held: true });
+        expect(holds.get(fay)).toMatchObject({ private: null, mode: "hold", held: false });
+      }, 300_000);
+
+      it("deletes a review for good with a reason: Adminium's Admin's to do, never the house's manager's", async () => {
+        const manager = await stand.person("hotel-manager", mail("lea"), "Lea M.");
+        expect(await manager.desk.mayDeleteReviews()).toBe(false);
+        await expect(manager.desk.deleteReview(flagged.id, "looks-fake")).rejects.toMatchObject({ status: 403 });
+        expect((await stand.rows("forms_reviews")).some((r) => String(r.id) === String(flagged.id))).toBe(true);
+        const { desk } = await stand.deskOf();
+        expect(await desk.mayDeleteReviews()).toBe(true);
+        await desk.deleteReview(flagged.id, "looks-fake");
+        expect((await stand.rows("forms_reviews")).some((r) => String(r.id) === String(flagged.id))).toBe(false);
+        // A published one leaves the totals with it, and its stay can't be reviewed again.
+        const fay = await reviewOf(later.fay);
+        await desk.deleteReview(fay.id, "author-asked");
+        expect([(await totals(1)).count, (await totals(1)).sum]).toEqual([1, 5]);
+        await expect((await stand.guestOf()).sendReviewLink(await linkOf("fay"), { stars: 2, title: null, body: "Again." })).rejects.toBeTruthy();
+        expect((await stand.rows("forms_reviews")).some((r) => String(r["subject_key"]) === String(later.fay.id))).toBe(false);
+      }, 300_000);
+
+      it("while the site shows none: the key reads none, a review taken then stays private, for good", async () => {
+        await setHouse({ reviews_public: false });
+        const guest = await stand.guestOf();
+        expect(await guest.reviews().totals(null)).toBeNull();
+        expect(await guest.sendReviewLink(await linkOf("hal"), { stars: 3, title: null, body: "Fine, the lift was slow." })).toEqual({ state: "waiting" });
+        const kept = await reviewOf(later.hal);
+        const { desk } = await stand.deskOf();
+        expect((await desk.reviewHolds([String(kept.id)])).get(String(kept.id))).toMatchObject({ private: "site-off", held: false });
+        const publish = () => stand.staff.patch(`${stand.data("forms_reviews")}/${String(kept.id)}`, { values: { state: "published" } });
+        expect((await publish()).status).toBe(403);
+        await setHouse({ reviews_public: true });
+        expect((await publish()).status).toBe(403);
+        expect((await reviewOf(later.hal))["state"]).toBe("waiting");
       }, 300_000);
     });
   });
