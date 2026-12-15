@@ -118,10 +118,10 @@ const LEGAL_COLUMNS: Record<string, string[]> = {
 /**
  * Reviews (0.3.12): the house's two switches, when the site began showing them, the flag the e-mails read and its link
  * on a review site; a stay's moment from which it may be asked, the desk's tick, the guest's no, whether it is asked
- * and when the review came.
+ * and when the review came; and (0.3.13) how new reviews go out, and when the owner answered the note about it.
  */
 const REVIEW_COLUMNS: Record<string, string[]> = {
-  settings: ["review_link", "reviews_on", "reviews_public", "reviews_public_since", "reviews_shown"],
+  settings: ["review_link", "reviews_on", "reviews_public", "reviews_public_since", "reviews_publish", "reviews_publish_asked", "reviews_shown"],
   stays: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
 };
 const NEW_COLUMNS: Record<string, string[]> = {
@@ -166,6 +166,8 @@ const PAY_DEFAULTS: Record<string, Record<string, unknown[]>> = {
     // Reviews (0.3.12): asking is off (a no, as every yes/no) and the guest site would show them once published: its
     // own default, a yes. Nothing is published, and nobody asked, until the owner turns asking on.
     reviews_public: [true, 1, "1", "true", "t"],
+    // (0.3.13) Every review checked first, as before; the note about it not yet answered (empty).
+    reviews_publish: ["check"],
   },
   // Every price, stay and line that was there: 0, typed (and read) with tax added on top, as it always was.
   room_types: { vat_in: [0, "0"] },
