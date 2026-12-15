@@ -120,6 +120,12 @@
       "version": "0.3.12",
       "integrity": "sha512-rFqL2BLBGaVlXuVhMly4GIin0U8+0s9qzDwBo6rUTU7/c8qfr8Y4mzDgLfh3kzH1+1FbRmB/wXteuPPRlmyBbg==",
       "publishedAt": "2026-12-14T13:24:58.000Z"
+    },
+    {
+      "name": "@adminiumjs/app-hotel",
+      "version": "0.3.13",
+      "integrity": "sha512-CK2kjnbWx2fsox/9W5RtqmMK0MXeEYthxoYPr3U21MbFpML7FmP9XMHGFNyy8+UB5HN27IRjpp0EXa6uZ4cxKw==",
+      "publishedAt": "2026-12-15T04:43:55.000Z"
     }
   ]
 }
