@@ -9,7 +9,7 @@
     "name": "Adminium",
     "url": "https://adminium.dev"
   },
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "description": {
     "key": "mft.hotel.desc",
     "fallback": "A small hotel's guest site and front desk: guests search, reserve and manage their stays, the desk checks them in and out and keeps the folio — every price, room, reference and status decided by your own database."
