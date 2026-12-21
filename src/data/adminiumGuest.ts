@@ -19,7 +19,7 @@
  */
 import { EARS, isSurfaceRefusal, listenForSurface, type SurfaceEars } from "../app/gate.ts";
 import { readPages, type PageEntry, type PagesAt, type ServedPage } from "../app/pages.ts";
-import { createPublicClient, pictureUrl, PublicApiError, type PublicClient } from "@adminiumjs/public-client";
+import { createPublicClient, pictureUrl, PublicApiError, type PublicClient, type SessionEnded } from "@adminiumjs/public-client";
 
 import { reviewsSource, takenOf, type RvOpen, type RvSent, type RvSource, type RvTaken } from "../reviews-module/index.ts";
 import type { GuestOffers, GuestPort, House, NightQuestion, StayWithLines } from "./ports.ts";
@@ -171,10 +171,11 @@ export class AdminiumGuest implements GuestPort {
       return res;
     };
     // A session ended elsewhere (signed out on every device, the details deleted): the tab lets go of it at once.
-    const ended = (kept: () => KeptSession | null) => (reason: "elsewhere" | "forgotten") => {
+    // Any other end Adminium names reads as signed out on every device.
+    const ended = (kept: () => KeptSession | null) => (reason: SessionEnded) => {
       kept()?.drop();
       if (kept() === this.linkSession) this.linkedId = null;
-      for (const listener of this.endedListeners) listener(reason);
+      for (const listener of this.endedListeners) listener(reason === "forgotten" ? "forgotten" : "elsewhere");
     };
     const csrf = config.rehearsal === undefined ? {} : { csrfToken: config.rehearsal.csrfToken };
     const customer = createPublicClient({ baseUrl: config.baseUrl, publishableKey: config.publishableKey, fetch: tapped, onSessionEnded: ended(() => this.customerSession), ...csrf });

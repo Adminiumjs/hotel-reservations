@@ -37,6 +37,8 @@ function transport(routes: Record<string, (sent: Sent) => unknown>) {
     systemActions: async () => [],
     onSessionEnded: () => undefined,
     csrf: () => "csrf",
+    upload: async () => ({}) as never,
+    bytes: async () => ({}) as never,
   };
   return { t, sent };
 }
