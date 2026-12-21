@@ -237,6 +237,9 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Updating to 0.3.14.** 0.3.14 needs Adminium 0.4.0-rc.8 or later, as 0.3.13 did. It updates a 0.3.13 install in place,
+changes no table and keeps every row. It is the first version licensed under MIT (earlier versions stay AGPL-3.0).
+
 **Updating to 0.3.13.** 0.3.13 needs Adminium 0.4.0-rc.8 or later: update Adminium first, then the app. It updates a
 0.3.12 install in place and keeps every row, and every review as it was: a waiting one stays waiting. The desk's Reviews
 screen now sets how new reviews go out: "Check each one first" (where every house starts, updated or new, since no

@@ -25,9 +25,11 @@ import { textTemplates } from "./texts.ts";
  * This release: how new reviews go out, set by the house (checked first,
  * published at once with flagged ones held, or published at once), why a
  * review waits, Delete for Adminium's Super Admin and Admin, and the thanks
- * saying where a review went. Needs Adminium 0.4.0-rc.8.
+ * saying where a review went. Needs Adminium 0.4.0-rc.8. 0.3.14 changes no
+ * table: it is the first version licensed under MIT, built on Adminium's MIT
+ * packages 0.4.4.
  */
-export const VERSION = "0.3.13";
+export const VERSION = "0.3.14";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night
