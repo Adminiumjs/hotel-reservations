@@ -30,7 +30,7 @@ import { DemoAdminium } from "../../demo/adminium.ts";
 import { tr } from "../../i18n/tr.ts";
 import { buildManifest, CUSTOMER_ROUTES, SKIN_CONTRACT } from "../../manifest/build.ts";
 import { GUEST_VIEWS, PAGE_ADDRESS, PAGES_PREFIX, SURFACE_NAV } from "../../surface-nav.ts";
-import { ICON_NAMES, iconOf } from "../icons.ts";
+import { ICON_NAMES, ICONS, iconOf } from "../icons.ts";
 import { FREE_VIEWS, HOSTS, HOUSE_ONLY, REQUIRED_HOSTS, REUSABLE, RULES_SLOTS, screenName, SLOT_HOSTS, SLOT_PROPS, type SlotId } from "./props.ts";
 import { pathOfRoute } from "./kit.tsx";
 import { ROUTES, routeOf } from "./routes.ts";
@@ -74,6 +74,10 @@ describe("the guest site's skin contract", () => {
     expect([...(contract.icons ?? [])].sort()).toEqual([...ICON_NAMES].sort());
     for (const id of SLOT_IDS) expect(contract.slots[id]?.requiredHosts ?? [], id).toEqual(REQUIRED_HOSTS[id] ?? []);
     expect(Object.keys(contract.slots).filter((id) => contract.slots[id]?.reusable === true)).toEqual([...REUSABLE]);
+  });
+
+  it("draws a plain cup for the two old drink names, never a beer or a wine glass", () => {
+    expect([ICONS["beer"], ICONS["wine"]]).toEqual([ICONS["coffee"], ICONS["coffee"]]);
   });
 
   it("takes its screens from the guest router, and calls every screen but home, the rooms, Find us and not-found a rules screen", () => {

@@ -2,7 +2,8 @@
  * The icons the house's screens draw, by their Lucide names. Named imports, so only these ship;
  * a name the house typed that is not here (an extra's or a note's icon) draws a plain circle.
  * The skin contract lists every name, and a minor only adds: one that nothing of ours uses any more
- * ("beer", "wine") stays, so a skin made for an earlier contract still fits.
+ * ("beer", "wine") stays, so a skin made for an earlier contract still fits. Those two draw a plain cup:
+ * Adminium shows no alcohol.
  */
 import {
   WashingMachine,
@@ -16,7 +17,6 @@ import {
   Bed,
   BedDouble,
   BedSingle,
-  Beer,
   Bell,
   Bird,
   BookOpen,
@@ -98,7 +98,6 @@ import {
   Waves,
   Wifi,
   WifiOff,
-  Wine,
   Wrench,
   X,
   BadgeCheck,
@@ -130,7 +129,7 @@ export const ICONS: Record<string, LucideIcon> = {
   "bed": Bed,
   "bed-double": BedDouble,
   "bed-single": BedSingle,
-  "beer": Beer,
+  "beer": Coffee,
   "bell": Bell,
   "bird": Bird,
   "book-open": BookOpen,
@@ -214,7 +213,7 @@ export const ICONS: Record<string, LucideIcon> = {
   "waves": Waves,
   "wifi": Wifi,
   "wifi-off": WifiOff,
-  "wine": Wine,
+  "wine": Coffee,
   "wrench": Wrench,
   "x": X,
 };
