@@ -181,7 +181,7 @@ describe("converting the prices", () => {
         types: [{ id: 1, name: "Garden double", base_rate: "170.00", active: false, vat_in: 0 }],
         rates: [{ id: 2, name: "Weekend", amount: "-15.00", vat_in: 1 }],
         extras: [{ id: 3, label: "Breakfast", amount: "18" }],
-        items: [{ id: 4, label: "Wine", amount: "32.00" }],
+        items: [{ id: 4, label: "Picnic basket", amount: "32.00" }],
         features: [],
         rooms: [],
         notes: [],
@@ -193,7 +193,7 @@ describe("converting the prices", () => {
       ["room_types", "Garden double", "170.00", "187.00", false],
       ["rate_rules", "Weekend", "-15.00", "-16.50", true],
       ["extras", "Breakfast", "18.00", "19.80", false],
-      ["charge_items", "Wine", "32.00", "35.20", false],
+      ["charge_items", "Picnic basket", "32.00", "35.20", false],
     ]);
   });
 

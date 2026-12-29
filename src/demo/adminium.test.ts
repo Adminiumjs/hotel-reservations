@@ -386,14 +386,14 @@ describe("the desk's day", () => {
     expect(await outcome(() => h.a.desk.edit(made.data.id, { texts_ok: true }, undefined, []))).not.toBe("ok");
   });
 
-  it("voids only as a manager; voiding the bottle on a paid-up folio is refused", async () => {
+  it("voids only as a manager; voiding the picnic basket on a paid-up folio is refused", async () => {
     const h = house();
     const teodor = h.stay("WH-S3283");
-    const bottle = h.a.world.all("charges").find((c) => c["stay_id"] === teodor.id)!;
-    expect(await outcome(() => h.a.desk.voidRow("charges", bottle.id, "Wrong room"))).toBe("FORBIDDEN");
+    const basket = h.a.world.all("charges").find((c) => c["stay_id"] === teodor.id)!;
+    expect(await outcome(() => h.a.desk.voidRow("charges", basket.id, "Wrong room"))).toBe("FORBIDDEN");
     await h.a.desk.recordPayment(teodor.id, { kind: "taken", amount: "1099.03", method: "card" });
     h.a.desk.person = PEOPLE.manager;
-    expect(await outcome(() => h.a.desk.voidRow("charges", bottle.id, "Wrong room"))).toBe("BALANCE_EXCEEDED");
+    expect(await outcome(() => h.a.desk.voidRow("charges", basket.id, "Wrong room"))).toBe("BALANCE_EXCEEDED");
     const card = h.a.world.all("payments").find((p) => p["stay_id"] === teodor.id && Number(p["amount"]) === 500)!;
     await h.a.desk.voidRow("payments", card.id, "Recorded twice");
     expect(money(h.stay("WH-S3283")["balance"])).toBe("500.00");
@@ -411,9 +411,9 @@ describe("the desk's day", () => {
   it("prices a charge from the list itself, and takes 'something else' only with a note", async () => {
     const h = house();
     const priya = h.stay("WH-S3303");
-    const wine = h.a.world.all("charge_items").find((i) => i["label"] === "A glass of house wine")!;
-    const charge = await h.a.desk.addCharge(priya.id, { itemId: wine.id });
-    expect([h.a.world.get("charges", charge.id)!["label"], money(h.a.world.get("charges", charge.id)!["amount"])]).toEqual(["A glass of house wine", "9.00"]);
+    const tea = h.a.world.all("charge_items").find((i) => i["label"] === "A pot of tea for two")!;
+    const charge = await h.a.desk.addCharge(priya.id, { itemId: tea.id });
+    expect([h.a.world.get("charges", charge.id)!["label"], money(h.a.world.get("charges", charge.id)!["amount"])]).toEqual(["A pot of tea for two", "9.00"]);
     expect(await outcome(() => h.a.desk.addCharge(priya.id, { label: "Flowers", amount: "20.00", note: "" }))).toBe("VALIDATION_FAILED");
   });
 

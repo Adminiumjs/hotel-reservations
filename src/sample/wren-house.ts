@@ -197,17 +197,17 @@ export const EXTRAS: Record<ExtraKey, { code: string; label: string; short: stri
 };
 export const EXTRA_ORDER: ExtraKey[] = ["breakfast", "parking", "late"];
 
-export type ItemKey = "breakfast1" | "parking1" | "late1" | "wine" | "ale" | "sandwich" | "red";
+export type ItemKey = "breakfast1" | "parking1" | "late1" | "tea" | "lemonade" | "sandwich" | "picnic";
 export const CHARGE_ITEMS: Record<ItemKey, { label: string; detail: string; amount: number; icon: string; extra?: ExtraKey }> = {
   breakfast1: { label: "Breakfast, one morning", detail: "one person", amount: 16, icon: "croissant", extra: "breakfast" },
   parking1: { label: "A night's parking", detail: "one night behind the house", amount: 14, icon: "car", extra: "parking" },
   late1: { label: "A late leaving", detail: "the room until 14:00", amount: 35, icon: "clock", extra: "late" },
-  wine: { label: "A glass of house wine", detail: "from the bar", amount: 9, icon: "wine" },
-  ale: { label: "A pint of Quay ale", detail: "from the bar", amount: 7, icon: "beer" },
+  tea: { label: "A pot of tea for two", detail: "from the kitchen", amount: 9, icon: "coffee" },
+  lemonade: { label: "A jug of fresh lemonade", detail: "from the kitchen", amount: 7, icon: "sun" },
   sandwich: { label: "Sandwiches from the kitchen", detail: "from the kitchen", amount: 12, icon: "sandwich" },
-  red: { label: "A bottle of the house red", detail: "from the bar", amount: 32, icon: "wine" },
+  picnic: { label: "A picnic basket for the day", detail: "from the kitchen", amount: 32, icon: "trees" },
 };
-export const ITEM_ORDER: ItemKey[] = ["breakfast1", "parking1", "late1", "wine", "ale", "sandwich", "red"];
+export const ITEM_ORDER: ItemKey[] = ["breakfast1", "parking1", "late1", "tea", "lemonade", "sandwich", "picnic"];
 
 // ── the book ────────────────────────────────────────────────────────────────
 
@@ -269,7 +269,7 @@ export const STAYS: Stay[] = [
   st(3281, "Callum", "Reece", "snug", 101, -2, 0, 1, "19:00", [], "in_house", { settled: [0, "08:25"], channel: "desk" }),
   st(3282, "Marguerite", "Okafor", "harbour", 209, -3, 0, 2, "15:00", ["parking", "late"], "in_house", { settled: [0, "08:50"] }),
   st(3283, "Teodor", "Blank", "loft", 301, -5, 0, 3, "17:00", BP, "in_house", {
-    charges: [["red", -3, "taken in the garden"]],
+    charges: [["picnic", -3, "taken in the garden"]],
     payments: [[-5, "17:20", "card", 500]],
   }),
   // arrived this morning

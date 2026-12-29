@@ -794,7 +794,7 @@ export const TABLES: Table[] = [
           what: [{ column: "room_type_id", as: "item" }],
           nights: { from: "arrive", to: "depart", rate: "room_total" },
         },
-        // Each extra on the stay; a dropped one is no line. A charge at the bar is never reduced.
+        // Each extra on the stay; a dropped one is no line. A charge from the list is never reduced.
         {
           table: "stay_extras",
           via: "stay_id",

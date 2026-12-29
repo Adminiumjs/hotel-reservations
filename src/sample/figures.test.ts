@@ -148,7 +148,7 @@ describe("the folios the design opens", () => {
   const rule = RULES.perNights.find((r) => r.table === "stays" && r.column === "room_total")!;
   const nightsOf = (ref: number) => pricedNights(rule, stay(ref), rows, 2)!.map((n) => [n.date, n.rate.toFixed(2), n.tags.join(" · ")]);
 
-  it("WH-S3283 Teodor Blank: five nights, breakfast for three, parking, the bottle of red; $500.00 by card; $1,099.03 owing", () => {
+  it("WH-S3283 Teodor Blank: five nights, breakfast for three, parking, the picnic basket; $500.00 by card; $1,099.03 owing", () => {
     expect(nightsOf(3283)).toEqual([
       ["2026-07-23", "215.00", ""],
       ["2026-07-24", "240.00", "Weekend"],
@@ -162,7 +162,7 @@ describe("the folios the design opens", () => {
       ["A space behind the house", "70.00"],
     ]);
     const charge = rows["charges"]!.find((c) => c["stay_id"] === stay(3283)["id"])!;
-    expect([charge["label"], money(charge["amount"]), charge["note"], charge["charged_on"]]).toEqual(["A bottle of the house red", "32.00", "taken in the garden", "2026-07-25"]);
+    expect([charge["label"], money(charge["amount"]), charge["note"], charge["charged_on"]]).toEqual(["A picnic basket for the day", "32.00", "taken in the garden", "2026-07-25"]);
     const paid = payments.filter((p) => p["stay_id"] === stay(3283)["id"]).map((p) => [p["method"], money(p["amount"]), p["paid_on"]]);
     expect(paid).toEqual([["card", "500.00", "2026-07-23"]]);
   });

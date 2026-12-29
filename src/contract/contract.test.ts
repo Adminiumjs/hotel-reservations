@@ -398,10 +398,10 @@ describe.skipIf(why !== null)(`the contract with a built Adminium${why === null 
         const { desk } = await deskOf(staff);
         const teo = byRef(await rows("stays"), "WH-S3283");
         expect(await refusalOf(() => desk.recordPayment(teo.id, { kind: "given_back", amount: "5.00", method: "cash" }))).toBe("VALIDATION_FAILED");
-        const wine = (await rows("charges")).find((c) => c["stay_id"] === teo.id)!;
-        const quote = await desk.quoteVoid("charges", wine.id);
+        const basket = (await rows("charges")).find((c) => c["stay_id"] === teo.id)!;
+        const quote = await desk.quoteVoid("charges", basket.id);
         expect(quote.refused).toBe(false);
-        await desk.voidRow("charges", wine.id, "Not theirs");
+        await desk.voidRow("charges", basket.id, "Not theirs");
         expect(money(byRef(await rows("stays"), "WH-S3283")["total"])).toBe(money(quote.total));
       }, 60_000);
 

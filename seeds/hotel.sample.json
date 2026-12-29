@@ -1332,21 +1332,21 @@
           "position": 3
         },
         {
-          "@label": "item:wine",
-          "label": "A glass of house wine",
-          "detail": "from the bar",
+          "@label": "item:tea",
+          "label": "A pot of tea for two",
+          "detail": "from the kitchen",
           "amount": 9,
-          "icon": "wine",
+          "icon": "coffee",
           "extra_id": null,
           "active": true,
           "position": 4
         },
         {
-          "@label": "item:ale",
-          "label": "A pint of Quay ale",
-          "detail": "from the bar",
+          "@label": "item:lemonade",
+          "label": "A jug of fresh lemonade",
+          "detail": "from the kitchen",
           "amount": 7,
-          "icon": "beer",
+          "icon": "sun",
           "extra_id": null,
           "active": true,
           "position": 5
@@ -1362,11 +1362,11 @@
           "position": 6
         },
         {
-          "@label": "item:red",
-          "label": "A bottle of the house red",
-          "detail": "from the bar",
+          "@label": "item:picnic",
+          "label": "A picnic basket for the day",
+          "detail": "from the kitchen",
           "amount": 32,
-          "icon": "wine",
+          "icon": "trees",
           "extra_id": null,
           "active": true,
           "position": 7
@@ -5518,7 +5518,7 @@
             "@ref": "stay:3283"
           },
           "charge_item_id": {
-            "@ref": "item:red"
+            "@ref": "item:picnic"
           },
           "note": "taken in the garden",
           "charged_on": {

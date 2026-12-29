@@ -156,7 +156,7 @@ describe.skipIf(why !== null)(`the law in force on a built Adminium${why === nul
         made.type = type.id;
         await H.create("rooms", { number: "1", room_type_id: type.id, floor: 1 });
         await H.create("rooms", { number: "2", room_type_id: type.id, floor: 1 });
-        const item = await H.create("charge_items", { label: "Wein", amount: 5.35, active: true });
+        const item = await H.create("charge_items", { label: "Limonade", amount: 5.35, active: true });
         made.item = item.id;
         expect([Number((await H.one("room_types", type.id))["vat_in"]), Number((await H.one("charge_items", item.id))["vat_in"])]).toEqual([1, 1]);
       }, 60_000);
