@@ -27,9 +27,10 @@ import { textTemplates } from "./texts.ts";
  * review waits, Delete for Adminium's Super Admin and Admin, and the thanks
  * saying where a review went. Needs Adminium 0.4.0-rc.8. 0.3.14 changes no
  * table: it is the first version licensed under MIT, built on Adminium's MIT
- * packages 0.4.4.
+ * packages 0.4.4. 0.3.15 changes no table either: the sample house sells tea,
+ * lemonade and a picnic basket, and no alcohol.
  */
-export const VERSION = "0.3.14";
+export const VERSION = "0.3.15";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night

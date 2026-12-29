@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "key": "hotel",
   "name": "Hotel Reservations",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "publisher": {
     "id": "adminium",
     "name": "Adminium",

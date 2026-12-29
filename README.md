@@ -237,6 +237,9 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Updating to 0.3.15.** 0.3.15 needs Adminium 0.4.0-rc.8 or later, as 0.3.14 did. It updates a 0.3.14 install in place,
+changes no table and keeps every row. The sample house no longer sells alcohol; sample data already added stays as it is.
+
 **Updating to 0.3.14.** 0.3.14 needs Adminium 0.4.0-rc.8 or later, as 0.3.13 did. It updates a 0.3.13 install in place,
 changes no table and keeps every row. It is the first version licensed under MIT (earlier versions stay AGPL-3.0).
 
