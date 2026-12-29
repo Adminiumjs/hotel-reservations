@@ -3,6 +3,12 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
+## 0.3.16 (December 2026)
+
+**Needs Adminium 0.4.0-rc.8 or later**, as 0.3.15 did. It updates a 0.3.15 install in place and keeps every row.
+
+- The app no longer draws a beer or a wine glass. A charge, a note or a skin that uses either icon name shows a plain cup.
+
 ## 0.3.15 (December 2026)
 
 **Needs Adminium 0.4.0-rc.8 or later**, as 0.3.14 did. It updates a 0.3.14 install in place and keeps every row.

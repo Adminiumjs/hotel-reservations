@@ -237,6 +237,9 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
+**Updating to 0.3.16.** 0.3.16 needs Adminium 0.4.0-rc.8 or later, as 0.3.15 did. It updates a 0.3.15 install in place,
+changes no table and keeps every row. The icons "beer" and "wine" now draw a plain cup.
+
 **Updating to 0.3.15.** 0.3.15 needs Adminium 0.4.0-rc.8 or later, as 0.3.14 did. It updates a 0.3.14 install in place,
 changes no table and keeps every row. The sample house no longer sells alcohol; sample data already added stays as it is.
 
