@@ -1219,7 +1219,7 @@ export function GuestView({ v }: { v: any }) {
                         </h2>
                         {" "}
                         <p style={st("margin:0 0 14px;font-size:var(--text-sm);color:var(--fg-subtle)")}>
-                          {tr("You can add or drop these later — nothing is settled until you leave.")}
+                          {v.rv.payOn ? tr("You can add or drop these later.") : tr("You can add or drop these later — nothing is settled until you leave.")}
                         </p>
                         {" "}
                         <div style={st("display:flex;flex-direction:column;gap:9px")}>
