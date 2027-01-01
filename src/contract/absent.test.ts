@@ -15,9 +15,9 @@
  *   - Offers & gift cards connected: a code and a gift card work, linen still
  *     does not show; one $100.00 card spent on two stays at once pays one;
  *   - Inventory connected too: check-out posts;
- *   - Offers & gift cards switched off for the house: it cannot answer, so no
- *     stay is saved — with no code either — and no card pays; the stay made
- *     before still reads, with what was taken off it;
+ *   - Offers & gift cards switched off for the house: a stay goes in at its
+ *     full price, a code is refused and writes nothing, and no card pays; the
+ *     stay made before still reads, with what was taken off it;
  *   - Inventory switched off: a guest is still checked out;
  *   - switched on again: as before.
  */
@@ -228,7 +228,7 @@ describe.skipIf(why !== null)(`with the add-ons away, half there, or unable to a
 
       // ── attached, and unable to answer ──────────────────────────────────────
 
-      it("with Offers & gift cards switched off for the house: no stay is saved, with no code either, and no card pays; what was recorded still reads", async () => {
+      it("with Offers & gift cards switched off for the house: a stay goes in at its full price, a code is refused and no card pays; what was recorded still reads", async () => {
         await switchFor("offers", false);
         const desk = await deskNow();
         const config = await desk.config();
@@ -236,11 +236,21 @@ describe.skipIf(why !== null)(`with the add-ons away, half there, or unable to a
         const guest = await stand.guestOf();
         expect((await guest.config()).offers).toBe(false);
         const before = (await stand.rows("stays")).length;
-        const plain = await refusal(guest.reserve(body({ first_name: "Hedra", last_name: "Pascoe", email: mail("hedra") }), `hedra-${engine}-${"h".repeat(28)}`));
-        expect(plain.status >= 400 && plain.status < 500, JSON.stringify([plain.code, plain.params])).toBe(true);
-        const atDesk = await refusal(desk.book({ ...body({ first_name: "Hedra", last_name: "Pascoe" }), clientKey: `hedra-desk-${engine}-${"h".repeat(24)}` }));
-        expect([atDesk.status, atDesk.params["reason"]], JSON.stringify([atDesk.code, atDesk.params])).toEqual([409, "add-on-unavailable"]);
-        expect((await stand.rows("stays")).length).toBe(before);
+        // Nobody answers for a reduction, so none is given: the guest's stay and the desk's are made at the whole price.
+        const plain = await guest.reserve(body({ first_name: "Hedra", last_name: "Pascoe", email: mail("hedra") }), `hedra-${engine}-${"h".repeat(28)}`);
+        const atDesk = await desk.book({ ...body({ first_name: "Hedra", last_name: "Pascoe" }), clientKey: `hedra-desk-${engine}-${"h".repeat(24)}` });
+        for (const made of [plain, atDesk]) {
+          const stored = await stand.one("stays", made.data.id);
+          expect([cents(stored["discount"]), cents(stored["room_discount"]), cents(stored["total"])]).toEqual(["0.00", "0.00", "327.00"]);
+        }
+        expect((await stand.rows("stays")).length).toBe(before + 2);
+        // A code is never dropped in silence: the guest would pay more than they were promised.
+        const codes = (await stand.rows("stay_codes")).length;
+        const withCode = await refusal(guest.reserve(body({ first_name: "Hedra", last_name: "Pascoe", email: mail("hedra2") }, ["MIDWEEK"]), `hedra-code-${engine}-${"h".repeat(24)}`));
+        expect(withCode.status >= 400 && withCode.status < 500, JSON.stringify([withCode.code, withCode.params])).toBe(true);
+        const codeAtDesk = await refusal(desk.book({ ...body({ first_name: "Hedra", last_name: "Pascoe" }, ["MIDWEEK"]), clientKey: `hedra-desk-code-${engine}-${"h".repeat(20)}` }));
+        expect(codeAtDesk.status >= 400 && codeAtDesk.status < 500, JSON.stringify([codeAtDesk.code, codeAtDesk.params])).toBe(true);
+        expect([(await stand.rows("stays")).length, (await stand.rows("stay_codes")).length]).toEqual([before + 2, codes]);
         const card = await cardWith("20.00");
         const owed = cents((await stand.one("stays", coded))["balance"]);
         const sent = await desk.recordCardPayment(coded, card.code, "20.00", key()).then((row) => row, (error: unknown) => error as ApiError);
@@ -256,20 +266,17 @@ describe.skipIf(why !== null)(`with the add-ons away, half there, or unable to a
         expect(folio.payments.filter((payment) => Number(payment["signed"]) > 0).length).toBe(2);
       }, 300_000);
 
-      it("with Inventory switched off for the house: it cannot answer, and a check-out is refused by name until it is on again", async () => {
-        // Booked while Offers & gift cards could answer.
+      it("with Inventory switched off for the house: a guest is checked out all the same, and so is the next once it is on again", async () => {
         await switchFor("offers", true);
         const desk = await deskNow();
         const leaving = await readyToLeave(desk, "Inira");
         await switchFor("inventory", false);
         expect((await (await deskNow()).config()).linen).toBe(false);
-        // Nothing of this house is linked to a stock item, so there is nothing Inventory lets go on without it:
-        // the save is refused, saying which kind of thing is in the way, and the guest is still in the house.
-        const refused = await refusal(desk.checkOut(leaving));
-        expect([refused.status, refused.code, refused.params["reason"]], JSON.stringify(refused.params)).toEqual([409, "POSTING_REFUSED", "add-on-unavailable"]);
-        expect((await stand.one("stays", leaving))["status"]).toBe("in_house");
-        await switchFor("inventory", true);
+        // A guest who has settled can leave, whatever the store is doing: nothing waits for the linen.
         expect((await desk.checkOut(leaving))["status"]).toBe("departed");
+        const next = await readyToLeave(desk, "Jory");
+        await switchFor("inventory", true);
+        expect((await desk.checkOut(next))["status"]).toBe("departed");
       }, 300_000);
 
       it("switched on again: a code is taken as before, and a guest's own page reads the reduction of the stay made earlier", async () => {

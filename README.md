@@ -369,19 +369,15 @@ Three things to know once an add-on is connected:
   names where it is kept. Inventory's own sample has a "Room turnover" kit,
   and this app's sample links the four room types to it. A check-out is never
   stopped because something is short — the stock manager finds it under "to
-  check". While Inventory is connected and switched off for the house (or
-  updating), a check-out still goes through for items that may run short and
-  is caught up afterwards; with nothing linked at all it is refused until
-  Inventory is on again, or its rule is switched off (Studio → the
-  reservations table → Stock rules).
+  check". While Inventory is switched off for the house (or
+  updating), a guest is checked out all the same; what was linked is caught up
+  afterwards.
 - *Offers & gift cards.* A code is typed when the reservation is made, and at
   no other time; moving a booked stay's dates prices it again under the same
   offer. Cancelling gives a limited code's use back; a no-show keeps it. While
-  Offers & gift cards is connected and cannot answer (switched off for the
-  house, or updating), **no reservation can be saved** — with no code either —
-  because its price could not be decided; switch the price rule off (Studio →
-  the reservations table → Offer rules) or disconnect the add-on to take
-  reservations at the plain price meanwhile.
+  Offers & gift cards is switched off for the house (or updating),
+  reservations are taken at the plain price; a code is refused rather than
+  dropped, and a gift card pays nothing until it is on again.
 - *Before disconnecting Offers & gift cards*, give back any gift card money
   that is to go back: afterwards the desk has no "Give back to the card", and
   what a card paid stays on the folio as a payment.
