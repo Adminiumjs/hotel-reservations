@@ -381,5 +381,10 @@
   "Check each one first": "مراجعة كل تقييم أولًا",
   "Publish at once, hold flagged ones": "النشر فورًا مع حجز التقييمات المُعلَّمة",
   "Publish at once, no filter": "النشر فورًا بلا فلتر",
-  "Review publishing note answered": "تم الرد على ملاحظة نشر التقييمات"
+  "Review publishing note answered": "تم الرد على ملاحظة نشر التقييمات",
+  "Dates set on": "تاريخ تحديد المواعيد",
+  "Cancelling costs nothing": "الإلغاء لا يكلّف شيئًا",
+  "Still to come": "لم يبدأ بعد",
+  "Still to cancel at no charge": "الإلغاء دون رسوم ما زال ممكنًا",
+  "Too late to cancel at no charge": "فات موعد الإلغاء دون رسوم"
 }

@@ -253,6 +253,10 @@ const EMPTY = { div: [0, 0] };
 const shownIf = (column: string) => ({ if: [{ gt: [{ coalesce: [column, 0] }, 0] }, column, EMPTY] });
 /** The guest chose to pay as they booked, and has not paid what that was yet. */
 const PAYING_NOW = { and: [{ eq: ["pay_now", true] }, { lt: [{ coalesce: ["paid", 0] }, "deposit"] }] };
+/** Money of this stay the house holds online, or is being sent online: what a late cancellation or a no-show keeps. */
+const ONLINE_AT_STAKE = { or: [{ gt: [{ coalesce: ["paid_online", 0] }, 0] }, { gt: [{ coalesce: ["pay_pending", 0] }, 0] }] };
+/** Whether the time to cancel at no charge was still to come when the dates were last set (empty hours: it was over). A stay from before that was kept counts from when it was made. */
+const OPEN_WHEN_SET = { gte: [{ coalesce: [{ if: [{ isNull: "dates_set_at" }, { hoursBetween: ["created_at", "cancel_by"] }, { hoursBetween: ["dates_set_at", "cancel_by"] }] }, -1] }, 0] };
 /** What the stay still owes, never below nothing. */
 const STILL_OWED = { max: [0, { sub: ["total", { coalesce: ["paid", 0] }] }] };
 
@@ -996,6 +1000,8 @@ export const TABLES: Table[] = [
           { columns: ["arrive"] },
         ),
       }),
+      // When the dates were last set, to know whether that time was still to come.
+      at("dates_set_at", "Dates set on", { ...opt, rules: stamp("now", { columns: ["arrive", "depart"] }) }),
       // When the room is ready on the arrival day, on the house's clock: what the arrival message is sent ahead of.
       at("arrive_at", "Room ready from", {
         ...opt,
@@ -1010,7 +1016,7 @@ export const TABLES: Table[] = [
       // Staff only: a person's name, or "guest" for the guest's own cancel.
       text("cancelled_by", 80, "Cancelled by", { ...opt, rules: stamp({ byOrigin: { public: "guest", staff: "user-name" } }, onStatus("cancelled")) }),
       // When the desk last emailed the folio: settled, or so far.
-      at("folio_sent_at", "Folio emailed", opt),
+      at("folio_sent_at", "Folio emailed", { ...opt, rules: { changes: [{ while: { column: "status", in: ["in_house", "departed"] } }] } }),
       at("folio_so_far_at", "Folio so far emailed", opt),
       at("no_show_marked_at", "Marked as a no-show", { ...opt, rules: { stamp: { set: "now", on: onStatus("no_show"), clearOnBack: true } } }),
       fk("customer_id", "customers", "Guest account", opt),
@@ -1097,6 +1103,12 @@ export const TABLES: Table[] = [
       money("online_full", "Paid online in full", { formula: { if: [{ and: [{ gt: [{ coalesce: ["paid_online", 0] }, 0] }, { lte: [STILL_OWED, 0] }] }, "paid_online", EMPTY] } }),
       money("online_kept", "Paid online and kept", { formula: shownIf("paid_online") }),
       money("online_back", "Given back online", { formula: shownIf("refunded_online") }),
+      // The emails' marks on what a cancellation costs, each empty unless it holds: nothing, as nothing was paid online;
+      // nothing until a time still to come when the dates were set; that time over already. And a stay still to come.
+      { ref: "cancel_plain", type: "int", nullable: true, label: l("Cancelling costs nothing"), rules: { personal: false, formula: { if: [ONLINE_AT_STAKE, EMPTY, 1] } } },
+      { ref: "cancel_open", type: "int", nullable: true, label: l("Still to cancel at no charge"), rules: { personal: false, formula: { if: [{ and: [ONLINE_AT_STAKE, OPEN_WHEN_SET] }, 1, EMPTY] } } },
+      { ref: "cancel_over", type: "int", nullable: true, label: l("Too late to cancel at no charge"), rules: { personal: false, formula: { if: [ONLINE_AT_STAKE, { if: [OPEN_WHEN_SET, EMPTY, 1] }, EMPTY] } } },
+      { ref: "to_come", type: "int", nullable: true, label: l("Still to come"), rules: { personal: false, formula: { if: [{ or: [{ eq: ["status", "booked"] }, { eq: ["status", "pending_payment"] }] }, 1, EMPTY] } } },
       // Set when the hold ended before the guest paid: the room went back, and nothing was taken.
       bool("pay_lapsed", "Not paid in time", false),
     ],

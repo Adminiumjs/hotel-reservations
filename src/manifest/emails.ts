@@ -75,11 +75,13 @@ export type EmailWords = Record<Exclude<Kind, PayKind | ReviewKind>, Words> & {
 };
 
 const NOTHING_CHARGED = "Nothing is charged.";
+/** The room and its nights: also the preview line of a late cancellation and a no-show, which may keep money paid online. */
+const THE_ROOM = "{{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}";
 const STILL_OPEN = "If you did not mean to cancel, write to {{practice.email}} or ring us on {{practice.phone}} and we will see what is still open.";
 
 export const EMAIL_EN: EmailWords = {
   reference: "Your reference",
-  theRoom: "{{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}",
+  theRoom: THE_ROOM,
   total: "Total",
   settle: "Nothing is taken online. You settle at the desk.",
   cancelBy: "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late.",
@@ -115,7 +117,7 @@ export const EMAIL_EN: EmailWords = {
   "stay-cancelled-self-late": {
     name: "Cancelled by the guest, late",
     subject: "Your reservation {{stay.ref}} is cancelled",
-    preheader: "Nothing is charged",
+    preheader: THE_ROOM,
     heading: "Your reservation is cancelled.",
     paras: [
       "You cancelled after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. Nothing is charged.",
@@ -132,7 +134,7 @@ export const EMAIL_EN: EmailWords = {
   "stay-cancelled-desk-late": {
     name: "Cancelled at the guest's request, late",
     subject: "Your reservation {{stay.ref}} is cancelled",
-    preheader: "Nothing is charged",
+    preheader: THE_ROOM,
     heading: "Your reservation is cancelled.",
     paras: [
       "As you asked, we have cancelled it. It was after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. Nothing is charged.",
@@ -152,7 +154,7 @@ export const EMAIL_EN: EmailWords = {
   "stay-no-show": {
     name: "We missed you",
     subject: "We missed you — {{stay.ref}}",
-    preheader: "Nothing is charged",
+    preheader: THE_ROOM,
     heading: "We missed you, {{recipient.first_name}}.",
     paras: [
       "We kept your room for {{stay.arrive.day_month}}, but you did not arrive, so reservation {{stay.ref}} is marked as a no-show. Nothing is charged.",
@@ -275,8 +277,15 @@ function settleBlocks(all: EmailWords, pay: PayWords): Block[] {
     when("settle", "settle_desk", all.settle),
   ];
 }
-/** Beside the cancellation rule: what the guest loses of a payment made online, or being made, after that time. */
-const keptRule = (pay: PayWords): Block[] => [when("kept-paid", "online_kept", pay.keptRule), when("kept-paying", "pay_pending", pay.keptRule)];
+/**
+ * What a cancellation costs: nothing, while nothing was paid online; free until a time, and what the house keeps of a
+ * payment made online (or being made) after it; or that the time was over already when the dates were set.
+ */
+const cancelBlocks = (all: EmailWords, pay: PayWords): Block[] => [
+  when("cancel", "cancel_plain", all.cancelBy),
+  when("cancel-open", "cancel_open", pay.openUntil),
+  when("cancel-over", "cancel_over", pay.openOver),
+];
 /** The folio's documents: an email that carries one, if Invoices & Receipts draws it. */
 const FOLIO: ReadonlySet<Kind> = new Set(["stay-folio", "stay-folio-owing", "stay-folio-owing-pay"]);
 
@@ -348,6 +357,8 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag
   } else if (kind === "stay-folio-owing-pay") {
     // While the stay can be paid online: what they owe, a button to pay it, and that the desk still takes it.
     blocks.push({ ...para("body", pay.owe), showWhen: { var: "pay_url" }, otherwise: w.paras.join(" ") });
+    // A late cancellation or a no-show keeps what is paid online: said before the button, while the stay is still to come.
+    blocks.push(when("pay-rule", "to_come", pay.payRule));
     blocks.push({ block: "email.button", id: "pay", data: { label: pay.payButton, url: "{{pay_url}}" }, showWhen: { var: "pay_url" } });
     blocks.push({ ...para("pay-note", pay.payNote), showWhen: { var: "pay_url" } });
   } else blocks.push(para("body", ...w.paras));
@@ -397,7 +408,7 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag
       showWhen: { var: "stay.money_vat" },
     });
     blocks.push(...settleBlocks(all, pay));
-    blocks.push(para("cancel", all.cancelBy), ...keptRule(pay), para("late", all.lateOrEarly));
+    blocks.push(...cancelBlocks(all, pay), para("late", all.lateOrEarly));
     // The house's own cancellation rules above stay as they are; the law's parts are a different thing: the terms the
     // stay was made under (left out while there are none), and while the EU parts show, that a stay on set dates
     // carries no right of withdrawal (legal-kit's words); then the version and when the guest accepted it.
@@ -413,7 +424,7 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag
   if (kind === "stay-dates-changed") {
     blocks.push({ block: "email.tax-breakdown", id: "totals", data: { lines: [{ label: all.totalWas, amount: "{{stay.total.money}}" }] } });
     blocks.push(...settleBlocks(all, pay));
-    blocks.push(para("cancel", all.cancelBy), ...keptRule(pay), para("late", all.lateOrEarly));
+    blocks.push(...cancelBlocks(all, pay), para("late", all.lateOrEarly));
   }
   // The reservation's own link goes only to the person it was made for, and
   // only in the confirmation and a new link they asked for.

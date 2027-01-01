@@ -109,6 +109,7 @@ export type Formula =
   | { coalesce: [Formula, Formula] }
   | { if: [Condition, Formula, Formula] }
   | { daysBetween: [string, string] }
+  | { hoursBetween: [string, string] }
   | { join: string[] };
 
 export type Condition =
@@ -194,7 +195,7 @@ export const COLUMNS: Record<string, Record<string, Fill>> = {
   extras: { code: null, label: REQUIRED, short: null, how: null, icon: null, amount: REQUIRED, per: "night", spaces: null, active: true, position: 0, vat_in: 0 },
   charge_items: { label: REQUIRED, detail: null, amount: REQUIRED, icon: null, extra_id: null, active: true, position: 0, vat_in: 0 },
   customers: { email: null, first_name: null, last_name: null, full_name: null, language: null, opt_in: false, mobile: null, forgotten_at: null, created_at: null },
-  stays: { ref_seq: null, ref: null, status: "booked", room_type_id: REQUIRED, room_id: null, arrive: REQUIRED, depart: REQUIRED, guests: 2, nights: null, first_name: REQUIRED, last_name: null, guest_name: null, email: null, mobile: null, arrival_time: null, note: null, bill_to: null, expect_by: null, language: null, channel: "online", room_total: null, extras_total: null, extras_nightly: null, charges_total: null, credits_total: null, discount: null, room_discount: null, vat_in_prices: 0, room_vat_in: null, room_basis: null, extras_gross: null, charges_gross: null, credits_gross: null, room_in_basis: null, gross_lines: null, vat_fix: null, subtotal: null, tax_rate: null, tax_label: null, tax: null, total: null, net_subtotal: null, money_net: null, money_vat: null, paid: null, balance: null, late_cancel: false, cancel_code: null, cancel_by: null, arrive_at: null, created_at: null, checked_in_at: null, checked_in_by: null, checked_out_at: null, checked_out_by: null, cancelled_at: null, cancelled_by: null, folio_sent_at: null, folio_so_far_at: null, no_show_marked_at: null, customer_id: null, customer_proved: null, link_token: null, link_stopped: false, client_key: null, opt_in: false, texts_ok: false, offers_ok: false, review_ask_from: null, told_reviews: false, no_review_request: false, review_ask: null, reviewed_at: null, legal_version: null, terms_accepted_at: null, legal_assumed: null, pay_now: false, pay_part: null, deposit: null, pay_due: null, taken_online: null, refunded_online: null, paid_online: null, pay_pending: null, settle_desk: null, online_part: null, online_full: null, online_kept: null, online_back: null, pay_lapsed: false },
+  stays: { ref_seq: null, ref: null, status: "booked", room_type_id: REQUIRED, room_id: null, arrive: REQUIRED, depart: REQUIRED, guests: 2, nights: null, first_name: REQUIRED, last_name: null, guest_name: null, email: null, mobile: null, arrival_time: null, note: null, bill_to: null, expect_by: null, language: null, channel: "online", room_total: null, extras_total: null, extras_nightly: null, charges_total: null, credits_total: null, discount: null, room_discount: null, vat_in_prices: 0, room_vat_in: null, room_basis: null, extras_gross: null, charges_gross: null, credits_gross: null, room_in_basis: null, gross_lines: null, vat_fix: null, subtotal: null, tax_rate: null, tax_label: null, tax: null, total: null, net_subtotal: null, money_net: null, money_vat: null, paid: null, balance: null, late_cancel: false, cancel_code: null, cancel_by: null, dates_set_at: null, arrive_at: null, created_at: null, checked_in_at: null, checked_in_by: null, checked_out_at: null, checked_out_by: null, cancelled_at: null, cancelled_by: null, folio_sent_at: null, folio_so_far_at: null, no_show_marked_at: null, customer_id: null, customer_proved: null, link_token: null, link_stopped: false, client_key: null, opt_in: false, texts_ok: false, offers_ok: false, review_ask_from: null, told_reviews: false, no_review_request: false, review_ask: null, reviewed_at: null, legal_version: null, terms_accepted_at: null, legal_assumed: null, pay_now: false, pay_part: null, deposit: null, pay_due: null, taken_online: null, refunded_online: null, paid_online: null, pay_pending: null, settle_desk: null, online_part: null, online_full: null, online_kept: null, online_back: null, cancel_plain: null, cancel_open: null, cancel_over: null, to_come: null, pay_lapsed: false },
   stay_extras: { stay_id: REQUIRED, extra_id: REQUIRED, state: "on", label: null, each: null, per: null, nights: null, guests: null, nightly: null, amount: null, added_at: null, discount: null, vat_in: 0, gross_part: null },
   stay_codes: { stay_id: REQUIRED, typed: null, code_id: null, voucher_id: null, removed_at: null, created_at: null },
   charges: { stay_id: REQUIRED, charge_item_id: null, label: null, amount: REQUIRED, note: null, charged_on: null, recorded_by: null, voided: false, void_reason: null, voided_at: null, voided_by: null, vat_in: 0, gross_part: null },
@@ -259,6 +260,10 @@ export const RULES: Rules = {
     { table: "stays", column: "online_full", scale: "currency", expr: {"if":[{"and":[{"gt":[{"coalesce":["paid_online",0]},0]},{"lte":[{"max":[0,{"sub":["total",{"coalesce":["paid",0]}]}]},0]}]},"paid_online",{"div":[0,0]}]} },
     { table: "stays", column: "online_kept", scale: "currency", expr: {"if":[{"gt":[{"coalesce":["paid_online",0]},0]},"paid_online",{"div":[0,0]}]} },
     { table: "stays", column: "online_back", scale: "currency", expr: {"if":[{"gt":[{"coalesce":["refunded_online",0]},0]},"refunded_online",{"div":[0,0]}]} },
+    { table: "stays", column: "cancel_plain", scale: 2, expr: {"if":[{"or":[{"gt":[{"coalesce":["paid_online",0]},0]},{"gt":[{"coalesce":["pay_pending",0]},0]}]},{"div":[0,0]},1]} },
+    { table: "stays", column: "cancel_open", scale: 2, expr: {"if":[{"and":[{"or":[{"gt":[{"coalesce":["paid_online",0]},0]},{"gt":[{"coalesce":["pay_pending",0]},0]}]},{"gte":[{"coalesce":[{"if":[{"isNull":"dates_set_at"},{"hoursBetween":["created_at","cancel_by"]},{"hoursBetween":["dates_set_at","cancel_by"]}]},-1]},0]}]},1,{"div":[0,0]}]} },
+    { table: "stays", column: "cancel_over", scale: 2, expr: {"if":[{"or":[{"gt":[{"coalesce":["paid_online",0]},0]},{"gt":[{"coalesce":["pay_pending",0]},0]}]},{"if":[{"gte":[{"coalesce":[{"if":[{"isNull":"dates_set_at"},{"hoursBetween":["created_at","cancel_by"]},{"hoursBetween":["dates_set_at","cancel_by"]}]},-1]},0]},{"div":[0,0]},1]},{"div":[0,0]}]} },
+    { table: "stays", column: "to_come", scale: 2, expr: {"if":[{"or":[{"eq":["status","booked"]},{"eq":["status","pending_payment"]}]},1,{"div":[0,0]}]} },
     { table: "stay_extras", column: "nightly", scale: "currency", expr: {"if":[{"eq":["per","person_night"]},{"mul":["each",{"coalesce":["guests",1]}]},{"if":[{"eq":["per","night"]},"each",0]}]} },
     { table: "stay_extras", column: "amount", scale: "currency", expr: {"if":[{"eq":["per","stay"]},"each",{"mul":["nightly",{"coalesce":["nights",0]}]}]} },
     { table: "stay_extras", column: "gross_part", scale: "currency", expr: {"if":[{"eq":["vat_in",1]},{"sub":["amount",{"coalesce":["discount",0]}]},0]} },
@@ -583,6 +588,12 @@ function evaluate(expr: Formula, row: Readonly<Record<string, unknown>>, scale: 
       const [start, end] = (args as [string, string]).map((column) => dayNumber(row[column]));
       if (start === null || end === null || end < start) return null;
       return { n: BigInt(end - start), d: 1n };
+    }
+    case "hoursBetween": {
+      const [start, end] = (args as [string, string]).map((column) => (row[column] === null || row[column] === undefined ? NaN : Date.parse(String(row[column]))));
+      // Empty when either is, or when the end comes first, as Adminium counts it.
+      if (!(end! >= start!)) return null;
+      return { n: BigInt(end! - start!), d: 3_600_000n };
     }
     default:
       return null;

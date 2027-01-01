@@ -381,5 +381,10 @@
   "Check each one first": "Každou nejdřív zkontrolovat",
   "Publish at once, hold flagged ones": "Zveřejnit hned, označené pozdržet",
   "Publish at once, no filter": "Zveřejnit hned, bez filtru",
-  "Review publishing note answered": "Upozornění ke zveřejňování zodpovězeno"
+  "Review publishing note answered": "Upozornění ke zveřejňování zodpovězeno",
+  "Dates set on": "Termín nastaven",
+  "Cancelling costs nothing": "Zrušení nic nestojí",
+  "Still to come": "Ještě nezačal",
+  "Still to cancel at no charge": "Zrušení bez poplatku ještě možné",
+  "Too late to cancel at no charge": "Na zrušení bez poplatku je pozdě"
 }

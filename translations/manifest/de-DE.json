@@ -381,5 +381,10 @@
   "Check each one first": "Jede zuerst prüfen",
   "Publish at once, hold flagged ones": "Sofort veröffentlichen, markierte zurückhalten",
   "Publish at once, no filter": "Sofort veröffentlichen, ohne Filter",
-  "Review publishing note answered": "Hinweis zur Veröffentlichung beantwortet"
+  "Review publishing note answered": "Hinweis zur Veröffentlichung beantwortet",
+  "Dates set on": "Daten festgelegt am",
+  "Cancelling costs nothing": "Stornieren kostet nichts",
+  "Still to come": "Noch bevorstehend",
+  "Still to cancel at no charge": "Stornierung ohne Kosten noch möglich",
+  "Too late to cancel at no charge": "Zu spät für eine Stornierung ohne Kosten"
 }

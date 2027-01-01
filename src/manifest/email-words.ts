@@ -67,17 +67,18 @@ function words(
     arrivingPara: string;
   },
 ): EmailWords {
-  const cancelled = (name: string, paras: string[]) => ({ name, subject: s.cancelledSubject, preheader: s.nothing.replace(/[.。]$/, ""), heading: s.cancelledHeading, paras });
+  // Late, or not come: money paid online may be kept, so the preview line names the room, never that nothing is charged.
+  const cancelled = (name: string, paras: string[], late = false) => ({ name, subject: s.cancelledSubject, preheader: late ? shared.theRoom : s.nothing.replace(/[.。]$/, ""), heading: s.cancelledHeading, paras });
   return {
     ...shared,
     "stay-made": { name: s.madeName, subject: s.madeSubject, preheader: s.madePre, heading: s.madeHeading, paras: [s.madePara], button: s.button },
     "stay-made-desk": { name: s.madeDeskName, subject: s.madeSubject, preheader: s.madeDeskPre, heading: s.madeHeading, paras: [s.madePara] },
     "stay-cancelled-self": cancelled(s.names.self, [s.nothing, s.stillOpen]),
-    "stay-cancelled-self-late": cancelled(s.names.selfLate, [s.selfLate, s.stillOpen]),
+    "stay-cancelled-self-late": cancelled(s.names.selfLate, [s.selfLate, s.stillOpen], true),
     "stay-cancelled-desk": cancelled(s.names.desk, [s.desk, s.stillOpen]),
-    "stay-cancelled-desk-late": cancelled(s.names.deskLate, [s.deskLate, s.stillOpen]),
+    "stay-cancelled-desk-late": cancelled(s.names.deskLate, [s.deskLate, s.stillOpen], true),
     "stay-cancelled-house": { name: s.names.house, subject: s.houseSubject, preheader: s.housePre, heading: s.houseHeading, paras: [s.housePara, s.houseRing] },
-    "stay-no-show": { name: s.names.noShow, subject: s.noShowSubject, preheader: s.nothing.replace(/[.。]$/, ""), heading: s.noShowHeading, paras: [s.noShowPara, s.noShowRing] },
+    "stay-no-show": { name: s.names.noShow, subject: s.noShowSubject, preheader: shared.theRoom, heading: s.noShowHeading, paras: [s.noShowPara, s.noShowRing] },
     "stay-dates-changed": { name: s.datesName, subject: s.datesSubject, preheader: s.datesPre, heading: s.datesHeading, paras: [s.datesBefore, s.datesNow] },
     "stay-new-link": { name: s.linkName, subject: s.linkSubject, preheader: s.linkPre, heading: s.linkHeading, paras: [s.linkPara, s.linkRing], button: s.button },
     "stay-folio": { name: s.folioName, subject: s.folioSubject, preheader: s.folioPre, heading: s.folioHeading, paras: [s.folioPara] },

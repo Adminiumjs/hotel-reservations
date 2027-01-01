@@ -6344,6 +6344,32 @@
             }
           },
           {
+            "ref": "dates_set_at",
+            "type": "timestamptz",
+            "label": {
+              "en-US": "Dates set on",
+              "de-DE": "Daten festgelegt am",
+              "fr-FR": "Dates fixées le",
+              "da-DK": "Datoer fastlagt den",
+              "cs-CZ": "Termín nastaven",
+              "ar-EG": "تاريخ تحديد المواعيد",
+              "zh-CN": "日期设定时间",
+              "zh-TW": "日期設定時間"
+            },
+            "nullable": true,
+            "rules": {
+              "stamp": {
+                "set": "now",
+                "on": {
+                  "columns": [
+                    "arrive",
+                    "depart"
+                  ]
+                }
+              }
+            }
+          },
+          {
             "ref": "arrive_at",
             "type": "timestamptz",
             "label": {
@@ -6574,7 +6600,20 @@
               "zh-CN": "已发送住宿结算单",
               "zh-TW": "已寄出住宿結算單"
             },
-            "nullable": true
+            "nullable": true,
+            "rules": {
+              "changes": [
+                {
+                  "while": {
+                    "column": "status",
+                    "in": [
+                      "in_house",
+                      "departed"
+                    ]
+                  }
+                }
+              ]
+            }
           },
           {
             "ref": "folio_so_far_at",
@@ -7601,6 +7640,288 @@
                     ]
                   },
                   "refunded_online",
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "cancel_plain",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Cancelling costs nothing",
+              "de-DE": "Stornieren kostet nichts",
+              "fr-FR": "Annuler ne coûte rien",
+              "da-DK": "Det koster intet at afbestille",
+              "cs-CZ": "Zrušení nic nestojí",
+              "ar-EG": "الإلغاء لا يكلّف شيئًا",
+              "zh-CN": "取消不收费",
+              "zh-TW": "取消不收費"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "or": [
+                      {
+                        "gt": [
+                          {
+                            "coalesce": [
+                              "paid_online",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "gt": [
+                          {
+                            "coalesce": [
+                              "pay_pending",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  },
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "ref": "cancel_open",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Still to cancel at no charge",
+              "de-DE": "Stornierung ohne Kosten noch möglich",
+              "fr-FR": "Annulation sans frais encore possible",
+              "da-DK": "Afbestilling uden beregning stadig mulig",
+              "cs-CZ": "Zrušení bez poplatku ještě možné",
+              "ar-EG": "الإلغاء دون رسوم ما زال ممكنًا",
+              "zh-CN": "仍可不收费取消",
+              "zh-TW": "仍可不收費取消"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "gt": [
+                              {
+                                "coalesce": [
+                                  "paid_online",
+                                  0
+                                ]
+                              },
+                              0
+                            ]
+                          },
+                          {
+                            "gt": [
+                              {
+                                "coalesce": [
+                                  "pay_pending",
+                                  0
+                                ]
+                              },
+                              0
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "gte": [
+                          {
+                            "coalesce": [
+                              {
+                                "if": [
+                                  {
+                                    "isNull": "dates_set_at"
+                                  },
+                                  {
+                                    "hoursBetween": [
+                                      "created_at",
+                                      "cancel_by"
+                                    ]
+                                  },
+                                  {
+                                    "hoursBetween": [
+                                      "dates_set_at",
+                                      "cancel_by"
+                                    ]
+                                  }
+                                ]
+                              },
+                              -1
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  1,
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "cancel_over",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Too late to cancel at no charge",
+              "de-DE": "Zu spät für eine Stornierung ohne Kosten",
+              "fr-FR": "Trop tard pour annuler sans frais",
+              "da-DK": "For sent at afbestille uden beregning",
+              "cs-CZ": "Na zrušení bez poplatku je pozdě",
+              "ar-EG": "فات موعد الإلغاء دون رسوم",
+              "zh-CN": "已过不收费取消的时间",
+              "zh-TW": "已過不收費取消的時間"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "or": [
+                      {
+                        "gt": [
+                          {
+                            "coalesce": [
+                              "paid_online",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "gt": [
+                          {
+                            "coalesce": [
+                              "pay_pending",
+                              0
+                            ]
+                          },
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "gte": [
+                          {
+                            "coalesce": [
+                              {
+                                "if": [
+                                  {
+                                    "isNull": "dates_set_at"
+                                  },
+                                  {
+                                    "hoursBetween": [
+                                      "created_at",
+                                      "cancel_by"
+                                    ]
+                                  },
+                                  {
+                                    "hoursBetween": [
+                                      "dates_set_at",
+                                      "cancel_by"
+                                    ]
+                                  }
+                                ]
+                              },
+                              -1
+                            ]
+                          },
+                          0
+                        ]
+                      },
+                      {
+                        "div": [
+                          0,
+                          0
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "div": [
+                      0,
+                      0
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "ref": "to_come",
+            "type": "int",
+            "nullable": true,
+            "label": {
+              "en-US": "Still to come",
+              "de-DE": "Noch bevorstehend",
+              "fr-FR": "À venir",
+              "da-DK": "Endnu ikke begyndt",
+              "cs-CZ": "Ještě nezačal",
+              "ar-EG": "لم يبدأ بعد",
+              "zh-CN": "尚未入住",
+              "zh-TW": "尚未入住"
+            },
+            "rules": {
+              "personal": false,
+              "formula": {
+                "if": [
+                  {
+                    "or": [
+                      {
+                        "eq": [
+                          "status",
+                          "booked"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          "status",
+                          "pending_payment"
+                        ]
+                      }
+                    ]
+                  },
+                  1,
                   {
                     "div": [
                       0,
@@ -13948,6 +14269,7 @@
             "late_cancel",
             "cancel_code",
             "cancel_by",
+            "dates_set_at",
             "arrive_at",
             "created_at",
             "checked_in_at",
@@ -13989,6 +14311,7 @@
             "late_cancel",
             "cancel_code",
             "cancel_by",
+            "dates_set_at",
             "arrive_at",
             "created_at",
             "checked_in_at",
@@ -16907,30 +17230,33 @@
                 "paras": [
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You can cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. If you cancel after that or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You could cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. That time is over. If you cancel or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -17197,30 +17523,33 @@
                 "paras": [
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}} stornieren Sie ohne Kosten. Stornieren Sie danach oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Ohne Kosten stornieren konnten Sie bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}}. Diese Zeit ist vorbei. Stornieren Sie jetzt oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -17487,30 +17816,33 @@
                 "paras": [
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Vous pouvez annuler sans frais jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Si vous annulez après ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "L'annulation sans frais était possible jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Ce délai est passé. Si vous annulez maintenant ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -17777,30 +18109,33 @@
                 "paras": [
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kan afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Afbestiller du senere, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kunne afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Den frist er udløbet. Afbestiller du nu, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -18067,30 +18402,33 @@
                 "paras": [
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku můžete do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Zrušíte-li později nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku bylo možné do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Tato doba uplynula. Zrušíte-li teď nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -18357,30 +18695,33 @@
                 "paras": [
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "يمكنك الإلغاء دون رسوم حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}. إذا ألغيت بعد ذلك أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "كان الإلغاء دون رسوم متاحًا حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، وقد انتهت هذه المهلة. إذا ألغيت الآن أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -18647,30 +18988,33 @@
                 "paras": [
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收费。之后取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "不收费取消的时间已于 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 结束。现在取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -18937,30 +19281,33 @@
                 "paras": [
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收費。之後取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "不收費取消的時間已於 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 結束。現在取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -19274,30 +19621,33 @@
                 "paras": [
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You can cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. If you cancel after that or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You could cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. That time is over. If you cancel or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -19556,30 +19906,33 @@
                 "paras": [
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}} stornieren Sie ohne Kosten. Stornieren Sie danach oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Ohne Kosten stornieren konnten Sie bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}}. Diese Zeit ist vorbei. Stornieren Sie jetzt oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -19838,30 +20191,33 @@
                 "paras": [
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Vous pouvez annuler sans frais jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Si vous annulez après ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "L'annulation sans frais était possible jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Ce délai est passé. Si vous annulez maintenant ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -20120,30 +20476,33 @@
                 "paras": [
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kan afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Afbestiller du senere, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kunne afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Den frist er udløbet. Afbestiller du nu, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -20402,30 +20761,33 @@
                 "paras": [
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku můžete do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Zrušíte-li později nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku bylo možné do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Tato doba uplynula. Zrušíte-li teď nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -20684,30 +21046,33 @@
                 "paras": [
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "يمكنك الإلغاء دون رسوم حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}. إذا ألغيت بعد ذلك أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "كان الإلغاء دون رسوم متاحًا حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، وقد انتهت هذه المهلة. إذا ألغيت الآن أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -20966,30 +21331,33 @@
                 "paras": [
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收费。之后取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "不收费取消的时间已于 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 结束。现在取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -21248,30 +21616,33 @@
                 "paras": [
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收費。之後取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "不收費取消的時間已於 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 結束。現在取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -21858,14 +22229,17 @@
       "vars": [
         "practice.email",
         "practice.phone",
+        "room_type.name",
+        "stay.arrive.day_month",
         "stay.cancel_by.date",
         "stay.cancel_by.time",
+        "stay.depart.day_month",
         "stay.ref"
       ],
       "locales": {
         "en-US": {
           "subject": "Your reservation {{stay.ref}} is cancelled",
-          "preheader": "Nothing is charged",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -21891,7 +22265,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "You cancelled after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. The hotel keeps your payment unless it refunds it. If you can show that we lost less, you get the difference back."
+                  "You cancelled after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. The hotel keeps what you paid online unless it refunds it. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
@@ -21913,7 +22287,7 @@
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
-          "preheader": "Es wird nichts berechnet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} bis {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -21939,7 +22313,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Sie haben nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} storniert, daher gilt dies als späte Stornierung. Das Hotel behält Ihre Zahlung, sofern es sie nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Sie haben nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} storniert, daher gilt dies als späte Stornierung. Das Hotel behält, was Sie online bezahlt haben, sofern es den Betrag nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
@@ -21961,7 +22335,7 @@
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
-          "preheader": "Vous ne payez rien",
+          "preheader": "{{room_type.name}}, du {{stay.arrive.day_month}} au {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -21987,7 +22361,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Vous avez annulé après {{stay.cancel_by.time}} le {{stay.cancel_by.date}} : l'annulation est donc marquée comme tardive. L'hôtel conserve votre paiement, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Vous avez annulé après {{stay.cancel_by.time}} le {{stay.cancel_by.date}} : l'annulation est donc marquée comme tardive. L'hôtel conserve ce que vous avez payé en ligne, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
@@ -22009,7 +22383,7 @@
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
-          "preheader": "Der opkræves intet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} til {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22035,7 +22409,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Du afbestilte efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}, så den er markeret som en sen afbestilling. Hotellet beholder din betaling, medmindre det refunderer den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du afbestilte efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}, så den er markeret som en sen afbestilling. Hotellet beholder det, du har betalt online, medmindre det refunderer beløbet. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
@@ -22057,7 +22431,7 @@
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
-          "preheader": "Nic se neúčtuje",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} až {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22083,7 +22457,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Zrušili jste po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}, proto je zrušení označeno jako pozdní. Hotel si vaši platbu ponechá, pokud vám ji nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušili jste po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}, proto je zrušení označeno jako pozdní. Hotel si ponechá, co jste zaplatili online, pokud vám to nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
@@ -22105,7 +22479,7 @@
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
-          "preheader": "لا يُحتسب أي مبلغ",
+          "preheader": "{{room_type.name}}، من {{stay.arrive.day_month}} إلى {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22131,7 +22505,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "ألغيت بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، لذا سُجّل الإلغاء على أنه متأخر. يحتفظ الفندق بالمبلغ المدفوع ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "ألغيت بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، لذا سُجّل الإلغاء على أنه متأخر. يحتفظ الفندق بما دفعته عبر الإنترنت ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
@@ -22153,7 +22527,7 @@
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
-          "preheader": "不收取任何费用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22179,7 +22553,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "您在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，因此记为逾期取消。除非酒店退款，否则保留你的付款。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "您在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，因此记为逾期取消。除非酒店退款，否则将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
@@ -22201,7 +22575,7 @@
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
-          "preheader": "不收取任何費用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22227,7 +22601,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "您在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，因此記為逾期取消。除非飯店退款，否則保留你的付款。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "您在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，因此記為逾期取消。除非飯店退款，否則將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
@@ -22766,14 +23140,17 @@
       "vars": [
         "practice.email",
         "practice.phone",
+        "room_type.name",
+        "stay.arrive.day_month",
         "stay.cancel_by.date",
         "stay.cancel_by.time",
+        "stay.depart.day_month",
         "stay.ref"
       ],
       "locales": {
         "en-US": {
           "subject": "Your reservation {{stay.ref}} is cancelled",
-          "preheader": "Nothing is charged",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22799,7 +23176,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "As you asked, we have cancelled it. It was after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. The hotel keeps your payment unless it refunds it. If you can show that we lost less, you get the difference back."
+                  "As you asked, we have cancelled it. It was after {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, so it is marked as a late cancellation. The hotel keeps what you paid online unless it refunds it. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
@@ -22821,7 +23198,7 @@
         },
         "de-DE": {
           "subject": "Ihre Reservierung {{stay.ref}} ist storniert",
-          "preheader": "Es wird nichts berechnet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} bis {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22847,7 +23224,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Wie gewünscht haben wir sie storniert. Das war nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}}, daher gilt dies als späte Stornierung. Das Hotel behält Ihre Zahlung, sofern es sie nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Wie gewünscht haben wir sie storniert. Das war nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}}, daher gilt dies als späte Stornierung. Das Hotel behält, was Sie online bezahlt haben, sofern es den Betrag nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
@@ -22869,7 +23246,7 @@
         },
         "fr-FR": {
           "subject": "Votre réservation {{stay.ref}} est annulée",
-          "preheader": "Vous ne payez rien",
+          "preheader": "{{room_type.name}}, du {{stay.arrive.day_month}} au {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22895,7 +23272,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Comme vous l'avez demandé, nous l'avons annulée. C'était après {{stay.cancel_by.time}} le {{stay.cancel_by.date}} : l'annulation est donc marquée comme tardive. L'hôtel conserve votre paiement, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Comme vous l'avez demandé, nous l'avons annulée. C'était après {{stay.cancel_by.time}} le {{stay.cancel_by.date}} : l'annulation est donc marquée comme tardive. L'hôtel conserve ce que vous avez payé en ligne, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
@@ -22917,7 +23294,7 @@
         },
         "da-DK": {
           "subject": "Din reservation {{stay.ref}} er afbestilt",
-          "preheader": "Der opkræves intet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} til {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22943,7 +23320,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Som du bad om, har vi afbestilt den. Det var efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}, så den er markeret som en sen afbestilling. Hotellet beholder din betaling, medmindre det refunderer den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Som du bad om, har vi afbestilt den. Det var efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}, så den er markeret som en sen afbestilling. Hotellet beholder det, du har betalt online, medmindre det refunderer beløbet. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
@@ -22965,7 +23342,7 @@
         },
         "cs-CZ": {
           "subject": "Vaše rezervace {{stay.ref}} je zrušena",
-          "preheader": "Nic se neúčtuje",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} až {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -22991,7 +23368,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Na vaši žádost jsme ji zrušili. Bylo to po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}, proto je zrušení označeno jako pozdní. Hotel si vaši platbu ponechá, pokud vám ji nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Na vaši žádost jsme ji zrušili. Bylo to po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}, proto je zrušení označeno jako pozdní. Hotel si ponechá, co jste zaplatili online, pokud vám to nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
@@ -23013,7 +23390,7 @@
         },
         "ar-EG": {
           "subject": "أُلغي حجزك {{stay.ref}}",
-          "preheader": "لا يُحتسب أي مبلغ",
+          "preheader": "{{room_type.name}}، من {{stay.arrive.day_month}} إلى {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23039,7 +23416,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "ألغيناه كما طلبت. كان ذلك بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، لذا سُجّل الإلغاء على أنه متأخر. يحتفظ الفندق بالمبلغ المدفوع ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "ألغيناه كما طلبت. كان ذلك بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، لذا سُجّل الإلغاء على أنه متأخر. يحتفظ الفندق بما دفعته عبر الإنترنت ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
@@ -23061,7 +23438,7 @@
         },
         "zh-CN": {
           "subject": "您的预订 {{stay.ref}} 已取消",
-          "preheader": "不收取任何费用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23087,7 +23464,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "已按您的要求取消。取消时间在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后，因此记为逾期取消。除非酒店退款，否则保留你的付款。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "已按您的要求取消。取消时间在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后，因此记为逾期取消。除非酒店退款，否则将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
@@ -23109,7 +23486,7 @@
         },
         "zh-TW": {
           "subject": "您的預訂 {{stay.ref}} 已取消",
-          "preheader": "不收取任何費用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23135,7 +23512,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "已依您的要求取消。取消時間在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後，因此記為逾期取消。除非飯店退款，否則保留你的付款。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "已依您的要求取消。取消時間在 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後，因此記為逾期取消。除非飯店退款，否則將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
@@ -23677,13 +24054,15 @@
       "vars": [
         "practice.phone",
         "recipient.first_name",
+        "room_type.name",
         "stay.arrive.day_month",
+        "stay.depart.day_month",
         "stay.ref"
       ],
       "locales": {
         "en-US": {
           "subject": "We missed you — {{stay.ref}}",
-          "preheader": "Nothing is charged",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} to {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23709,7 +24088,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "We kept your room for {{stay.arrive.day_month}}, but you did not arrive, so reservation {{stay.ref}} is marked as a no-show. The hotel keeps your payment unless it refunds it. If you can show that we lost less, you get the difference back."
+                  "We kept your room for {{stay.arrive.day_month}}, but you did not arrive, so reservation {{stay.ref}} is marked as a no-show. The hotel keeps what you paid online unless it refunds it. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
@@ -23731,7 +24110,7 @@
         },
         "de-DE": {
           "subject": "Wir haben Sie vermisst – {{stay.ref}}",
-          "preheader": "Es wird nichts berechnet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} bis {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23757,7 +24136,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Wir haben Ihr Zimmer für den {{stay.arrive.day_month}} gehalten, aber Sie sind nicht angekommen. Daher ist die Reservierung {{stay.ref}} als nicht erschienen markiert. Das Hotel behält Ihre Zahlung, sofern es sie nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Wir haben Ihr Zimmer für den {{stay.arrive.day_month}} gehalten, aber Sie sind nicht angekommen. Daher ist die Reservierung {{stay.ref}} als nicht erschienen markiert. Das Hotel behält, was Sie online bezahlt haben, sofern es den Betrag nicht erstattet. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
@@ -23779,7 +24158,7 @@
         },
         "fr-FR": {
           "subject": "Nous vous attendions — {{stay.ref}}",
-          "preheader": "Vous ne payez rien",
+          "preheader": "{{room_type.name}}, du {{stay.arrive.day_month}} au {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23805,7 +24184,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Nous avons gardé votre chambre pour le {{stay.arrive.day_month}}, mais vous n'êtes pas arrivé : la réservation {{stay.ref}} est donc marquée comme no-show. L'hôtel conserve votre paiement, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Nous avons gardé votre chambre pour le {{stay.arrive.day_month}}, mais vous n'êtes pas arrivé : la réservation {{stay.ref}} est donc marquée comme no-show. L'hôtel conserve ce que vous avez payé en ligne, sauf s'il vous le rembourse. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
@@ -23827,7 +24206,7 @@
         },
         "da-DK": {
           "subject": "Vi savnede dig — {{stay.ref}}",
-          "preheader": "Der opkræves intet",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} til {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23853,7 +24232,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Vi holdt dit værelse til den {{stay.arrive.day_month}}, men du kom ikke, så reservation {{stay.ref}} er markeret som udeblevet. Hotellet beholder din betaling, medmindre det refunderer den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Vi holdt dit værelse til den {{stay.arrive.day_month}}, men du kom ikke, så reservation {{stay.ref}} er markeret som udeblevet. Hotellet beholder det, du har betalt online, medmindre det refunderer beløbet. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
@@ -23875,7 +24254,7 @@
         },
         "cs-CZ": {
           "subject": "Chyběli jste nám — {{stay.ref}}",
-          "preheader": "Nic se neúčtuje",
+          "preheader": "{{room_type.name}}, {{stay.arrive.day_month}} až {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23901,7 +24280,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "Drželi jsme vám pokoj na {{stay.arrive.day_month}}, ale nedorazili jste, proto je rezervace {{stay.ref}} označena jako nedostavení se. Hotel si vaši platbu ponechá, pokud vám ji nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Drželi jsme vám pokoj na {{stay.arrive.day_month}}, ale nedorazili jste, proto je rezervace {{stay.ref}} označena jako nedostavení se. Hotel si ponechá, co jste zaplatili online, pokud vám to nevrátí. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
@@ -23923,7 +24302,7 @@
         },
         "ar-EG": {
           "subject": "كنا بانتظارك — {{stay.ref}}",
-          "preheader": "لا يُحتسب أي مبلغ",
+          "preheader": "{{room_type.name}}، من {{stay.arrive.day_month}} إلى {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23949,7 +24328,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "احتفظنا بغرفتك ليوم {{stay.arrive.day_month}} لكنك لم تصل، لذا سُجّل الحجز {{stay.ref}} على أنه عدم حضور. يحتفظ الفندق بالمبلغ المدفوع ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "احتفظنا بغرفتك ليوم {{stay.arrive.day_month}} لكنك لم تصل، لذا سُجّل الحجز {{stay.ref}} على أنه عدم حضور. يحتفظ الفندق بما دفعته عبر الإنترنت ما لم يُعِده. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
@@ -23971,7 +24350,7 @@
         },
         "zh-CN": {
           "subject": "我们未能等到您 — {{stay.ref}}",
-          "preheader": "不收取任何费用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -23997,7 +24376,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "我们为您保留了 {{stay.arrive.day_month}} 的房间，但您没有到店，因此预订 {{stay.ref}} 记为未到店。除非酒店退款，否则保留你的付款。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "我们为您保留了 {{stay.arrive.day_month}} 的房间，但您没有到店，因此预订 {{stay.ref}} 记为未到店。除非酒店退款，否则将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
@@ -24019,7 +24398,7 @@
         },
         "zh-TW": {
           "subject": "我們沒等到您 — {{stay.ref}}",
-          "preheader": "不收取任何費用",
+          "preheader": "{{room_type.name}}，{{stay.arrive.day_month}} 至 {{stay.depart.day_month}}",
           "blocks": [
             {
               "block": "email.heading",
@@ -24045,7 +24424,7 @@
               "id": "body",
               "data": {
                 "paras": [
-                  "我們為您保留了 {{stay.arrive.day_month}} 的房間，但您沒有到店，因此預訂 {{stay.ref}} 記為未到店。除非飯店退款，否則保留你的付款。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "我們為您保留了 {{stay.arrive.day_month}} 的房間，但您沒有到店，因此預訂 {{stay.ref}} 記為未到店。除非飯店退款，否則將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
@@ -24197,30 +24576,33 @@
                 "paras": [
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You can cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. If you cancel after that or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You could cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. That time is over. If you cancel or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -24335,30 +24717,33 @@
                 "paras": [
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}} stornieren Sie ohne Kosten. Stornieren Sie danach oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Ohne Kosten stornieren konnten Sie bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}}. Diese Zeit ist vorbei. Stornieren Sie jetzt oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -24473,30 +24858,33 @@
                 "paras": [
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Vous pouvez annuler sans frais jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Si vous annulez après ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "L'annulation sans frais était possible jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Ce délai est passé. Si vous annulez maintenant ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -24611,30 +24999,33 @@
                 "paras": [
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kan afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Afbestiller du senere, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kunne afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Den frist er udløbet. Afbestiller du nu, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -24749,30 +25140,33 @@
                 "paras": [
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku můžete do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Zrušíte-li později nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku bylo možné do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Tato doba uplynula. Zrušíte-li teď nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -24887,30 +25281,33 @@
                 "paras": [
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "يمكنك الإلغاء دون رسوم حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}. إذا ألغيت بعد ذلك أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "كان الإلغاء دون رسوم متاحًا حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، وقد انتهت هذه المهلة. إذا ألغيت الآن أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -25025,30 +25422,33 @@
                 "paras": [
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收费。之后取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "不收费取消的时间已于 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 结束。现在取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -25163,30 +25563,33 @@
                 "paras": [
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收費。之後取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "不收費取消的時間已於 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 結束。現在取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -27251,30 +27654,33 @@
                 "paras": [
                   "Cancelling costs nothing. After {{stay.cancel_by.time}} on {{stay.cancel_by.date}}, a cancellation is marked as late."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You can cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. If you cancel after that or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "That time also counts for what you pay online: if you cancel after it or don't come, we keep it. If you can show that we lost less, you get the difference back."
+                  "You could cancel at no charge until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. That time is over. If you cancel or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -27541,30 +27947,33 @@
                 "paras": [
                   "Eine Stornierung kostet nichts. Nach {{stay.cancel_by.time}} am {{stay.cancel_by.date}} wird sie als verspätet vermerkt."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}} stornieren Sie ohne Kosten. Stornieren Sie danach oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Diese Uhrzeit gilt auch für Ihre Online-Zahlung: Stornieren Sie danach oder kommen Sie nicht, behalten wir sie. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                  "Ohne Kosten stornieren konnten Sie bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}}. Diese Zeit ist vorbei. Stornieren Sie jetzt oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -27831,30 +28240,33 @@
                 "paras": [
                   "Annuler ne coûte rien. Après {{stay.cancel_by.time}} le {{stay.cancel_by.date}}, une annulation est notée comme tardive."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "Vous pouvez annuler sans frais jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Si vous annulez après ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Cette limite vaut aussi pour votre paiement en ligne : si vous annulez après ou ne venez pas, nous le gardons. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                  "L'annulation sans frais était possible jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Ce délai est passé. Si vous annulez maintenant ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -28121,30 +28533,33 @@
                 "paras": [
                   "Det koster intet at afbestille. Efter kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}} noteres en afbestilling som sen."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kan afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Afbestiller du senere, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tidspunktet gælder også din onlinebetaling: Afbestiller du senere, eller kommer du ikke, beholder vi den. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                  "Du kunne afbestille uden beregning indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Den frist er udløbet. Afbestiller du nu, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -28411,30 +28826,33 @@
                 "paras": [
                   "Zrušení nic nestojí. Po {{stay.cancel_by.time}} dne {{stay.cancel_by.date}} se zrušení zaznamená jako pozdní."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku můžete do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Zrušíte-li později nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "Tento čas platí i pro vaši online platbu: zrušíte-li později nebo nepřijedete, ponecháme si ji. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                  "Zrušit bez poplatku bylo možné do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Tato doba uplynula. Zrušíte-li teď nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -28701,30 +29119,33 @@
                 "paras": [
                   "الإلغاء لا يكلّف شيئًا. بعد {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}} يُسجَّل الإلغاء على أنه متأخر."
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "يمكنك الإلغاء دون رسوم حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}. إذا ألغيت بعد ذلك أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "يسري هذا الموعد أيضًا على ما دفعته عبر الإنترنت: إذا ألغيت بعده أو لم تحضر، نحتفظ به. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                  "كان الإلغاء دون رسوم متاحًا حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}، وقد انتهت هذه المهلة. إذا ألغيت الآن أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -28991,30 +29412,33 @@
                 "paras": [
                   "取消不收取任何费用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之后取消，将记为逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收费。之后取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此时间同样适用于您的在线付款：之后取消或未到店的，该款项不予退还。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                  "不收费取消的时间已于 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 结束。现在取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -29281,30 +29705,33 @@
                 "paras": [
                   "取消不收取任何費用。{{stay.cancel_by.date}} {{stay.cancel_by.time}} 之後取消，將記為逾期取消。"
                 ]
+              },
+              "showWhen": {
+                "var": "stay.cancel_plain"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paid",
+              "id": "cancel-open",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "{{stay.cancel_by.date}} {{stay.cancel_by.time}} 前取消不收費。之後取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.online_kept"
+                "var": "stay.cancel_open"
               }
             },
             {
               "block": "email.text",
-              "id": "kept-paying",
+              "id": "cancel-over",
               "data": {
                 "paras": [
-                  "此時間同樣適用於您的線上付款：之後取消或未到店者，該款項不予退還。若您能說明我們的損失低於此金額，我們會退還差額。"
+                  "不收費取消的時間已於 {{stay.cancel_by.date}} {{stay.cancel_by.time}} 結束。現在取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
                 ]
               },
               "showWhen": {
-                "var": "stay.pay_pending"
+                "var": "stay.cancel_over"
               }
             },
             {
@@ -29405,6 +29832,8 @@
         "room_type.name",
         "stay.arrive.day_month",
         "stay.balance.money",
+        "stay.cancel_by.date",
+        "stay.cancel_by.time",
         "stay.depart.day_month",
         "stay.paid.money",
         "stay.ref",
@@ -29456,6 +29885,18 @@
                 "var": "pay_url"
               },
               "otherwise": "There is {{stay.balance.money}} still to settle at the desk."
+            },
+            {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "Cancelling at no charge: until {{stay.cancel_by.time}} on {{stay.cancel_by.date}}. If you cancel after that or don't come, we keep what you paid online. If you can show that we lost less, you get the difference back."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
             },
             {
               "block": "email.button",
@@ -29571,6 +30012,18 @@
               "otherwise": "An der Rezeption sind noch {{stay.balance.money}} zu begleichen."
             },
             {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "Stornierung ohne Kosten: bis {{stay.cancel_by.time}} am {{stay.cancel_by.date}}. Stornieren Sie danach oder kommen Sie nicht, behalten wir, was Sie online bezahlt haben. Können Sie zeigen, dass unser Schaden geringer ist oder dass wir keinen haben, erstatten wir die Differenz."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
+            },
+            {
               "block": "email.button",
               "id": "pay",
               "data": {
@@ -29682,6 +30135,18 @@
                 "var": "pay_url"
               },
               "otherwise": "Il reste {{stay.balance.money}} à régler à la réception."
+            },
+            {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "Annulation sans frais : jusqu'à {{stay.cancel_by.time}} le {{stay.cancel_by.date}}. Si vous annulez après ou ne venez pas, nous gardons ce que vous avez payé en ligne. Si vous pouvez montrer que nous avons perdu moins, nous vous remboursons la différence."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
             },
             {
               "block": "email.button",
@@ -29797,6 +30262,18 @@
               "otherwise": "Der mangler {{stay.balance.money}} at blive betalt i receptionen."
             },
             {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "Afbestilling uden beregning: indtil kl. {{stay.cancel_by.time}} den {{stay.cancel_by.date}}. Afbestiller du senere, eller kommer du ikke, beholder vi det, du har betalt online. Kan du vise, at vi har mistet mindre, betaler vi forskellen tilbage."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
+            },
+            {
               "block": "email.button",
               "id": "pay",
               "data": {
@@ -29908,6 +30385,18 @@
                 "var": "pay_url"
               },
               "otherwise": "Na recepci zbývá zaplatit {{stay.balance.money}}."
+            },
+            {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "Zrušení bez poplatku: do {{stay.cancel_by.time}} dne {{stay.cancel_by.date}}. Zrušíte-li později nebo nepřijedete, ponecháme si, co jste zaplatili online. Pokud doložíte, že naše ztráta je nižší, rozdíl vám vrátíme."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
             },
             {
               "block": "email.button",
@@ -30023,6 +30512,18 @@
               "otherwise": "يتبقى {{stay.balance.money}} للسداد في الاستقبال."
             },
             {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "الإلغاء دون رسوم: حتى {{stay.cancel_by.time}} يوم {{stay.cancel_by.date}}. إذا ألغيت بعد ذلك أو لم تحضر، نحتفظ بما دفعته عبر الإنترنت. إذا استطعت أن تبيّن أن خسارتنا أقل، نعيد لك الفرق."
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
+            },
+            {
               "block": "email.button",
               "id": "pay",
               "data": {
@@ -30136,6 +30637,18 @@
               "otherwise": "尚有 {{stay.balance.money}} 需在前台结清。"
             },
             {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "不收费取消的截止时间：{{stay.cancel_by.date}} {{stay.cancel_by.time}}。之后取消或未到店，我们将保留您在网上支付的款项。如果您能说明我们的损失低于此金额，我们会退还差额。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
+            },
+            {
               "block": "email.button",
               "id": "pay",
               "data": {
@@ -30247,6 +30760,18 @@
                 "var": "pay_url"
               },
               "otherwise": "尚有 {{stay.balance.money}} 需在櫃檯結清。"
+            },
+            {
+              "block": "email.text",
+              "id": "pay-rule",
+              "data": {
+                "paras": [
+                  "不收費取消的截止時間：{{stay.cancel_by.date}} {{stay.cancel_by.time}}。之後取消或未到店，我們將保留您在線上支付的款項。若您能說明我們的損失低於此金額，我們會退還差額。"
+                ]
+              },
+              "showWhen": {
+                "var": "stay.to_come"
+              }
             },
             {
               "block": "email.button",

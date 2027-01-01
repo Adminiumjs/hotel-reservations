@@ -381,5 +381,10 @@
   "Check each one first": "Check each one first",
   "Publish at once, hold flagged ones": "Publish at once, hold flagged ones",
   "Publish at once, no filter": "Publish at once, no filter",
-  "Review publishing note answered": "Review publishing note answered"
+  "Review publishing note answered": "Review publishing note answered",
+  "Dates set on": "Dates set on",
+  "Cancelling costs nothing": "Cancelling costs nothing",
+  "Still to come": "Still to come",
+  "Still to cancel at no charge": "Still to cancel at no charge",
+  "Too late to cancel at no charge": "Too late to cancel at no charge"
 }

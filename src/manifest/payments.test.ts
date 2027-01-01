@@ -153,9 +153,10 @@ describe("the emails say online money only beside it", () => {
       ["paid-full", "stay.online_full"],
       ["paying", "stay.pay_pending"],
       ["settle", "stay.settle_desk"],
-      // What a late cancellation or a no-show costs, while something was paid or is being paid online.
-      ["kept-paid", "stay.online_kept"],
-      ["kept-paying", "stay.pay_pending"],
+      // What a cancellation costs: nothing; or, with something paid online, until when nothing, or that this is over.
+      ["cancel", "stay.cancel_plain"],
+      ["cancel-open", "stay.cancel_open"],
+      ["cancel-over", "stay.cancel_over"],
       // The version of the legal texts the stay was made under, and when the guest accepted it, while it holds them.
       ["legal-version", "stay.legal.version"],
       ["legal-accepted", "stay.legal.accepted_at"],
@@ -174,14 +175,36 @@ describe("the emails say online money only beside it", () => {
     for (const key of ["stay-made", "stay-made-pay", "stay-made-desk", "stay-dates-changed"]) {
       const blocks = template(key).blocks;
       const at = blocks.findIndex((b) => b.id === "cancel");
-      expect(blocks.slice(at, at + 4).map((b) => b.id), key).toEqual(["cancel", "kept-paid", "kept-paying", "late"]);
-      expect(JSON.stringify(blocks[at + 1]!.data), key).toMatch(/if you cancel after it or don't come, we keep it\. If you can show that we lost less, you get the difference back\./);
+      expect(blocks.slice(at, at + 4).map((b) => b.id), key).toEqual(["cancel", "cancel-open", "cancel-over", "late"]);
+      expect(JSON.stringify(blocks[at + 1]!.data), key).toMatch(/You can cancel at no charge until .* If you cancel after that or don't come, we keep what you paid online\. If you can show that we lost less, you get the difference back\./);
+      expect(JSON.stringify(blocks[at + 2]!.data), key).toMatch(/That time is over\. If you cancel or don't come, we keep what you paid online\. If you can show/);
+      // Cancelling "costs nothing" is said only where nothing was paid online.
+      for (const b of blocks) if (b.id !== "cancel") expect(JSON.stringify(b.data), `${key} ${b.id}`).not.toContain("costs nothing");
     }
     for (const key of ["stay-cancelled-self-late", "stay-cancelled-desk-late", "stay-no-show"]) {
       const body = template(key).blocks.find((b) => b.id === "body")!;
       expect(JSON.stringify(body.data), key).toContain("If you can show that we lost less, you get the difference back.");
       // Nothing paid online: nothing is charged, and nothing is kept.
       expect(body.otherwise, key).toMatch(/Nothing is charged\.$/);
+    }
+  });
+
+  it("says in no preview line that nothing is charged where money paid online may be kept, in any language", () => {
+    for (const tag of LOCALES) {
+      const nothing = PAY_WORDS[tag].nothing.replace(/[.。]$/, "");
+      for (const kind of ["stay-cancelled-self-late", "stay-cancelled-desk-late", "stay-no-show"]) {
+        expect(template(kind, tag).preheader, `${tag} ${kind}`).toContain("{{room_type.name}}");
+        expect(template(kind, tag).preheader.toLowerCase(), `${tag} ${kind}`).not.toContain(nothing.toLowerCase());
+      }
+    }
+  });
+
+  it("says the rule before the pay button of the folio so far, while the stay is still to come", () => {
+    for (const tag of LOCALES) {
+      const blocks = template("stay-folio-owing-pay", tag).blocks;
+      const at = blocks.findIndex((b) => b.id === "pay-rule");
+      expect([blocks[at]!.showWhen, blocks[at + 1]!.id], tag).toEqual([{ var: "stay.to_come" }, "pay"]);
+      expect(JSON.stringify(blocks[at]!.data), tag).toContain("{{stay.cancel_by.date}}");
     }
   });
 

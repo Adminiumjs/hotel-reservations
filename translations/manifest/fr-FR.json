@@ -381,5 +381,10 @@
   "Check each one first": "Vérifier chacun d'abord",
   "Publish at once, hold flagged ones": "Publier aussitôt, retenir les avis signalés",
   "Publish at once, no filter": "Publier aussitôt, sans filtre",
-  "Review publishing note answered": "Note sur la publication des avis traitée"
+  "Review publishing note answered": "Note sur la publication des avis traitée",
+  "Dates set on": "Dates fixées le",
+  "Cancelling costs nothing": "Annuler ne coûte rien",
+  "Still to come": "À venir",
+  "Still to cancel at no charge": "Annulation sans frais encore possible",
+  "Too late to cancel at no charge": "Trop tard pour annuler sans frais"
 }

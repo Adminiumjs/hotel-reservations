@@ -81,6 +81,15 @@ export const MANIFEST_RULES = {
           ]
         }
       },
+      "dates_set_at": {
+        "set": "now",
+        "on": {
+          "columns": [
+            "arrive",
+            "depart"
+          ]
+        }
+      },
       "arrive_at": {
         "set": {
           "moment": {
@@ -3148,6 +3157,7 @@ export const MANIFEST_RULES = {
             "late_cancel",
             "cancel_code",
             "cancel_by",
+            "dates_set_at",
             "arrive_at",
             "created_at",
             "checked_in_at",
@@ -3189,6 +3199,7 @@ export const MANIFEST_RULES = {
             "late_cancel",
             "cancel_code",
             "cancel_by",
+            "dates_set_at",
             "arrive_at",
             "created_at",
             "checked_in_at",

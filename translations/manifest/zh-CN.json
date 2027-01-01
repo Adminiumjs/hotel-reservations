@@ -381,5 +381,10 @@
   "Check each one first": "逐条先审核",
   "Publish at once, hold flagged ones": "立即发布，标记的先保留",
   "Publish at once, no filter": "立即发布，不过滤",
-  "Review publishing note answered": "已回应评价发布提示"
+  "Review publishing note answered": "已回应评价发布提示",
+  "Dates set on": "日期设定时间",
+  "Cancelling costs nothing": "取消不收费",
+  "Still to come": "尚未入住",
+  "Still to cancel at no charge": "仍可不收费取消",
+  "Too late to cancel at no charge": "已过不收费取消的时间"
 }

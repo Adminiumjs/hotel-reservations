@@ -381,5 +381,10 @@
   "Check each one first": "Tjek hver enkelt først",
   "Publish at once, hold flagged ones": "Offentliggør med det samme, hold markerede tilbage",
   "Publish at once, no filter": "Offentliggør med det samme, uden filter",
-  "Review publishing note answered": "Note om offentliggørelse besvaret"
+  "Review publishing note answered": "Note om offentliggørelse besvaret",
+  "Dates set on": "Datoer fastlagt den",
+  "Cancelling costs nothing": "Det koster intet at afbestille",
+  "Still to come": "Endnu ikke begyndt",
+  "Still to cancel at no charge": "Afbestilling uden beregning stadig mulig",
+  "Too late to cancel at no charge": "For sent at afbestille uden beregning"
 }
