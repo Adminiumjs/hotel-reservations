@@ -153,6 +153,9 @@ describe("the emails say online money only beside it", () => {
       ["paid-full", "stay.online_full"],
       ["paying", "stay.pay_pending"],
       ["settle", "stay.settle_desk"],
+      // What a late cancellation or a no-show costs, while something was paid or is being paid online.
+      ["kept-paid", "stay.online_kept"],
+      ["kept-paying", "stay.pay_pending"],
       // The version of the legal texts the stay was made under, and when the guest accepted it, while it holds them.
       ["legal-version", "stay.legal.version"],
       ["legal-accepted", "stay.legal.accepted_at"],
@@ -165,6 +168,21 @@ describe("the emails say online money only beside it", () => {
       ["terms", "stay.legal.terms"],
       ["no-withdrawal", "practice.eu_on"],
     ]);
+  });
+
+  it("says beside the cancellation rule what a payment made online loses, and that the guest may show a smaller loss", () => {
+    for (const key of ["stay-made", "stay-made-pay", "stay-made-desk", "stay-dates-changed"]) {
+      const blocks = template(key).blocks;
+      const at = blocks.findIndex((b) => b.id === "cancel");
+      expect(blocks.slice(at, at + 4).map((b) => b.id), key).toEqual(["cancel", "kept-paid", "kept-paying", "late"]);
+      expect(JSON.stringify(blocks[at + 1]!.data), key).toMatch(/if you cancel after it or don't come, we keep it\. If you can show that we lost less, you get the difference back\./);
+    }
+    for (const key of ["stay-cancelled-self-late", "stay-cancelled-desk-late", "stay-no-show"]) {
+      const body = template(key).blocks.find((b) => b.id === "body")!;
+      expect(JSON.stringify(body.data), key).toContain("If you can show that we lost less, you get the difference back.");
+      // Nothing paid online: nothing is charged, and nothing is kept.
+      expect(body.otherwise, key).toMatch(/Nothing is charged\.$/);
+    }
   });
 
   it("sends the folio so far as ever while the house takes no payments online, and its twin with a pay button while it does", () => {

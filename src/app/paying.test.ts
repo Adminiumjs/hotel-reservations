@@ -63,6 +63,28 @@ describe("the refund sheet", () => {
   });
 });
 
+describe("what a late cancellation costs, said before the guest pays", () => {
+  const line = (app: HouseApp) => strip(String(renderVals(app)["cancelLine"]));
+  it("is nothing while the guest settles at the desk", async () => {
+    expect(line((await reserving({ pay_at_booking: "none" })).app)).toMatch(/^Cancel at no charge until [^.]+\.$/);
+  });
+  it("is what they pay online, or the smaller loss they can show", async () => {
+    const { app } = await reserving({ pay_at_booking: "required" });
+    expect(line(app)).toMatch(/^Cancel at no charge until [^.]+\. After that, or if you don't come, we keep what you paid online\. If you can show that we lost less, you get the difference back\.$/);
+    // Inside the notice already: no time is left in which it costs nothing, and the line says so.
+    app.setState({ search: { arrive: "2026-07-29", depart: "2026-07-31", guests: 2 } });
+    expect(line(app)).toMatch(/^You would be inside the notice.* If you cancel or don't come, we keep what you paid online\./);
+    expect(line(app)).not.toContain("Nothing is charged");
+  });
+  it("follows the guest's own choice where they may pay now or at the desk", async () => {
+    const { app } = await reserving({ pay_at_booking: "optional" });
+    app.setState({ payPick: "desk" });
+    expect(line(app)).not.toContain("we keep");
+    app.setState({ payPick: "now" });
+    expect(line(app)).toContain("we keep what you paid online");
+  });
+});
+
 describe("the reserve card, payments off or asking nothing", () => {
   it("reads as it always has when the house takes no payments online", async () => {
     const { rv } = await reserving({ pay_at_booking: "required" }, { online: false, test: false });

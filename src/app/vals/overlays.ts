@@ -10,7 +10,7 @@ import { fDW, strip } from "../fmt.ts";
 import type { HouseApp } from "../house.ts";
 import type { WorldV } from "../world.ts";
 import { DESK, GUEST } from "../sides.ts";
-import { cancelStage, chgVals } from "./guest.ts";
+import { cancelStage, chgVals, keptLess } from "./guest.ts";
 import { deskOverlayVals } from "./overlaysDesk.ts";
 
 type V = Record<string, unknown>;
@@ -84,7 +84,7 @@ export function overlayVals(app: HouseApp, w: WorldV): V {
       note: deskVoice
         ? tr("This is inside the notice period ({n} day), so it will be marked late.|This is inside the notice period ({n} days), so it will be marked late.", { n: w.H.cancelDays })
         : cst.pay.online > 0.004
-          ? tr("Cancelling now keeps your payment unless the hotel refunds it.")
+          ? `${tr("Cancelling now keeps your payment unless the hotel refunds it.")} ${keptLess()}`
           : tr("This is a late cancellation. Nothing is charged."),
       noteBg: "var(--warn-soft)",
       noteFg: "var(--warn)",

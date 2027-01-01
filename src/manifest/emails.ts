@@ -275,6 +275,8 @@ function settleBlocks(all: EmailWords, pay: PayWords): Block[] {
     when("settle", "settle_desk", all.settle),
   ];
 }
+/** Beside the cancellation rule: what the guest loses of a payment made online, or being made, after that time. */
+const keptRule = (pay: PayWords): Block[] => [when("kept-paid", "online_kept", pay.keptRule), when("kept-paying", "pay_pending", pay.keptRule)];
 /** The folio's documents: an email that carries one, if Invoices & Receipts draws it. */
 const FOLIO: ReadonlySet<Kind> = new Set(["stay-folio", "stay-folio-owing", "stay-folio-owing-pay"]);
 
@@ -395,7 +397,7 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag
       showWhen: { var: "stay.money_vat" },
     });
     blocks.push(...settleBlocks(all, pay));
-    blocks.push(para("cancel", all.cancelBy, all.lateOrEarly));
+    blocks.push(para("cancel", all.cancelBy), ...keptRule(pay), para("late", all.lateOrEarly));
     // The house's own cancellation rules above stay as they are; the law's parts are a different thing: the terms the
     // stay was made under (left out while there are none), and while the EU parts show, that a stay on set dates
     // carries no right of withdrawal (legal-kit's words); then the version and when the guest accepted it.
@@ -411,7 +413,7 @@ function layout(kind: Kind, all: AllWords, pay: PayWords, legal: LegalWords, tag
   if (kind === "stay-dates-changed") {
     blocks.push({ block: "email.tax-breakdown", id: "totals", data: { lines: [{ label: all.totalWas, amount: "{{stay.total.money}}" }] } });
     blocks.push(...settleBlocks(all, pay));
-    blocks.push(para("cancel", all.cancelBy, all.lateOrEarly));
+    blocks.push(para("cancel", all.cancelBy), ...keptRule(pay), para("late", all.lateOrEarly));
   }
   // The reservation's own link goes only to the person it was made for, and
   // only in the confirmation and a new link they asked for.

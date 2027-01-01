@@ -118,18 +118,36 @@ export function momentWords(app: HouseApp, arrive: string, cancelBy?: number | n
   const m = cancelMoment(app, arrive, cancelBy);
   return fsi(tr("{time} on {day}", { time: strip(fT(m.time)), day: strip(fDW(m.day)) }));
 }
-export function cancelNote(app: HouseApp, arrive: string, booked: boolean, cancelBy?: number | null): string {
+/** What becomes of a payment made online when the guest cancels late or never comes: said before they pay, and after. */
+export const keptLess = (): string => tr("If you can show that we lost less, you get the difference back.");
+const keptAfter = (): string => `${tr("After that, or if you don't come, we keep what you paid online.")} ${keptLess()}`;
+const keptNow = (): string => `${tr("If you cancel or don't come, we keep what you paid online.")} ${keptLess()}`;
+
+/** When a stay may be cancelled, and what that costs. `pays`: paid online, or about to be — then a late cancellation is not free. */
+export function cancelNote(app: HouseApp, arrive: string, booked: boolean, pays: boolean, cancelBy?: number | null): string {
   const H = app.world()!.H;
   const stage = cancelStage(app, arrive, cancelBy);
-  if (stage === "desk") return booked ? tr("Changes are made at the desk now.") : tr("Once reserved, changes are made at the desk.");
+  if (stage === "desk") {
+    const said = booked ? tr("Changes are made at the desk now.") : tr("Once reserved, changes are made at the desk.");
+    return pays ? `${said} ${keptNow()}` : said;
+  }
   if (stage === "inside") {
     const p = { time: strip(fT(H.arriveFrom)), day: strip(fDW(arrive)) };
+    if (pays)
+      return `${
+        booked
+          ? tr("You are inside the notice we ask for. You can still cancel until {time} on {day}; it will be marked as a late cancellation.", p)
+          : tr("You would be inside the notice we ask for: you can cancel until {time} on {day}; it is marked as a late cancellation.", p)
+      } ${keptNow()}`;
     return booked
       ? tr("You are inside the notice we ask for: you can cancel until {time} on {day}; it is marked as a late cancellation. Nothing is charged.", p)
       : tr("You would be inside the notice we ask for: you can cancel until {time} on {day}; it is marked as a late cancellation. Nothing is charged.", p);
   }
-  return tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, arrive, cancelBy)) });
+  const free = tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, arrive, cancelBy)) });
+  return pays ? `${free} ${keptAfter()}` : free;
 }
+/** Whether the guest pays online as they reserve, as the page stands now. */
+const paysNow = (app: HouseApp): boolean => app.payMode() === "required" || (app.payMode() === "optional" && app.state.payPick === "now");
 
 /** A page's address after `/pages/`, as the Landing pages write them. */
 const isPageAddress = (page: string | null): page is string => typeof page === "string" && PAGE_ADDRESS.test(page);
@@ -307,7 +325,7 @@ export function guestVals(app: HouseApp, w: WorldV): V {
     satFixGo: () => app.setState({ search: { ...app.state.search, depart: plus(app.state.search.arrive, 2) } }),
     lenRuleOn: problem?.kind === "len",
     lenRuleMsg: problem?.kind === "len" ? problem.msg : "",
-    cancelLine: w.stays === undefined ? "" : cancelNote(app, sr.arrive, false),
+    cancelLine: w.stays === undefined ? "" : cancelNote(app, sr.arrive, false, paysNow(app)),
     cancelBy: momentWords(app, sr.arrive),
   };
 
@@ -551,7 +569,8 @@ export function guestVals(app: HouseApp, w: WorldV): V {
       outside: stage === "outside",
       inside: stage === "inside",
       deskOnly: stage === "desk",
-      cancelNote: cancelNote(app, bs.arrive, true, bs.cancelBy),
+      keptNote: bs.pay.online > 0.004 ? keptAfter() : "",
+      cancelNote: cancelNote(app, bs.arrive, true, bs.pay.online > 0.004, bs.cancelBy),
       nights: nightList({ nights: b.nights } as QuoteReply),
       lines: [...lineRows(bs, H.lateUntil), ...reductionRows(bs)],
       tax: money(bs.m.tax),
@@ -942,7 +961,7 @@ function payVals(app: HouseApp, w: WorldV, q: QuoteReply | undefined): V {
   const mode = app.payMode();
   const deposit = depositOf(w, q);
   const amount = deposit === null ? "" : strip(money(deposit));
-  const now = mode === "required" || (mode === "optional" && s.payPick === "now");
+  const now = paysNow(app);
   const busy = s.rvBusy || s.paying;
   const pick = (to: "now" | "desk") => () => {
     if (!busy) app.setState({ payPick: to });
@@ -1110,7 +1129,7 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
   const cx = !gone || (online <= 0.004 && st.pay.back <= 0.004)
     ? null
     : kept
-      ? { text: tr("Cancelled. The hotel keeps your payment unless it refunds it."), tone: "plain" as const }
+      ? { text: `${tr("Cancelled. The hotel keeps your payment unless it refunds it.")} ${keptLess()}`, tone: "plain" as const }
       : online <= 0.004 || (H.autoRefund && st.cancelCode === "self")
         ? { text: tr("Cancelled. {amount} is on its way back to your card.", { amount: strip(money(online > 0.004 ? online : st.pay.back)) }), tone: "pos" as const }
         : { text: tr("Cancelled. The hotel will refund {amount}.", { amount: strip(money(online)) }), tone: "info" as const };
@@ -1141,11 +1160,11 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
     inside: live && inside,
     lineMoment: momentWords(app, st.arrive, st.cancelBy),
     cutMoment: fsi(tr("{time} on {day}", { time: strip(fT(H.arriveFrom)), day: strip(fDW(st.arrive)) })),
-    outsideMsg: tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, st.arrive, st.cancelBy)) }),
-    // Paid online: nothing more is charged, but what was paid is kept — said in the cancel dialog, not here.
+    outsideMsg: `${tr("Cancel at no charge until {moment}.", { moment: strip(momentWords(app, st.arrive, st.cancelBy)) })}${online > 0.004 ? ` ${keptAfter()}` : ""}`,
+    // Paid online: nothing more is charged, but what was paid is kept.
     insideMsg:
       online > 0.004
-        ? tr("You are inside the notice we ask for. You can still cancel until {time} on {day}; it will be marked as a late cancellation.", { time: strip(fT(H.arriveFrom)), day: strip(fDW(st.arrive)) })
+        ? `${tr("You are inside the notice we ask for. You can still cancel until {time} on {day}; it will be marked as a late cancellation.", { time: strip(fT(H.arriveFrom)), day: strip(fDW(st.arrive)) })} ${keptNow()}`
         : tr("You are inside the notice we ask for. You can still cancel until {time} on {day}; it will be marked as a late cancellation. Nothing is charged.", { time: strip(fT(H.arriveFrom)), day: strip(fDW(st.arrive)) }),
     daysAhead: st.state !== "booked" ? "" : st.arrive > today ? tr("{days} from today", { days: strip(days(nightsOf(today, st.arrive))) }) : st.arrive === today ? tr("Today") : "",
     arrivalTime: st.arrivalTime,
@@ -1273,7 +1292,7 @@ export function chgVals(app: HouseApp, w: WorldV): V {
       total: quote === undefined ? "" : money(quote.data["total"]),
       ...taxTold(quote, w),
       was: tr("was {total}", { total: strip(money(st.m.total)) }),
-      lineNew: ok ? cancelNote(app, c.arrive, false) : "",
+      lineNew: ok ? cancelNote(app, c.arrive, false, st.pay.online > 0.004) : "",
       lineBg: stage === "outside" ? "var(--pos-soft)" : "var(--warn-soft)",
       lineFg: stage === "outside" ? "var(--pos)" : "var(--warn)",
       lineIcon: stage === "outside" ? "shield-check" : "triangle-alert",

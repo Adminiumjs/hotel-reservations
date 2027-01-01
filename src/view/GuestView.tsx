@@ -1781,7 +1781,13 @@ export function GuestView({ v }: { v: any }) {
                         {v.cf.outside ? (
                           <>
                             <span style={st("font-size:calc(var(--text-sm) + 0.5px);line-height:1.55;color:var(--fg-muted)")}>
-                              {trx("Cancel at no charge until {moment}. After that you can still cancel up to {time} on the day you arrive; it is marked as a late cancellation, and nothing is charged.", { moment: <span style={st("font-family:var(--app-font-mono);font-weight:var(--weight-bold);color:var(--fg)")}>{v.cf.moment}</span>, time: v.arriveFrom })}
+                              {v.cf.keptNote !== "" ? (
+                                <>
+                                  {trx("Cancel at no charge until {moment}.", { moment: <span style={st("font-family:var(--app-font-mono);font-weight:var(--weight-bold);color:var(--fg)")}>{v.cf.moment}</span> })} {v.cf.keptNote}
+                                </>
+                              ) : (
+                                trx("Cancel at no charge until {moment}. After that you can still cancel up to {time} on the day you arrive; it is marked as a late cancellation, and nothing is charged.", { moment: <span style={st("font-family:var(--app-font-mono);font-weight:var(--weight-bold);color:var(--fg)")}>{v.cf.moment}</span>, time: v.arriveFrom })
+                              )}
                             </span>
                           </>
                         ) : null}
