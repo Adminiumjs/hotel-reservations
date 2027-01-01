@@ -139,9 +139,11 @@ Once it is on:
   itself, unless the manager turns **Refund cancellations in time
   automatically** off in Settings (then the folio says **Refund owed**, and a
   manager refunds it). A late cancellation or a no-show keeps the money
-  unless the desk gives it back. The guest is told so before they pay, in the
-  confirmation and before they cancel, and also that they get the difference
-  back if they show that the house lost less.
+  unless the desk gives it back. The guest is told so on the Reserve page, in
+  the confirmation, in the folio so far and before they cancel, and also that
+  they get the difference back if they show that the house lost less. A pay
+  link you copy and the pay code on a printed folio do not say it: tell the
+  guest yourself. The desk is reminded where it copies the link.
 
 The guest is never shown a card number: their page says what was paid
 online, and the receipt comes from Adminium in its own email. A manager
