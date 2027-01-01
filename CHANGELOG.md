@@ -15,11 +15,11 @@ Folios, payments and prices stay as they were.
   confirmation said that cancelling costs nothing, although a payment made online stays with the house after a late
   cancellation or a no-show. They now say what you keep, and that the guest gets the difference back if they show that
   you lost less. Look at it once if you take payments online.
-- **The e-mails say the same.** For a guest who paid online or still can, they no longer begin with "Cancelling costs
+- **The e-mails say the same.** For a guest who paid online or is paying, they no longer begin with "Cancelling costs
   nothing": they name the time until which cancelling is at no charge, or say that it is over. An e-mail about a late
   cancellation or a no-show no longer shows "Nothing is charged" in the inbox when you keep a payment.
-- **A guest who pays later is told too:** in the folio so far, above its pay button. Where you copy a pay link, the app
-  reminds you to tell them yourself.
+- **A guest who pays later by a pay link is told by you.** The link does not say what a late cancellation keeps; where you
+  copy it, the app reminds you to tell them.
 - **"Email the folio" works after the guest has left.** Adminium refused it, because a finished stay was locked. The
   folio is sent again, and everything else on a finished stay stays locked. A booking that has not arrived or was
   cancelled gets no settled folio.
