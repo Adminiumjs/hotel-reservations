@@ -557,6 +557,7 @@
   "house.tax-47e288": "Taxe",
   "house.tax-is-added-on-the-folio": "Les taxes sont ajoutées sur la note du séjour.",
   "house.tax-rate": "Taux de taxe",
+  "house.tell-them-first-after-moment-or-if-they-dont-come-you-keep-what": "Dites-le d'abord au client : après {moment}, ou s'il ne vient pas, vous gardez ce qu'il a payé en ligne.",
   "house.text": "Texte",
   "house.that-did-not-save-try-again": "Cela n'a pas été enregistré. Réessayez.",
   "house.that-is-pct-full": "soit {pct} de remplissage",

@@ -15,7 +15,7 @@ import { mintKey, type HouseApp } from "../house.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { DESK } from "../sides.ts";
 import { closedOn, firstClosed, floorInLine, floorName, freeAcross, hasExtra, heldForOther, holds, inRoom, nightFig, parseMoney, roomStatus, statusWord } from "./desk.ts";
-import { backTo, billLines, cardWords, checkCard, copyPayLink, doRefund, onlineChip, payLinkOn, refundAmount, refundNext, unsure, confirmCheckin, doCheckOut, emailFolio, linen, linenCount, openFolio, openSettle, printFolio, putBackLinen, setRoomStatus } from "../desk.ts";
+import { backTo, billLines, cardWords, checkCard, copyPayLink, doRefund, onlineChip, payLinkOn, payLinkRule, refundAmount, refundNext, unsure, confirmCheckin, doCheckOut, emailFolio, linen, linenCount, openFolio, openSettle, printFolio, putBackLinen, setRoomStatus } from "../desk.ts";
 
 type V = Record<string, unknown>;
 
@@ -367,7 +367,7 @@ export function deskOverlayVals(app: HouseApp, w: WorldV, v: V): void {
       back,
       // "Or let them pay online": the stay's pay link, for what is owing, to send by email or read out.
       payLinkOn: !back && payLinkOn(app, sst),
-      payLinkHint: tr("A pay link opens the pay page for {amount}. Send it by email, or read it out.", { amount: strip(money(Math.max(0, sst.m.balance))) }),
+      payLinkHint: tr("A pay link opens the pay page for {amount}. Send it by email, or read it out.", { amount: strip(money(Math.max(0, sst.m.balance))) }) + (payLinkRule(app, sst) === "" ? "" : ` ${payLinkRule(app, sst)}`),
       copyPayLink: () => void copyPayLink(app, sst, true),
       title: back ? tr("Record money given back") : tr("Record a payment"),
       balanceLabel: back ? tr("To give back") : tr("Balance"),

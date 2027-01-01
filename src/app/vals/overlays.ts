@@ -85,7 +85,7 @@ export function overlayVals(app: HouseApp, w: WorldV): V {
       note: deskVoice
         ? tr("This is inside the notice period ({n} day), so it will be marked late.|This is inside the notice period ({n} days), so it will be marked late.", { n: w.H.cancelDays })
         : cst.pay.online > 0.004
-          ? `${tr("Cancelling now keeps your payment unless the hotel refunds it.")} ${keptLess()}`
+          ? `${tr("If you cancel now, the hotel keeps what you paid online unless it refunds it.")} ${keptLess()}`
           : tr("This is a late cancellation. Nothing is charged."),
       noteBg: "var(--warn-soft)",
       noteFg: "var(--warn)",
@@ -108,7 +108,7 @@ export function overlayVals(app: HouseApp, w: WorldV): V {
       body: stale
         ? tr("To delete your details, confirm it is you — we will send a fresh link to {email}.", { email: em })
         : tr(
-            "We will remove your name and email from your guest account, sign you out everywhere and stop your confirmation links. Your reservations keep the name, email and mobile you gave for them, so the desk can still find you when you arrive.",
+            "We will remove your name and email from your guest account, sign you out everywhere and stop your confirmation links. Your reservations keep the name, email and mobile you gave for them, so the desk can still find you when you arrive, and a company's address on your folio.",
           ),
       sendLink: () => {
         app.setState({ ddOpen: false, auth: { ...app.state.auth, email: em } });

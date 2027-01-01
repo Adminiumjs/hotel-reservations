@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "ألغِ هذا الحجز",
   "house.cancelled-on-day-94bd00": "أُلغي في {day}.",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "تم الإلغاء. {amount} في طريقه إلى بطاقتك.",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "تم الإلغاء. يحتفظ الفندق بالمبلغ ما لم يُعِده.",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "أُلغي الحجز. يحتفظ الفندق بما دفعته عبر الإنترنت ما لم يُعِده.",
   "house.cancelled-the-hotel-will-refund-amount": "تم الإلغاء. سيعيد الفندق {amount}.",
   "house.changing": "جارٍ التعديل…",
   "house.check-your-email": "تفقّد بريدك الإلكتروني",

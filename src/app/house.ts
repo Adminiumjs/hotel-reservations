@@ -701,10 +701,10 @@ export class HouseApp {
       }
     }, 60);
   }
-  toast(msg: string, kind: Toast["kind"] = "ok"): void {
+  toast(msg: string, kind: Toast["kind"] = "ok", ms = 3600): void {
     const id = `t${String(Date.now())}${String(Math.random())}`;
     this.setState((s) => ({ toasts: [...s.toasts, { id, msg, kind }] }));
-    setTimeout(() => this.setState((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })), 3600);
+    setTimeout(() => this.setState((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })), ms);
   }
   focusSoon(sel: string): void {
     if (typeof document === "undefined") return;

@@ -557,6 +557,7 @@
   "house.tax-47e288": "税费",
   "house.tax-is-added-on-the-folio": "税费另计入住宿结算单。",
   "house.tax-rate": "税率",
+  "house.tell-them-first-after-moment-or-if-they-dont-come-you-keep-what": "请先告诉客人：{moment} 之后取消或未到店，您将保留其在网上支付的款项。",
   "house.text": "正文",
   "house.that-did-not-save-try-again": "未能保存。请重试。",
   "house.that-is-pct-full": "入住率 {pct}",

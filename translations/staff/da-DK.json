@@ -557,6 +557,7 @@
   "house.tax-47e288": "Skat",
   "house.tax-is-added-on-the-folio": "Skat lægges til på opholdsregningen.",
   "house.tax-rate": "Skattesats",
+  "house.tell-them-first-after-moment-or-if-they-dont-come-you-keep-what": "Sig det til gæsten først: Efter {moment}, eller hvis gæsten ikke kommer, beholder I det, der er betalt online.",
   "house.text": "Tekst",
   "house.that-did-not-save-try-again": "Det blev ikke gemt. Prøv igen.",
   "house.that-is-pct-full": "det er {pct} fuldt",

@@ -120,7 +120,7 @@ export function momentWords(app: HouseApp, arrive: string, cancelBy?: number | n
 }
 /** What becomes of a payment made online when the guest cancels late or never comes: said before they pay, and after. */
 export const keptLess = (): string => tr("If you can show that we lost less, you get the difference back.");
-const keptAfter = (): string => `${tr("After that, or if you don't come, we keep what you paid online.")} ${keptLess()}`;
+export const keptAfter = (): string => `${tr("After that, or if you don't come, we keep what you paid online.")} ${keptLess()}`;
 const keptNow = (): string => `${tr("If you cancel or don't come, we keep what you paid online.")} ${keptLess()}`;
 
 /** When a stay may be cancelled, and what that costs. `pays`: paid online, or about to be — then a late cancellation is not free. */
@@ -1129,7 +1129,7 @@ function oneVals(app: HouseApp, w: WorldV, st: StV, gp: (x: StV) => [string, str
   const cx = !gone || (online <= 0.004 && st.pay.back <= 0.004)
     ? null
     : kept
-      ? { text: `${tr("Cancelled. The hotel keeps your payment unless it refunds it.")} ${keptLess()}`, tone: "plain" as const }
+      ? { text: `${tr("Cancelled. The hotel keeps what you paid online unless it refunds it.")} ${keptLess()}`, tone: "plain" as const }
       : online <= 0.004 || (H.autoRefund && st.cancelCode === "self")
         ? { text: tr("Cancelled. {amount} is on its way back to your card.", { amount: strip(money(online > 0.004 ? online : st.pay.back)) }), tone: "pos" as const }
         : { text: tr("Cancelled. The hotel will refund {amount}.", { amount: strip(money(online)) }), tone: "info" as const };

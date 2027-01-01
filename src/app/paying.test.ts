@@ -23,7 +23,7 @@ import { overlayVals } from "./vals/overlays.ts";
 import { depositOf } from "./vals/guest.ts";
 import { strip } from "./fmt.ts";
 import { PEOPLE } from "../demo/desk.ts";
-import { refundNext, doRefund } from "./desk.ts";
+import { doRefund, payLinkRule, refundNext } from "./desk.ts";
 
 const tick = async (times = 8) => {
   for (let i = 0; i < times; i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
@@ -319,6 +319,14 @@ describe("online money at the desk", { timeout: 20_000 }, () => {
   it("carries its chip, says it was paid when booking, and is never voided", async () => {
     const { online } = await paidStay();
     expect([online()["chip"], online()["canVoid"], String(online()["detail"]).endsWith("paid when booking")]).toEqual(["Online", false, true]);
+  });
+
+  it("tells the desk to say what is kept before it hands over a pay link, while the stay is still to come", async () => {
+    const { app } = await paidStay();
+    const stays = app.world()!.stays;
+    const booked = stays.find((st) => st.state === "booked")!;
+    expect(payLinkRule(app, booked)).toMatch(/^Tell them first: after .*, or if they don't come, you keep what they paid online\.$/);
+    expect(payLinkRule(app, stays.find((st) => st.state === "in")!)).toBe("");
   });
 
   it("goes back only for someone who may refund, in two steps, as the house's own given-back row", async () => {

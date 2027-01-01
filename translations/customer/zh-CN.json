@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "取消此预订",
   "house.cancelled-on-day-94bd00": "于 {day} 取消。",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "已取消。{amount} 正在退回你的卡。",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "已取消。除非酒店退款，否则保留你的付款。",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "已取消。除非酒店退款，否则将保留您在网上支付的款项。",
   "house.cancelled-the-hotel-will-refund-amount": "已取消。酒店将退还 {amount}。",
   "house.changing": "正在修改…",
   "house.check-your-email": "请查看您的邮箱",

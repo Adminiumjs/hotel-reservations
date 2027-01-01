@@ -557,6 +557,7 @@
   "house.tax-47e288": "الضريبة",
   "house.tax-is-added-on-the-folio": "تُضاف الضريبة في حساب الإقامة.",
   "house.tax-rate": "نسبة الضريبة",
+  "house.tell-them-first-after-moment-or-if-they-dont-come-you-keep-what": "أخبر الضيف أولًا: بعد {moment}، أو إذا لم يحضر، تحتفظون بما دفعه عبر الإنترنت.",
   "house.text": "النص",
   "house.that-did-not-save-try-again": "لم يُحفظ ذلك. حاول مجددًا.",
   "house.that-is-pct-full": "أي إشغال بنسبة {pct}",

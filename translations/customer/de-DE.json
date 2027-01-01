@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "Diese Reservierung stornieren",
   "house.cancelled-on-day-94bd00": "Storniert am {day}.",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "Storniert. {amount} sind auf dem Weg zurück auf Ihre Karte.",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "Storniert. Das Hotel behält Ihre Zahlung, sofern es sie nicht erstattet.",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "Storniert. Das Hotel behält, was Sie online bezahlt haben, sofern es den Betrag nicht erstattet.",
   "house.cancelled-the-hotel-will-refund-amount": "Storniert. Das Hotel erstattet Ihnen {amount}.",
   "house.changing": "Wird geändert…",
   "house.check-your-email": "Schauen Sie in Ihr Postfach",

@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "Afbestil denne reservation",
   "house.cancelled-on-day-94bd00": "Afbestilt den {day}.",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "Afbestilt. {amount} er på vej tilbage til dit kort.",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "Afbestilt. Hotellet beholder din betaling, medmindre det refunderer den.",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "Afbestilt. Hotellet beholder det, du har betalt online, medmindre det refunderer beløbet.",
   "house.cancelled-the-hotel-will-refund-amount": "Afbestilt. Hotellet refunderer {amount}.",
   "house.changing": "Ændrer…",
   "house.check-your-email": "Tjek din e-mail",

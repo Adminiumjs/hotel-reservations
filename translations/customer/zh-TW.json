@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "取消此訂房",
   "house.cancelled-on-day-94bd00": "已於 {day} 取消。",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "已取消。{amount} 正在退回你的卡。",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "已取消。除非飯店退款，否則保留你的付款。",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "已取消。除非飯店退款，否則將保留您在線上支付的款項。",
   "house.cancelled-the-hotel-will-refund-amount": "已取消。飯店將退還 {amount}。",
   "house.changing": "變更中…",
   "house.check-your-email": "請查看您的電子郵件",

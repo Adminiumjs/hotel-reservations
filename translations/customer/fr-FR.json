@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "Annuler cette réservation",
   "house.cancelled-on-day-94bd00": "Annulée le {day}.",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "Annulée. {amount} vous sont remboursés sur votre carte.",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "Annulée. L'hôtel conserve votre paiement, sauf s'il vous le rembourse.",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "Annulée. L'hôtel conserve ce que vous avez payé en ligne, sauf s'il vous le rembourse.",
   "house.cancelled-the-hotel-will-refund-amount": "Annulée. L'hôtel vous remboursera {amount}.",
   "house.changing": "Modification…",
   "house.check-your-email": "Consultez vos e-mails",

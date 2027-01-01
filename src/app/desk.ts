@@ -13,6 +13,7 @@ import { mailable } from "../lib/mail.ts";
 import { money, nightsOf, plus, strip } from "./fmt.ts";
 import { blankDetails, mintKey, NO_CODES, type HouseApp, type Nb, type View } from "./house.ts";
 import { textsOkFor } from "./textBox.ts";
+import { momentWords } from "./vals/guest.ts";
 import type { StV } from "./world.ts";
 
 export function openFolio(app: HouseApp, id: Id, from?: View): void {
@@ -100,6 +101,11 @@ export function payLinkOn(app: HouseApp, st: StV): boolean {
   return app.payDesk.online && !app.payDesk.test && app.ports.desk?.payLink !== undefined && (st.state === "booked" || st.state === "in") && st.m.balance > 0.004;
 }
 
+/** What to tell a guest before they pay by a link for a stay still to come; nothing once they are here. */
+export function payLinkRule(app: HouseApp, st: StV): string {
+  return st.state === "booked" ? tr("Tell them first: after {moment}, or if they don't come, you keep what they paid online.", { moment: strip(momentWords(app, st.arrive, st.cancelBy)) }) : "";
+}
+
 /** "Copy pay link": the one the guest already holds while it works, else a new one; said with what it asks. */
 export async function copyPayLink(app: HouseApp, st: StV, short = false): Promise<void> {
   await app.once("pay-link", async () => {
@@ -107,7 +113,9 @@ export async function copyPayLink(app: HouseApp, st: StV, short = false): Promis
       const link = await app.ports.desk!.payLink!(st.id);
       try {
         await navigator.clipboard.writeText(link.url);
-        app.toast(short ? tr("Pay link copied.") : tr("Pay link copied. It opens the pay page for {amount}.", { amount: strip(money(st.m.balance)) }));
+        // `short`: the sheet it is copied on says the rest beside it.
+        const rule = short ? "" : payLinkRule(app, st);
+        app.toast(short ? tr("Pay link copied.") : `${tr("Pay link copied. It opens the pay page for {amount}.", { amount: strip(money(st.m.balance)) })}${rule === "" ? "" : ` ${rule}`}`, "ok", rule === "" ? undefined : 9000);
       } catch {
         // The browser would not copy: the address is said, to copy by hand.
         app.toast(tr("The pay link is made, but this browser would not copy it: {url}", { url: link.url }), "info");

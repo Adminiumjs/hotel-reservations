@@ -64,7 +64,7 @@
   "house.cancel-this-reservation": "Zrušit tuto rezervaci",
   "house.cancelled-on-day-94bd00": "Zrušeno {day}.",
   "house.cancelled-amount-is-on-its-way-back-to-your-card": "Zrušeno. {amount} se vrací na vaši kartu.",
-  "house.cancelled-the-hotel-keeps-your-payment-unless-it-refunds-it": "Zrušeno. Hotel si vaši platbu ponechá, pokud vám ji nevrátí.",
+  "house.cancelled-the-hotel-keeps-what-you-paid-online-unless-it-refunds": "Zrušeno. Hotel si ponechá, co jste zaplatili online, pokud vám to nevrátí.",
   "house.cancelled-the-hotel-will-refund-amount": "Zrušeno. Hotel vám vrátí {amount}.",
   "house.changing": "Měním…",
   "house.check-your-email": "Zkontrolujte si e-mail",

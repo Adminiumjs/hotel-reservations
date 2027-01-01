@@ -557,6 +557,7 @@
   "house.tax-47e288": "Steuer",
   "house.tax-is-added-on-the-folio": "Steuern kommen auf der Gastrechnung hinzu.",
   "house.tax-rate": "Steuersatz",
+  "house.tell-them-first-after-moment-or-if-they-dont-come-you-keep-what": "Sagen Sie es dem Gast vorher: Nach {moment} oder beim Nichterscheinen behalten Sie, was online bezahlt wurde.",
   "house.text": "Text",
   "house.that-did-not-save-try-again": "Das wurde nicht gespeichert. Versuchen Sie es erneut.",
   "house.that-is-pct-full": "also {pct} belegt",
