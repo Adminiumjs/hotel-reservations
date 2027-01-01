@@ -150,6 +150,10 @@ jobs:
       - name: The last release's package
         run: curl -fsSL https://downloads.adminium.dev/apps/hotel/hotel-0.3.12.tgz -o "$RUNNER_TEMP/hotel-0.3.12.tgz"
 
+      # …and the one before this version, whose folios the update must leave as they are.
+      - name: The package this version follows
+        run: curl -fsSL https://downloads.adminium.dev/apps/hotel/hotel-0.3.16.tgz -o "$RUNNER_TEMP/hotel-0.3.16.tgz"
+
       # Every add-on the contract installs: Invoices, Inventory and Offers for the house, and Landing pages, whose
       # live pages the guest site shows at /pages/ (the pages contract attaches it).
       - name: Build the add-ons
@@ -183,6 +187,7 @@ jobs:
           CONTRACT_FROM_ADMINIUM: ${{ runner.temp }}/adminium-from
           CONTRACT_FROM_TARBALL: ${{ runner.temp }}/hotel-${{ env.FROM_VERSION }}.tgz
           CONTRACT_FROM_0312: ${{ runner.temp }}/hotel-0.3.12.tgz
+          CONTRACT_FROM_0316: ${{ runner.temp }}/hotel-0.3.16.tgz
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         # One file at a time: each boots a server on every engine.
