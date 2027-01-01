@@ -49,16 +49,33 @@ describe.skipIf(why !== null)(`0.3.16's folios after the update${why === null ? 
         stand = await standUp(engine as Engine, PORT_BASE + index * PORTS_PER_ENGINE, `hotel_folio_update_${engine}${process.env["CONTRACT_DB_SUFFIX"] ?? ""}`, { app: earlier, addOns: ["invoices"] });
         const { desk } = await stand.deskOf();
         const stays = sorted(await stand.rows("stays"));
-        const owing = stays.filter((s) => s["status"] === "in_house" && Number(s["balance"]) > 50);
-        ids.part = owing[0]!.id;
-        ids.left = owing[1]!.id;
+        ids.part = stays.find((s) => s["status"] === "in_house" && Number(s["balance"]) > 50)!.id;
         ids.off = stays.find((s) => s["status"] === "booked" && Number(s["paid"]) === 0)!.id;
         await desk.recordPayment(ids.part, { kind: "taken", amount: "40.00", method: "cash" });
         await desk.recordPayment(ids.part, { kind: "given_back", amount: "15.00", method: "cash", note: "Breakfast not had" });
         const wrong = await desk.recordPayment(ids.part, { kind: "taken", amount: "5.00", method: "card" });
         await desk.voidRow("payments", wrong.id, "Typed twice");
-        // A sample guest's address is a reserved one, which Adminium mails nothing to: this guest gives their own.
-        await desk.edit(ids.left, { email: `left.${engine}@wrenhouse.dev` });
+        // A guest of the house's own, not of the sample (Adminium mails nobody of a sample): booked, given a room, gone again.
+        // Of a kind with a room left tonight, in a room that is ready, given to nobody and not closed.
+        const busy = new Set([...stays.filter((s) => s["status"] === "in_house" || s["status"] === "booked"), ...(await stand.rows("room_closures"))].map((s) => s["room_id"]));
+        const ready = (await stand.rows("rooms")).filter((r) => r["status"] === "ready" && !busy.has(r.id));
+        for (const room of ready.filter((r, n) => ready.findIndex((one) => one["room_type_id"] === r["room_type_id"]) === n)) {
+          const booked = await desk
+            .book({
+              values: { room_type_id: room["room_type_id"], arrive: "2026-07-28", depart: "2026-07-29", guests: 1, first_name: "Ada", last_name: "Brennan", email: `left.${engine}@wrenhouse.dev`, language: "en-US" },
+              children: { stay_extras: [] },
+              clientKey: `ada-${engine}-${String(room.id)}-${"a".repeat(30)}`,
+            })
+            .catch((error: unknown) => {
+              if (/no room on those nights/.test(String(error))) return null;
+              throw error;
+            });
+          if (booked === null) continue;
+          ids.left = booked.data.id;
+          await desk.checkIn(ids.left, room.id);
+          break;
+        }
+        expect(ids.left, "a room for tonight").not.toBe(0);
         await desk.addCharge(ids.left, { label: "Packed lunch", amount: "12.00", note: "For the ferry" });
         const due = await stand.one("stays", ids.left);
         await desk.recordPayment(ids.left, { kind: "taken", amount: Number(due["balance"]).toFixed(2), method: "card" });
