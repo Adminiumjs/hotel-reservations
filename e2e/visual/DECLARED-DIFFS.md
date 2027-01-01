@@ -337,3 +337,9 @@ Added:
   answered.
 
 Axe green with contrast and target size on; no `ALLOWED` entry added.
+
+## 0.3.17 (what the house keeps, a company on the folio)
+
+### States that moved
+- `results*`, `type-priced`, `reserve-*` and the same in Soft, Editorial and Postcard: beside "Cancel at no charge until …" stands what the house keeps afterwards, and that the guest gets the difference back if the house lost less.
+- `newbooking-told`: the field "Company and address for the folio".
