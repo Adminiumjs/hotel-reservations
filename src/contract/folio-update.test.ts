@@ -8,7 +8,7 @@
  *
  *   - every stay, charge, payment and credit reads exactly as it did, figure for figure, and the stays' new box for
  *     a company and its address is empty;
- *   - a folio from before prints with the same figures, and is sent again when somebody asks;
+ *   - a folio from before prints with the same figures, and is sent after the guest has left, which 0.3.16 refused;
  *   - the front desk writes a company and its address on a stay, also one that has left, and the folio carries it,
  *     its figures unmoved.
  *
@@ -57,11 +57,14 @@ describe.skipIf(why !== null)(`0.3.16's folios after the update${why === null ? 
         await desk.recordPayment(ids.part, { kind: "given_back", amount: "15.00", method: "cash", note: "Breakfast not had" });
         const wrong = await desk.recordPayment(ids.part, { kind: "taken", amount: "5.00", method: "card" });
         await desk.voidRow("payments", wrong.id, "Typed twice");
+        // A sample guest's address is a reserved one, which Adminium mails nothing to: this guest gives their own.
+        await desk.edit(ids.left, { email: `left.${engine}@wrenhouse.dev` });
         await desk.addCharge(ids.left, { label: "Packed lunch", amount: "12.00", note: "For the ferry" });
         const due = await stand.one("stays", ids.left);
         await desk.recordPayment(ids.left, { kind: "taken", amount: Number(due["balance"]).toFixed(2), method: "card" });
         await desk.checkOut(ids.left);
-        await desk.emailFolio(ids.left, false);
+        // The button was there, and the finished stay refused it: what this version puts right.
+        await expect(desk.emailFolio(ids.left, false)).rejects.toThrow(/folio_sent_at/);
         await desk.cancel(ids.off, "guest_asked");
         for (const table of TABLES) before[table] = sorted(await stand.rows(table));
 
@@ -98,13 +101,13 @@ describe.skipIf(why !== null)(`0.3.16's folios after the update${why === null ? 
         expect([Number(part["paid"]), Number(part["balance"])]).toEqual([Number(was["paid"]), Number(was["balance"])]);
       });
 
-      it("prints a folio from before with its figures, and sends it again", async () => {
+      it("prints a folio from before with its figures, and sends it after the guest has left", async () => {
         for (const id of [ids.part, ids.left]) {
           const stay = await stand.one("stays", id);
           const page = await paper(id);
           for (const words of [String(stay["ref"]), figure(stay["total"])]) expect(page, words).toContain(words);
         }
-        const { desk } = await stand.deskOf();
+        const { desk } = await stand.person("hotel-front-desk", `mail.${engine}@wrenhouse.dev`, "Rhea Marsh");
         const left = await stand.one("stays", ids.left);
         const had = await stand.mailCount();
         await desk.emailFolio(ids.left, false);

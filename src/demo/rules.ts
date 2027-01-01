@@ -778,7 +778,8 @@ export const MANIFEST_RULES = {
         "except": [
           "link_stopped",
           "language",
-          "bill_to"
+          "bill_to",
+          "folio_sent_at"
         ]
       },
       "children": {

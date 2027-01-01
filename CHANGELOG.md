@@ -15,6 +15,8 @@ Folios, payments and prices stay as they were.
   confirmation said that cancelling costs nothing, although a payment made online stays with the house after a late
   cancellation or a no-show. They now say what you keep, and that the guest gets the difference back if they show that
   you lost less. The e-mails say the same. Look at it once if you take payments online.
+- **"Email the folio" works after the guest has left.** Adminium refused it, because a finished stay was locked. The
+  folio is sent again, and everything else on a finished stay stays locked.
 - **A company and its address on the folio.** Write them while you take or change a booking, or after the guest has left.
   The folio from Invoices & Receipts prints them above the lines.
 - The README says what goes on while Inventory or Offers & gift cards is switched off.

@@ -394,8 +394,8 @@ const STAY_STATES = {
       { to: "in_house", requires: { ...readyRoom, time: { before: lastMorning } } },
     ],
   },
-  // A finished stay keeps what it was.
-  lock: { when: ["departed", "cancelled"], except: ["link_stopped", "language", "bill_to"] },
+  // A finished stay keeps what it was: only its folio is emailed still, with an address if the guest asks for one.
+  lock: { when: ["departed", "cancelled"], except: ["link_stopped", "language", "bill_to", "folio_sent_at"] },
   children: {
     stay_extras: { via: "stay_id", parentIn: ["pending_payment", "booked", "in_house"] },
     // A code is typed when the stay is booked; it is kept with the stay, and nothing adds one to a finished stay.

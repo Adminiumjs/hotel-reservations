@@ -69,4 +69,12 @@ describe("after the guest has left", () => {
     for (const st of app.world()!.stays) st.billTo = null;
     expect(acts()).not.toContain("ad");
   });
+
+  it("is emailed still: a finished stay keeps everything but that, its address and its language", async () => {
+    const { demo, app } = await atDesk();
+    const gone = app.world()!.stays.find((st) => st.state === "out")!;
+    const sent = await demo.desk.emailFolio(gone.id, false);
+    expect([sent["status"], typeof sent["folio_sent_at"]]).toEqual(["departed", "string"]);
+    await expect(demo.desk.edit(gone.id, { guests: 1 })).rejects.toMatchObject({ code: "RECORD_LOCKED" });
+  });
 });
