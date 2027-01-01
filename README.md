@@ -18,11 +18,22 @@ harbour, at 09:05 on a Tuesday in July: twenty-one rooms in use, five arrivals
 (one already late), four departures — and one of those four cannot leave yet,
 because $1,099.03 is still on the folio.
 
+**Not a certified till.** The desk notes what was paid by card, cash or transfer. It signs nothing and reports nothing
+to a tax office. Several countries, among them Germany, Austria, France and Italy, have rules for tills: take the money
+at one that fits yours.
+
+**One tax rate.** A stay has one rate for the room, the extras and every charge. Where breakfast, drinks or parking
+have another rate in your country, bill them at your till and not here.
+
+**Points to check.** Adminium lists, in Studio beside your legal texts, 27 matters where the law or the tax office may
+ask something of a hotel: what the app does, why it can matter, and what we chose. They are product research, not
+legal advice, and no lawyer or tax adviser has read them.
+
 **Live demo → [adminium.dev/demo/hotel-reservations](https://adminium.dev/demo/hotel-reservations)**
 
 ## What it needs
 
-- Adminium **0.3.99** or later, on SQLite, Postgres or MySQL.
+- Adminium **0.4.34** or later, on SQLite, Postgres or MySQL.
 - Nothing else. Three add-ons are offered at install, and the house is whole
   with none of them (a fourth, **Landing pages**, puts your own pages inside
   the guest site: see below):
@@ -72,6 +83,9 @@ of those tables reads all of it.
 - The folio: the nights, the extras, charges (from the house's list or
   "something else"), the nights not stayed when a guest leaves early, and
   payments — part payments too, never more than is owed. Voids are a manager's.
+- A company and its address on the folio, where a guest needs them: in Take a
+  booking and Change, and after the guest has left under **Address on the
+  folio**. Print or email the folio again afterwards.
 - Taking a booking and changing one, priced by Adminium before it is saved;
   on a phone booking, the box for texts, ticked only once the guest said yes.
 - The room rack and a fortnight's calendar; moving a guest to another room;
@@ -125,8 +139,9 @@ Once it is on:
   itself, unless the manager turns **Refund cancellations in time
   automatically** off in Settings (then the folio says **Refund owed**, and a
   manager refunds it). A late cancellation or a no-show keeps the money
-  unless the desk gives it back, and the guest is told so before they
-  cancel.
+  unless the desk gives it back. The guest is told so before they pay, in the
+  confirmation and before they cancel, and also that they get the difference
+  back if they show that the house lost less.
 
 The guest is never shown a card number: their page says what was paid
 online, and the receipt comes from Adminium in its own email. A manager
@@ -236,6 +251,9 @@ Tuesday, or add it later from the app's settings.
 Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
+
+**Updating to the next version.** It needs Adminium 0.4.34 or later: update Adminium first. It updates a 0.3.16 install
+in place and keeps every row. Reservations gain one column, the address on the folio, empty on every one there is.
 
 **Updating to 0.3.16.** 0.3.16 needs Adminium 0.4.0-rc.8 or later, as 0.3.15 did. It updates a 0.3.15 install in place,
 changes no table and keeps every row. The icons "beer" and "wine" now draw a plain cup.
