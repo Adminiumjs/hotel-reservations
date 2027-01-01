@@ -49,3 +49,24 @@ describe("the folio's address", () => {
     expect(nbChanged(old(), app.state.nb!)).not.toHaveProperty("bill_to");
   });
 });
+
+describe("after the guest has left", () => {
+  it("is written from the folio, saved a line each, and offered only where the stays have the box", async () => {
+    const { app } = await atDesk();
+    const gone = app.world()!.stays.find((st) => st.state === "out")!;
+    app.go("folio", { folioId: gone.id });
+    type V = Record<string, never>;
+    const acts = () => ((renderVals(app)["fo"] as V)["actions"] as unknown as { id: string; go: () => void }[]).map((a) => a.id);
+    expect(acts()).toContain("ad");
+    ((renderVals(app)["fo"] as V)["actions"] as unknown as { id: string; go: () => void }[]).find((a) => a.id === "ad")!.go();
+    const box = () => renderVals(app)["ba"] as unknown as { open: boolean; text: string; onText: (e: { target: { value: string } }) => void; confirm: () => void };
+    expect([box().open, box().text]).toEqual([true, ""]);
+    box().onText({ target: { value: "Brennan Boats Ltd\n\n4 Dock Road " } });
+    box().confirm();
+    for (let i = 0; i < 20; i += 1) await new Promise((resolve) => setTimeout(resolve, 5));
+    expect(app.state.billId).toBeNull();
+    expect(app.world()!.stays.find((st) => st.id === gone.id)!.billTo).toBe("Brennan Boats Ltd\n4 Dock Road");
+    for (const st of app.world()!.stays) st.billTo = null;
+    expect(acts()).not.toContain("ad");
+  });
+});

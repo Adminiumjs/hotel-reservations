@@ -26,6 +26,7 @@ const CLOSED = {
   vd: { open: false },
   mv: { open: false, rooms: [], ups: [] },
   dd: { open: false },
+  ba: { open: false },
   ex: { open: false, days: [] },
   rf: { open: false },
 };

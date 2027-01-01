@@ -18,7 +18,7 @@ import { skinPaneVals } from "../skinPaneVals.ts";
 import { reviewsPaneVals } from "../reviewsPaneVals.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { creditLabel, extraDetail, pillOf, timeOptions } from "./guest.ts";
-import { takesBillTo, backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
+import { backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff, takesBillTo } from "../desk.ts";
 
 type V = Record<string, unknown>;
 export type RoomState = "ready" | "occupied" | "cleaning" | "oos";
@@ -1202,6 +1202,7 @@ export function folioVals(app: HouseApp, w: WorldV, fst: StV): V {
   if (fst.state === "out" && app.folioOn) {
     // Printing opens Adminium's document page, which a screens-only role cannot reach yet: a manager prints.
     if (app.canPrint()) act("pr", tr("Print the folio"), "printer", () => void printFolio(app, fst));
+    if (fst.billTo !== null) act("ad", tr("Address on the folio"), "pencil", () => app.setState({ billId: fst.id, billText: null }));
     act("em", tr("Email the folio"), "mail", () => void emailFolio(app, fst));
   }
   if (giveBack > 0.004 && fst.state !== "in" && fst.state !== "booked") act("gb", tr("Record money given back"), "wallet", () => openSettle(app, fst.id, giveBack.toFixed(2), giveBack, "given_back"));

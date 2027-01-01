@@ -1242,6 +1242,40 @@ export function OverlaysDeskView({ v }: { v: any }) {
       </>
     ) : null}
     {" "}
+    {DESK && v.ba.open ? (
+      <>
+        <div onClick={v.ba.close} style={st("position:fixed;inset:0;z-index:80;background:rgba(10,10,15,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px")}>
+          <div role="dialog" aria-modal="true" aria-labelledby="ba-title" onClick={v.stop} style={st("inline-size:min(440px,100%);background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;box-shadow:var(--shadow-lift);animation:wh-pop .18s ease-out;padding:20px")}>
+            <div id="ba-title" style={st("font-size:16px;font-weight:800")}>
+              {tr("Address on the folio")}
+            </div>
+            {" "}
+            <div style={st("font-family:var(--mono);font-size:11.5px;color:var(--fg-subtle);margin-block-start:3px")}>
+              {v.ba.sub}
+            </div>
+            {" "}
+            <label style={st("display:flex;flex-direction:column;gap:6px;margin-block-start:14px")}>
+              <span style={st("font-size:12px;font-weight:700;color:var(--fg-muted)")}>
+                {tr("Company and address for the folio (optional)")}
+              </span>
+              {" "}
+              <textarea data-autofocus="true" rows={4} maxLength={300} value={v.ba.text} onChange={v.ba.onText} placeholder={tr("One line each: company, street, town")} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--fg);font:inherit;font-size:13.5px;line-height:1.5;resize:vertical")} />
+            </label>
+            {" "}
+            <div style={st("display:flex;gap:9px;margin-block-start:18px;flex-wrap:wrap")}>
+              <button onClick={v.ba.confirm} style={st("flex:1;min-inline-size:130px;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-size:13.5px;font-weight:700;cursor:pointer")} className={fx("filter:brightness(1.08)", "transform:scale(.97)")}>
+                {tr("Save")}
+              </button>
+              {" "}
+              <button onClick={v.ba.close} style={st("flex:1;min-inline-size:130px;padding:12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);font-size:13.5px;font-weight:700;cursor:pointer")} className={fx("background:var(--surface-3)", null)}>
+                {tr("Leave it")}
+              </button>
+            </div>
+          </div>
+        </div>
+      </>
+    ) : null}
+    {" "}
     {DESK && v.mv.open ? (
       <>
         <div onClick={v.mv.close} style={st("position:fixed;inset:0;z-index:80;background:rgba(10,10,15,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px")}>

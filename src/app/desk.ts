@@ -307,7 +307,7 @@ export function walkIn(app: HouseApp): void {
 }
 
 /** The address as it is kept: a line each, no empty ones; none written is none. */
-const billLines = (typed: string): string | null => {
+export const billLines = (typed: string): string | null => {
   const lines = typed.split(/\r?\n/).map((line) => line.trim()).filter((line) => line !== "");
   return lines.length === 0 ? null : lines.join("\n");
 };

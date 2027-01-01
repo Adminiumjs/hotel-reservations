@@ -15,7 +15,7 @@ import { mintKey, type HouseApp } from "../house.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { DESK } from "../sides.ts";
 import { closedOn, firstClosed, floorInLine, floorName, freeAcross, hasExtra, heldForOther, holds, inRoom, nightFig, parseMoney, roomStatus, statusWord } from "./desk.ts";
-import { backTo, cardWords, checkCard, copyPayLink, doRefund, onlineChip, payLinkOn, refundAmount, refundNext, unsure, confirmCheckin, doCheckOut, emailFolio, linen, linenCount, openFolio, openSettle, printFolio, putBackLinen, setRoomStatus } from "../desk.ts";
+import { backTo, billLines, cardWords, checkCard, copyPayLink, doRefund, onlineChip, payLinkOn, refundAmount, refundNext, unsure, confirmCheckin, doCheckOut, emailFolio, linen, linenCount, openFolio, openSettle, printFolio, putBackLinen, setRoomStatus } from "../desk.ts";
 
 type V = Record<string, unknown>;
 
@@ -584,6 +584,30 @@ export function deskOverlayVals(app: HouseApp, w: WorldV, v: V): void {
   // ── move to another room (the rest of the stay), or give a room ahead
   const ms = app.stay(s.moveId);
   if (DESK && ms !== null && desk) v["mv"] = moveVals(app, w, ms);
+
+  // ── a company and its address on a folio already closed: a guest who asks for it after leaving
+  const ba = app.stay(s.billId);
+  if (DESK && ba !== null && desk) {
+    const close = () => app.setState({ billId: null, billText: null });
+    v["ba"] = {
+      open: true,
+      sub: iso(`${ba.ref} · ${ba.name}`),
+      text: s.billText ?? ba.billTo ?? "",
+      onText: (e: { target: { value: string } }) => app.setState({ billText: e.target.value }),
+      close,
+      confirm: () => {
+        const lines = billLines(app.state.billText ?? ba.billTo ?? "");
+        if (lines === (ba.billTo || null)) return close();
+        void app.write(
+          () => desk.edit(ba.id, { bill_to: lines }),
+          () => {
+            close();
+            app.toast(tr("The folio of {ref} is saved. Print or email it again.", { ref: ba.ref }));
+          },
+        );
+      },
+    };
+  }
 
   // ── keep the room for a late guest
   const es = app.stay(s.expectId);

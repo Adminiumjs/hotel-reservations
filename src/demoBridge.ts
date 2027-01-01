@@ -35,6 +35,7 @@ export function overlayOpen(app: HouseApp): boolean {
     s.cancelId !== null ||
     s.voidT !== null ||
     s.moveId !== null ||
+    s.billId !== null ||
     s.expectId !== null ||
     s.ddOpen ||
     s.chg !== null

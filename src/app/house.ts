@@ -163,6 +163,9 @@ export function fresh(day: string) {
     moveId: null as Id | null,
     movePick: null as string | null,
     moveUp: null as string | null,
+    /** The reservation whose folio is given a company and its address, and what is typed (null: not touched yet). */
+    billId: null as Id | null,
+    billText: null as string | null,
     expectId: null as Id | null,
     expectPick: null as string | null,
     deskQuery: "",
@@ -713,7 +716,7 @@ export class HouseApp {
   closeTop(): void {
     const s = this.state as unknown as Record<string, unknown>;
     const K: [string, unknown][] = [
-      ["rowMenu", null], ["rf", null], ["voidT", null], ["settleOpen", false], ["chargeOpen", false], ["cancelId", null], ["ddOpen", false], ["expectId", null],
+      ["rowMenu", null], ["rf", null], ["voidT", null], ["settleOpen", false], ["chargeOpen", false], ["cancelId", null], ["ddOpen", false], ["billId", null], ["expectId", null],
       ["moveId", null], ["blockId", null], ["checkinId", null], ["checkoutId", null], ["chg", null], ["roomN", null],
       ["linenOpen", false], ["calDay", null], ["navOpen", false], ["staffMenu", false], ["listMenu", false], ["deskQuery", ""],
     ];
