@@ -101,13 +101,13 @@ describe("a guest reads nothing of anyone else's, and nothing the desk keeps", (
     for (const word of ["claim", "claimedBy", "visibleWith", "level", "kind"]) expect(counted[0]![word], word).toBeUndefined();
   });
 
-  it("counts from Adminium 0.3.98, and says how reviews go out from 0.4.0-rc.5: an older floor refuses those words", () => {
+  it("counts from Adminium 0.3.98, and says how reviews go out from 0.4.0-rc.5, and has points to check: an older floor refuses those words", () => {
     const shipped = JSON.parse(manifestText()) as Json & { compatibility: Json };
     expect(validateManifest(shipped).ok).toBe(true);
     const older = validateManifest({ ...shipped, compatibility: { ...shipped.compatibility, minAdminiumVersion: "0.3.96" } });
-    expect(older.ok ? [] : older.issues.map((i) => JSON.stringify(i.path)).sort()).toEqual([expect.stringContaining("counted"), expect.stringContaining("review.publish")]);
+    expect(older.ok ? [] : older.issues.map((i) => JSON.stringify(i.path)).sort()).toEqual(['"points"', expect.stringContaining("counted"), expect.stringContaining("review.publish")]);
     const rc = validateManifest({ ...shipped, compatibility: { ...shipped.compatibility, minAdminiumVersion: "0.4.0-rc.4" } });
-    expect(rc.ok ? [] : rc.issues.map((i) => JSON.stringify(i.path))).toEqual([expect.stringContaining("review.publish")]);
+    expect(rc.ok ? [] : rc.issues.map((i) => JSON.stringify(i.path)).sort()).toEqual(['"points"', expect.stringContaining("review.publish")]);
   });
 
   it("shows the rooms by number and floor, never their status; and never the rate rules", () => {

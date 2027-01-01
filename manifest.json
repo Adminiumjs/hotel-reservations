@@ -32827,6 +32827,1375 @@
       "phone": "phone"
     }
   },
+  "points": {
+    "repository": "https://github.com/Adminiumjs/hotel-reservations",
+    "country": {
+      "table": "settings",
+      "column": "home_country"
+    },
+    "list": [
+      {
+        "key": "till-rules",
+        "rev": 1,
+        "ask": "tax",
+        "where": [
+          "words:staff:house.print-the-folio"
+        ],
+        "title": {
+          "en-US": "Your country's rules for tills",
+          "de-DE": "Die Kassenregeln Ihres Landes",
+          "fr-FR": "Les règles de votre pays sur les caisses",
+          "da-DK": "Dit lands regler for kasseapparater",
+          "cs-CZ": "Pravidla vaší země pro pokladny",
+          "ar-EG": "قواعد صناديق النقد في بلدك",
+          "zh-CN": "您所在国家的收银机规定",
+          "zh-TW": "您所在國家的收銀機規定"
+        },
+        "does": {
+          "en-US": "The desk notes what a guest paid, by card, cash or transfer. It is not a certified till, it signs nothing, and it reports nothing to the tax office.",
+          "de-DE": "Die Rezeption hält fest, was ein Gast mit Karte, bar oder per Überweisung bezahlt hat. Das ist keine zertifizierte Kasse, sie signiert nichts und meldet nichts ans Finanzamt.",
+          "fr-FR": "La réception note ce qu’un client a payé, par carte, en espèces ou par virement. Ce n’est pas une caisse certifiée, elle ne signe rien et ne déclare rien aux impôts.",
+          "da-DK": "Receptionen noterer, hvad en gæst har betalt med kort, kontant eller ved overførsel. Det er ikke en certificeret kasse, den signerer intet og indberetter intet til skattemyndighederne.",
+          "cs-CZ": "Recepce zapisuje, co host zaplatil kartou, hotově nebo převodem. Není to certifikovaná pokladna, nic nepodepisuje a nic nehlásí finančnímu úřadu.",
+          "ar-EG": "يدوّن الاستقبال ما دفعه الضيف بالبطاقة أو نقدًا أو بالتحويل. وهو ليس صندوق نقد معتمدًا، ولا يوقّع شيئًا، ولا يبلّغ مصلحة الضرائب بشيء.",
+          "zh-CN": "前台会记下客人用银行卡、现金或转账支付的款项。它不是经认证的收银机，不做任何签名，也不向税务机关申报。",
+          "zh-TW": "櫃台會記下客人以刷卡、現金或轉帳支付的款項。它不是經認證的收銀機，不做任何簽章，也不向稅務機關申報。"
+        },
+        "why": {
+          "en-US": "Germany and Austria ask for a security device that signs each sale. Italy wants a till that reports its sales and is linked to the card terminal. France wants proof from a certifier or the maker of the till, and Denmark a digital sales system in cafés and restaurants.",
+          "de-DE": "Deutschland und Österreich verlangen eine Sicherheitseinrichtung, die jeden Verkauf signiert. Italien will eine Kasse, die ihre Umsätze meldet und mit dem Kartengerät verknüpft ist. Frankreich will einen Nachweis von einer Prüfstelle oder vom Hersteller, Dänemark ein digitales Kassensystem in Cafés und Restaurants.",
+          "fr-FR": "L’Allemagne et l’Autriche exigent un dispositif de sécurité qui signe chaque vente. L’Italie veut une caisse qui transmet ses ventes et qui est reliée au terminal de carte. La France demande un certificat ou une attestation de l’éditeur, et le Danemark un système numérique dans les cafés et restaurants.",
+          "da-DK": "Tyskland og Østrig kræver en sikkerhedsenhed, der signerer hvert salg. Italien vil have en kasse, der indberetter salget og er forbundet med kortterminalen. Frankrig vil have bevis fra et certificeringsorgan eller producenten, og Danmark kræver digital salgsregistrering på caféer og restauranter.",
+          "cs-CZ": "Německo a Rakousko vyžadují bezpečnostní zařízení, které každý prodej podepíše. Itálie chce pokladnu, která tržby hlásí a je propojená s platebním terminálem. Francie chce doklad od certifikačního orgánu nebo výrobce a Dánsko digitální evidenci prodeje v kavárnách a restauracích.",
+          "ar-EG": "تشترط ألمانيا والنمسا جهاز أمان يوقّع كل عملية بيع. وتريد إيطاليا صندوقًا يبلّغ عن مبيعاته ومرتبطًا بجهاز البطاقات. وتطلب فرنسا إثباتًا من جهة اعتماد أو من صانع البرنامج، وتطلب الدنمارك نظامًا رقميًا لتسجيل المبيعات في المقاهي والمطاعم.",
+          "zh-CN": "德国和奥地利要求使用为每笔销售签名的安全装置。意大利要求收银机上报销售额，并与刷卡终端关联。法国要求认证机构或软件开发者出具证明，丹麦则要求咖啡馆和餐厅使用数字销售登记系统。",
+          "zh-TW": "德國和奧地利要求使用為每筆銷售簽章的安全裝置。義大利要求收銀機申報銷售額，並與刷卡終端機連結。法國要求認證機構或軟體開發者出具證明，丹麥則要求咖啡館和餐廳使用數位銷售登記系統。"
+        },
+        "choice": {
+          "en-US": "We built no till, so that nobody relies on one that isn't certified. If your country asks for a till, take cash and cards there, give its receipt, and only note the sum at the desk.",
+          "de-DE": "Wir haben keine Kasse gebaut, damit sich niemand auf eine ohne Zertifikat verlässt. Verlangt dein Land eine Kasse, dann nimm Bargeld und Karten dort an, gib ihren Bon mit und notier an der Rezeption nur den Betrag.",
+          "fr-FR": "Nous n’avons pas construit de caisse, pour que personne ne se fie à une caisse sans certificat. Si votre pays en exige une, encaissez-y les espèces et les cartes, donnez son ticket et ne notez que le montant à la réception.",
+          "da-DK": "Vi har ikke bygget en kasse, så ingen stoler på en uden certifikat. Kræver dit land en kasse, så tag imod kontanter og kort dér, giv dens bon, og notér kun beløbet i receptionen.",
+          "cs-CZ": "Pokladnu jsme nepostavili, aby se nikdo nespoléhal na necertifikovanou. Pokud ji vaše země vyžaduje, přijímejte hotovost a karty tam, vydejte její účtenku a na recepci zapište jen částku.",
+          "ar-EG": "لم نبنِ صندوق نقد حتى لا يعتمد أحد على صندوق غير معتمد. إذا كان بلدك يطلب صندوقًا، فاستلم النقد والبطاقات عليه وسلّم إيصاله، ودوّن المبلغ فقط في الاستقبال.",
+          "zh-CN": "我们没有做收银机，以免有人依赖未经认证的机器。如果你所在的国家要求使用收银机，请在那里收现金和刷卡并给出小票，前台只记下金额。",
+          "zh-TW": "我們沒有做收銀機，以免有人依賴未經認證的機器。如果你所在的國家要求使用收銀機，請在那裡收現金和刷卡並給出收據，櫃台只記下金額。"
+        }
+      },
+      {
+        "key": "one-tax-rate",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:settings.tax_rate",
+          "setting:extras.amount",
+          "setting:charge_items.amount"
+        ],
+        "title": {
+          "en-US": "One tax rate for the whole stay",
+          "de-DE": "Ein Steuersatz für den ganzen Aufenthalt",
+          "fr-FR": "Un seul taux pour tout le séjour",
+          "da-DK": "Én momssats for hele opholdet",
+          "cs-CZ": "Jedna sazba daně na celý pobyt",
+          "ar-EG": "نسبة ضريبة واحدة للإقامة كلها",
+          "zh-CN": "整个住宿只用一个税率",
+          "zh-TW": "整個住宿只用一個稅率"
+        },
+        "does": {
+          "en-US": "The app knows one tax rate. It uses it for the room, the breakfast, the parking and everything else on the folio.",
+          "de-DE": "Die App kennt einen Steuersatz. Sie nimmt ihn für das Zimmer, das Frühstück, den Parkplatz und alles andere auf der Gastrechnung.",
+          "fr-FR": "L’application connaît un seul taux. Elle l’applique à la chambre, au petit-déjeuner, au parking et à tout le reste de la note.",
+          "da-DK": "Appen kender én sats. Den bruges på værelset, morgenmaden, parkeringen og alt andet på opholdsregningen.",
+          "cs-CZ": "Aplikace zná jednu sazbu daně. Použije ji na pokoj, snídani, parkování i vše ostatní na účtu.",
+          "ar-EG": "يعرف التطبيق نسبة ضريبة واحدة، ويطبّقها على الغرفة والفطور وموقف السيارة وكل ما في حساب الإقامة.",
+          "zh-CN": "应用只有一个税率，用于客房、早餐、停车以及结算单上的其他所有项目。",
+          "zh-TW": "應用程式只有一個稅率，用於客房、早餐、停車以及結算單上的其他所有項目。"
+        },
+        "why": {
+          "en-US": "Many countries tax the room, food, drinks and parking differently. In Germany the room and food have 7 percent, and drinks 19. In the Netherlands the room has had 21 percent since 2026. A wrong rate means a wrong invoice and too much or too little tax.",
+          "de-DE": "Viele Länder besteuern Zimmer, Essen, Getränke und Parkplatz verschieden. In Deutschland haben Zimmer und Essen 7 Prozent, Getränke 19. In den Niederlanden hat das Zimmer seit 2026 21 Prozent. Ein falscher Satz macht die Rechnung falsch und die Steuer zu hoch oder zu niedrig.",
+          "fr-FR": "Beaucoup de pays taxent différemment la chambre, les repas, les boissons et le parking. En Allemagne, la chambre et les repas sont à 7 %, les boissons à 19 %. Aux Pays-Bas, la chambre est à 21 % depuis 2026. Un taux faux donne une facture fausse et trop ou trop peu de taxe.",
+          "da-DK": "Mange lande har forskellig moms på værelse, mad, drikkevarer og parkering. I Tyskland har værelse og mad 7 procent, drikkevarer 19. I Nederlandene har værelset haft 21 procent siden 2026. En forkert sats giver en forkert regning og for meget eller for lidt moms.",
+          "cs-CZ": "Mnoho zemí daní pokoj, jídlo, nápoje a parkování různě. V Německu mají pokoj a jídlo 7 procent, nápoje 19. V Nizozemsku má pokoj od roku 2026 21 procent. Špatná sazba znamená chybný účet a příliš vysokou nebo nízkou daň.",
+          "ar-EG": "تفرض بلدان كثيرة نسبًا مختلفة على الغرفة والطعام والمشروبات وموقف السيارة. ففي ألمانيا للغرفة والطعام 7 بالمئة، وللمشروبات 19. وفي هولندا صارت نسبة الغرفة 21 بالمئة منذ 2026. والنسبة الخاطئة تعني فاتورة خاطئة وضريبة أكثر أو أقل مما يجب.",
+          "zh-CN": "许多国家对客房、餐食、饮料和停车适用不同税率。在德国，客房和餐食为 7%，饮料为 19%。在荷兰，客房自 2026 年起为 21%。税率错了，发票就错，税也会多缴或少缴。",
+          "zh-TW": "許多國家對客房、餐食、飲料和停車適用不同稅率。在德國，客房和餐食為 7%，飲料為 19%。在荷蘭，客房自 2026 年起為 21%。稅率錯了，發票就錯，稅也會多繳或少繳。"
+        },
+        "choice": {
+          "en-US": "We kept one rate because the app began with rooms alone. If your extras have another rate, don't sell them through the app yet: bill them at your till, and keep only what shares the room's rate here.",
+          "de-DE": "Wir haben es bei einem Satz belassen, weil die App mit Zimmern allein begonnen hat. Haben deine Extras einen anderen Satz, verkauf sie noch nicht über die App: Rechne sie an deiner Kasse ab und lass hier nur, was den Satz des Zimmers hat.",
+          "fr-FR": "Nous avons gardé un seul taux, car l’application a commencé avec les chambres seules. Si vos extras ont un autre taux, ne les vendez pas encore ici : facturez-les à votre caisse et ne gardez ici que ce qui a le taux de la chambre.",
+          "da-DK": "Vi beholdt én sats, fordi appen begyndte med værelser alene. Har dine tilvalg en anden sats, så sælg dem ikke gennem appen endnu: tag dem over din kasse, og behold kun det her, der har værelsets sats.",
+          "cs-CZ": "Nechali jsme jednu sazbu, protože aplikace začala jen s pokoji. Mají-li vaše doplňky jinou sazbu, zatím je přes aplikaci neprodávejte: účtujte je na své pokladně a tady nechte jen to, co má sazbu pokoje.",
+          "ar-EG": "أبقينا نسبة واحدة لأن التطبيق بدأ بالغرف وحدها. إذا كانت لإضافاتك نسبة أخرى فلا تبعها عبر التطبيق بعد: حاسب عليها على صندوقك، واترك هنا ما له نسبة الغرفة فقط.",
+          "zh-CN": "我们保留了一个税率，因为应用最初只有客房。如果你的附加项目税率不同，请先不要通过应用销售：在你的收银机上结算，这里只保留与客房税率相同的项目。",
+          "zh-TW": "我們保留了一個稅率，因為應用程式最初只有客房。如果你的附加項目稅率不同，請先不要透過應用程式販售：在你的收銀機上結算，這裡只保留與客房稅率相同的項目。"
+        }
+      },
+      {
+        "key": "city-tax",
+        "rev": 1,
+        "ask": "tax",
+        "where": [
+          "setting:settings.tax_label",
+          "setting:charge_items.amount"
+        ],
+        "title": {
+          "en-US": "City tax and visitor's tax",
+          "de-DE": "Übernachtungsteuer und Kurtaxe",
+          "fr-FR": "La taxe de séjour",
+          "da-DK": "Byskat og turistskat",
+          "cs-CZ": "Poplatek z pobytu",
+          "ar-EG": "ضريبة المدينة وضريبة الإقامة",
+          "zh-CN": "城市税和游客税",
+          "zh-TW": "城市稅和旅客稅"
+        },
+        "does": {
+          "en-US": "The app has no field of its own for a tax per night or per person. You can put it into the room price or write it on the folio as a charge. A charge gets the same tax as everything else.",
+          "de-DE": "Die App hat kein eigenes Feld für eine Steuer je Nacht oder Person. Du kannst sie in den Zimmerpreis rechnen oder als Posten auf die Gastrechnung schreiben. Ein Posten bekommt dieselbe Steuer wie alles andere.",
+          "fr-FR": "L’application n’a pas de champ propre pour une taxe par nuit ou par personne. Vous pouvez l’inclure dans le prix de la chambre ou l’ajouter à la note. Une ligne ajoutée reçoit la même taxe que le reste.",
+          "da-DK": "Appen har intet felt til en skat pr. nat eller person. Du kan lægge den i værelsesprisen eller skrive den på opholdsregningen som en postering. En postering får samme moms som alt andet.",
+          "cs-CZ": "Aplikace nemá zvláštní pole pro poplatek za noc nebo za osobu. Můžete ho započítat do ceny pokoje nebo napsat na účet jako položku. Položka dostane stejnou daň jako vše ostatní.",
+          "ar-EG": "ليس في التطبيق حقل خاص لضريبة عن كل ليلة أو كل شخص. يمكنك إدخالها في سعر الغرفة أو كتابتها رسمًا على حساب الإقامة، والرسم تُحسب عليه الضريبة نفسها كبقية البنود.",
+          "zh-CN": "应用没有专门按晚或按人计收的税项栏。你可以把它算进房价，也可以作为一笔费用写到结算单上。费用会和其他项目一样计税。",
+          "zh-TW": "應用程式沒有專門按晚或按人計收的稅項欄。你可以把它算進房價，也可以作為一筆費用寫到結算單上。費用會和其他項目一樣計稅。"
+        },
+        "why": {
+          "en-US": "Whether VAT goes on top depends on who owes the tax. In Berlin the hotel owes it, 7.5 percent of the room, so it counts as part of the price, with VAT. A visitor's tax the guest owes to the town is often only passed on, without VAT.",
+          "de-DE": "Ob darauf noch Mehrwertsteuer kommt, hängt davon ab, wer die Steuer schuldet. In Berlin schuldet sie das Hotel, 7,5 Prozent vom Zimmer; sie gehört also zum Preis, mit Mehrwertsteuer. Eine Kurtaxe, die der Gast der Gemeinde schuldet, wird oft nur weitergegeben, ohne Mehrwertsteuer.",
+          "fr-FR": "La TVA s’y ajoute ou non selon qui doit la taxe. À Berlin, c’est l’hôtel, 7,5 % de la chambre : elle fait donc partie du prix, avec TVA. Une taxe que le client doit à la commune est souvent seulement transmise, sans TVA.",
+          "da-DK": "Om der kommer moms oveni, afhænger af, hvem der skylder skatten. I Berlin skylder hotellet den, 7,5 procent af værelset, så den er en del af prisen, med moms. En turistskat, som gæsten skylder byen, sendes ofte bare videre uden moms.",
+          "cs-CZ": "Zda se k poplatku připočte DPH, záleží na tom, kdo ho dluží. V Berlíně ho dluží hotel, 7,5 procenta z ceny pokoje, a je tedy součástí ceny, s DPH. Poplatek, který dluží host obci, se často jen předává dál, bez DPH.",
+          "ar-EG": "إضافة ضريبة القيمة المضافة تتوقف على من تجب عليه الضريبة. ففي برلين تجب على الفندق، 7.5 بالمئة من الغرفة، فهي جزء من السعر وعليها ضريبة القيمة المضافة. أما الضريبة التي يدين بها الضيف للبلدة فكثيرًا ما تُنقل فقط، دون ضريبة قيمة مضافة.",
+          "zh-CN": "是否还要加增值税，取决于谁是纳税人。在柏林，纳税人是酒店，税额为房费的 7.5%，因此它属于价格的一部分，要计增值税。由客人向当地缴纳的游客税通常只是代收，不计增值税。",
+          "zh-TW": "是否還要加營業稅，取決於誰是納稅人。在柏林，納稅人是飯店，稅額為房費的 7.5%，因此它屬於價格的一部分，要計營業稅。由客人向當地繳納的旅客稅通常只是代收，不計營業稅。"
+        },
+        "choice": {
+          "en-US": "Towns differ too much for one rule. Where your hotel owes the tax, put it into the room price. Where the guest owes it, collect it at your till or on the town's own form, not on the folio.",
+          "de-DE": "Die Orte sind für eine Regel zu verschieden. Schuldet dein Hotel die Steuer, rechne sie in den Zimmerpreis. Schuldet sie der Gast, nimm sie an deiner Kasse oder mit dem Formular der Gemeinde ein, nicht über die Gastrechnung.",
+          "fr-FR": "Les communes diffèrent trop pour une seule règle. Si votre hôtel doit la taxe, incluez-la dans le prix. Si c’est le client, encaissez-la à votre caisse ou avec le formulaire de la commune, pas sur la note.",
+          "da-DK": "Byerne er for forskellige til én regel. Skylder dit hotel skatten, så læg den i værelsesprisen. Skylder gæsten den, så tag imod den ved din kasse eller på byens egen blanket, ikke på opholdsregningen.",
+          "cs-CZ": "Obce se příliš liší na jedno pravidlo. Dluží-li poplatek hotel, započtěte ho do ceny pokoje. Dluží-li ho host, vyberte ho na své pokladně nebo na formuláři obce, ne přes účet pobytu.",
+          "ar-EG": "تختلف البلدات كثيرًا فلا تصلح قاعدة واحدة. إذا كانت الضريبة على فندقك فأدخلها في سعر الغرفة. وإذا كانت على الضيف فاستلمها على صندوقك أو بنموذج البلدة، لا على حساب الإقامة.",
+          "zh-CN": "各地差别太大，无法用一条规则处理。如果纳税人是你的酒店，请算进房价。如果是客人，请在收银机上或用当地的表格收取，不要写进结算单。",
+          "zh-TW": "各地差別太大，無法用一條規則處理。如果納稅人是你的飯店，請算進房價。如果是客人，請在收銀機上或用當地的表格收取，不要寫進結算單。"
+        }
+      },
+      {
+        "key": "folio-invoice",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:settings.ref_prefix",
+          "setting:stays.bill_to",
+          "email:hotel-stay-folio"
+        ],
+        "title": {
+          "en-US": "The folio as an invoice",
+          "de-DE": "Die Gastrechnung als Rechnung",
+          "fr-FR": "La note comme facture",
+          "da-DK": "Opholdsregningen som faktura",
+          "cs-CZ": "Účet pobytu jako faktura",
+          "ar-EG": "حساب الإقامة كفاتورة",
+          "zh-CN": "把结算单用作发票",
+          "zh-TW": "把結算單用作發票"
+        },
+        "does": {
+          "en-US": "With Invoices & Receipts the folio is a PDF. Its number is the reservation's reference. It can be printed or sent again, also after a charge was voided, and keeps that number. The desk can add a company and its address.",
+          "de-DE": "Mit Invoices & Receipts ist die Gastrechnung ein PDF. Ihre Nummer ist die Referenz der Reservierung. Sie lässt sich erneut drucken oder senden, auch nachdem ein Posten storniert wurde, und behält diese Nummer. Die Rezeption kann eine Firma und ihre Anschrift eintragen.",
+          "fr-FR": "Avec Invoices & Receipts, la note est un PDF. Son numéro est la référence de la réservation. On peut l’imprimer ou l’envoyer à nouveau, même après l’annulation d’une ligne, et elle garde ce numéro. La réception peut ajouter une société et son adresse.",
+          "da-DK": "Med Invoices & Receipts er opholdsregningen en PDF. Dens nummer er reservationens reference. Den kan udskrives eller sendes igen, også efter at en postering er annulleret, og beholder nummeret. Receptionen kan tilføje et firma og dets adresse.",
+          "cs-CZ": "S doplňkem Invoices & Receipts je účet PDF. Jeho číslo je reference rezervace. Lze ho znovu vytisknout nebo poslat, i po stornování položky, a číslo zůstane. Recepce může doplnit firmu a její adresu.",
+          "ar-EG": "مع Invoices & Receipts يكون حساب الإقامة ملف PDF رقمه مرجع الحجز. ويمكن طباعته أو إرساله ثانية، حتى بعد إلغاء رسم، ويبقى الرقم نفسه. ويمكن للاستقبال إضافة شركة وعنوانها.",
+          "zh-CN": "使用 Invoices & Receipts 时，结算单是一份 PDF，编号就是预订编号。即使作废了某项费用，也可以再次打印或发送，编号不变。前台可以加上公司名称和地址。",
+          "zh-TW": "使用 Invoices & Receipts 時，結算單是一份 PDF，編號就是訂房編號。即使作廢了某項費用，也可以再次列印或寄送，編號不變。櫃台可以加上公司名稱和地址。"
+        },
+        "why": {
+          "en-US": "An invoice needs a number used once, your address and your tax number, and above 250 euros in Germany also the guest's name and address. Once it is out, a change usually needs a correction that names the first one.",
+          "de-DE": "Eine Rechnung braucht eine Nummer, die es nur einmal gibt, deine Anschrift und deine Steuernummer, und in Deutschland über 250 Euro auch Name und Anschrift des Gastes. Ist sie einmal draußen, braucht eine Änderung meist eine Berichtigung, die die erste nennt.",
+          "fr-FR": "Une facture doit avoir un numéro unique, votre adresse et votre numéro fiscal et, en Allemagne au-delà de 250 euros, le nom et l’adresse du client. Une fois émise, elle se modifie en général par une correction qui cite la première.",
+          "da-DK": "En faktura skal have et nummer, der kun bruges én gang, din adresse og dit skattenummer, og i Tyskland over 250 euro også gæstens navn og adresse. Når den er sendt, kræver en ændring som regel en rettelse, der nævner den første.",
+          "cs-CZ": "Faktura potřebuje číslo použité jen jednou, vaši adresu a daňové číslo a v Německu nad 250 eur i jméno a adresu hosta. Jakmile je venku, změna obvykle vyžaduje opravný doklad, který uvede ten první.",
+          "ar-EG": "تحتاج الفاتورة إلى رقم يُستعمل مرة واحدة وإلى عنوانك ورقمك الضريبي، وفي ألمانيا فوق 250 يورو إلى اسم الضيف وعنوانه أيضًا. وبعد إصدارها يحتاج التغيير عادةً إلى تصحيح يذكر الفاتورة الأولى.",
+          "zh-CN": "发票需要一个只用一次的编号、你的地址和税号；在德国，超过 250 欧元还要有客人的姓名和地址。发票一旦开出，更改通常需要另开注明原发票的更正单。",
+          "zh-TW": "發票需要一個只用一次的編號、你的地址和稅號；在德國，超過 250 歐元還要有客人的姓名和地址。發票一旦開出，更改通常需要另開註明原發票的更正單。"
+        },
+        "choice": {
+          "en-US": "We print what stands on the stay, so the paper always fits what was paid. Type your tax number in Invoices & Receipts, ask for the address before you print, and send the folio only when nothing will change any more.",
+          "de-DE": "Wir drucken, was beim Aufenthalt steht, damit das Papier immer zum Bezahlten passt. Trag deine Steuernummer in Invoices & Receipts ein, frag vor dem Druck nach der Anschrift und verschick die Gastrechnung erst, wenn sich nichts mehr ändert.",
+          "fr-FR": "Nous imprimons ce qui figure au séjour, pour que le papier corresponde toujours à ce qui a été payé. Saisissez votre numéro fiscal dans Invoices & Receipts, demandez l’adresse avant d’imprimer et n’envoyez la note que lorsque plus rien ne changera.",
+          "da-DK": "Vi udskriver det, der står på opholdet, så papiret altid passer til det betalte. Skriv dit skattenummer i Invoices & Receipts, spørg om adressen, før du udskriver, og send først regningen, når intet ændrer sig mere.",
+          "cs-CZ": "Tiskneme to, co je u pobytu, aby papír vždy odpovídal zaplacené částce. Zapište své daňové číslo do Invoices & Receipts, na adresu se zeptejte před tiskem a účet pošlete, až se už nic nezmění.",
+          "ar-EG": "نطبع ما هو مسجّل في الإقامة، فتطابق الورقة دائمًا ما دُفع. اكتب رقمك الضريبي في Invoices & Receipts، واسأل عن العنوان قبل الطباعة، ولا ترسل الحساب إلا حين لا يتغير شيء بعد ذلك.",
+          "zh-CN": "我们按住宿记录打印，这样纸面始终与实付一致。请在 Invoices & Receipts 中填写税号，打印前先问地址，并在不会再有变化时才发送结算单。",
+          "zh-TW": "我們依住宿紀錄列印，這樣紙面始終與實付一致。請在 Invoices & Receipts 中填寫稅號，列印前先問地址，並在不會再有變化時才寄送結算單。"
+        }
+      },
+      {
+        "key": "deposit-tax",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:settings.pay_at_booking",
+          "setting:settings.pay_how_much"
+        ],
+        "title": {
+          "en-US": "VAT on money paid before the stay",
+          "de-DE": "Mehrwertsteuer auf Geld vor dem Aufenthalt",
+          "fr-FR": "La TVA sur l’argent reçu avant le séjour",
+          "da-DK": "Moms på penge betalt før opholdet",
+          "cs-CZ": "DPH z peněz zaplacených před pobytem",
+          "ar-EG": "ضريبة القيمة المضافة على ما دُفع قبل الإقامة",
+          "zh-CN": "入住前收款的增值税",
+          "zh-TW": "入住前收款的營業稅"
+        },
+        "does": {
+          "en-US": "A guest who pays online while booking pays one night or the whole stay. The app keeps the payment with its day, but makes no invoice for it. The VAT stands on the folio at the end.",
+          "de-DE": "Ein Gast, der beim Buchen online bezahlt, zahlt eine Nacht oder den ganzen Aufenthalt. Die App hält die Zahlung mit ihrem Tag fest, schreibt aber keine Rechnung darüber. Die Mehrwertsteuer steht am Ende auf der Gastrechnung.",
+          "fr-FR": "Un client qui paie en ligne en réservant paie une nuit ou tout le séjour. L’application garde le paiement avec son jour, mais n’établit pas de facture. La TVA figure sur la note à la fin.",
+          "da-DK": "En gæst, der betaler online ved bookingen, betaler én nat eller hele opholdet. Appen gemmer betalingen med dens dag, men laver ingen faktura for den. Momsen står på opholdsregningen til sidst.",
+          "cs-CZ": "Host, který platí online při rezervaci, platí jednu noc nebo celý pobyt. Aplikace platbu uloží s datem, ale nevystaví na ni fakturu. DPH je až na konečném účtu.",
+          "ar-EG": "الضيف الذي يدفع عبر الإنترنت عند الحجز يدفع ليلة واحدة أو الإقامة كلها. يحفظ التطبيق الدفعة مع يومها، لكنه لا يصدر بها فاتورة، وتظهر الضريبة في حساب الإقامة في النهاية.",
+          "zh-CN": "预订时在线付款的客人支付一晚或全部房费。应用会记下付款及日期，但不为此开发票。增值税在最后的结算单上体现。",
+          "zh-TW": "訂房時線上付款的客人支付一晚或全部房費。應用程式會記下付款及日期，但不為此開發票。營業稅在最後的結算單上呈現。"
+        },
+        "why": {
+          "en-US": "In many countries the VAT on money paid beforehand is due when it arrives, even if the guest comes in the next year. That holds in Germany and in the United Kingdom.",
+          "de-DE": "In vielen Ländern ist die Mehrwertsteuer auf vorab bezahltes Geld fällig, sobald es ankommt, auch wenn der Gast erst im nächsten Jahr kommt. So ist es in Deutschland und im Vereinigten Königreich.",
+          "fr-FR": "Dans beaucoup de pays, la TVA sur l’argent payé d’avance est due dès qu’il arrive, même si le client vient l’année suivante. C’est le cas en Allemagne et au Royaume-Uni.",
+          "da-DK": "I mange lande skal momsen af penge betalt på forhånd afregnes, når de kommer ind, også selv om gæsten først kommer året efter. Sådan er det i Tyskland og Storbritannien.",
+          "cs-CZ": "V mnoha zemích je DPH z peněz zaplacených předem splatná, jakmile přijdou, i když host přijede až příští rok. Platí to v Německu i ve Spojeném království.",
+          "ar-EG": "في بلدان كثيرة تستحق الضريبة على المال المدفوع مقدمًا عند وصوله، حتى لو جاء الضيف في السنة التالية. وهذا هو الحال في ألمانيا والمملكة المتحدة.",
+          "zh-CN": "在许多国家，预付款的增值税在收款时就应缴纳，即使客人第二年才来。德国和英国都是如此。",
+          "zh-TW": "在許多國家，預付款的營業稅在收款時就應繳納，即使客人隔年才來。德國和英國都是如此。"
+        },
+        "choice": {
+          "en-US": "Online payment is off until you switch it on. If you use it, count the payments by their day, not by the day of the stay. Payments are listed with their day in the app.",
+          "de-DE": "Die Online-Zahlung ist aus, bis du sie einschaltest. Nutzt du sie, rechne nach dem Tag der Zahlung, nicht nach dem des Aufenthalts. Die App listet die Zahlungen mit ihrem Tag.",
+          "fr-FR": "Le paiement en ligne est désactivé tant que vous ne l’activez pas. Si vous l’utilisez, comptez les paiements à leur jour, pas à celui du séjour. L’application les liste avec leur jour.",
+          "da-DK": "Onlinebetaling er slået fra, til du slår den til. Bruger du den, så regn efter betalingens dag, ikke opholdets. Appen viser betalingerne med deres dag.",
+          "cs-CZ": "Online platba je vypnutá, dokud ji nezapnete. Pokud ji používáte, počítejte platby podle jejich dne, ne podle dne pobytu. Aplikace je vypisuje s datem.",
+          "ar-EG": "الدفع عبر الإنترنت متوقف حتى تشغّله. وإذا استعملته فاحسب الدفعات بيومها لا بيوم الإقامة. ويعرض التطبيق الدفعات مع أيامها.",
+          "zh-CN": "在线付款默认关闭，由你开启。使用时，请按付款日而不是入住日计算。应用会按日期列出付款。",
+          "zh-TW": "線上付款預設關閉，由你開啟。使用時，請按付款日而不是入住日計算。應用程式會按日期列出付款。"
+        }
+      },
+      {
+        "key": "kept-deposit-tax",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:settings.cancel_days",
+          "email:hotel-stay-cancelled-self-late",
+          "email:hotel-stay-no-show"
+        ],
+        "title": {
+          "en-US": "VAT on money you keep",
+          "de-DE": "Umsatzsteuer auf einbehaltenes Geld",
+          "fr-FR": "La TVA sur l’argent que vous gardez",
+          "da-DK": "Moms på penge, du beholder",
+          "cs-CZ": "DPH z peněz, které si ponecháte",
+          "ar-EG": "الضريبة على المال الذي تحتفظ به",
+          "zh-CN": "您保留的款项的增值税",
+          "zh-TW": "您保留的款項的增值稅"
+        },
+        "does": {
+          "en-US": "What you keep after a late cancellation or a no-show stays on the reservation as a payment. The app says nothing about VAT for it and makes no invoice.",
+          "de-DE": "Was du nach einer späten Stornierung oder einem Nichterscheinen behältst, bleibt als Zahlung bei der Reservierung. Die App sagt dazu nichts über Mehrwertsteuer und schreibt keine Rechnung.",
+          "fr-FR": "Ce que vous gardez après une annulation tardive ou une absence reste sur la réservation comme paiement. L’application ne dit rien de la TVA et n’établit pas de facture.",
+          "da-DK": "Det, du beholder efter en sen afbestilling eller en udeblivelse, bliver på reservationen som en betaling. Appen siger intet om moms på det og laver ingen faktura.",
+          "cs-CZ": "Co si ponecháte po pozdním zrušení nebo nedostavení se, zůstane u rezervace jako platba. Aplikace k tomu nic neříká o DPH a nevystaví fakturu.",
+          "ar-EG": "ما تحتفظ به بعد إلغاء متأخر أو عدم حضور يبقى على الحجز كدفعة. ولا يذكر التطبيق شيئًا عن ضريبته ولا يصدر به فاتورة.",
+          "zh-CN": "逾期取消或未到店后留下的款项，会作为付款保留在预订上。应用不说明其增值税，也不开发票。",
+          "zh-TW": "逾期取消或未到店後留下的款項，會作為付款保留在訂房上。應用程式不說明其營業稅，也不開發票。"
+        },
+        "why": {
+          "en-US": "The United Kingdom has taxed such money since March 2019. Germany often treats it as damages, which carry no VAT, but rulings of the EU's court about sums agreed beforehand point the other way.",
+          "de-DE": "Das Vereinigte Königreich besteuert solches Geld seit März 2019. Deutschland behandelt es oft als Schadensersatz ohne Umsatzsteuer, doch Urteile des EU-Gerichts zu vorab vereinbarten Beträgen weisen in die andere Richtung.",
+          "fr-FR": "Le Royaume-Uni taxe cet argent depuis mars 2019. L’Allemagne y voit souvent des dommages, sans TVA, mais des arrêts de la Cour de l’UE sur des sommes convenues d’avance vont dans l’autre sens.",
+          "da-DK": "Storbritannien har lagt moms på sådanne penge siden marts 2019. Tyskland ser dem ofte som erstatning uden moms, men domme fra EU-Domstolen om beløb, der er aftalt på forhånd, peger den anden vej.",
+          "cs-CZ": "Spojené království takové peníze zdaňuje od března 2019. Německo je často bere jako náhradu škody bez DPH, ale rozsudky Soudního dvora EU o předem dohodnutých částkách ukazují opačným směrem.",
+          "ar-EG": "تفرض المملكة المتحدة الضريبة على هذا المال منذ مارس 2019. وكثيرًا ما تعدّه ألمانيا تعويضًا بلا ضريبة، لكن أحكام محكمة الاتحاد الأوروبي بشأن المبالغ المتفق عليها مسبقًا تشير إلى العكس.",
+          "zh-CN": "英国自 2019 年 3 月起对此类款项征税。德国常将其视为不含增值税的赔偿，但欧盟法院关于事先约定金额的判决指向相反方向。",
+          "zh-TW": "英國自 2019 年 3 月起對此類款項課稅。德國常將其視為不含增值稅的賠償，但歐盟法院關於事先約定金額的判決指向相反方向。"
+        },
+        "choice": {
+          "en-US": "We can't know your country's answer, so nothing is worked out. Until you have asked, count the tax as if the guest had stayed, so that none is missing later.",
+          "de-DE": "Wir kennen die Antwort deines Landes nicht, darum wird nichts berechnet. Bis du gefragt hast, rechne die Steuer so, als wäre der Gast geblieben, damit später keine fehlt.",
+          "fr-FR": "Nous ne connaissons pas la réponse de votre pays, donc rien n’est calculé. En attendant, comptez la taxe comme si le client était venu, pour qu’il n’en manque pas plus tard.",
+          "da-DK": "Vi kender ikke dit lands svar, så intet regnes ud. Indtil du har spurgt, så regn momsen, som om gæsten havde boet hos dig, så der ikke mangler noget senere.",
+          "cs-CZ": "Odpověď vaší země neznáme, proto se nic nepočítá. Než se zeptáte, počítejte daň, jako by host u vás byl, aby později žádná nechyběla.",
+          "ar-EG": "لا نعرف جواب بلدك، لذلك لا يُحسب شيء. وإلى أن تسأل، احسب الضريبة كأن الضيف أقام، حتى لا ينقص شيء لاحقًا.",
+          "zh-CN": "我们无法知道你所在国家的答案，因此不作计算。在问清之前，请按客人已入住计税，以免日后少缴。",
+          "zh-TW": "我們無法知道你所在國家的答案，因此不作計算。在問清之前，請按客人已入住計稅，以免日後少繳。"
+        }
+      },
+      {
+        "key": "sales-tax",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "US"
+        ],
+        "where": [
+          "setting:settings.tax_rate",
+          "setting:settings.tax_label"
+        ],
+        "title": {
+          "en-US": "Lodging taxes on the room and the rest",
+          "de-DE": "Übernachtungssteuern auf Zimmer und Übriges",
+          "fr-FR": "Les taxes sur la chambre et le reste",
+          "da-DK": "Skatter på værelset og resten",
+          "cs-CZ": "Daně z pokoje a z ostatního",
+          "ar-EG": "ضرائب الإقامة على الغرفة وغيرها",
+          "zh-CN": "客房和其他项目的住宿税",
+          "zh-TW": "客房和其他項目的住宿稅"
+        },
+        "does": {
+          "en-US": "You type one rate, with up to three decimals, and one name for it. It goes on the whole stay: the room, the extras and every charge.",
+          "de-DE": "Du trägst einen Satz mit bis zu drei Nachkommastellen und einen Namen dafür ein. Er gilt für den ganzen Aufenthalt: das Zimmer, die Extras und jeden Posten.",
+          "fr-FR": "Vous saisissez un taux, avec trois décimales au plus, et un nom. Il s’applique à tout le séjour : la chambre, les extras et chaque ligne.",
+          "da-DK": "Du skriver én sats med op til tre decimaler og ét navn til den. Den lægges på hele opholdet: værelset, tilvalg og hver postering.",
+          "cs-CZ": "Zadáte jednu sazbu s nejvýše třemi desetinnými místy a jeden název. Platí na celý pobyt: pokoj, doplňky i každou položku.",
+          "ar-EG": "تكتب نسبة واحدة بثلاث منازل عشرية على الأكثر واسمًا واحدًا لها، وتسري على الإقامة كلها: الغرفة والإضافات وكل رسم.",
+          "zh-CN": "你填写一个税率（最多三位小数）和一个名称。它用于整个住宿：客房、附加项目和每笔费用。",
+          "zh-TW": "你填寫一個稅率（最多三位小數）和一個名稱。它用於整個住宿：客房、附加項目和每筆費用。"
+        },
+        "why": {
+          "en-US": "State, county and city often each tax a room, and a parking space or a sandwich may have another rate or none. Some want each tax named on its own line, or end it for long stays.",
+          "de-DE": "Staat, County und Stadt besteuern ein Zimmer oft jeweils für sich, und ein Parkplatz oder ein Sandwich kann einen anderen Satz haben oder keinen. Manche wollen jede Steuer in einer eigenen Zeile sehen oder lassen sie bei langen Aufenthalten enden.",
+          "fr-FR": "L’État, le comté et la ville taxent souvent chacun la chambre, et un parking ou un sandwich peut avoir un autre taux ou aucun. Certains veulent chaque taxe sur sa propre ligne, ou l’arrêtent pour les longs séjours.",
+          "da-DK": "Stat, county og by beskatter ofte hver for sig et værelse, og en parkeringsplads eller en sandwich kan have en anden sats eller ingen. Nogle vil have hver skat på sin egen linje eller stopper den ved lange ophold.",
+          "cs-CZ": "Stát, okres i město často daní pokoj každý zvlášť a parkování nebo sendvič může mít jinou sazbu, nebo žádnou. Někde chtějí každou daň na vlastním řádku nebo ji u dlouhých pobytů ukončují.",
+          "ar-EG": "كثيرًا ما تفرض الولاية والمقاطعة والمدينة كلٌّ ضريبتها على الغرفة، وقد يكون لموقف السيارة أو الشطيرة نسبة أخرى أو لا شيء. ويطلب بعضها ذكر كل ضريبة في سطر، أو ينهيها في الإقامات الطويلة.",
+          "zh-CN": "州、县和市常常各自对客房征税，而停车位或三明治可能适用别的税率或不征税。有些地方要求每种税单列一行，或对长住免征。",
+          "zh-TW": "州、郡和市常常各自對客房徵稅，而停車位或三明治可能適用別的稅率或不徵稅。有些地方要求每種稅單列一行，或對長住免徵。"
+        },
+        "choice": {
+          "en-US": "Add the room's rates together and name them in one line. Sell what has another rate at your till. If your state wants separate lines, ask whether the one line is enough before you open.",
+          "de-DE": "Zähl die Sätze für das Zimmer zusammen und nenn sie in einer Zeile. Verkauf an deiner Kasse, was einen anderen Satz hat. Will dein Staat getrennte Zeilen, frag vor dem Start, ob die eine reicht.",
+          "fr-FR": "Additionnez les taux de la chambre et nommez-les sur une ligne. Vendez à votre caisse ce qui a un autre taux. Si votre État veut des lignes séparées, demandez avant d’ouvrir si une seule suffit.",
+          "da-DK": "Læg værelsets satser sammen, og nævn dem på én linje. Sælg det, der har en anden sats, ved din kasse. Vil din stat have særskilte linjer, så spørg, før du åbner, om den ene er nok.",
+          "cs-CZ": "Sečtěte sazby za pokoj a pojmenujte je na jednom řádku. Co má jinou sazbu, prodávejte na své pokladně. Chce-li váš stát samostatné řádky, zeptejte se před otevřením, zda jeden stačí.",
+          "ar-EG": "اجمع نسب الغرفة وسمّها في سطر واحد، وبع ما له نسبة أخرى على صندوقك. وإذا كانت ولايتك تريد أسطرًا منفصلة، فاسأل قبل الافتتاح هل يكفي سطر واحد.",
+          "zh-CN": "把客房的各项税率相加，用一行名称标出。税率不同的东西请在收银机上销售。如果你所在的州要求分行列出，请在开业前问清一行是否足够。",
+          "zh-TW": "把客房的各項稅率相加，用一行名稱標出。稅率不同的東西請在收銀機上販售。如果你所在的州要求分行列出，請在開業前問清一行是否足夠。"
+        }
+      },
+      {
+        "key": "gift-card-tax",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "title": {
+          "en-US": "VAT on gift cards",
+          "de-DE": "Umsatzsteuer auf Geschenkkarten",
+          "fr-FR": "La TVA sur les cartes cadeaux",
+          "da-DK": "Moms på gavekort",
+          "cs-CZ": "DPH u dárkových karet",
+          "ar-EG": "ضريبة القيمة المضافة على بطاقات الهدايا",
+          "zh-CN": "礼品卡的增值税",
+          "zh-TW": "禮物卡的增值稅"
+        },
+        "does": {
+          "en-US": "A gift card is sold without VAT. The VAT is counted when somebody pays with it.",
+          "de-DE": "Ein Gutschein wird ohne Umsatzsteuer verkauft. Die Steuer zählt, wenn jemand damit bezahlt.",
+          "fr-FR": "Une carte cadeau est vendue sans TVA. La TVA est comptée quand quelqu’un paie avec.",
+          "da-DK": "Et gavekort sælges uden moms. Momsen tælles med, når nogen betaler med det.",
+          "cs-CZ": "Dárková karta se prodává bez DPH. DPH se počítá, až s ní někdo zaplatí.",
+          "ar-EG": "تُباع بطاقة الهدية دون ضريبة القيمة المضافة، وتُحسب الضريبة عندما يدفع بها أحدهم.",
+          "zh-CN": "礼品卡销售时不含增值税。有人用它付款时才计算增值税。",
+          "zh-TW": "禮品卡銷售時不含增值稅。有人用它付款時才計算增值稅。"
+        },
+        "why": {
+          "en-US": "If the rate and the country are already certain when a card is sold, the tax is due at that moment. If one of them is open, it is due when the card is used.",
+          "de-DE": "Stehen Steuersatz und Land schon beim Verkauf der Karte fest, ist die Steuer sofort fällig. Ist eines davon offen, wird sie erst beim Einlösen fällig.",
+          "fr-FR": "Si le taux et le pays sont déjà certains à la vente de la carte, la taxe est due à ce moment. Si l’un des deux reste ouvert, elle est due à l’utilisation.",
+          "da-DK": "Ligger sats og land fast, når kortet sælges, skal momsen betales med det samme. Er en af delene åben, skal den betales, når kortet bruges.",
+          "cs-CZ": "Pokud je sazba i země jistá už při prodeji karty, je daň splatná hned. Pokud je jedno z toho otevřené, je splatná až při použití.",
+          "ar-EG": "إذا كانت النسبة والبلد معروفين عند بيع البطاقة، تستحق الضريبة في تلك اللحظة. وإذا كان أحدهما غير محدد، تستحق عند استخدامها.",
+          "zh-CN": "如果售卡时税率和国家都已确定，则当时就应缴税。如果其中一项尚未确定，则在使用时缴税。",
+          "zh-TW": "如果售卡時稅率和國家都已確定，則當時就應繳稅。如果其中一項尚未確定，則在使用時繳稅。"
+        },
+        "choice": {
+          "en-US": "We took the second way, which fits a house that also sells breakfast and parking at other rates. If a card can only pay for a room in your one hotel, ask: the tax is most likely due when you sell it.",
+          "de-DE": "Wir haben den zweiten Weg genommen; er passt zu einem Haus, das auch Frühstück und Parkplätze mit anderen Sätzen verkauft. Kann eine Karte nur ein Zimmer in deinem einen Hotel bezahlen, frag nach: Dann ist die Steuer wohl schon beim Verkauf fällig.",
+          "fr-FR": "Nous avons pris la seconde voie, qui convient à une maison vendant aussi petits-déjeuners et parking à d’autres taux. Si une carte ne peut payer qu’une chambre dans votre seul hôtel, demandez : la taxe est sans doute due à la vente.",
+          "da-DK": "Vi valgte den anden vej, som passer til et hus, der også sælger morgenmad og parkering til andre satser. Kan et kort kun betale et værelse på dit ene hotel, så spørg: momsen skal nok afregnes ved salget.",
+          "cs-CZ": "Zvolili jsme druhou cestu, která se hodí pro dům prodávající i snídaně a parkování s jinými sazbami. Lze-li kartou zaplatit jen pokoj ve vašem jediném hotelu, zeptejte se: daň je nejspíš splatná už při prodeji.",
+          "ar-EG": "اخترنا الطريق الثاني، وهو يناسب فندقًا يبيع الفطور ومواقف السيارات بنسب أخرى أيضًا. وإذا كانت البطاقة لا تدفع إلا ثمن غرفة في فندقك الوحيد فاسأل: فالأرجح أن الضريبة تستحق عند بيعها.",
+          "zh-CN": "我们选择了第二种方式，适合同时以其他税率销售早餐和停车的酒店。如果礼品卡只能支付你这一家酒店的客房，请问清楚：税很可能在售卡时就应缴纳。",
+          "zh-TW": "我們選擇了第二種方式，適合同時以其他稅率販售早餐和停車的飯店。如果禮品卡只能支付你這一家飯店的客房，請問清楚：稅很可能在售卡時就應繳納。"
+        }
+      },
+      {
+        "key": "e-invoices",
+        "rev": 1,
+        "ask": "tax",
+        "countries": [
+          "DE"
+        ],
+        "where": [
+          "email:hotel-stay-folio"
+        ],
+        "title": {
+          "en-US": "E-invoices to businesses",
+          "de-DE": "E-Rechnungen an Unternehmen",
+          "fr-FR": "Factures électroniques aux entreprises",
+          "da-DK": "E-fakturaer til virksomheder",
+          "cs-CZ": "E-faktury firmám",
+          "ar-EG": "الفواتير الإلكترونية للشركات",
+          "zh-CN": "开给企业的电子发票",
+          "zh-TW": "開給企業的電子發票"
+        },
+        "does": {
+          "en-US": "The folio is a PDF. The app doesn't ask for the postcode, town and country of a company one by one, so its folio can't become an e-invoice.",
+          "de-DE": "Die Gastrechnung ist ein PDF. Die App fragt Postleitzahl, Ort und Land einer Firma nicht einzeln ab, darum kann daraus keine E-Rechnung werden.",
+          "fr-FR": "La note est un PDF. L’application ne demande pas séparément le code postal, la ville et le pays d’une société : sa note ne peut donc pas devenir une facture électronique.",
+          "da-DK": "Opholdsregningen er en PDF. Appen spørger ikke om firmaets postnummer, by og land hver for sig, så regningen kan ikke blive en e-faktura.",
+          "cs-CZ": "Účet je PDF. Aplikace se neptá zvlášť na PSČ, město a zemi firmy, proto z něj nemůže vzniknout e-faktura.",
+          "ar-EG": "حساب الإقامة ملف PDF. ولا يسأل التطبيق عن الرمز البريدي والمدينة والبلد للشركة كلًّا على حدة، لذلك لا يمكن أن يصبح فاتورة إلكترونية.",
+          "zh-CN": "结算单是 PDF。应用不会分别询问公司的邮编、城市和国家，因此结算单无法成为电子发票。",
+          "zh-TW": "結算單是 PDF。應用程式不會分別詢問公司的郵遞區號、城市和國家，因此結算單無法成為電子發票。"
+        },
+        "why": {
+          "en-US": "In Germany a business has to send another business there an e-invoice from 2027, or from 2028 with up to €800,000 of turnover a year. Small businesses (Kleinunternehmer) and small amounts are exceptions.",
+          "de-DE": "In Deutschland muss ein Unternehmen einem anderen dort ab 2027 eine E-Rechnung schicken, bei höchstens 800.000 € Jahresumsatz ab 2028. Ausgenommen sind Kleinunternehmer und kleine Beträge.",
+          "fr-FR": "En Allemagne, une entreprise doit envoyer à une autre entreprise du pays une facture électronique à partir de 2027, ou de 2028 jusqu'à 800 000 € de chiffre d'affaires annuel. Les petites entreprises (Kleinunternehmer) et les petits montants font exception.",
+          "da-DK": "I Tyskland skal en virksomhed sende en anden tysk virksomhed en e-faktura fra 2027, eller fra 2028 ved højst 800.000 € i årlig omsætning. Små virksomheder (Kleinunternehmer) og små beløb er undtaget.",
+          "cs-CZ": "V Německu musí firma jiné tamní firmě posílat e-fakturu od roku 2027, při ročním obratu do 800 000 € od roku 2028. Výjimkou jsou malí podnikatelé (Kleinunternehmer) a malé částky.",
+          "ar-EG": "في ألمانيا يجب على الشركة أن ترسل إلى شركة أخرى هناك فاتورة إلكترونية ابتداءً من 2027، أو من 2028 إذا لم يتجاوز رقم أعمالها السنوي 800,000 يورو. وتُستثنى المنشآت الصغيرة (Kleinunternehmer) والمبالغ الصغيرة.",
+          "zh-CN": "在德国，企业自 2027 年起须向当地其他企业开具电子发票；年营业额不超过 80 万欧元的自 2028 年起。小企业（Kleinunternehmer）和小额发票除外。",
+          "zh-TW": "在德國，企業自 2027 年起須向當地其他企業開立電子發票；年營業額不超過 80 萬歐元的自 2028 年起。小企業（Kleinunternehmer）和小額發票除外。"
+        },
+        "choice": {
+          "en-US": "Most guests are private people, who need none. When a business asks for an e-invoice, write it with the tool your bookkeeping uses, and give the folio only as a copy.",
+          "de-DE": "Die meisten Gäste sind Privatleute und brauchen keine. Verlangt ein Unternehmen eine E-Rechnung, schreib sie mit dem Programm deiner Buchhaltung und gib die Gastrechnung nur als Kopie dazu.",
+          "fr-FR": "La plupart des clients sont des particuliers, qui n’en ont pas besoin. Si une entreprise en demande une, établissez-la avec votre outil de comptabilité et ne donnez la note qu’en copie.",
+          "da-DK": "De fleste gæster er privatpersoner og behøver ingen. Beder en virksomhed om en e-faktura, så lav den i dit regnskabsprogram, og giv kun opholdsregningen som kopi.",
+          "cs-CZ": "Většina hostů jsou soukromé osoby a žádnou nepotřebují. Požádá-li firma o e-fakturu, vystavte ji ve svém účetním programu a účet pobytu dejte jen jako kopii.",
+          "ar-EG": "معظم الضيوف أفراد لا يحتاجون إليها. وإذا طلبت شركة فاتورة إلكترونية فأصدرها بأداة محاسبتك، وأعطِ حساب الإقامة نسخةً فقط.",
+          "zh-CN": "大多数客人是个人，不需要电子发票。如果有企业要求，请用你的记账工具开具，结算单只作副本。",
+          "zh-TW": "大多數客人是個人，不需要電子發票。如果有企業要求，請用你的記帳工具開立，結算單只作副本。"
+        }
+      },
+      {
+        "key": "records",
+        "rev": 1,
+        "ask": "tax",
+        "where": [
+          "legal:privacy"
+        ],
+        "title": {
+          "en-US": "How long stays and payments are kept",
+          "de-DE": "Wie lange Aufenthalte und Zahlungen bleiben",
+          "fr-FR": "Combien de temps les séjours et paiements sont gardés",
+          "da-DK": "Hvor længe ophold og betalinger gemmes",
+          "cs-CZ": "Jak dlouho se uchovávají pobyty a platby",
+          "ar-EG": "كم تُحفظ الإقامات والمدفوعات",
+          "zh-CN": "住宿和付款保存多久",
+          "zh-TW": "住宿和付款保存多久"
+        },
+        "does": {
+          "en-US": "The app deletes no reservation, charge or payment by itself. When guests delete their details, their past stays keep the name, e-mail and phone number, and the page says so.",
+          "de-DE": "Die App löscht von selbst keine Reservierung, keinen Posten und keine Zahlung. Löschen Gäste ihre Angaben, behalten frühere Aufenthalte Name, E-Mail und Telefonnummer, und die Seite sagt das.",
+          "fr-FR": "L’application ne supprime d’elle-même aucune réservation, ligne ou paiement. Quand un client supprime ses données, ses séjours passés gardent le nom, l’e-mail et le téléphone, et la page le dit.",
+          "da-DK": "Appen sletter ikke selv reservationer, posteringer eller betalinger. Når gæster sletter deres oplysninger, beholder tidligere ophold navn, e-mail og telefonnummer, og siden siger det.",
+          "cs-CZ": "Aplikace sama nemaže rezervace, položky ani platby. Smaže-li host své údaje, minulé pobyty si ponechají jméno, e-mail a telefon a stránka to říká.",
+          "ar-EG": "لا يحذف التطبيق من تلقاء نفسه أي حجز أو رسم أو دفعة. وعندما يحذف الضيف بياناته تبقى إقاماته السابقة بالاسم والبريد ورقم الهاتف، والصفحة تقول ذلك.",
+          "zh-CN": "应用不会自行删除预订、费用或付款。客人删除自己的资料时，过往住宿仍保留姓名、邮箱和电话，页面上有说明。",
+          "zh-TW": "應用程式不會自行刪除訂房、費用或付款。客人刪除自己的資料時，過往住宿仍保留姓名、電子郵件和電話，頁面上有說明。"
+        },
+        "why": {
+          "en-US": "Each country has its own time. Germany asks for eight years for receipts and ten for books, the United Kingdom for six. Privacy law asks you not to keep a person's details longer than you need them.",
+          "de-DE": "Jedes Land hat seine eigene Frist. Deutschland verlangt acht Jahre für Belege und zehn für Bücher, das Vereinigte Königreich sechs. Der Datenschutz verlangt, Angaben zu Personen nicht länger aufzuheben als nötig.",
+          "fr-FR": "Chaque pays a sa durée. L’Allemagne demande huit ans pour les justificatifs et dix pour les livres, le Royaume-Uni six. La protection des données demande de ne pas garder les coordonnées d’une personne plus longtemps que nécessaire.",
+          "da-DK": "Hvert land har sin egen tid. Tyskland kræver otte år for bilag og ti for regnskabsbøger, Storbritannien seks. Databeskyttelsen kræver, at du ikke gemmer personoplysninger længere end nødvendigt.",
+          "cs-CZ": "Každá země má vlastní dobu. Německo žádá osm let u dokladů a deset u účetních knih, Spojené království šest. Ochrana údajů žádá, abyste osobní údaje neuchovávali déle, než je potřeba.",
+          "ar-EG": "لكل بلد مدته. تطلب ألمانيا ثماني سنوات للإيصالات وعشرًا للدفاتر، والمملكة المتحدة ستًا. وتطلب حماية البيانات ألا تحتفظ ببيانات الأشخاص أطول مما تحتاج.",
+          "zh-CN": "各国期限不同。德国要求凭证保存八年、账簿保存十年，英国要求六年。隐私法则要求，个人信息的保存时间不得超过需要。",
+          "zh-TW": "各國期限不同。德國要求憑證保存八年、帳簿保存十年，英國要求六年。隱私法則要求，個人資料的保存時間不得超過需要。"
+        },
+        "choice": {
+          "en-US": "Everything stays until you decide. Keep your books outside the app, and name your country's time on your privacy page.",
+          "de-DE": "Alles bleibt, bis Sie entscheiden. Führen Sie Ihre Bücher außerhalb der App und nennen Sie die Frist Ihres Landes in Ihrer Datenschutzerklärung.",
+          "fr-FR": "Tout reste jusqu’à votre décision. Tenez vos livres hors de l’application et indiquez la durée de votre pays sur votre page de confidentialité.",
+          "da-DK": "Alt bliver, til du bestemmer dig. Før dit regnskab uden for appen, og skriv dit lands frist på din privatlivsside.",
+          "cs-CZ": "Vše zůstává, dokud nerozhodnete. Účetnictví veďte mimo aplikaci a lhůtu své země uveďte na stránce o ochraně údajů.",
+          "ar-EG": "يبقى كل شيء حتى تقرر. احتفظ بدفاترك خارج التطبيق واذكر مدة بلدك في صفحة الخصوصية.",
+          "zh-CN": "在您决定之前，一切都会保留。请在应用之外记账，并在隐私页面上写明本国期限。",
+          "zh-TW": "在您決定之前，一切都會保留。請在應用程式之外記帳，並在隱私頁面上寫明本國期限。"
+        }
+      },
+      {
+        "key": "late-cancel",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:settings.cancel_days",
+          "setting:settings.pay_how_much",
+          "words:customer:house.after-that-or-if-you-dont-come-we-keep-what-you-paid-online",
+          "email:hotel-stay-cancelled-self-late",
+          "email:hotel-stay-no-show"
+        ],
+        "title": {
+          "en-US": "Keeping money after a late cancel",
+          "de-DE": "Geld behalten nach einer späten Absage",
+          "fr-FR": "Garder l’argent après une annulation tardive",
+          "da-DK": "At beholde penge efter et sent afbud",
+          "cs-CZ": "Ponechání peněz po pozdním zrušení",
+          "ar-EG": "الاحتفاظ بالمال بعد إلغاء متأخر",
+          "zh-CN": "逾期取消后保留款项",
+          "zh-TW": "逾期取消後保留款項"
+        },
+        "does": {
+          "en-US": "Until the time you set, cancelling is free. After it, and for a no-show, you keep what was paid online: one night or the whole stay. The page and the e-mails say that guests get the difference back if they show that you lost less.",
+          "de-DE": "Bis zu der Zeit, die du festlegst, ist das Stornieren kostenlos. Danach und beim Nichterscheinen behältst du, was online bezahlt wurde: eine Nacht oder den ganzen Aufenthalt. Seite und E-Mails sagen, dass Gäste die Differenz zurückbekommen, wenn sie einen kleineren Schaden zeigen.",
+          "fr-FR": "Jusqu’au moment que vous fixez, l’annulation est gratuite. Ensuite, et en cas d’absence, vous gardez ce qui a été payé en ligne : une nuit ou tout le séjour. La page et les e-mails disent que la différence est rendue si le client montre une perte moindre.",
+          "da-DK": "Indtil det tidspunkt, du vælger, er det gratis at afbestille. Derefter og ved udeblivelse beholder du det, der er betalt online: én nat eller hele opholdet. Siden og mailene siger, at gæsten får forskellen tilbage, hvis tabet vises at være mindre.",
+          "cs-CZ": "Do doby, kterou nastavíte, je zrušení zdarma. Poté a při nedostavení si necháte, co bylo zaplaceno online: jednu noc nebo celý pobyt. Stránka i e-maily říkají, že host dostane rozdíl zpět, pokud doloží nižší ztrátu.",
+          "ar-EG": "حتى الموعد الذي تحدده يكون الإلغاء مجانيًا. وبعده، وعند عدم الحضور، تحتفظ بما دُفع عبر الإنترنت: ليلة واحدة أو الإقامة كلها. وتقول الصفحة والرسائل إن الضيف يسترد الفرق إذا بيّن أن خسارتك أقل.",
+          "zh-CN": "在你设定的时间之前，取消免费。之后取消或未到店，你保留客人在线支付的款项：一晚或全部房费。页面和邮件都写明，客人若能说明你的损失较小，可退回差额。",
+          "zh-TW": "在你設定的時間之前，取消免費。之後取消或未到店，你保留客人線上支付的款項：一晚或全部房費。頁面和郵件都寫明，客人若能說明你的損失較小，可退回差額。"
+        },
+        "why": {
+          "en-US": "In many countries you may keep only about what the empty room really costs you. You save the cleaning and the breakfast, and you may let the room again. In Germany a court threw out a hostel's rule that always kept the full price.",
+          "de-DE": "In vielen Ländern darfst du nur etwa das behalten, was dich das leere Zimmer wirklich kostet. Du sparst Reinigung und Frühstück, und vielleicht vermietest du es noch einmal. In Deutschland hat ein Gericht die Regel eines Hostels verworfen, das immer den vollen Preis behielt.",
+          "fr-FR": "Dans beaucoup de pays, vous ne pouvez garder qu’environ ce que la chambre vide vous coûte vraiment. Vous économisez le ménage et le petit-déjeuner, et vous la relouez peut-être. En Allemagne, un tribunal a écarté la règle d’une auberge qui gardait toujours le prix entier.",
+          "da-DK": "I mange lande må du kun beholde omtrent det, det tomme værelse reelt koster dig. Du sparer rengøring og morgenmad, og måske lejer du det ud igen. I Tyskland har en domstol afvist et hostels regel om altid at beholde hele prisen.",
+          "cs-CZ": "V mnoha zemích si smíte nechat jen přibližně to, co vás prázdný pokoj skutečně stojí. Ušetříte úklid a snídani a pokoj možná pronajmete znovu. V Německu soud odmítl pravidlo hostelu, který si vždy nechával plnou cenu.",
+          "ar-EG": "في بلدان كثيرة لا يحق لك الاحتفاظ إلا بما تكلفك الغرفة الفارغة فعلًا تقريبًا. فأنت توفّر التنظيف والفطور، وقد تؤجّر الغرفة ثانية. وفي ألمانيا أبطلت محكمة قاعدة نُزل كان يحتفظ دائمًا بالسعر كاملًا.",
+          "zh-CN": "在许多国家，你只能保留大致相当于空房实际损失的金额。你省下了清洁和早餐，客房也可能再次租出。在德国，一家旅舍总是保留全款的规定被法院判定无效。",
+          "zh-TW": "在許多國家，你只能保留大致相當於空房實際損失的金額。你省下了清潔和早餐，客房也可能再次租出。在德國，一家旅舍總是保留全款的規定被法院判定無效。"
+        },
+        "choice": {
+          "en-US": "Online payment is off until you switch it on, and no other fee is ever charged. Ask for one night rather than the whole stay, and give it back when the room was let again or there was a serious reason.",
+          "de-DE": "Die Online-Zahlung ist aus, bis du sie einschaltest, und eine andere Gebühr gibt es nie. Verlang lieber eine Nacht als den ganzen Aufenthalt, und gib sie zurück, wenn das Zimmer wieder vermietet war oder es einen ernsten Grund gab.",
+          "fr-FR": "Le paiement en ligne est désactivé tant que vous ne l’activez pas, et aucun autre frais n’est jamais facturé. Demandez une nuit plutôt que tout le séjour, et rendez-la si la chambre a été relouée ou s’il y avait une raison grave.",
+          "da-DK": "Onlinebetaling er slået fra, til du slår den til, og der opkræves aldrig andre gebyrer. Bed hellere om én nat end hele opholdet, og giv den tilbage, hvis værelset blev lejet ud igen, eller der var en alvorlig grund.",
+          "cs-CZ": "Online platba je vypnutá, dokud ji nezapnete, a žádný jiný poplatek se nikdy neúčtuje. Chtějte raději jednu noc než celý pobyt a vraťte ji, když byl pokoj znovu pronajat nebo byl vážný důvod.",
+          "ar-EG": "الدفع عبر الإنترنت متوقف حتى تشغّله، ولا تُحتسب أي رسوم أخرى أبدًا. اطلب ليلة واحدة بدل الإقامة كلها، وأعدها إذا أُجّرت الغرفة ثانية أو كان هناك سبب جدي.",
+          "zh-CN": "在线付款默认关闭，由你开启，此外绝不收取其他费用。最好只收一晚而不是全部房费；如果客房再次租出，或客人有重大原因，请退还。",
+          "zh-TW": "線上付款預設關閉，由你開啟，此外絕不收取其他費用。最好只收一晚而不是全部房費；如果客房再次租出，或客人有重大原因，請退還。"
+        }
+      },
+      {
+        "key": "us-24-hours",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "US"
+        ],
+        "where": [
+          "setting:settings.cancel_days",
+          "setting:settings.pay_at_booking"
+        ],
+        "title": {
+          "en-US": "24 hours to change one's mind",
+          "de-DE": "24 Stunden, um es sich anders zu überlegen",
+          "fr-FR": "24 heures pour changer d’avis",
+          "da-DK": "24 timer til at fortryde",
+          "cs-CZ": "24 hodin na rozmyšlenou",
+          "ar-EG": "24 ساعة للتراجع عن الحجز",
+          "zh-CN": "24 小时反悔期",
+          "zh-TW": "24 小時反悔期"
+        },
+        "does": {
+          "en-US": "The free time to cancel counts back from the day of arrival. A guest who books inside your notice and pays online has no free hours after booking.",
+          "de-DE": "Die kostenlose Zeit zum Stornieren zählt vom Anreisetag zurück. Wer innerhalb deiner Frist bucht und online bezahlt, hat nach der Buchung keine kostenlosen Stunden.",
+          "fr-FR": "Le délai d’annulation gratuite se compte à rebours du jour d’arrivée. Un client qui réserve dans votre délai de préavis et paie en ligne n’a pas d’heures gratuites après la réservation.",
+          "da-DK": "Den gratis tid til at afbestille tælles tilbage fra ankomstdagen. En gæst, der booker inden for dit varsel og betaler online, har ingen gratis timer efter bookingen.",
+          "cs-CZ": "Doba bezplatného zrušení se počítá zpětně ode dne příjezdu. Host, který rezervuje uvnitř vaší lhůty a zaplatí online, nemá po rezervaci žádné hodiny zdarma.",
+          "ar-EG": "تُحسب مهلة الإلغاء المجاني رجوعًا من يوم الوصول. والضيف الذي يحجز ضمن مهلتك ويدفع عبر الإنترنت ليست له ساعات مجانية بعد الحجز.",
+          "zh-CN": "免费取消的期限从到店日往回算。在你的通知期内预订并在线付款的客人，预订后没有免费取消的时间。",
+          "zh-TW": "免費取消的期限從到店日往回算。在你的通知期內訂房並線上付款的客人，訂房後沒有免費取消的時間。"
+        },
+        "why": {
+          "en-US": "California gives guests 24 hours to cancel for nothing when they book at least 72 hours before check-in. All money, also for extras, has to be back within 30 days. Other states may follow.",
+          "de-DE": "Kalifornien gibt Gästen 24 Stunden zum kostenlosen Stornieren, wenn sie mindestens 72 Stunden vor dem Check-in buchen. Das ganze Geld, auch für Extras, muss in 30 Tagen zurück sein. Andere Staaten könnten folgen.",
+          "fr-FR": "La Californie donne 24 heures pour annuler sans frais quand on réserve au moins 72 heures avant l’arrivée. Tout l’argent, extras compris, doit être rendu en 30 jours. D’autres États pourraient suivre.",
+          "da-DK": "Californien giver gæster 24 timer til gratis afbestilling, når de booker mindst 72 timer før check-in. Alle penge, også for tilvalg, skal være tilbage inden for 30 dage. Andre stater kan følge efter.",
+          "cs-CZ": "Kalifornie dává hostům 24 hodin na bezplatné zrušení, pokud rezervují aspoň 72 hodin před příjezdem. Všechny peníze, i za doplňky, musí být zpět do 30 dnů. Další státy se mohou přidat.",
+          "ar-EG": "تمنح كاليفورنيا الضيوف 24 ساعة للإلغاء دون مقابل إذا حجزوا قبل الوصول بما لا يقل عن 72 ساعة. ويجب أن يعود المال كله، حتى ثمن الإضافات، خلال 30 يومًا. وقد تتبعها ولايات أخرى.",
+          "zh-CN": "在加州，提前至少 72 小时预订的客人有 24 小时可免费取消。全部款项（包括附加项目）须在 30 天内退还。其他州也可能跟进。",
+          "zh-TW": "在加州，提前至少 72 小時訂房的客人有 24 小時可免費取消。全部款項（包括附加項目）須在 30 天內退還。其他州也可能跟進。"
+        },
+        "choice": {
+          "en-US": "Two days' notice keeps most bookings clear of this. In California set it to two days or less, and when somebody cancels within a day of booking, refund all of it from the folio.",
+          "de-DE": "Mit zwei Tagen Frist sind die meisten Buchungen davon nicht betroffen. Stell in Kalifornien zwei Tage oder weniger ein, und storniert jemand binnen eines Tages nach der Buchung, erstatte alles über die Gastrechnung.",
+          "fr-FR": "Avec deux jours de préavis, la plupart des réservations ne sont pas concernées. En Californie, réglez deux jours ou moins, et si quelqu’un annule dans la journée suivant la réservation, remboursez tout depuis la note.",
+          "da-DK": "Med to dages varsel rammes de fleste bookinger ikke af dette. Sæt det i Californien til to dage eller mindre, og afbestiller nogen inden for et døgn efter bookingen, så refundér det hele fra opholdsregningen.",
+          "cs-CZ": "S dvoudenní lhůtou se to většiny rezervací netýká. V Kalifornii nastavte dva dny nebo méně, a když někdo zruší do dne od rezervace, vraťte mu z účtu pobytu vše.",
+          "ar-EG": "مهلة يومين تُبقي معظم الحجوزات خارج هذه المسألة. في كاليفورنيا اضبطها على يومين أو أقل، وإذا ألغى أحد خلال يوم من الحجز فأعد له المبلغ كله من حساب الإقامة.",
+          "zh-CN": "两天的通知期可使大多数预订不受影响。在加州请设为两天或更短；如果有人在预订后一天内取消，请从结算单全额退款。",
+          "zh-TW": "兩天的通知期可使大多數訂房不受影響。在加州請設為兩天或更短；如果有人在訂房後一天內取消，請從結算單全額退款。"
+        }
+      },
+      {
+        "key": "no-withdrawal",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:settings.sells_eu",
+          "setting:extras.label"
+        ],
+        "title": {
+          "en-US": "No 14 days to withdraw",
+          "de-DE": "Kein Widerruf in 14 Tagen",
+          "fr-FR": "Pas de rétractation sous 14 jours",
+          "da-DK": "Ingen 14 dages fortrydelsesret",
+          "cs-CZ": "Žádných 14 dní na odstoupení",
+          "ar-EG": "لا مهلة انسحاب من 14 يومًا",
+          "zh-CN": "没有 14 天撤回权",
+          "zh-TW": "沒有 14 天撤回權"
+        },
+        "does": {
+          "en-US": "In the EU the page says above the button, and the e-mail repeats it, that a stay on set dates carries no right to withdraw. There is no withdrawal button.",
+          "de-DE": "In der EU sagt die Seite über dem Knopf, und die E-Mail wiederholt es, dass es für einen Aufenthalt an festen Tagen kein Widerrufsrecht gibt. Einen Widerrufsknopf gibt es nicht.",
+          "fr-FR": "Dans l’UE, la page dit au-dessus du bouton, et l’e-mail le répète, qu’un séjour à dates fixes ne donne pas droit à la rétractation. Il n’y a pas de bouton de rétractation.",
+          "da-DK": "I EU siger siden over knappen, og mailen gentager det, at et ophold på faste datoer ikke giver fortrydelsesret. Der er ingen fortrydelsesknap.",
+          "cs-CZ": "V EU stránka nad tlačítkem říká a e-mail opakuje, že pobyt v pevném termínu nedává právo na odstoupení. Tlačítko pro odstoupení tu není.",
+          "ar-EG": "في الاتحاد الأوروبي تقول الصفحة فوق الزر، وتكرر الرسالة، إن الإقامة في تواريخ محددة لا تمنح حق الانسحاب. ولا يوجد زر للانسحاب.",
+          "zh-CN": "在欧盟，页面在按钮上方写明、邮件中再次说明：固定日期的住宿没有撤回权。页面上没有撤回按钮。",
+          "zh-TW": "在歐盟，頁面在按鈕上方寫明、郵件中再次說明：固定日期的住宿沒有撤回權。頁面上沒有撤回按鈕。"
+        },
+        "why": {
+          "en-US": "The law leaves out lodging on set dates that isn't a home. It is less clear for somebody who moves in for months, and a gift card sold online has the 14 days.",
+          "de-DE": "Das Gesetz nimmt Unterkunft an festen Tagen aus, wenn sie keine Wohnung ist. Zieht jemand für Monate ein, ist das weniger klar, und für einen online verkauften Gutschein gelten die 14 Tage.",
+          "fr-FR": "La loi exclut l’hébergement à dates fixes qui n’est pas un logement. C’est moins clair pour quelqu’un qui s’installe des mois, et une carte cadeau vendue en ligne a les 14 jours.",
+          "da-DK": "Loven undtager overnatning på faste datoer, når den ikke er en bolig. Det er mindre klart for en, der flytter ind i månedsvis, og et gavekort solgt online har de 14 dage.",
+          "cs-CZ": "Zákon vyjímá ubytování v pevném termínu, které není bydlením. Méně jasné je to u někoho, kdo se nastěhuje na měsíce, a dárková karta prodaná online těch 14 dní má.",
+          "ar-EG": "يستثني القانون الإيواء في تواريخ محددة إذا لم يكن سكنًا. والأمر أقل وضوحًا لمن يقيم أشهرًا، أما بطاقة الهدية المباعة عبر الإنترنت فلها مهلة 14 يومًا.",
+          "zh-CN": "法律排除了非居住用途、日期固定的住宿。若有人一住数月，就不那么明确；而在线出售的礼品卡享有 14 天撤回期。",
+          "zh-TW": "法律排除了非居住用途、日期固定的住宿。若有人一住數月，就不那麼明確；而線上出售的禮品卡享有 14 天撤回期。"
+        },
+        "choice": {
+          "en-US": "We name it once and plainly, because a guest must know it before paying. Stays end at 60 nights at most in this app. Sell gift cards at the desk, or where the 14 days are explained.",
+          "de-DE": "Wir sagen es einmal und deutlich, weil ein Gast es vor dem Bezahlen wissen muss. Aufenthalte haben in dieser App höchstens 60 Nächte. Verkauf Gutscheine an der Rezeption oder dort, wo die 14 Tage erklärt sind.",
+          "fr-FR": "Nous le disons une fois, clairement, car le client doit le savoir avant de payer. Un séjour a au plus 60 nuits dans cette application. Vendez les cartes cadeaux à la réception, ou là où les 14 jours sont expliqués.",
+          "da-DK": "Vi siger det én gang og tydeligt, fordi gæsten skal vide det før betalingen. Ophold er højst 60 nætter i appen. Sælg gavekort i receptionen eller dér, hvor de 14 dage er forklaret.",
+          "cs-CZ": "Říkáme to jednou a jasně, protože to host musí vědět před platbou. Pobyt má v této aplikaci nejvýše 60 nocí. Dárkové karty prodávejte na recepci nebo tam, kde je těch 14 dní vysvětleno.",
+          "ar-EG": "نذكره مرة واحدة وبوضوح لأن على الضيف أن يعرفه قبل الدفع. ولا تتجاوز الإقامة 60 ليلة في هذا التطبيق. بع بطاقات الهدايا في الاستقبال، أو حيث تُشرح مهلة 14 يومًا.",
+          "zh-CN": "我们清楚地说明一次，因为客人必须在付款前知道。本应用中住宿最长 60 晚。礼品卡请在前台出售，或在已说明 14 天撤回期的地方出售。",
+          "zh-TW": "我們清楚地說明一次，因為客人必須在付款前知道。本應用程式中住宿最長 60 晚。禮品卡請在櫃台出售，或在已說明 14 天撤回期的地方出售。"
+        }
+      },
+      {
+        "key": "full-price",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:settings.tax_mode",
+          "setting:charge_items.amount",
+          "words:customer:house.a-night-before-taxes"
+        ],
+        "title": {
+          "en-US": "The full price from the first look",
+          "de-DE": "Der volle Preis von Anfang an",
+          "fr-FR": "Le prix complet dès le premier regard",
+          "da-DK": "Hele prisen fra første blik",
+          "cs-CZ": "Plná cena hned na začátku",
+          "ar-EG": "السعر الكامل من النظرة الأولى",
+          "zh-CN": "一开始就显示全价",
+          "zh-TW": "一開始就顯示全價"
+        },
+        "does": {
+          "en-US": "The page shows each night and the total before a guest books. In the EU it reads your prices as containing VAT. Where you add tax on top, it shows “before taxes” first and the tax beside the total.",
+          "de-DE": "Die Seite zeigt vor der Buchung jede Nacht und die Summe. In der EU liest sie deine Preise mit Mehrwertsteuer. Wo du Steuer aufschlägst, steht zuerst „vor Steuern“ und neben der Summe die Steuer.",
+          "fr-FR": "La page montre chaque nuit et le total avant la réservation. Dans l’UE, elle lit vos prix TVA comprise. Si vous ajoutez la taxe, elle affiche d’abord « avant taxes », puis la taxe à côté du total.",
+          "da-DK": "Siden viser hver nat og totalen, før gæsten booker. I EU læses dine priser som inkl. moms. Lægger du skat oveni, står der først „før skat“, og skatten står ved totalen.",
+          "cs-CZ": "Stránka ukáže každou noc a celkovou cenu před rezervací. V EU čte vaše ceny včetně DPH. Kde daň přičítáte, uvede nejdřív „před daní“ a daň vedle celkové ceny.",
+          "ar-EG": "تعرض الصفحة كل ليلة والمجموع قبل أن يحجز الضيف. وفي الاتحاد الأوروبي تُقرأ أسعارك شاملة الضريبة. وحيث تضيف الضريبة يظهر أولًا «قبل الضرائب» ثم الضريبة بجانب المجموع.",
+          "zh-CN": "页面在预订前显示每晚价格和总价。在欧盟，你的价格按含增值税处理。如果税另加，则先显示“税前”，并在总价旁列出税额。",
+          "zh-TW": "頁面在訂房前顯示每晚價格和總價。在歐盟，你的價格按含營業稅處理。如果稅另加，則先顯示「稅前」，並在總價旁列出稅額。"
+        },
+        "why": {
+          "en-US": "In the EU and the United Kingdom the first price must contain the VAT and every fee a guest can't avoid. In the United States a federal rule has asked the same for fees since May 2025; taxes may follow later, before the guest pays.",
+          "de-DE": "In der EU und im Vereinigten Königreich muss schon der erste Preis die Mehrwertsteuer und jede unvermeidbare Gebühr enthalten. In den USA verlangt eine Bundesregel seit Mai 2025 dasselbe für Gebühren; Steuern dürfen später kommen, aber vor dem Bezahlen.",
+          "fr-FR": "Dans l’UE et au Royaume-Uni, le premier prix doit contenir la TVA et tous les frais inévitables. Aux États-Unis, une règle fédérale l’exige pour les frais depuis mai 2025 ; les taxes peuvent venir plus tard, avant le paiement.",
+          "da-DK": "I EU og Storbritannien skal den første pris rumme momsen og alle gebyrer, gæsten ikke kan undgå. I USA har en føderal regel krævet det samme for gebyrer siden maj 2025; skatter må komme senere, men før betalingen.",
+          "cs-CZ": "V EU a Spojeném království musí už první cena obsahovat DPH a každý poplatek, kterému se host nevyhne. V USA to pro poplatky od května 2025 žádá federální pravidlo; daně mohou přijít později, před platbou.",
+          "ar-EG": "في الاتحاد الأوروبي والمملكة المتحدة يجب أن يشمل أول سعر ضريبة القيمة المضافة وكل رسم لا مفر منه. وفي الولايات المتحدة تطلب قاعدة اتحادية الأمر نفسه للرسوم منذ مايو 2025، ويمكن ذكر الضرائب لاحقًا قبل الدفع.",
+          "zh-CN": "在欧盟和英国，首次显示的价格就必须包含增值税和客人无法避免的所有费用。美国自 2025 年 5 月起有联邦规则对费用作同样要求；税可以稍后列出，但须在付款前。",
+          "zh-TW": "在歐盟和英國，首次顯示的價格就必須包含營業稅和客人無法避免的所有費用。美國自 2025 年 5 月起有聯邦規則對費用作同樣要求；稅可以稍後列出，但須在付款前。"
+        },
+        "choice": {
+          "en-US": "The app has no field for a fee everybody must pay, and that is on purpose. Put cleaning, resort or service fees into the room price, and never add one at the desk.",
+          "de-DE": "Die App hat mit Absicht kein Feld für eine Gebühr, die alle zahlen müssen. Rechne Reinigung, Resort- oder Servicegebühr in den Zimmerpreis, und schlag an der Rezeption nie eine auf.",
+          "fr-FR": "L’application n’a volontairement pas de champ pour des frais que tout le monde doit payer. Incluez ménage, resort fee ou service dans le prix de la chambre, et n’en ajoutez jamais à la réception.",
+          "da-DK": "Appen har med vilje intet felt til et gebyr, alle skal betale. Læg rengøring, resort- eller servicegebyr i værelsesprisen, og læg aldrig et til i receptionen.",
+          "cs-CZ": "Aplikace záměrně nemá pole pro poplatek, který musí platit každý. Úklid, resortní nebo servisní poplatek započtěte do ceny pokoje a na recepci nikdy žádný nepřidávejte.",
+          "ar-EG": "ليس في التطبيق حقل لرسم يدفعه الجميع، وذلك عن قصد. أدخل رسوم التنظيف أو المنتجع أو الخدمة في سعر الغرفة، ولا تضف رسمًا في الاستقبال أبدًا.",
+          "zh-CN": "应用有意不设“人人必付”的费用栏。请把清洁费、度假村费或服务费算进房价，绝不要在前台另加。",
+          "zh-TW": "應用程式有意不設「人人必付」的費用欄。請把清潔費、度假村費或服務費算進房價，絕不要在櫃台另加。"
+        }
+      },
+      {
+        "key": "packages",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:extras.label",
+          "setting:extras.amount"
+        ],
+        "title": {
+          "en-US": "A room sold together with a tour",
+          "de-DE": "Ein Zimmer zusammen mit einem Ausflug",
+          "fr-FR": "Une chambre vendue avec une excursion",
+          "da-DK": "Et værelse solgt sammen med en tur",
+          "cs-CZ": "Pokoj prodaný spolu s výletem",
+          "ar-EG": "غرفة تُباع مع جولة",
+          "zh-CN": "客房与游览一起出售",
+          "zh-TW": "客房與遊覽一起出售"
+        },
+        "does": {
+          "en-US": "You can add extras that guests book with the room. The app means things like breakfast, parking or a late check-out, and checks nothing you add yourself.",
+          "de-DE": "Du kannst Extras anlegen, die Gäste mit dem Zimmer buchen. Gedacht sind Dinge wie Frühstück, Parkplatz oder spätes Abreisen; was du selbst anlegst, prüft die App nicht.",
+          "fr-FR": "Vous pouvez ajouter des extras que les clients réservent avec la chambre. L’application pense au petit-déjeuner, au parking ou au départ tardif, et ne vérifie pas ce que vous ajoutez.",
+          "da-DK": "Du kan tilføje tilvalg, som gæster booker med værelset. Appen tænker på morgenmad, parkering eller sen afrejse og tjekker ikke det, du selv tilføjer.",
+          "cs-CZ": "Můžete přidat doplňky, které si hosté rezervují s pokojem. Aplikace počítá se snídaní, parkováním nebo pozdním odjezdem a to, co přidáte sami, nekontroluje.",
+          "ar-EG": "يمكنك إضافة ما يحجزه الضيوف مع الغرفة. والمقصود أشياء مثل الفطور أو الموقف أو المغادرة المتأخرة، ولا يفحص التطبيق ما تضيفه بنفسك.",
+          "zh-CN": "你可以添加客人随客房一起预订的附加项目。应用设想的是早餐、停车或延迟退房，不会检查你自己添加的内容。",
+          "zh-TW": "你可以新增客人隨客房一起預訂的附加項目。應用程式設想的是早餐、停車或延遲退房，不會檢查你自己新增的內容。"
+        },
+        "why": {
+          "en-US": "A room with a tour, a ski pass or a rental car can be a package holiday. Then you answer for all of it like a travel company and may need insurance for the guests' money. Below a quarter of the total value it usually is none, unless you advertise it.",
+          "de-DE": "Ein Zimmer mit Ausflug, Skipass oder Mietwagen kann eine Pauschalreise sein. Dann haftest du für alles wie ein Reiseveranstalter und brauchst vielleicht eine Absicherung für das Geld der Gäste. Unter einem Viertel des Gesamtwerts ist es meist keine, außer du wirbst damit.",
+          "fr-FR": "Une chambre avec excursion, forfait de ski ou voiture de location peut être un voyage à forfait. Vous répondez alors de tout comme une agence, et l’argent des clients doit peut-être être garanti. Sous un quart de la valeur totale, ce n’en est en général pas un, sauf si vous en faites la publicité.",
+          "da-DK": "Et værelse med tur, skipas eller lejebil kan være en pakkerejse. Så hæfter du for det hele som et rejseselskab og skal måske have en garanti for gæsternes penge. Under en fjerdedel af den samlede værdi er det som regel ikke en, medmindre du reklamerer med det.",
+          "cs-CZ": "Pokoj s výletem, skipasem nebo půjčeným autem může být zájezd. Pak odpovídáte za vše jako cestovní kancelář a možná potřebujete pojištění peněz hostů. Pod čtvrtinou celkové hodnoty to zájezd většinou není, pokud na to nelákáte v reklamě.",
+          "ar-EG": "قد تكون الغرفة مع جولة أو تذكرة تزلج أو سيارة مستأجرة رحلة شاملة. وعندئذ تُسأل عن كل شيء كشركة سفر، وقد تحتاج إلى تأمين لأموال الضيوف. وما دون ربع القيمة الكلية لا يُعد كذلك عادةً، إلا إذا روّجت له.",
+          "zh-CN": "客房加上游览、滑雪票或租车，可能构成包价旅游。这样你就要像旅行社一样对全部内容负责，并可能需要为客人的款项提供保障。附加部分低于总值四分之一时通常不算，除非你以此作宣传。",
+          "zh-TW": "客房加上遊覽、滑雪票或租車，可能構成套裝旅遊。這樣你就要像旅行社一樣對全部內容負責，並可能需要為客人的款項提供保障。附加部分低於總值四分之一時通常不算，除非你以此作宣傳。"
+        },
+        "choice": {
+          "en-US": "We kept the examples to the house's own small services. Let guests book tours with whoever runs them, or ask before you sell one together with a room.",
+          "de-DE": "Wir sind bei kleinen Leistungen des Hauses geblieben. Lass Gäste Ausflüge bei denen buchen, die sie anbieten, oder frag nach, bevor du einen zusammen mit einem Zimmer verkaufst.",
+          "fr-FR": "Nous en sommes restés aux petits services de la maison. Laissez les clients réserver les excursions chez ceux qui les organisent, ou demandez avant d’en vendre une avec une chambre.",
+          "da-DK": "Vi holdt os til husets egne små ydelser. Lad gæster booke ture hos dem, der afholder dem, eller spørg, før du sælger en sammen med et værelse.",
+          "cs-CZ": "Zůstali jsme u drobných služeb domu. Výlety nechte hosty rezervovat u těch, kdo je pořádají, nebo se zeptejte, než nějaký prodáte spolu s pokojem.",
+          "ar-EG": "اكتفينا بخدمات الفندق الصغيرة نفسها. دع الضيوف يحجزون الجولات عند من ينظمها، أو اسأل قبل أن تبيع جولة مع غرفة.",
+          "zh-CN": "我们的示例只限酒店自己的小服务。请让客人直接向主办方预订游览，或在与客房一起出售之前先咨询。",
+          "zh-TW": "我們的範例只限飯店自己的小服務。請讓客人直接向主辦方預訂遊覽，或在與客房一起出售之前先諮詢。"
+        }
+      },
+      {
+        "key": "guest-register",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:stays.status",
+          "legal:privacy"
+        ],
+        "title": {
+          "en-US": "Registering your guests",
+          "de-DE": "Der Meldeschein für Gäste",
+          "fr-FR": "L’enregistrement des clients",
+          "da-DK": "Registrering af gæster",
+          "cs-CZ": "Evidence ubytovaných hostů",
+          "ar-EG": "تسجيل الضيوف",
+          "zh-CN": "客人登记",
+          "zh-TW": "旅客登記"
+        },
+        "does": {
+          "en-US": "The app asks for a name, an e-mail and a phone number. It has no registration form, asks for no passport and reports no guest to anybody.",
+          "de-DE": "Die App fragt nach Name, E-Mail und Telefonnummer. Sie hat keinen Meldeschein, fragt nach keinem Ausweis und meldet niemandem einen Gast.",
+          "fr-FR": "L’application demande un nom, un e-mail et un téléphone. Elle n’a pas de fiche de police, ne demande pas de passeport et ne signale aucun client.",
+          "da-DK": "Appen beder om navn, e-mail og telefonnummer. Den har ingen registreringsblanket, beder ikke om pas og indberetter ingen gæster.",
+          "cs-CZ": "Aplikace se ptá na jméno, e-mail a telefon. Nemá přihlašovací lístek, nechce pas a nikomu hosty nehlásí.",
+          "ar-EG": "يسأل التطبيق عن الاسم والبريد الإلكتروني ورقم الهاتف. وليس فيه نموذج تسجيل، ولا يطلب جواز سفر، ولا يبلّغ أحدًا عن أي ضيف.",
+          "zh-CN": "应用只询问姓名、邮箱和电话。它没有登记表，不要求护照，也不向任何机构申报客人。",
+          "zh-TW": "應用程式只詢問姓名、電子郵件和電話。它沒有登記表，不要求護照，也不向任何機關申報旅客。"
+        },
+        "why": {
+          "en-US": "Many countries want more on arrival. In Germany guests from abroad sign a form, which you keep for a year and then destroy. Italy wants every guest reported to the police within 24 hours, and Spain wants a register kept for three years and its data sent in.",
+          "de-DE": "Viele Länder wollen bei der Ankunft mehr. In Deutschland unterschreiben Gäste aus dem Ausland einen Meldeschein, den du ein Jahr aufhebst und dann vernichtest. In Italien meldest du jeden Gast binnen 24 Stunden der Polizei, und Spanien will ein Verzeichnis für drei Jahre und dessen Daten.",
+          "fr-FR": "Beaucoup de pays en demandent plus à l’arrivée. En Allemagne, les clients étrangers signent une fiche que vous gardez un an, puis détruisez. L’Italie veut chaque client déclaré à la police sous 24 heures, et l’Espagne un registre gardé trois ans et la transmission de ses données.",
+          "da-DK": "Mange lande vil have mere ved ankomsten. I Tyskland underskriver gæster fra udlandet en blanket, som du gemmer i et år og så destruerer. Italien vil have hver gæst meldt til politiet inden for 24 timer, og Spanien vil have et register i tre år og dets data indsendt.",
+          "cs-CZ": "Mnoho zemí chce při příjezdu víc. V Německu hosté ze zahraničí podepisují lístek, který rok uchováte a pak zničíte. Itálie chce každého hosta ohlásit policii do 24 hodin a Španělsko evidenci vedenou tři roky a zaslání jejích údajů.",
+          "ar-EG": "تطلب بلدان كثيرة أكثر من ذلك عند الوصول. ففي ألمانيا يوقّع الضيوف القادمون من الخارج نموذجًا تحفظه سنة ثم تتلفه. وتطلب إيطاليا إبلاغ الشرطة عن كل ضيف خلال 24 ساعة، وتطلب إسبانيا سجلًا يُحفظ ثلاث سنوات وإرسال بياناته.",
+          "zh-CN": "许多国家在客人到店时要求更多信息。在德国，外国客人要签一张登记表，你须保存一年后销毁。意大利要求 24 小时内向警方申报每位客人，西班牙要求保存三年登记册并提交其中数据。",
+          "zh-TW": "許多國家在旅客到店時要求更多資訊。在德國，外國旅客要簽一張登記表，你須保存一年後銷毀。義大利要求 24 小時內向警方申報每位旅客，西班牙要求保存三年登記冊並提交其中資料。"
+        },
+        "choice": {
+          "en-US": "We left it out because each country has its own form. Use your country's, on paper or its official website. Don't put passport numbers or copies into the app's notes.",
+          "de-DE": "Wir haben es weggelassen, weil jedes Land sein eigenes Formular hat. Nimm das deines Landes, auf Papier oder auf der amtlichen Website. Schreib keine Ausweisnummern in die Notizen der App und lade keine Kopien hoch.",
+          "fr-FR": "Nous l’avons laissé de côté, car chaque pays a son formulaire. Utilisez celui du vôtre, sur papier ou sur le site officiel. Ne mettez ni numéros ni copies de passeport dans les notes.",
+          "da-DK": "Vi udelod det, fordi hvert land har sin egen blanket. Brug dit lands, på papir eller på den officielle hjemmeside. Skriv ikke pasnumre i appens noter, og gem ingen kopier dér.",
+          "cs-CZ": "Vynechali jsme to, protože každá země má svůj formulář. Použijte ten svůj, na papíře nebo na úředním webu. Čísla ani kopie pasů nedávejte do poznámek v aplikaci.",
+          "ar-EG": "تركناه لأن لكل بلد نموذجه. استعمل نموذج بلدك، على الورق أو في موقعه الرسمي. ولا تضع أرقام جوازات السفر أو نسخها في ملاحظات التطبيق.",
+          "zh-CN": "各国表格不同，所以我们没有做。请使用你所在国家的表格，纸质或官方网站均可。不要把护照号码或复印件放进应用的备注。",
+          "zh-TW": "各國表格不同，所以我們沒有做。請使用你所在國家的表格，紙本或官方網站均可。不要把護照號碼或影本放進應用程式的備註。"
+        }
+      },
+      {
+        "key": "allergens",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "EU",
+          "GB"
+        ],
+        "where": [
+          "setting:extras.label",
+          "setting:charge_items.detail"
+        ],
+        "title": {
+          "en-US": "Allergens in your food",
+          "de-DE": "Allergene in Ihren Speisen",
+          "fr-FR": "Les allergènes dans vos plats",
+          "da-DK": "Allergener i din mad",
+          "cs-CZ": "Alergeny ve vašich jídlech",
+          "ar-EG": "مسببات الحساسية في طعامك",
+          "zh-CN": "食物中的过敏原",
+          "zh-TW": "食物中的過敏原"
+        },
+        "does": {
+          "en-US": "Breakfast and things from the kitchen can be sold here. The app has no field for allergens and shows none to guests.",
+          "de-DE": "Frühstück und Sachen aus der Küche kannst du hier verkaufen. Die App hat kein Feld für Allergene und zeigt Gästen keine.",
+          "fr-FR": "Le petit-déjeuner et ce qui vient de la cuisine peuvent être vendus ici. L’application n’a pas de champ pour les allergènes et n’en montre aucun.",
+          "da-DK": "Morgenmad og ting fra køkkenet kan sælges her. Appen har intet felt til allergener og viser ingen til gæsterne.",
+          "cs-CZ": "Lze tu prodávat snídani a věci z kuchyně. Aplikace nemá pole pro alergeny a hostům žádné neukazuje.",
+          "ar-EG": "يمكن بيع الفطور وأشياء من المطبخ هنا. وليس في التطبيق حقل لمسببات الحساسية، ولا يعرض شيئًا منها للضيوف.",
+          "zh-CN": "这里可以销售早餐和厨房出品。应用没有过敏原栏，也不会向客人显示。",
+          "zh-TW": "這裡可以販售早餐和廚房出品。應用程式沒有過敏原欄，也不會向客人顯示。"
+        },
+        "why": {
+          "en-US": "Guests must be able to learn which of the 14 allergens are in each dish. In the United Kingdom that is in writing, or in person with a sign that says so. Germany also allows word of mouth only with a sign and a written list behind it.",
+          "de-DE": "Gäste müssen erfahren können, welche der 14 Allergene in jedem Gericht sind. Im Vereinigten Königreich geht das schriftlich oder mündlich mit einem Hinweisschild. Auch in Deutschland genügt die mündliche Auskunft nur mit Hinweisschild und einer schriftlichen Liste dahinter.",
+          "fr-FR": "Le client doit pouvoir savoir lesquels des 14 allergènes se trouvent dans chaque plat. Au Royaume-Uni, c’est par écrit, ou de vive voix avec une affiche qui le dit. L’Allemagne aussi n’admet l’information orale qu’avec une affiche et une liste écrite à l’appui.",
+          "da-DK": "Gæster skal kunne få at vide, hvilke af de 14 allergener der er i hver ret. I Storbritannien skriftligt eller mundtligt med et skilt, der siger det. Tyskland tillader også kun mundtlig besked med et skilt og en skriftlig liste bag.",
+          "cs-CZ": "Host musí mít možnost zjistit, které ze 14 alergenů jsou v každém jídle. Ve Spojeném království písemně, nebo ústně s cedulí, která na to upozorní. I Německo připouští ústní informaci jen s cedulí a písemným seznamem v pozadí.",
+          "ar-EG": "يجب أن يستطيع الضيوف معرفة أي من مسببات الحساسية الـ14 موجود في كل طبق. ففي المملكة المتحدة يكون ذلك كتابةً، أو شفهيًا مع لافتة تذكر ذلك. ولا تسمح ألمانيا أيضًا بالإجابة الشفهية إلا مع لافتة وقائمة مكتوبة خلفها.",
+          "zh-CN": "客人必须能够了解每道菜含有 14 种过敏原中的哪些。在英国，可以书面提供，也可以口头告知并配有告示。德国同样只在有告示和书面清单的情况下允许口头告知。",
+          "zh-TW": "客人必須能夠了解每道菜含有 14 種過敏原中的哪些。在英國，可以書面提供，也可以口頭告知並配有告示。德國同樣只在有告示和書面清單的情況下允許口頭告知。"
+        },
+        "choice": {
+          "en-US": "Keep a list for the buffet and every dish where your guests can read it. If breakfast is booked and paid online, say on the page where that list is, for example in “About” or the house notes.",
+          "de-DE": "Führ eine Liste für das Buffet und jedes Gericht, wo deine Gäste sie lesen können. Wird das Frühstück online gebucht und bezahlt, schreib auf die Seite, wo die Liste liegt, zum Beispiel in die Hausinfos.",
+          "fr-FR": "Tenez une liste pour le buffet et chaque plat, là où vos clients peuvent la lire. Si le petit-déjeuner est réservé et payé en ligne, dites sur la page où la trouver, par exemple dans les infos de la maison.",
+          "da-DK": "Hav en liste over buffeten og hver ret, hvor gæsterne kan læse den. Bookes og betales morgenmaden online, så skriv på siden, hvor listen er, for eksempel i husnoterne.",
+          "cs-CZ": "Mějte seznam pro bufet i každé jídlo tam, kde si ho hosté přečtou. Pokud se snídaně rezervuje a platí online, napište na stránku, kde seznam je, například do poznámek hotelu.",
+          "ar-EG": "احتفظ بقائمة للبوفيه ولكل طبق حيث يقرؤها ضيوفك. وإذا كان الفطور يُحجز ويُدفع عبر الإنترنت، فاذكر في الصفحة مكان القائمة، مثلًا في ملاحظات الفندق.",
+          "zh-CN": "请为自助餐和每道菜准备一份清单，放在客人能看到的地方。如果早餐可在线预订和付款，请在页面上说明清单在哪里，例如写在住宿须知里。",
+          "zh-TW": "請為自助餐和每道菜準備一份清單，放在客人能看到的地方。如果早餐可線上預訂和付款，請在頁面上說明清單在哪裡，例如寫在住宿須知裡。"
+        }
+      },
+      {
+        "key": "privacy-text",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "legal:privacy"
+        ],
+        "title": {
+          "en-US": "Your privacy page",
+          "de-DE": "Ihre Datenschutzerklärung",
+          "fr-FR": "Votre page de confidentialité",
+          "da-DK": "Din side om privatliv",
+          "cs-CZ": "Vaše stránka o soukromí",
+          "ar-EG": "صفحة الخصوصية لديك",
+          "zh-CN": "您的隐私页面",
+          "zh-TW": "您的隱私頁面"
+        },
+        "does": {
+          "en-US": "You write it. The app stores guests' names, e-mails, phone numbers and notes, when they stayed, in which room and with how many, what they bought and paid, a company's address, reviews, and who wants texts or offers.",
+          "de-DE": "Du schreibst sie. Die App speichert Namen, E-Mails, Telefonnummern und Notizen der Gäste, wann sie da waren, in welchem Zimmer und zu wievielt, was sie gekauft und bezahlt haben, die Anschrift einer Firma, Bewertungen und wer SMS oder Angebote will.",
+          "fr-FR": "Vous l’écrivez. L’application enregistre les noms, e-mails, téléphones et notes des clients, leurs dates, leur chambre et leur nombre, ce qu’ils ont acheté et payé, l’adresse d’une société, les avis, et qui veut des SMS ou des offres.",
+          "da-DK": "Du skriver den. Appen gemmer gæsternes navne, e-mails, telefonnumre og noter, hvornår de boede der, i hvilket værelse og hvor mange, hvad de købte og betalte, et firmas adresse, anmeldelser, og hvem der vil have sms eller tilbud.",
+          "cs-CZ": "Píšete ji vy. Aplikace ukládá jména, e-maily, telefony a poznámky hostů, kdy, ve kterém pokoji a v kolika lidech byli, co koupili a zaplatili, adresu firmy, recenze a kdo chce SMS nebo nabídky.",
+          "ar-EG": "تكتبها أنت. يخزّن التطبيق أسماء الضيوف وبريدهم وهواتفهم وملاحظاتهم، ومتى أقاموا وفي أي غرفة وكم كانوا، وما اشتروه ودفعوه، وعنوان الشركة، والتقييمات، ومن يريد الرسائل النصية أو العروض.",
+          "zh-CN": "由你撰写。应用会保存客人的姓名、邮箱、电话和备注，入住时间、房间和人数，购买和付款记录，公司地址，评价，以及谁愿意接收短信或优惠。",
+          "zh-TW": "由你撰寫。應用程式會保存客人的姓名、電子郵件、電話和備註，入住時間、房間和人數，購買和付款紀錄，公司地址，評價，以及誰願意接收簡訊或優惠。"
+        },
+        "why": {
+          "en-US": "Only you know which hosting, e-mail and payment services you use, where they are, and what else you collect.",
+          "de-DE": "Nur Sie wissen, welche Dienste für Hosting, E-Mail und Zahlung Sie nutzen, wo diese sitzen und was Sie sonst noch erheben.",
+          "fr-FR": "Vous seul savez quels services d’hébergement, d’e-mail et de paiement vous utilisez, où ils se trouvent et ce que vous recueillez d’autre.",
+          "da-DK": "Kun du ved, hvilke tjenester til hosting, mail og betaling du bruger, hvor de er, og hvad du ellers indsamler.",
+          "cs-CZ": "Jen vy víte, jaký hosting, e-mail a platební službu používáte, kde sídlí a co dalšího sbíráte.",
+          "ar-EG": "أنت وحدك تعرف خدمات الاستضافة والبريد والدفع التي تستخدمها وأين تقع وماذا تجمع غير ذلك.",
+          "zh-CN": "只有您知道自己使用哪些托管、邮件和支付服务，它们位于何处，以及您还收集哪些信息。",
+          "zh-TW": "只有您知道自己使用哪些主機、郵件和支付服務，它們位於何處，以及您還收集哪些資料。"
+        },
+        "choice": {
+          "en-US": "The app brings no finished text for your house. Name each service, what it gets and how long you keep things, also the registration forms you fill in elsewhere.",
+          "de-DE": "Die App bringt keinen fertigen Text für dein Haus mit. Nenn jeden Dienst, was er bekommt und wie lange du etwas aufhebst, auch die Meldescheine, die du woanders ausfüllst.",
+          "fr-FR": "L’application n’apporte pas de texte tout prêt. Nommez chaque service, ce qu’il reçoit et la durée de conservation, y compris des fiches d’enregistrement remplies ailleurs.",
+          "da-DK": "Appen har ingen færdig tekst til dit hus. Nævn hver tjeneste, hvad den får, og hvor længe du gemmer tingene, også de registreringsblanketter, du udfylder et andet sted.",
+          "cs-CZ": "Aplikace nepřináší hotový text pro váš dům. Uveďte každou službu, co dostává a jak dlouho věci uchováváte, i přihlašovací lístky vyplňované jinde.",
+          "ar-EG": "لا يأتي التطبيق بنص جاهز لفندقك. اذكر كل خدمة وما تحصل عليه ومدة الحفظ، بما في ذلك نماذج التسجيل التي تملؤها في مكان آخر.",
+          "zh-CN": "应用没有现成的文本。请写明每项服务、它获得什么数据以及保存多久，包括你在别处填写的登记表。",
+          "zh-TW": "應用程式沒有現成的文本。請寫明每項服務、它獲得什麼資料以及保存多久，包括你在別處填寫的登記表。"
+        }
+      },
+      {
+        "key": "health-notes",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:stays.note",
+          "words:customer:house.a-late-ferry-a-quiet-room-a-birthday-anything-at-all"
+        ],
+        "title": {
+          "en-US": "Notes about health",
+          "de-DE": "Notizen zur Gesundheit",
+          "fr-FR": "Les notes sur la santé",
+          "da-DK": "Noter om helbred",
+          "cs-CZ": "Poznámky o zdraví",
+          "ar-EG": "ملاحظات عن الصحة",
+          "zh-CN": "健康方面的备注",
+          "zh-TW": "健康方面的備註"
+        },
+        "does": {
+          "en-US": "Guests can write a note when they book, and the desk can add one. An allergy or a wheelchair may end up there. Notes stay with the reservation until somebody deletes them.",
+          "de-DE": "Gäste können beim Buchen eine Notiz schreiben, und die Rezeption kann eine ergänzen. Eine Allergie oder ein Rollstuhl kann dort landen. Notizen bleiben bei der Reservierung, bis jemand sie löscht.",
+          "fr-FR": "Les clients peuvent écrire une note en réservant, et la réception peut en ajouter une. Une allergie ou un fauteuil roulant peut s’y trouver. Les notes restent avec la réservation jusqu’à ce que quelqu’un les supprime.",
+          "da-DK": "Gæster kan skrive en note, når de booker, og receptionen kan tilføje en. En allergi eller en kørestol kan ende dér. Noterne bliver ved reservationen, til nogen sletter dem.",
+          "cs-CZ": "Hosté mohou při rezervaci napsat poznámku a recepce ji může doplnit. Může se tam objevit alergie nebo vozík. Poznámky zůstávají u rezervace, dokud je někdo nesmaže.",
+          "ar-EG": "يمكن للضيوف كتابة ملاحظة عند الحجز، ويمكن للاستقبال إضافة ملاحظة. وقد تُذكر فيها حساسية أو كرسي متحرك. وتبقى الملاحظات مع الحجز حتى يحذفها أحد.",
+          "zh-CN": "客人预订时可以写备注，前台也可以补充。过敏或使用轮椅等信息可能出现在其中。备注会一直随预订保存，直到有人删除。",
+          "zh-TW": "客人訂房時可以寫備註，櫃台也可以補充。過敏或使用輪椅等資訊可能出現在其中。備註會一直隨訂房保存，直到有人刪除。"
+        },
+        "why": {
+          "en-US": "Health is specially protected. In the EU you usually need an express yes to keep it, and only as long as you need it.",
+          "de-DE": "Gesundheit ist besonders geschützt. In der EU brauchen Sie in der Regel ein ausdrückliches Ja, um so etwas aufzuheben, und nur so lange wie nötig.",
+          "fr-FR": "La santé est spécialement protégée. Dans l’UE, il faut en général un oui exprès pour la conserver, et seulement le temps nécessaire.",
+          "da-DK": "Helbred er særligt beskyttet. I EU skal du som regel have et udtrykkeligt ja for at gemme det, og kun så længe det er nødvendigt.",
+          "cs-CZ": "Zdraví je zvlášť chráněné. V EU obvykle potřebujete výslovný souhlas, abyste to uchovali, a jen po nezbytnou dobu.",
+          "ar-EG": "الصحة محمية حماية خاصة. وفي الاتحاد الأوروبي تحتاج عادة إلى موافقة صريحة للاحتفاظ بها، وبقدر ما يلزم فقط.",
+          "zh-CN": "健康信息受到特别保护。在欧盟，保存此类信息通常需要明确同意，且只能保存必要的时间。",
+          "zh-TW": "健康資訊受到特別保護。在歐盟，保存此類資訊通常需要明確同意，且只能保存必要的時間。"
+        },
+        "choice": {
+          "en-US": "The page gives a late ferry or a quiet room as examples and never asks about health. Write down what the room needs, like “ground floor”, not why, and empty the note before the guest leaves: a finished stay is locked.",
+          "de-DE": "Die Seite nennt eine späte Fähre oder ein ruhiges Zimmer als Beispiel und fragt nie nach der Gesundheit. Schreib auf, was das Zimmer braucht, etwa „Erdgeschoss“, nicht warum, und leer die Notiz vor der Abreise: Ein beendeter Aufenthalt ist gesperrt.",
+          "fr-FR": "La page cite un ferry tardif ou une chambre calme et ne demande jamais rien sur la santé. Notez ce qu’il faut, par exemple « rez-de-chaussée », pas pourquoi, et videz la note avant le départ : un séjour terminé est verrouillé.",
+          "da-DK": "Siden nævner en sen færge eller et roligt værelse som eksempler og spørger aldrig til helbred. Skriv, hvad værelset skal have, fx „stueetage“, ikke hvorfor, og tøm noten før afrejsen: et afsluttet ophold er låst.",
+          "cs-CZ": "Stránka uvádí jako příklad pozdní trajekt nebo tichý pokoj a na zdraví se nikdy neptá. Zapište, co pokoj potřebuje, třeba „přízemí“, ne proč, a poznámku smažte před odjezdem: ukončený pobyt je uzamčen.",
+          "ar-EG": "تذكر الصفحة عبّارة متأخرة أو غرفة هادئة مثالًا ولا تسأل عن الصحة أبدًا. اكتب ما تحتاجه الغرفة، مثل «الطابق الأرضي»، لا السبب، وأفرغ الملاحظة قبل المغادرة لأن الإقامة المنتهية تُقفل.",
+          "zh-CN": "页面以晚班渡轮或安静房间为例，从不询问健康。请只写房间需要什么，例如“一楼”，不写原因，并在客人离店前清空备注：已结束的住宿会被锁定。",
+          "zh-TW": "頁面以晚班渡輪或安靜房間為例，從不詢問健康。請只寫房間需要什麼，例如「一樓」，不寫原因，並在客人離店前清空備註：已結束的住宿會被鎖定。"
+        }
+      },
+      {
+        "key": "review-mails",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:settings.reviews_on",
+          "email:hotel-review-request"
+        ],
+        "title": {
+          "en-US": "E-mails that ask for a review",
+          "de-DE": "E-Mails, die um eine Bewertung bitten",
+          "fr-FR": "Les e-mails qui demandent un avis",
+          "da-DK": "Mails, der beder om en anmeldelse",
+          "cs-CZ": "E-maily s prosbou o recenzi",
+          "ar-EG": "رسائل تطلب تقييمًا",
+          "zh-CN": "请求评价的邮件",
+          "zh-TW": "請求評價的郵件"
+        },
+        "does": {
+          "en-US": "It is off until you switch it on. Then a guest gets one e-mail the day after leaving and one reminder, unless they said no. For a booking you took yourself it goes only if you told the guest about it.",
+          "de-DE": "Das ist aus, bis du es einschaltest. Dann bekommt ein Gast am Tag nach der Abreise eine E-Mail und eine Erinnerung, außer er hat Nein gesagt. Bei Buchungen, die du selbst annimmst, geht sie nur raus, wenn du darauf hingewiesen hast.",
+          "fr-FR": "C’est désactivé tant que vous ne l’activez pas. Ensuite, un client reçoit un e-mail le lendemain du départ et un rappel, sauf s’il a dit non. Pour une réservation prise par vous, il ne part que si vous l’en avez informé.",
+          "da-DK": "Det er slået fra, til du slår det til. Så får en gæst én e-mail dagen efter afrejsen og én påmindelse, medmindre gæsten har sagt nej. For bookinger, du selv tager imod, sendes den kun, hvis du har fortalt om den.",
+          "cs-CZ": "Je to vypnuté, dokud to nezapnete. Pak host dostane den po odjezdu jeden e-mail a jednu připomínku, pokud neřekl ne. U rezervace, kterou jste přijali sami, odejde jen tehdy, když jste o něm hostovi řekli.",
+          "ar-EG": "هذا متوقف حتى تشغّله. وعندها يتلقى الضيف رسالة واحدة في اليوم التالي للمغادرة وتذكيرًا واحدًا، إلا إذا رفض. وفي الحجز الذي تسجّله بنفسك لا تُرسل إلا إذا أخبرت الضيف بها.",
+          "zh-CN": "默认关闭，由你开启。开启后，客人在离店次日收到一封邮件和一次提醒，除非已拒绝。由你代为预订的，只有在你告知过客人时才会发送。",
+          "zh-TW": "預設關閉，由你開啟。開啟後，客人在離店次日收到一封郵件和一次提醒，除非已拒絕。由你代為訂房的，只有在你告知過客人時才會寄送。"
+        },
+        "why": {
+          "en-US": "In some countries, Germany among them, such an e-mail counts as advertising. It needs a yes beforehand, or has to meet strict conditions for your own customers.",
+          "de-DE": "In manchen Ländern, auch in Deutschland, gilt so eine E-Mail als Werbung. Sie braucht vorher ein Ja oder muss strenge Bedingungen für Bestandskunden erfüllen.",
+          "fr-FR": "Dans certains pays, dont l’Allemagne, un tel e-mail est de la publicité. Il exige un accord préalable ou le respect de conditions strictes pour vos propres clients.",
+          "da-DK": "I nogle lande, blandt andet Tyskland, er sådan en mail reklame. Den kræver et ja på forhånd eller skal opfylde strenge betingelser for dine egne kunder.",
+          "cs-CZ": "V některých zemích, také v Německu, je takový e-mail reklama. Vyžaduje předchozí souhlas, nebo musí splnit přísné podmínky pro vlastní zákazníky.",
+          "ar-EG": "في بعض البلدان، ومنها ألمانيا، يُعد هذا البريد إعلانًا. ويحتاج إلى موافقة مسبقة أو إلى استيفاء شروط صارمة تخص عملاءك الحاليين.",
+          "zh-CN": "在包括德国在内的一些国家，这类邮件属于广告，需事先同意，或须满足针对现有顾客的严格条件。",
+          "zh-TW": "在包括德國在內的一些國家，這類郵件屬於廣告，需事先同意，或須滿足針對現有顧客的嚴格條件。"
+        },
+        "choice": {
+          "en-US": "We start with off, and every one of these e-mails has a way to say no. If your country wants a yes beforehand, leave it off.",
+          "de-DE": "Wir beginnen mit Aus, und in jeder dieser E-Mails kann man Nein sagen. Will dein Land vorher ein Ja, lass es aus.",
+          "fr-FR": "Nous commençons par « désactivé », et chacun de ces e-mails permet de dire non. Si votre pays veut un oui préalable, laissez-le ainsi.",
+          "da-DK": "Vi begynder med slået fra, og man kan sige nej i hver af disse e-mails. Vil dit land have et ja på forhånd, så lad det være slået fra.",
+          "cs-CZ": "Začínáme s vypnutým a v každém z těchto e-mailů lze říct ne. Chce-li vaše země předem souhlas, nechte to vypnuté.",
+          "ar-EG": "نبدأ بالإيقاف، وفي كل رسالة من هذه طريقة للرفض. وإذا كان بلدك يطلب موافقة مسبقة فاتركها متوقفة.",
+          "zh-CN": "我们默认关闭，每封此类邮件都提供拒绝方式。如果你所在的国家要求事先同意，请保持关闭。",
+          "zh-TW": "我們預設關閉，每封此類郵件都提供拒絕方式。如果你所在的國家要求事先同意，請保持關閉。"
+        }
+      },
+      {
+        "key": "reviews-shown",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:settings.reviews_publish"
+        ],
+        "title": {
+          "en-US": "Which reviews you show",
+          "de-DE": "Welche Bewertungen Sie zeigen",
+          "fr-FR": "Les avis que vous affichez",
+          "da-DK": "Hvilke anmeldelser du viser",
+          "cs-CZ": "Které recenze ukazujete",
+          "ar-EG": "التقييمات التي تعرضها",
+          "zh-CN": "展示哪些评价",
+          "zh-TW": "展示哪些評價"
+        },
+        "does": {
+          "en-US": "Unless you change the setting, you read a review before it goes up. The page says so, and it names the few reasons to take one down.",
+          "de-DE": "Solange Sie die Einstellung nicht ändern, lesen Sie jede Bewertung, bevor sie erscheint. Die Seite sagt das und nennt die wenigen Gründe, eine zu entfernen.",
+          "fr-FR": "Sauf si vous changez le réglage, vous lisez un avis avant sa publication. La page le dit et indique les quelques raisons d’en retirer un.",
+          "da-DK": "Medmindre du ændrer indstillingen, læser du en anmeldelse, før den vises. Siden siger det og nævner de få grunde til at fjerne en.",
+          "cs-CZ": "Pokud nastavení nezměníte, každou recenzi si přečtete, než se zobrazí. Stránka to říká a uvádí těch pár důvodů, proč ji odstranit.",
+          "ar-EG": "ما لم تغيّر الإعداد، تقرأ التقييم قبل نشره. وتذكر الصفحة ذلك وتبيّن الأسباب القليلة لإزالة تقييم.",
+          "zh-CN": "除非您更改设置，否则评价发布前由您审阅。页面会说明这一点，并列出删除评价的少数理由。",
+          "zh-TW": "除非您更改設定，否則評價發布前由您審閱。頁面會說明這一點，並列出刪除評價的少數理由。"
+        },
+        "why": {
+          "en-US": "Leaving out a review because it is bad misleads buyers. In the United States a federal rule forbids it if you present the rest as all the reviews there are.",
+          "de-DE": "Eine Bewertung wegzulassen, weil sie schlecht ist, führt die Kundschaft in die Irre. In den USA verbietet das eine Bundesregel, wenn der Rest als alle Bewertungen dargestellt wird.",
+          "fr-FR": "Écarter un avis parce qu’il est mauvais trompe les acheteurs. Aux États-Unis, une règle fédérale l’interdit si le reste est présenté comme l’ensemble des avis.",
+          "da-DK": "At udelade en anmeldelse, fordi den er dårlig, vildleder køberne. I USA forbyder en føderal regel det, hvis resten vises som alle anmeldelser.",
+          "cs-CZ": "Vynechat recenzi proto, že je špatná, kupující klame. V USA to federální pravidlo zakazuje, pokud zbytek vydáváte za všechny recenze.",
+          "ar-EG": "حجب تقييم لأنه سيئ يضلل المشترين. وفي الولايات المتحدة تمنعه قاعدة فيدرالية إذا قُدّم الباقي على أنه كل التقييمات.",
+          "zh-CN": "因评价不好而不予展示，会误导买家。在美国，如果把其余评价当作全部评价展示，联邦规定禁止这样做。",
+          "zh-TW": "因評價不好而不予展示，會誤導買家。在美國，如果把其餘評價當作全部評價展示，聯邦規定禁止這樣做。"
+        },
+        "choice": {
+          "en-US": "We chose checking first, to keep insults and private details off your pages. Refuse a review for what it says wrongly, never for its stars.",
+          "de-DE": "Wir haben das Prüfen vorab gewählt, damit keine Beleidigungen oder privaten Angaben erscheinen. Lehnen Sie eine Bewertung nur wegen unzulässiger Inhalte ab, nie wegen der Sterne.",
+          "fr-FR": "Nous avons choisi la lecture préalable, pour éviter insultes et données privées. Refusez un avis pour un contenu inacceptable, jamais pour ses étoiles.",
+          "da-DK": "Vi valgte at tjekke først, så fornærmelser og private oplysninger ikke vises. Afvis en anmeldelse på grund af indhold, der ikke må stå der, aldrig på grund af stjernerne.",
+          "cs-CZ": "Zvolili jsme kontrolu předem, aby se neobjevily urážky a soukromé údaje. Recenzi odmítněte jen kvůli nepřípustnému obsahu, nikdy kvůli hvězdičkám.",
+          "ar-EG": "اخترنا المراجعة أولًا لإبعاد الإهانات والبيانات الخاصة عن صفحاتك. ارفض التقييم بسبب محتوى غير مقبول، لا بسبب عدد النجوم.",
+          "zh-CN": "我们选择先审后发，以免出现侮辱内容和个人隐私。只可因内容不当而拒绝评价，绝不可因为星级。",
+          "zh-TW": "我們選擇先審後發，以免出現侮辱內容和個人隱私。只可因內容不當而拒絕評價，絕不可因為星級。"
+        }
+      },
+      {
+        "key": "gift-card-end",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "US"
+        ],
+        "title": {
+          "en-US": "How long a gift card is good for",
+          "de-DE": "Wie lange eine Geschenkkarte gilt",
+          "fr-FR": "La durée de validité d’une carte cadeau",
+          "da-DK": "Hvor længe et gavekort gælder",
+          "cs-CZ": "Jak dlouho platí dárková karta",
+          "ar-EG": "مدة صلاحية بطاقة الهدايا",
+          "zh-CN": "礼品卡的有效期",
+          "zh-TW": "禮物卡的有效期"
+        },
+        "does": {
+          "en-US": "A gift card has no end unless you set one in Offers & gift cards. The app never pays out what is left on it.",
+          "de-DE": "Eine Geschenkkarte läuft nicht ab, außer Sie legen es in „Angebote & Geschenkkarten“ fest. Ein Restguthaben zahlt die App nie aus.",
+          "fr-FR": "Une carte cadeau n’expire pas, sauf si vous fixez une fin dans « Offres et cartes cadeaux ». L’application ne rembourse jamais le solde.",
+          "da-DK": "Et gavekort udløber ikke, medmindre du sætter en slutdato i “Tilbud og gavekort”. Appen udbetaler aldrig en rest.",
+          "cs-CZ": "Dárková karta nekončí, pokud konec nenastavíte v doplňku „Nabídky a dárkové karty“. Zbytek na ní aplikace nikdy nevyplácí.",
+          "ar-EG": "لا تنتهي بطاقة الهدايا إلا إذا حددت نهاية لها في «العروض وبطاقات الهدايا». ولا يدفع التطبيق المتبقي فيها نقدًا أبدًا.",
+          "zh-CN": "除非您在“优惠与礼品卡”中设置期限，礼品卡不会过期。应用从不兑付卡内余额。",
+          "zh-TW": "除非您在「優惠與禮品卡」中設定期限，禮物卡不會過期。應用程式從不兌付卡內餘額。"
+        },
+        "why": {
+          "en-US": "Federal law lets a card end after five years at the earliest, and some states are stricter. In California a buyer can ask for the rest in cash once it is below 15 dollars.",
+          "de-DE": "Nach Bundesrecht der USA darf eine Karte frühestens nach fünf Jahren enden, und manche Staaten sind strenger. In Kalifornien kann man sich den Rest auszahlen lassen, sobald er unter 15 Dollar liegt.",
+          "fr-FR": "La loi fédérale permet la fin d’une carte après cinq ans au plus tôt, et certains États sont plus stricts. En Californie, on peut demander le solde en espèces dès qu’il passe sous 15 dollars.",
+          "da-DK": "Føderal lov lader tidligst et kort udløbe efter fem år, og nogle delstater er strengere. I Californien kan man få resten udbetalt, når den er under 15 dollars.",
+          "cs-CZ": "Federální zákon dovoluje konec karty nejdříve po pěti letech a některé státy jsou přísnější. V Kalifornii lze žádat o vyplacení zbytku, jakmile klesne pod 15 dolarů.",
+          "ar-EG": "يسمح القانون الفيدرالي بانتهاء البطاقة بعد خمس سنوات على الأقل، وبعض الولايات أشد. وفي كاليفورنيا يمكن طلب المتبقي نقدًا متى قل عن 15 دولارًا.",
+          "zh-CN": "联邦法律规定礼品卡最早五年后才能过期，有些州更严格。在加利福尼亚州，余额低于 15 美元时可要求兑付现金。",
+          "zh-TW": "聯邦法律規定禮物卡最早五年後才能過期，有些州更嚴格。在加州，餘額低於 15 美元時可要求兌付現金。"
+        },
+        "choice": {
+          "en-US": "No end is the safest, so that is how it starts. If somebody asks for a small rest in cash, pay it yourself and take it off the card.",
+          "de-DE": "Kein Ablauf ist am sichersten, deshalb ist es so voreingestellt. Möchte jemand einen kleinen Rest ausgezahlt haben, zahlen Sie ihn selbst aus und buchen ihn von der Karte ab.",
+          "fr-FR": "Sans fin, c’est le plus sûr, et c’est le réglage de départ. Si quelqu’un demande un petit solde en espèces, versez-le vous-même et retirez-le de la carte.",
+          "da-DK": "Ingen slutdato er det sikreste, så sådan starter det. Beder nogen om en lille rest i kontanter, så udbetal den selv, og træk den fra kortet.",
+          "cs-CZ": "Bez konce je to nejbezpečnější, proto je to tak nastavené. Když někdo chce malý zbytek v hotovosti, vyplaťte ho sami a odečtěte ho z karty.",
+          "ar-EG": "عدم وجود نهاية هو الأكثر أمانًا، ولذلك هو الإعداد الأول. وإذا طلب أحد مبلغًا صغيرًا متبقيًا نقدًا، فادفعه بنفسك واخصمه من البطاقة.",
+          "zh-CN": "不设期限最稳妥，因此这是初始设置。如果有人要求兑付小额余额，请您自行支付并从卡中扣除。",
+          "zh-TW": "不設期限最穩妥，因此這是初始設定。如果有人要求兌付小額餘額，請您自行支付並從卡中扣除。"
+        }
+      },
+      {
+        "key": "staff-data",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "setting:payments.recorded_by",
+          "setting:stays.checked_in_by"
+        ],
+        "title": {
+          "en-US": "What the till knows about your team",
+          "de-DE": "Was die Kasse über Ihr Team weiß",
+          "fr-FR": "Ce que la caisse sait de votre équipe",
+          "da-DK": "Hvad kassen ved om dit personale",
+          "cs-CZ": "Co pokladna ví o vašich lidech",
+          "ar-EG": "ما يعرفه الصندوق عن فريقك",
+          "zh-CN": "收银台掌握的员工信息",
+          "zh-TW": "收銀台掌握的員工資訊"
+        },
+        "does": {
+          "en-US": "Check-ins, check-outs, cancellations, payments and voided charges carry the name of the person who did them, and the time. Nobody is scored or ranked.",
+          "de-DE": "Check-ins, Check-outs, Stornierungen, Zahlungen und stornierte Posten tragen den Namen dessen, der sie gemacht hat, und die Uhrzeit. Niemand wird bewertet oder verglichen.",
+          "fr-FR": "Arrivées, départs, annulations, paiements et lignes annulées portent le nom de la personne qui les a faits, et l’heure. Personne n’est noté ni classé.",
+          "da-DK": "Check-in, check-ud, afbestillinger, betalinger og annullerede posteringer bærer navnet på den, der gjorde det, og tidspunktet. Ingen får point eller en placering.",
+          "cs-CZ": "Příjezdy, odjezdy, zrušení, platby a stornované položky nesou jméno toho, kdo je provedl, a čas. Nikdo není hodnocen ani řazen.",
+          "ar-EG": "تحمل عمليات الوصول والمغادرة والإلغاء والدفعات والرسوم الملغاة اسم من قام بها ووقتها. ولا يُقيَّم أحد ولا يُرتَّب.",
+          "zh-CN": "入住、退房、取消、付款和作废的费用都带有操作人的姓名和时间。没有人会被打分或排名。",
+          "zh-TW": "入住、退房、取消、付款和作廢的費用都帶有操作人的姓名和時間。沒有人會被打分或排名。"
+        },
+        "why": {
+          "en-US": "In the EU and the United Kingdom your team must know what is kept about them and why. In Germany a works council has a say when a device can watch what people do.",
+          "de-DE": "In der EU und im Vereinigten Königreich muss Ihr Team wissen, was über es gespeichert wird und wozu. In Deutschland hat ein Betriebsrat mitzubestimmen, wenn ein Gerät das Verhalten der Leute überwachen kann.",
+          "fr-FR": "Dans l’UE et au Royaume-Uni, votre équipe doit savoir ce qui est conservé sur elle et pourquoi. En Allemagne, le comité d’entreprise a son mot à dire quand un appareil peut surveiller ce que font les gens.",
+          "da-DK": "I EU og Storbritannien skal dit personale vide, hvad der gemmes om dem og hvorfor. I Tyskland har et samarbejdsudvalg medbestemmelse, når et apparat kan overvåge, hvad folk gør.",
+          "cs-CZ": "V EU a ve Spojeném království musí vaši lidé vědět, co se o nich uchovává a proč. V Německu spolurozhoduje rada zaměstnanců, když zařízení může sledovat, co lidé dělají.",
+          "ar-EG": "في الاتحاد الأوروبي والمملكة المتحدة يجب أن يعرف فريقك ما يُحفظ عنه ولماذا. وفي ألمانيا لمجلس العمال رأي عندما يستطيع جهاز مراقبة ما يفعله الناس.",
+          "zh-CN": "在欧盟和英国，您的团队必须知道保存了哪些与他们有关的信息以及原因。在德国，如果设备能够监控员工的行为，企业职工委员会有共同决定权。",
+          "zh-TW": "在歐盟和英國，您的團隊必須知道保存了哪些與他們有關的資訊以及原因。在德國，如果設備能夠監控員工的行為，企業職工委員會有共同決定權。"
+        },
+        "choice": {
+          "en-US": "We keep names because money needs somebody who answers for it. Tell your team in writing before they start, and use the names for questions about money only.",
+          "de-DE": "Namen speichern wir, weil bei Geld jemand Auskunft geben können muss. Sagen Sie es Ihrem Team schriftlich, bevor es anfängt, und nutzen Sie die Namen nur für Fragen zum Geld.",
+          "fr-FR": "Nous gardons les noms parce que, pour l’argent, quelqu’un doit pouvoir répondre. Dites-le par écrit à votre équipe avant qu’elle commence, et n’utilisez les noms que pour des questions d’argent.",
+          "da-DK": "Vi gemmer navne, fordi nogen skal kunne svare for pengene. Fortæl dit personale det skriftligt, før de begynder, og brug kun navnene til spørgsmål om penge.",
+          "cs-CZ": "Jména ukládáme, protože za peníze musí někdo odpovídat. Řekněte to lidem písemně, než začnou, a jména používejte jen u otázek kolem peněz.",
+          "ar-EG": "نحفظ الأسماء لأن المال يحتاج إلى من يُسأل عنه. أخبر فريقك كتابةً قبل أن يبدأ، واستخدم الأسماء للأسئلة المتعلقة بالمال فقط.",
+          "zh-CN": "涉及钱款需要有人负责，所以我们保存姓名。请在员工开始使用前书面告知，并且只在涉及钱款的问题上使用这些姓名。",
+          "zh-TW": "涉及款項需要有人負責，所以我們保存姓名。請在員工開始使用前書面告知，並且只在涉及款項的問題上使用這些姓名。"
+        }
+      },
+      {
+        "key": "terms",
+        "rev": 1,
+        "ask": "lawyer",
+        "where": [
+          "legal:terms"
+        ],
+        "title": {
+          "en-US": "Your terms as a whole",
+          "de-DE": "Ihre AGB insgesamt",
+          "fr-FR": "Vos conditions générales dans leur ensemble",
+          "da-DK": "Dine vilkår som helhed",
+          "cs-CZ": "Vaše obchodní podmínky jako celek",
+          "ar-EG": "شروطك ككل",
+          "zh-CN": "您的整体条款",
+          "zh-TW": "您的整體條款"
+        },
+        "does": {
+          "en-US": "You write the terms. The page links to them beside the button, and each reservation keeps the version it was made under.",
+          "de-DE": "Du schreibst die Bedingungen. Die Seite verlinkt sie neben dem Knopf, und jede Reservierung behält die Fassung, unter der sie entstand.",
+          "fr-FR": "Vous écrivez les conditions. La page y renvoie à côté du bouton, et chaque réservation garde la version sous laquelle elle a été faite.",
+          "da-DK": "Du skriver vilkårene. Siden linker til dem ved knappen, og hver reservation beholder den version, den blev lavet under.",
+          "cs-CZ": "Podmínky píšete vy. Stránka na ně odkazuje vedle tlačítka a každá rezervace si ponechá verzi, za které vznikla.",
+          "ar-EG": "أنت تكتب الشروط. وتربط الصفحة بها بجانب الزر، ويحتفظ كل حجز بالنسخة التي تم بموجبها.",
+          "zh-CN": "条款由你撰写。页面在按钮旁附有链接，每个预订都保留当时的版本。",
+          "zh-TW": "條款由你撰寫。頁面在按鈕旁附有連結，每個訂房都保留當時的版本。"
+        },
+        "why": {
+          "en-US": "Courts judge standard terms clause by clause, and an invalid clause can fall away completely.",
+          "de-DE": "Gerichte prüfen AGB Klausel für Klausel, und eine unwirksame Klausel kann ganz wegfallen.",
+          "fr-FR": "Les tribunaux examinent les conditions clause par clause, et une clause invalide peut tomber entièrement.",
+          "da-DK": "Domstolene bedømmer standardvilkår punkt for punkt, og et ugyldigt punkt kan falde helt bort.",
+          "cs-CZ": "Soudy posuzují podmínky ustanovení po ustanovení a neplatné ustanovení může zcela odpadnout.",
+          "ar-EG": "تفحص المحاكم الشروط النموذجية بندًا بندًا، وقد يسقط البند الباطل كليًا.",
+          "zh-CN": "法院逐条审查格式条款，无效的条款可能完全失效。",
+          "zh-TW": "法院逐條審查定型化條款，無效的條款可能完全失效。"
+        },
+        "choice": {
+          "en-US": "The app writes none for you, and outside the EU it doesn't remind you of them. Think of late cancellations, no-shows, arriving late, leaving early, damage, pets, and a room you can't give after all.",
+          "de-DE": "Die App schreibt keine für dich, und außerhalb der EU erinnert sie nicht daran. Denk an späte Stornierungen, Nichterscheinen, späte Ankunft, frühe Abreise, Schäden, Haustiere und ein Zimmer, das du doch nicht geben kannst.",
+          "fr-FR": "L’application n’en écrit pas pour vous et, hors de l’UE, ne vous les rappelle pas. Pensez aux annulations tardives, absences, arrivées tardives, départs anticipés, dégâts, animaux et à une chambre finalement indisponible.",
+          "da-DK": "Appen skriver ingen for dig, og uden for EU minder den dig ikke om dem. Tænk på sene afbestillinger, udeblivelser, sen ankomst, tidlig afrejse, skader, kæledyr og et værelse, du alligevel ikke kan give.",
+          "cs-CZ": "Aplikace je za vás nenapíše a mimo EU je ani nepřipomene. Myslete na pozdní zrušení, nedostavení se, pozdní příjezd, dřívější odjezd, škody, zvířata a pokoj, který nakonec nemůžete dát.",
+          "ar-EG": "لا يكتب التطبيق شروطًا عنك، وخارج الاتحاد الأوروبي لا يذكّرك بها. فكّر في الإلغاء المتأخر وعدم الحضور والوصول المتأخر والمغادرة المبكرة والأضرار والحيوانات الأليفة وغرفة لا تستطيع توفيرها في النهاية.",
+          "zh-CN": "应用不会替你撰写，在欧盟以外也不会提醒你。请考虑逾期取消、未到店、晚到、提前离店、损坏、宠物，以及最终无法提供客房的情况。",
+          "zh-TW": "應用程式不會替你撰寫，在歐盟以外也不會提醒你。請考慮逾期取消、未到店、晚到、提前離店、損壞、寵物，以及最終無法提供客房的情況。"
+        }
+      },
+      {
+        "key": "legal-notice",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "DE"
+        ],
+        "where": [
+          "legal:legal_notice"
+        ],
+        "title": {
+          "en-US": "Your legal notice (Impressum)",
+          "de-DE": "Ihr Impressum",
+          "fr-FR": "Vos mentions légales (Impressum)",
+          "da-DK": "Dine juridiske oplysninger (Impressum)",
+          "cs-CZ": "Vaše právní údaje (Impressum)",
+          "ar-EG": "البيانات القانونية لديك (Impressum)",
+          "zh-CN": "您的法律声明（Impressum）",
+          "zh-TW": "您的法律聲明（Impressum）"
+        },
+        "does": {
+          "en-US": "You write it. Once it is there, every page of the guest site links to it at the bottom.",
+          "de-DE": "Du schreibst es. Sobald es da ist, verlinkt jede Seite der Gäste-Website unten darauf.",
+          "fr-FR": "Vous les écrivez. Une fois en place, chaque page du site y renvoie en bas.",
+          "da-DK": "Du skriver den. Når den er der, linker hver side på gæstesitet til den nederst.",
+          "cs-CZ": "Píšete ho vy. Jakmile tam je, odkazuje na něj dole každá stránka webu pro hosty.",
+          "ar-EG": "تكتبها أنت. وما إن توجد حتى تربط بها كل صفحة من موقع الضيوف في الأسفل.",
+          "zh-CN": "由你撰写。写好后，客人网站的每个页面底部都会链接到它。",
+          "zh-TW": "由你撰寫。寫好後，客人網站的每個頁面底部都會連結到它。"
+        },
+        "why": {
+          "en-US": "What belongs in it depends on your legal form: who represents the company, its register number, its VAT ID, and a fast way to reach you.",
+          "de-DE": "Was hineingehört, hängt von Ihrer Rechtsform ab: wer das Unternehmen vertritt, die Registernummer, die Umsatzsteuer-ID und ein schneller Weg, Sie zu erreichen.",
+          "fr-FR": "Leur contenu dépend de votre forme juridique : qui représente la société, son numéro de registre, son numéro de TVA et un moyen rapide de vous joindre.",
+          "da-DK": "Hvad der skal stå, afhænger af din virksomhedsform: hvem der tegner selskabet, registernummeret, momsnummeret og en hurtig måde at få fat i dig på.",
+          "cs-CZ": "Co do nich patří, závisí na právní formě: kdo firmu zastupuje, číslo v rejstříku, DIČ a rychlý způsob, jak vás zastihnout.",
+          "ar-EG": "يتوقف محتواها على شكلك القانوني: من يمثل الشركة ورقم السجل ورقم ضريبة القيمة المضافة وطريقة سريعة للتواصل معك.",
+          "zh-CN": "应包含的内容取决于您的法律形式：公司代表人、登记号、增值税号，以及能迅速联系到您的方式。",
+          "zh-TW": "應包含的內容取決於您的法律形式：公司代表人、登記號、增值稅號，以及能迅速聯絡到您的方式。"
+        },
+        "choice": {
+          "en-US": "The app fills in nothing for you and says on the desk while it is empty. Never print your tax number (Steuernummer).",
+          "de-DE": "Die App füllt nichts für Sie aus und meldet auf der Seite „Heute“, solange es leer ist. Geben Sie nie Ihre Steuernummer an.",
+          "fr-FR": "L’application ne remplit rien à votre place et le signale tant que c’est vide. N’indiquez jamais votre numéro fiscal (Steuernummer).",
+          "da-DK": "Appen udfylder intet for dig og gør opmærksom på det, så længe det er tomt. Skriv aldrig dit skattenummer (Steuernummer).",
+          "cs-CZ": "Aplikace za vás nic nevyplní, a dokud je text prázdný, upozorní vás na to. Nikdy neuvádějte své daňové číslo (Steuernummer).",
+          "ar-EG": "لا يملأ التطبيق شيئًا عنك، وينبهك ما دام النص فارغًا. لا تذكر رقمك الضريبي (Steuernummer) أبدًا.",
+          "zh-CN": "应用不会替您填写，内容为空时会提醒您。切勿写上您的税号（Steuernummer）。",
+          "zh-TW": "應用程式不會替您填寫，內容為空時會提醒您。切勿寫上您的稅號（Steuernummer）。"
+        }
+      },
+      {
+        "key": "accessibility",
+        "rev": 1,
+        "ask": "lawyer",
+        "countries": [
+          "EU"
+        ],
+        "where": [
+          "legal:terms"
+        ],
+        "title": {
+          "en-US": "Whether everybody can use your booking page",
+          "de-DE": "Ob alle Ihre Buchungsseite nutzen können",
+          "fr-FR": "L’accès de tous à votre page de réservation",
+          "da-DK": "Om alle kan bruge din bookingside",
+          "cs-CZ": "Zda vaši rezervační stránku může používat každý",
+          "ar-EG": "هل يستطيع الجميع استخدام صفحة الحجز",
+          "zh-CN": "人人都能使用您的预约页面",
+          "zh-TW": "人人都能使用您的預約頁面"
+        },
+        "does": {
+          "en-US": "Our tests check the booking pages for common barriers. There is no page of its own for an accessibility statement.",
+          "de-DE": "Unsere Tests prüfen die Buchungsseiten auf häufige Barrieren. Eine eigene Seite für eine Erklärung zur Barrierefreiheit gibt es nicht.",
+          "fr-FR": "Nos tests vérifient les obstacles courants sur les pages de réservation. Il n’y a pas de page dédiée à une déclaration d’accessibilité.",
+          "da-DK": "Vores test tjekker bookingsiderne for almindelige barrierer. Der er ingen særskilt side til en tilgængelighedserklæring.",
+          "cs-CZ": "Naše testy kontrolují na rezervačních stránkách běžné překážky. Samostatnou stránku pro prohlášení o přístupnosti nemáme.",
+          "ar-EG": "تفحص اختباراتنا صفحات الحجز بحثًا عن العوائق الشائعة. ولا توجد صفحة خاصة ببيان إمكانية الوصول.",
+          "zh-CN": "我们的测试会检查预约页面是否存在常见障碍。目前没有专门的无障碍声明页面。",
+          "zh-TW": "我們的測試會檢查預約頁面是否存在常見障礙。目前沒有專門的無障礙聲明頁面。"
+        },
+        "why": {
+          "en-US": "The EU's rules hold for selling online, but not for services of the smallest businesses: fewer than ten people and at most two million euros a year.",
+          "de-DE": "Die EU-Regeln gelten für den Verkauf im Netz, aber nicht für Dienstleistungen der kleinsten Betriebe: unter zehn Beschäftigte und höchstens zwei Millionen Euro im Jahr.",
+          "fr-FR": "Les règles de l'UE valent pour la vente en ligne, mais pas pour les services des plus petites entreprises : moins de dix personnes et deux millions d'euros par an au plus.",
+          "da-DK": "EU's regler gælder for salg på nettet, men ikke for tjenester fra de mindste virksomheder: under ti ansatte og højst to millioner euro om året.",
+          "cs-CZ": "Pravidla EU platí pro prodej online, ne však pro služby nejmenších firem: méně než deset lidí a nejvýš dva miliony eur ročně.",
+          "ar-EG": "تنطبق قواعد الاتحاد الأوروبي على البيع عبر الإنترنت، لكن لا تنطبق على خدمات أصغر المنشآت: أقل من عشرة أشخاص ومليوني يورو سنويًا على الأكثر.",
+          "zh-CN": "欧盟规则适用于在线销售，但不适用于最小企业的服务：员工少于十人，且年营业额不超过两百万欧元。",
+          "zh-TW": "歐盟規則適用於線上銷售，但不適用於最小企業的服務：員工少於十人，且年營業額不超過兩百萬歐元。"
+        },
+        "choice": {
+          "en-US": "If the rules hold for you, put the statement into your terms. What you add counts too: pictures need a description and colours need contrast.",
+          "de-DE": "Gelten die Regeln für Sie, nehmen Sie die Erklärung in Ihre AGB auf. Auch Ihre Inhalte zählen: Bilder brauchen eine Beschreibung, Farben brauchen Kontrast.",
+          "fr-FR": "Si les règles valent pour vous, ajoutez la déclaration à vos conditions. Vos contenus comptent aussi : des images décrites et des couleurs contrastées.",
+          "da-DK": "Gælder reglerne for dig, så skriv erklæringen ind i dine betingelser. Det, du tilføjer, tæller også: Billeder skal have en beskrivelse, og farver skal have kontrast.",
+          "cs-CZ": "Pokud pro vás pravidla platí, přidejte prohlášení do obchodních podmínek. Počítá se i to, co přidáte: obrázky potřebují popis a barvy kontrast.",
+          "ar-EG": "إذا كانت القواعد تنطبق عليك، فأضف البيان إلى شروطك. وما تضيفه يُحسب أيضًا: تحتاج الصور إلى وصف والألوان إلى تباين.",
+          "zh-CN": "如果这些规则适用于您，请将声明写入您的条款。您添加的内容同样重要：图片需要说明，颜色需要对比度。",
+          "zh-TW": "如果這些規則適用於您，請將聲明寫入您的條款。您新增的內容同樣重要：圖片需要說明，顏色需要對比度。"
+        }
+      },
+      {
+        "key": "languages",
+        "rev": 1,
+        "ask": "lawyer",
+        "title": {
+          "en-US": "The words in other languages",
+          "de-DE": "Die Texte in anderen Sprachen",
+          "fr-FR": "Les textes dans d'autres langues",
+          "da-DK": "Teksterne på andre sprog",
+          "cs-CZ": "Texty v jiných jazycích",
+          "ar-EG": "النصوص باللغات الأخرى",
+          "zh-CN": "其他语言的文字",
+          "zh-TW": "其他語言的文字"
+        },
+        "does": {
+          "en-US": "The app speaks eight languages. We wrote English and German first; the others are our translations.",
+          "de-DE": "Die App spricht acht Sprachen. Englisch und Deutsch haben wir zuerst geschrieben, die anderen sind unsere Übersetzungen.",
+          "fr-FR": "L'application parle huit langues. Nous avons d'abord écrit l'anglais et l'allemand ; les autres sont nos traductions.",
+          "da-DK": "Appen taler otte sprog. Vi skrev engelsk og tysk først; de andre er vores oversættelser.",
+          "cs-CZ": "Aplikace mluví osmi jazyky. Nejdřív jsme psali anglicky a německy; ostatní jsou naše překlady.",
+          "ar-EG": "يتحدث التطبيق ثماني لغات. كتبنا الإنجليزية والألمانية أولًا، والبقية ترجماتنا.",
+          "zh-CN": "应用支持八种语言。我们先写了英语和德语，其余为我们的译文。",
+          "zh-TW": "應用程式支援八種語言。我們先寫了英語和德語，其餘為我們的譯文。"
+        },
+        "why": {
+          "en-US": "No native speaker has checked the other words, and a legal word can mean something else in another country.",
+          "de-DE": "Die anderen Texte hat niemand geprüft, dessen Muttersprache es ist, und ein Rechtsbegriff kann in einem anderen Land etwas anderes bedeuten.",
+          "fr-FR": "Aucune personne de langue maternelle n'a vérifié les autres textes, et un terme juridique peut avoir un autre sens dans un autre pays.",
+          "da-DK": "Ingen med sproget som modersmål har tjekket de andre tekster, og et juridisk ord kan betyde noget andet i et andet land.",
+          "cs-CZ": "Ostatní texty nezkontroloval rodilý mluvčí a právní pojem může v jiné zemi znamenat něco jiného.",
+          "ar-EG": "لم يراجع النصوص الأخرى متحدث أصلي، وقد يعني المصطلح القانوني شيئًا آخر في بلد آخر.",
+          "zh-CN": "其他语言的文字未经母语人士检查，法律用语在其他国家也可能含义不同。",
+          "zh-TW": "其他語言的文字未經母語人士檢查，法律用語在其他國家也可能含義不同。"
+        },
+        "choice": {
+          "en-US": "Your own legal texts are never translated by the app. If a word is wrong, please suggest a better one.",
+          "de-DE": "Ihre eigenen Rechtstexte übersetzt die App nie. Wenn ein Wort falsch ist, schlagen Sie bitte ein besseres vor.",
+          "fr-FR": "Vos propres textes juridiques ne sont jamais traduits par l'application. Si un mot est faux, proposez-en un meilleur.",
+          "da-DK": "Appen oversætter aldrig dine egne juridiske tekster. Hvis et ord er forkert, så foreslå gerne et bedre.",
+          "cs-CZ": "Vaše vlastní právní texty aplikace nikdy nepřekládá. Je-li některé slovo špatně, navrhněte prosím lepší.",
+          "ar-EG": "لا يترجم التطبيق نصوصك القانونية أبدًا. إن كانت كلمة خاطئة، فاقترح كلمة أفضل.",
+          "zh-CN": "应用从不翻译您自己的法律文本。如有用词不当，欢迎提出更好的建议。",
+          "zh-TW": "應用程式從不翻譯您自己的法律文本。如有用詞不當，歡迎提出更好的建議。"
+        }
+      }
+    ]
+  },
   "sampleData": {
     "file": "seeds/hotel.sample.json",
     "addOns": {

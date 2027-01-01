@@ -9,6 +9,7 @@
  * product's input, checked in, and `manifest-drift.test.ts` fails when it and
  * the modules disagree (`npm run manifest` re-writes it).
  */
+import { POINTS_TO_CHECK } from "../legal/points-to-check.ts";
 import { ADD_ONS } from "./add-ons.ts";
 import { DOCUMENTS } from "./documents.ts";
 import { emailTemplates } from "./emails.ts";
@@ -193,6 +194,8 @@ export function buildManifest(): Record<string, unknown> {
     // The house's legal texts, kept by Adminium per install (0.3.86+): written in Studio, numbered, shown on the guest
     // site's band and pages, and the version a guest was shown kept on their reservation (`tables.ts`).
     legal: LEGAL,
+    // What the app decided for every house, for the owner to have checked: in Studio, beside the legal texts.
+    points: POINTS_TO_CHECK,
     // The house's own sample; and, while Inventory's sample is in, each room type linked to its "Room turnover" kit.
     sampleData: { file: "seeds/hotel.sample.json", addOns: { inventory: { file: "seeds/hotel.inventory.sample.json" } } },
   };
