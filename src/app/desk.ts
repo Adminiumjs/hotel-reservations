@@ -283,6 +283,7 @@ export function openEdit(app: HouseApp, st: StV): void {
       mobile: st.mobile,
       arrivalTime: st.arrivalTime || "15:00",
       note: st.note,
+      billTo: st.billTo ?? "",
       extras,
       language: st.language ?? "en-US",
       textsOk: st.textsOk,
@@ -292,15 +293,24 @@ export function openEdit(app: HouseApp, st: StV): void {
   });
 }
 
+/** Whether this install's stays have the folio's address: an app not yet updated has none, and no box is drawn for it. */
+export const takesBillTo = (app: HouseApp): boolean => app.world()?.stays?.every((st) => st.billTo !== null) ?? false;
+
 export function blankNb(app: HouseApp): Nb {
   const d = app.day;
-  return { ...blankDetails(), key: mintKey(), arrive: plus(d, 6), depart: plus(d, 8), guests: 2, type: null, link: null, language: "en-US", told: false };
+  return { ...blankDetails(), key: mintKey(), arrive: plus(d, 6), depart: plus(d, 8), guests: 2, type: null, link: null, language: "en-US", billTo: "", told: false };
 }
 
 export function walkIn(app: HouseApp): void {
   const d = app.day;
   app.go("newbooking", { editId: null, nbErr: "", nbTouched: false, nb: { ...blankNb(app), arrive: d, depart: plus(d, 1) } });
 }
+
+/** The address as it is kept: a line each, no empty ones; none written is none. */
+const billLines = (typed: string): string | null => {
+  const lines = typed.split(/\r?\n/).map((line) => line.trim()).filter((line) => line !== "");
+  return lines.length === 0 ? null : lines.join("\n");
+};
 
 /** The booking as the desk saves it. `ready`: the house's texts are set up, so the box for texts was there to tick. */
 export function nbValues(nb: Nb, ready = true): Record<string, unknown> {
@@ -316,6 +326,8 @@ export function nbValues(nb: Nb, ready = true): Record<string, unknown> {
     arrival_time: nb.arrivalTime,
     note: nb.note.trim() === "" ? null : nb.note.trim(),
     language: nb.language,
+    // Named only when one is written: an install not yet updated has no such column.
+    ...(billLines(nb.billTo) === null ? {} : { bill_to: billLines(nb.billTo) }),
     // Ticked only once the guest said yes on the telephone or at the desk; never for a number no text can go to.
     texts_ok: textsOkFor(nb.textsOk, nb.mobile, ready),
   };
@@ -343,10 +355,12 @@ export function nbChanged(old: StV, nb: Nb): Record<string, unknown> {
     mobile: old.mobile || null,
     arrival_time: old.arrivalTime,
     note: old.note || null,
+    bill_to: old.billTo || null,
     language: old.language ?? "en-US",
     texts_ok: old.textsOk,
   };
   const changed = Object.fromEntries(Object.entries(nbValues(nb)).filter(([k, v]) => v !== was[k]));
+  if (old.billTo && billLines(nb.billTo) === null) changed["bill_to"] = null;
   if ("arrive" in changed && old.expectBy !== null) changed["expect_by"] = null;
   return changed;
 }

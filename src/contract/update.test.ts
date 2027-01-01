@@ -124,9 +124,11 @@ const REVIEW_COLUMNS: Record<string, string[]> = {
   settings: ["review_link", "reviews_on", "reviews_public", "reviews_public_since", "reviews_publish", "reviews_publish_asked", "reviews_shown"],
   stays: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
 };
+/** The company and address the desk writes on a folio (0.3.17). */
+const FOLIO_COLUMNS = ["bill_to"];
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
-  stays: ["opt_in", ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!, ...REVIEW_COLUMNS["stays"]!].sort(),
+  stays: ["opt_in", ...FOLIO_COLUMNS, ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!, ...REVIEW_COLUMNS["stays"]!].sort(),
   settings: [...PAY_COLUMNS["settings"]!, ...TEXT_COLUMNS["settings"]!, ...LAW_COLUMNS["settings"]!, ...BRAND_COLUMNS["settings"]!, ...REVIEW_COLUMNS["settings"]!].sort(),
   payments: PAY_COLUMNS["payments"]!,
   room_types: [...TEXT_COLUMNS["room_types"]!, ...LAW_COLUMNS["room_types"]!].sort(),

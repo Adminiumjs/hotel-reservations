@@ -786,6 +786,18 @@ export function DeskView({ v }: { v: any }) {
                               {" "}
                               <input value={v.nb.note ?? ""} onChange={v.nb.onNote} placeholder={tr("Late train, quiet room, a dog")} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);font-size:13.5px")} />
                             </label>
+                            {" "}
+                            {v.nb.billOn ? (
+                              <>
+                                <label style={st("display:flex;flex-direction:column;gap:6px;grid-column:1 / -1")}>
+                                  <span style={st("font-size:12px;font-weight:700;color:var(--fg-muted)")}>
+                                    {tr("Company and address for the folio (optional)")}
+                                  </span>
+                                  {" "}
+                                  <textarea rows={3} maxLength={300} value={v.nb.billTo} onChange={v.nb.onBillTo} placeholder={tr("One line each: company, street, town")} style={st("padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface-2);color:var(--fg);font:inherit;font-size:13.5px;line-height:1.5;resize:vertical")} />
+                                </label>
+                              </>
+                            ) : null}
                           </div>
                           {" "}
                           {v.nb.knownOn ? (

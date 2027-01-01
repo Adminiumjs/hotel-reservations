@@ -18,7 +18,7 @@ import { skinPaneVals } from "../skinPaneVals.ts";
 import { reviewsPaneVals } from "../reviewsPaneVals.ts";
 import type { RoomV, StV, WorldV } from "../world.ts";
 import { creditLabel, extraDetail, pillOf, timeOptions } from "./guest.ts";
-import { backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
+import { takesBillTo, backTo, blankNb, cameAfterAll, copyPayLink, counts, deskCodeAsk, emailFolio, folio as folioOf, linen, markNoShow, nbChanged, onlineChip, openCheckin, openEdit, openFolio, openGiveBackToCard, openLinen, openRefund, openRoom, openSettle, payLinkOn, printFolio, refundable, saveNb, setRoomStatus, signOutStaff } from "../desk.ts";
 
 type V = Record<string, unknown>;
 export type RoomState = "ready" | "occupied" | "cleaning" | "oos";
@@ -862,6 +862,9 @@ function nbVals(app: HouseApp, w: WorldV): V {
     email: nb.email,
     mobile: nb.mobile,
     note: nb.note,
+    billOn: takesBillTo(app),
+    billTo: nb.billTo,
+    onBillTo: setN("billTo"),
     onFirst: setN("first"),
     onLast: setN("last"),
     onEmail: setN("email"),

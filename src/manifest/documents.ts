@@ -23,6 +23,8 @@ export const DOCUMENTS = [
     mapping: {
       number: { column: "ref" },
       customerName: { column: "guest_name" },
+      // The company and the address the desk wrote for this folio, a line each; nothing while it wrote none.
+      customerLines: { column: "bill_to" },
       customerEmail: { column: "email" },
       serviceFrom: { column: "arrive" },
       serviceTo: { column: "depart" },

@@ -61,6 +61,8 @@ export interface Nb extends Details {
   type: string | null;
   link: "yes" | "no" | null;
   language: string;
+  /** The company and address on the folio, a line each. */
+  billTo: string;
   /** The desk read the guest the review e-mail's sentence and ticked it (LEG-6). Sent only as it is made. */
   told: boolean;
 }

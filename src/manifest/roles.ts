@@ -57,6 +57,7 @@ const DESK_STAY_COLUMNS = [
   "mobile",
   "arrival_time",
   "note",
+  "bill_to",
   "expect_by",
   "language",
   "folio_sent_at",

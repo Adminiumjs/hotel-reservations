@@ -777,7 +777,8 @@ export const MANIFEST_RULES = {
         ],
         "except": [
           "link_stopped",
-          "language"
+          "language",
+          "bill_to"
         ]
       },
       "children": {
@@ -2726,6 +2727,7 @@ export const MANIFEST_RULES = {
             "mobile",
             "arrival_time",
             "note",
+            "bill_to",
             "expect_by",
             "language",
             "folio_sent_at",
@@ -2747,6 +2749,7 @@ export const MANIFEST_RULES = {
             "mobile",
             "arrival_time",
             "note",
+            "bill_to",
             "expect_by",
             "language",
             "folio_sent_at",
@@ -3135,6 +3138,7 @@ export const MANIFEST_RULES = {
             "mobile",
             "arrival_time",
             "note",
+            "bill_to",
             "expect_by",
             "language",
             "channel",
@@ -3175,6 +3179,7 @@ export const MANIFEST_RULES = {
             "mobile",
             "arrival_time",
             "note",
+            "bill_to",
             "expect_by",
             "language",
             "channel",

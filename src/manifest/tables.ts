@@ -395,7 +395,7 @@ const STAY_STATES = {
     ],
   },
   // A finished stay keeps what it was.
-  lock: { when: ["departed", "cancelled"], except: ["link_stopped", "language"] },
+  lock: { when: ["departed", "cancelled"], except: ["link_stopped", "language", "bill_to"] },
   children: {
     stay_extras: { via: "stay_id", parentIn: ["pending_payment", "booked", "in_house"] },
     // A code is typed when the stay is booked; it is kept with the stay, and nothing adds one to a finished stay.
@@ -880,6 +880,9 @@ export const TABLES: Table[] = [
       }),
       // What the guest writes about themselves and their stay: personal, read only where a role reads a guest's details.
       text("note", 500, "Note from the guest", { ...opt, rules: { personal: true } }),
+      // Who the folio is made out to beside the guest's name: a company and its address, one line each. Many countries
+      // want them on an invoice; the desk writes them, and may still put them right once the guest has left.
+      text("bill_to", 300, "Address on the folio", { ...opt, rules: { personal: true } }),
       // The day the desk expects them, when they rang to say they would be late.
       date("expect_by", "Expected", { ...opt, rules: { notBefore: { column: "arrive" } } }),
       language("language"),

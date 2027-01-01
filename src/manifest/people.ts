@@ -113,6 +113,7 @@ export const PEOPLE = [
       { table: "stays", column: "guest_name", holds: "name", via: "customer_id" },
       { table: "stays", column: "email", holds: "email", via: "customer_id" },
       { table: "stays", column: "mobile", holds: "phone", via: "customer_id" },
+      { table: "stays", column: "bill_to", holds: "details", via: "customer_id" },
     ],
   },
 ];

@@ -148,6 +148,8 @@ export interface StV {
   nightsN: number;
   arrivalTime: string;
   note: string;
+  /** The company and address on the folio; null on an install whose stays have no such column yet. */
+  billTo: string | null;
   language: string | null;
   state: StateKey;
   late: boolean;
@@ -440,6 +442,7 @@ export function worldOf(house: House | DeskHouse, stays: StayWithLines[], zone: 
       nightsN: n(s["nights"]),
       arrivalTime: str(s["arrival_time"]),
       note: str(s["note"]),
+      billTo: s["bill_to"] === undefined ? null : str(s["bill_to"]),
       language: s["language"] === null || s["language"] === undefined ? null : str(s["language"]),
       state,
       // A cancellation by the house is never late (the house moved, not the guest).
