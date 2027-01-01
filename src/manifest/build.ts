@@ -30,9 +30,11 @@ import { textTemplates } from "./texts.ts";
  * table: it is the first version licensed under MIT, built on Adminium's MIT
  * packages 0.4.4. 0.3.15 changes no table either: the sample house sells tea,
  * lemonade and a picnic basket, and no alcohol. 0.3.16 changes no table: the two
- * old drink icons draw a plain cup.
+ * old drink icons draw a plain cup. 0.3.17 puts a company on the folio, tells
+ * before and after what a late cancellation keeps, and lists its points to
+ * check. Needs Adminium 0.4.34.
  */
-export const VERSION = "0.3.16";
+export const VERSION = "0.3.17";
 
 /**
  * The Adminium release that first reads everything below: rooms counted night

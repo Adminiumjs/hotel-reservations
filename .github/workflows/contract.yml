@@ -67,9 +67,14 @@ env:
 
 jobs:
   contract:
-    name: three-engine contract & drift
+    # In three parts side by side, each on all three engines: in one piece it came close to the time limit.
+    name: three-engine contract & drift (${{ matrix.part }} of 3)
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
 
     services:
       postgres:
@@ -191,7 +196,7 @@ jobs:
           TEST_POSTGRES_URL: postgres://postgres:postgres@127.0.0.1:5432/postgres
           TEST_MYSQL_URL: mysql://root@127.0.0.1:3306
         # One file at a time: each boots a server on every engine.
-        run: npx vitest run --no-file-parallelism
+        run: npx vitest run --no-file-parallelism --shard=${{ matrix.part }}/3
 
       - name: The demo in a browser
         run: npm run e2e

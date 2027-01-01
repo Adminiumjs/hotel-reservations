@@ -254,7 +254,7 @@ Once installed, the desk is served at `/apps/hotel/staff/` and the guest site
 at `/apps/hotel/customer/`. A hotel can also give the guest site a domain of
 its own.
 
-**Updating to the next version.** It needs Adminium 0.4.34 or later: update Adminium first. It updates a 0.3.16 install
+**Updating to 0.3.17.** It needs Adminium 0.4.34 or later: update Adminium first. It updates a 0.3.16 install
 in place and keeps every row. Reservations gain one column, the address on the folio, empty on every one there is.
 
 **Updating to 0.3.16.** 0.3.16 needs Adminium 0.4.0-rc.8 or later, as 0.3.15 did. It updates a 0.3.15 install in place,

@@ -3,7 +3,7 @@
 What changed in each release of Hotel Reservations, for the house that runs it. Earlier releases are described
 under "Installing it" in the README.
 
-## Unreleased
+## 0.3.17 (January 2027)
 
 **Needs Adminium 0.4.34 or later**: update Adminium first. It updates a 0.3.16 install in place and keeps every row.
 Folios, payments and prices stay as they were.
