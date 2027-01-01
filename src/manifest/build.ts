@@ -72,12 +72,15 @@ export const VERSION = "0.3.16";
  * and (0.4.0-rc.5) how new reviews go out (the review word's `publish`,
  * which an older one refuses): the house's mode and its "show reviews"
  * switch bound by the engine, why a review waits, and Delete. The floor
- * is 0.4.0-rc.8: its Connect asks to let the guest site read the reviews
+ * was 0.4.0-rc.8: its Connect asks to let the guest site read the reviews
  * when Forms & surveys is connected after an update (0.4.0-rc.7), and
  * its routes for why a review waits and Delete take the table's own name.
+ * 0.4.34 writes a stay's online payment down after the house changed its
+ * currency (an older one takes the money and never records it), and lists the
+ * points the house should have checked for its own country.
  * Written from the version actually released, never guessed.
  */
-export const MIN_ADMINIUM = "0.4.0-rc.8";
+export const MIN_ADMINIUM = "0.4.34";
 
 /**
  * The skin contract the guest side speaks (`public/skin-contract.json`, served

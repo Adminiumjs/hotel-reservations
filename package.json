@@ -24,17 +24,17 @@
     "words": "adminium-app words"
   },
   "dependencies": {
-    "@adminiumjs/legal-kit": "^0.4.4",
-    "@adminiumjs/public-client": "0.4.4",
-    "@adminiumjs/skin-kit": "^0.4.4",
+    "@adminiumjs/legal-kit": "^0.4.34",
+    "@adminiumjs/public-client": "0.4.34",
+    "@adminiumjs/skin-kit": "^0.4.34",
     "lucide-react": "^0.462.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@adminium/i18n": "npm:@adminiumjs/i18n@^0.4.4",
-    "@adminiumjs/app-kit": "0.4.4",
-    "@adminiumjs/manifest": "0.4.0-rc.8",
+    "@adminium/i18n": "npm:@adminiumjs/i18n@^0.4.34",
+    "@adminiumjs/app-kit": "0.4.34",
+    "@adminiumjs/manifest": "0.4.34",
     "@axe-core/playwright": "4.13.0",
     "@playwright/test": "1.62.1",
     "@types/node": "^26.1.2",
