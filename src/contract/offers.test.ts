@@ -222,7 +222,9 @@ describe.skipIf(why !== null)(`codes, vouchers and gift cards on a built Adminiu
         expect(page).toMatch(/Midweek[^A-Za-z]*[-−]\s?\$?37\.00/);
         expect(page).not.toContain('{"');
         const before = await stand.mailCount();
-        await desk.emailFolio(second, false);
+        // They have not arrived yet: the folio so far. The settled one goes out once they are in the house.
+        await expect(desk.emailFolio(second, false)).rejects.toThrow(/folio_sent_at/);
+        await desk.emailFolio(second, true);
         const text = flat((await stand.mailTo(mail("cole"), before)).text);
         for (const words of ["Midweek", "$37.00", "$362.97"]) expect(text, words).toContain(words);
       }, 240_000);

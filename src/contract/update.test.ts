@@ -124,8 +124,8 @@ const REVIEW_COLUMNS: Record<string, string[]> = {
   settings: ["review_link", "reviews_on", "reviews_public", "reviews_public_since", "reviews_publish", "reviews_publish_asked", "reviews_shown"],
   stays: ["no_review_request", "review_ask", "review_ask_from", "reviewed_at", "told_reviews"],
 };
-/** The company and address the desk writes on a folio (0.3.17). */
-const FOLIO_COLUMNS = ["bill_to"];
+/** The company and address the desk writes on a folio; when the dates were last set, and the emails' marks on what a cancellation costs (0.3.17). */
+const FOLIO_COLUMNS = ["bill_to", "cancel_open", "cancel_over", "cancel_plain", "dates_set_at", "to_come"];
 const NEW_COLUMNS: Record<string, string[]> = {
   customers: ["full_name", "language", "opt_in", ...TEXT_COLUMNS["customers"]!].sort(),
   stays: ["opt_in", ...FOLIO_COLUMNS, ...PAY_COLUMNS["stays"]!, ...TEXT_COLUMNS["stays"]!, ...LAW_COLUMNS["stays"]!, ...LEGAL_COLUMNS["stays"]!, ...REVIEW_COLUMNS["stays"]!].sort(),
@@ -187,6 +187,7 @@ const WORKED_OUT: Record<string, string[]> = {
     "deposit", "online_back", "online_full", "online_kept", "online_part", "paid_online", "pay_due", "pay_pending", "refunded_online", "settle_desk", "taken_online",
     // The law (0.3.5): checked over HTTP below — on a row that was there, never a figure that moves its total.
     "charges_gross", "credits_gross", "extras_gross", "gross_lines", "money_net", "money_vat", "net_subtotal", "room_basis", "room_in_basis", "room_vat_in", "vat_fix",
+    "cancel_open", "cancel_over", "cancel_plain", "to_come",
   ],
   payments: ["online_back", "online_taken"],
   settings: ["eu_on", "vat_in_prices"],
